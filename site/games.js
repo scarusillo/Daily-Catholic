@@ -215,6 +215,7 @@
     document.addEventListener("keydown", onKey, true);
     document.body.appendChild(el);
     sheet = { el, from, onKey };
+    el.firstElementChild.setAttribute("aria-label", [el.querySelector(".eyebrow")?.textContent, el.querySelector("h2")?.textContent].filter(Boolean).join(": "));
     el.firstElementChild.focus({ preventScroll: true });
     return el.firstElementChild;
   }
@@ -1235,7 +1236,7 @@
     const key = `bpm.loaves.${spanish ? "es." : ""}${dk}`;
     let st = load(key, { guesses: [], w: ans.w });
     // progress made on a different word (the word list changed) starts again
-    if (!Array.isArray(st.guesses) || st.guesses.length > 6 || st.guesses.some((g) => typeof g !== "string" || g.length !== 5) || (st.w && st.w !== ans.w)) st = { guesses: [], w: ans.w };
+    if (!Array.isArray(st.guesses) || st.guesses.length > 6 || st.guesses.some((g) => typeof g !== "string" || g.length !== 5) || (st.guesses.length && st.w !== ans.w)) st = { guesses: [], w: ans.w };
     st.w = ans.w;
     const save = () => C().store.set(key, st);
     let cur = "", busy = false;
