@@ -356,7 +356,8 @@
             : `<p class="empty">${X("Meet your first saint in today's Start today, or open the saint of the day on Today.", "Conoce a tu primer santo en «Empezar hoy» o abre el santo del día en Hoy.")}</p>`}</section>
 
         <section class="tcard"><h2>${X("Books of the Bible heard", "Libros de la Biblia escuchados")}</h2>
-          ${heard.length ? `<p class="qmeta">${X(`${heard.length} of ${books.length}`, `${heard.length} de ${books.length}`)}</p><div class="bookgrid">${books.map((b) => `<span class="bk${st.books[b.id] ? " on" : ""}" title="${esc(bname(b))}">${esc(bname(b).replace(/^(\d) /, "$1").slice(0, 4))}<span class="sr">${st.books[b.id] ? X(", heard", ", escuchado") : ""}</span></span>`).join("")}</div>`
+          ${heard.length ? `<p class="qmeta">${X(`${heard.length} of ${books.length}`, `${heard.length} de ${books.length}`)}</p><span class="pbar wide"><i style="width:${(heard.length / books.length) * 100}%"></i></span><div class="chips">${heard.map((b) => `<a class="stamp" href="#read/${b.id}">${esc(bname(b))}</a>`).join("")}</div>
+            <details class="allbooks"><summary class="qmeta">${X("See all 73 books", "Ver los 73 libros")}</summary><div class="bookgrid">${books.map((b) => `<span class="bk${st.books[b.id] ? " on" : ""}" title="${esc(bname(b))}">${esc(bname(b).replace(/^(\d) /, "$1").slice(0, 4))}<span class="sr">${st.books[b.id] ? X(", heard", ", escuchado") : ""}</span></span>`).join("")}</div></details>`
             : `<p class="empty">${X("A book lights up when you open one of its readings. Today's Gospel is a good first.", "Un libro se ilumina cuando abres una de sus lecturas. El Evangelio de hoy es un buen comienzo.")}</p>`}</section>
 
         ${been.length || people || kinds.some((k) => times[k]) ? `<section class="tcard"><h2>${X("Along the way", "Por el camino")}</h2>
