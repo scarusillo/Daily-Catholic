@@ -649,7 +649,7 @@
       if (sh) {
         // right and wrong in order, never the questions or the answers
         const n = Math.floor((Date.parse(key) - Date.parse("2026-10-20")) / 864e5) + 1, score = st.picks.filter((x, i) => x === qs[i].answer).length;
-        window.BPM_HABIT.share(`The Daily Catholic · ${QX("Daily Quiz", "Quiz diario")} #${n}\n${qs.map((q, i) => (st.picks[i] === q.answer ? "✝️" : "▫️")).join("")} ${score}/${qs.length}\n${window.BPM_CONFIG?.siteUrl || "https://scarusillo.github.io/Daily-Catholic/"}`, sh,
+        window.BPM_HABIT.share(`The Daily Catholic · ${QX("Daily Quiz", "Quiz diario")} #${n}\n${qs.map((q, i) => (st.picks[i] === q.answer ? "✝️" : "▫️")).join("")} ${score}/${qs.length}\n${window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/"}`, sh,
           { title: QX("Daily Quiz", "Quiz diario"), sub: `#${n} · ${new Date(key + "T12:00").toLocaleDateString(window.I18N.locale(), { month: "long", day: "numeric", year: "numeric" })}`, cells: [qs.map((q, i) => (st.picks[i] === q.answer ? "on" : "off"))], big: `${score} / ${qs.length}` });
         return;
       }

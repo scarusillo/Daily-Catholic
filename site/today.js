@@ -45,7 +45,7 @@
   }
 
   const H = () => window.BPM_HABIT;
-  const SITE = () => window.BPM_CONFIG?.siteUrl || "https://scarusillo.github.io/Daily-Catholic/";
+  const SITE = () => window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/";
   // the official text of a day's readings on the US bishops' site (the reading date as MMDDYY); the only outside link here
   const usccb = (dk) => `https://bible.usccb.org/${X("bible/readings", "es/bible/lecturas")}/${dk.slice(5, 7)}${dk.slice(8)}${dk.slice(2, 4)}.cfm`;
   const patronOf = (s) => window.I18N.L(s).patron || s.patron;

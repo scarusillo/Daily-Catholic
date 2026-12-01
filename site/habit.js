@@ -7,7 +7,7 @@
   const X = (en, es) => (window.I18N?.lang === "es" ? es : en);
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const SITE = () => window.BPM_CONFIG?.siteUrl || "https://scarusillo.github.io/Daily-Catholic/";
+  const SITE = () => window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/";
   const DAY = /^\d{4}-\d\d-\d\d$/;
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const noon = (dk) => new Date(dk + "T12:00");

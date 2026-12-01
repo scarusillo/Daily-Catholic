@@ -4,7 +4,7 @@
   const C = () => window.BPM;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const PUBLIC_SITE = window.BPM_CONFIG?.siteUrl || "https://scarusillo.github.io/Daily-Catholic/";
+  const PUBLIC_SITE = window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/";
   const inClaude = () => !!window.claude?.use;
   const ES = () => window.I18N?.lang === "es";
   const X = (en, es) => (ES() ? es : en);
