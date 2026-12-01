@@ -34,15 +34,15 @@
 .game .ghead .back { flex: none; border: 0; background: none; color: var(--muted); font-size: .95rem; padding: 8px 6px 8px 0; min-height: 40px; cursor: pointer; white-space: nowrap; }
 .game .ghead .back:hover { color: var(--fg); }
 .game .ghead .back { display: inline-flex; align-items: center; gap: 4px; }
-.game .ghead .bk { font-size: 1.7rem; line-height: .8; margin-top: -3px; }
-@media (max-width: 480px) { .game .ghead .bkt { display: none; } .game .ghead .back { min-width: 36px; padding-right: 2px; } }
+.game .ghead .gbk { font-size: 1.7rem; line-height: .8; margin-top: -3px; }
+@media (max-width: 480px) { .game .ghead .gbkt { display: none; } .game .ghead .back { min-width: 36px; padding-right: 2px; } }
 .game .gnum { flex: none; font-family: var(--font-ui); font-size: .8rem; color: var(--muted); white-space: nowrap; }
-.game .lvl { font-weight: 700; }
-.game .lvl.l1 { color: var(--g-good); } .game .lvl.l2 { color: var(--g-mid); } .game .lvl.l3 { color: var(--g-low); }
+.game .glvl { font-weight: 700; }
+.game .glvl.l1 { color: var(--g-good); } .game .glvl.l2 { color: var(--g-mid); } .game .glvl.l3 { color: var(--g-low); }
 .game .gbtn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .game .gbtn:hover { border-color: var(--lapis); color: var(--lapis); }
 .game .gi, .hub .gi, .gsheet .gi { width: 20px; height: 20px; flex: none; }
-.game .gline { margin: 0; color: var(--muted); font-family: var(--font-ui); font-size: .95rem; text-align: center; }
+.game .gintro { margin: 0; color: var(--muted); font-family: var(--font-ui); font-size: .95rem; text-align: center; }
 .game .gfoot { margin: 0 auto; text-align: center; font-size: .85rem; color: var(--muted); font-family: var(--font-ui); max-width: 40ch; }
 .game .gbtns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .game .qnext, .game .ghost, .gsheet .qnext, .gsheet .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none; transition: transform .12s, filter .12s, background-color .15s; }
@@ -119,8 +119,8 @@
 .gsheet .why summary i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
 .gsheet .why p { margin: 2px 0 8px 22px; }
 .gsheet .why .chips { margin: 0 0 8px 22px; }
-.gsheet .taprow { display: flex; gap: 10px; align-items: baseline; } .gsheet .taprow i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--g-low); }
-.gsheet .taprow.good i { background: var(--g-good); } .gsheet .taprow.mid i { background: var(--g-mid); }
+.gsheet .taprow, .game .taprow { display: flex; gap: 10px; align-items: baseline; } .gsheet .taprow i, .game .taprow i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--g-low); }
+.gsheet .taprow.good i, .game .taprow.good i { background: var(--g-good); } .gsheet .taprow.mid i, .game .taprow.mid i { background: var(--g-mid); }
 .gsheet .rclue { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; } .gsheet .rclue .cnd { flex: none; margin-top: -8px; }
 .gstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
 .gstats div { display: grid; gap: 2px; align-content: start; }
@@ -140,7 +140,7 @@
 .gsheet .rules { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; gap: 10px; }
 .gsheet .rules li { counter-increment: r; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; line-height: 1.4; }
 .gsheet .rules li::before { content: counter(r); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--lapis) 14%, var(--surface)); color: var(--lapis); font: 700 .9rem var(--font-ui); }
-.gsheet .demo { display: grid; gap: 10px; justify-items: center; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 4%, var(--surface)); }
+.gsheet .gdemo { display: grid; gap: 10px; justify-items: center; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 4%, var(--surface)); }
 .demo-row { display: flex; gap: 6px; align-items: center; justify-content: center; }
 .demo-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: .9rem var(--font-ui); justify-self: start; }
 .demo-key li { display: flex; gap: 10px; align-items: center; }
@@ -289,7 +289,8 @@
 @keyframes gdrop { 0% { opacity: 0; transform: translateY(-22px) scale(.4); } 60% { opacity: 1; } 100% { transform: none; } }
 .game .tapmap .gline { stroke: var(--g-low); stroke-dasharray: .03 .03; stroke-linecap: round; }
 .game .tapmap .gline.good { stroke: var(--g-good); } .game .tapmap .gline.mid { stroke: var(--g-mid); }
-.game .tapmap .plabel { font-family: var(--font-ui); font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--g-land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.game .tapmap .plabel { font-family: var(--font-ui); font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: none; pointer-events: none; }
+.game .tapmap .plbg { fill: var(--surface); stroke: var(--g-land-line); stroke-width: .6; vector-effect: non-scaling-stroke; opacity: .94; }
 .game .mtag { position: absolute; left: 8px; bottom: 8px; top: auto; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 86%, transparent); font: .74rem var(--font-ui); color: var(--muted); pointer-events: none; }
 .game .tapbar { position: sticky; bottom: calc(var(--gdock, 0px) + 8px); z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--g-shadow); }
 .game .tapbar .qmeta { margin: 0; }
@@ -349,16 +350,16 @@
 .game .station.good .stnote { color: color-mix(in srgb, var(--gold) 75%, var(--fg)); font-weight: 700; }
 .game .station p { margin: 0; }
 .game .sthint { font: .95rem var(--font-ui); color: var(--muted); }
-.game .clue { font-size: 1rem; line-height: 1.45; animation: gfadein .5s both; }
+.game .pclue { font-style: normal; font-size: 1rem; line-height: 1.45; animation: gfadein .5s both; }
 .game .stbody { display: grid; gap: 10px; }
 .game .stq { font-weight: 700; }
 .game .stskip { justify-self: start; border: 0; background: none; padding: 6px 0; min-height: 36px; color: var(--muted); font: .84rem var(--font-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .game .tiles { display: flex; gap: 5px; justify-content: center; }
 .game .lt { flex: 1 1 0; min-width: 0; max-width: 44px; padding: 0; height: 46px; border-radius: 9px; border: 0; background: color-mix(in srgb, var(--fg) 11%, var(--surface)); color: var(--fg); font: 700 1.2rem var(--font-ui); cursor: pointer; transition: opacity .12s, transform .12s; }
 .game .lt.used { opacity: .22; transform: scale(.9); }
-.game .answer { display: flex; gap: 4px; justify-content: center; align-items: center; min-height: 44px; }
-.game .answer i { flex: 1 1 0; max-width: 28px; height: 36px; border-bottom: 2px solid color-mix(in srgb, var(--fg) 40%, var(--line)); display: grid; place-items: center; font: 700 1.2rem var(--font-ui); font-style: normal; }
-.game .answer .ghost { margin-left: 8px; }
+.game .wans { display: flex; gap: 4px; justify-content: center; align-items: center; min-height: 44px; }
+.game .wans i { flex: 1 1 0; max-width: 28px; height: 36px; border-bottom: 2px solid color-mix(in srgb, var(--fg) 40%, var(--line)); display: grid; place-items: center; font: 700 1.2rem var(--font-ui); font-style: normal; }
+.game .wans .ghost { margin-left: 8px; }
 .game .vq { font-size: 1.1rem; line-height: 1.5; }
 .game .vopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .game .vopts button { min-height: 48px; padding: 8px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); font: 700 1rem var(--font-ui); cursor: pointer; }

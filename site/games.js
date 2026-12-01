@@ -54,6 +54,13 @@
     return n;
   }
 
+  // the days before this one in its block of seven: a theme used on one of them is not used again in the block
+  function weekBefore(dk) {
+    const out = [], d = new Date(dk + "T12:00");
+    for (let k = mod(dayIndex(dk), 7); k > 0; k--) { d.setDate(d.getDate() - 1); out.push(dayKey(d)); }
+    return out;
+  }
+
   /* ---------- stats / streaks ---------- */
   function stats(game) { const s = C().store.get(`bpm.g.${game}`, null); return s && s.days && typeof s.days === "object" ? s : { days: {} }; }
   // a result belongs to the day of the puzzle it was earned on (dk), and is written once
@@ -243,13 +250,13 @@
     const r = RULES[id]?.(); if (!r) return;
     C().store.set(`bpm.seenRules.${id}`, true);
     openSheet(`<span class="eyebrow">${X("How to play", "Cómo se juega")}</span><h2>${svg(GAME_ICONS[id], "gi")}${esc(NAMES[id]())}</h2>
-      <ol class="rules">${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><div class="demo">${r.demo}</div>
+      <ol class="rules">${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><div class="gdemo">${r.demo}</div>
       <p class="qmeta">${X("A new puzzle every day, the same for everyone. Sunday to Wednesday are gentle; Saturday is the hard one.", "Un juego nuevo cada día, el mismo para todos. De domingo a miércoles son suaves; el sábado es el difícil.")}</p>
       <button class="qnext big" data-close>${first ? X("Play", "Jugar") : X("Got it", "Entendido")}</button>`, "rules");
   }
   // the header every game shares: back, name, number and difficulty, stats and help
-  const head = (id, dk = dayKey()) => `<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="bk" aria-hidden="true">‹</span><span class="bkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
-    <span class="gnum">#${dayIndex(dk) + 1}${id === "acrostic" ? "" : ` · <span class="lvl l${levelOf(dk)}">${levelName(levelOf(dk))}</span>`}</span>
+  const head = (id, dk = dayKey()) => `<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="gbk" aria-hidden="true">‹</span><span class="gbkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
+    <span class="gnum">#${dayIndex(dk) + 1}${id === "acrostic" ? "" : ` · <span class="glvl l${levelOf(dk)}">${levelName(levelOf(dk))}</span>`}</span>
     ${TALLY[id] ? `<button class="gbtn" data-act="stats" aria-label="${X("Statistics", "Estadísticas")}">${svg(ICON.stats)}</button>` : ""}${RULES[id] ? `<button class="gbtn" data-act="help" aria-label="${X("How to play", "Cómo se juega")}">${svg(ICON.help)}</button>` : ""}</div>`;
   // wires the header buttons; shows the rules once, the first time a game is opened unplayed
   function wireHead(root, id, result) {
@@ -411,10 +418,15 @@
       if (!n) return null;
       const at = mod(turn(dk), n), links = buildLinks(dk) || [], pid = pilgrimId(dk), pw = pilgrimWords(dk);
       const linkThemes = new Set(links.map((g) => g.t.id)), linkPeople = new Set(links.flatMap((g) => g.items.map((w) => w.person).filter(Boolean))), linkWords = new Set(links.flatMap((g) => g.items.map((w) => w.w)));
-      // never the day's pilgrim, never one of today's Lineage Links groups; and, while it can be helped, none of their sixteen tiles
-      const clash = (s, strict) => linkThemes.has(s.t.id) || s.t.words.some((w) => w.person === pid) || s.words.some((w) => pw.has(w.w) || pw.has(w.en)) || pw.has(s.span) || (strict && s.words.some((w) => (w.person && linkPeople.has(w.person)) || linkWords.has(w.en)));
+      // never the day's pilgrim, never one of today's Lineage Links groups; and, while it can be helped, no theme either game
+      // has used this week and no more than one of today's sixteen tiles
+      const week = weekBefore(dk), weekThemes = new Set([...week.map((d) => buildThreads(d)?.theme.id), ...week.flatMap((d) => (buildLinks(d) || []).map((g) => g.t.id))]);
+      const shared = (s) => s.words.filter((w) => (w.person && linkPeople.has(w.person)) || linkWords.has(w.en)).length;
+      const clash = (s, strict) => linkThemes.has(s.t.id) || s.t.words.some((w) => w.person === pid) || s.words.some((w) => pw.has(w.w) || pw.has(w.en)) || pw.has(s.span) || (strict && (weekThemes.has(s.t.id) || shared(s) > 1));
+      // a theme that must be passed over is replaced from the far side of the rotation, so its stand-in is not due again tomorrow
+      const far = Math.floor(n / 2);
       for (const strict of [true, false]) for (let step = 0; step < n; step++) {
-        const s = order[(at + step) % n];
+        const s = order[mod(at + (step ? far + step - 1 : 0), n)];
         if (clash(s, strict)) continue;
         for (const [rows, cols] of s.shapes) {
           const words = subsetSum(R, s.words, s.span.length, rows * cols);
@@ -617,7 +629,8 @@
     return once("links" + dk, () => {
       const R = rng(seedOf("links2" + dk)), L = levelOf(dk), pid = pilgrimId(dk);
       const pw = pilgrimWords(dk);
-      const pool = THEMES.filter((t) => t.conn).map((t) => ({ t, words: themeWords(t).filter((w) => w.person !== pid && !pw.has(w.w) && !pw.has(THEMES_ES?.[t.id]?.words?.[w.w])) })).filter((x) => x.words.length >= 4 && !x.t.words.some((w) => w.person === pid));
+      const weekThemes = new Set(weekBefore(dk).flatMap((d) => (buildLinks(d) || []).map((g) => g.t.id)));
+      const base = THEMES.filter((t) => t.conn).map((t) => ({ t, words: themeWords(t).filter((w) => w.person !== pid && !pw.has(w.w) && !pw.has(THEMES_ES?.[t.id]?.words?.[w.w])) })).filter((x) => x.words.length >= 4 && !x.t.words.some((w) => w.person === pid));
       const slots = { 1: [1, 1, 2, 2], 2: [1, 2, 2, 3], 3: [1, 2, 3, 4] }[L];
       const gradeOf = (t, items) => { const d = t.difficulty || 2, f = Math.max(...items.map((w) => wordFame(t, w))); return d <= 2 && f === 1 ? 1 : d <= 3 && f <= 2 ? 2 : d <= 3 || f <= 2 ? 3 : 4; };
       // four tiles of this theme that make a group no harder than the slot allows
@@ -629,7 +642,8 @@
         return c.length >= 4 ? shuffle(R, c).slice(0, 4) : null;
       };
       const esLabel = (t, w) => THEMES_ES?.[t.id]?.words?.[w.w] || w.w;
-      for (let attempt = 0; attempt < 900; attempt++) {
+      // first without any theme already used this week; only if no board comes of that, with them
+      for (const pool of [base.filter((x) => !weekThemes.has(x.t.id)), base]) for (let attempt = 0; attempt < 500; attempt++) {
         const groups = [];
         for (const g of slots) {
           let found = null;
@@ -682,7 +696,7 @@
     const over = () => st.solved.length === 4 || st.mistakes >= 4;
     root.innerHTML = `<div class="game links">
       ${head("links", dk)}
-      <p class="gline">${X("Find four groups of four that belong together.", "Encuentra cuatro grupos de cuatro que van juntos.")}</p>
+      <p class="gintro">${X("Find four groups of four that belong together.", "Encuentra cuatro grupos de cuatro que van juntos.")}</p>
       <div id="lsolved" class="lsolved"></div><div id="lgrid" class="lgrid"></div>
       <div class="lmist" id="lmist" aria-live="polite"></div>
       <div class="gbtns lbtns"><button id="lshuf" class="ghost">${X("Shuffle", "Mezclar")}</button><button id="ldes" class="ghost">${X("Deselect", "Quitar")}</button><button id="lsub" class="qnext">${X("Submit", "Enviar")}</button></div>
@@ -946,6 +960,12 @@
       else t.text(X(en, es));
     }
   }
+  // the answer's name on a small plate, so it reads over whatever label lies under it; on whichever side has room
+  function placeLabel(g, a, W, name, size, k = 1) {
+    const left = a[0] > W * 0.6, pad = 11 / k;
+    const t = g.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -pad : pad)).attr("y", a[1] + (size * 0.35) / k).attr("text-anchor", left ? "end" : "start").attr("font-size", size / k).text(name);
+    try { const b = t.node().getBBox(), m = 3 / k; g.insert("rect", () => t.node()).attr("class", "plbg").attr("x", b.x - m * 1.6).attr("y", b.y - m * 0.4).attr("width", b.width + m * 3.2).attr("height", b.height + m * 0.8).attr("rx", 5 / k); } catch { /* not laid out */ }
+  }
   function scaleLabels(g, k) {
     g.selectAll(".mlabel").each(function () { const s = +this.dataset.s; this.setAttribute("font-size", s / k); this.setAttribute("dx", +this.dataset.dx / k); this.setAttribute("dy", +this.dataset.dy / k); });
     g.selectAll(".mdot").each(function () { this.setAttribute("r", +this.dataset.r / k); });
@@ -958,14 +978,16 @@
     const known = list.filter((x) => placeFame(x.pl.id) <= 2);
     return pick(rng(seedOf("pilgrimspot" + dk)), known.length ? known : list);
   });
+  // an event fits the day when, on easy days, everyone in it is known and someone is known to all; on medium days, someone is known
+  const evLo = (ev) => (ev.people?.length ? Math.min(...ev.people.map(fame)) : 2), evHi = (ev) => (ev.people?.length ? Math.max(...ev.people.map(fame)) : 2);
+  const evFits = (ev, L) => (L === 1 ? evLo(ev) === 1 && evHi(ev) <= 2 : L === 2 ? evLo(ev) <= 2 : true);
   // places by difficulty, near (the Holy Land map) and far (the wider biblical world), each in a fixed shuffled rotation
   const tapOrder = (L, near) => once(`taporder${L}${near}`, () => shuffle(rng(seedOf(`tap-rotation-v2${L}${near}`)),
-    PLACES.filter((p) => (near ? isNear(p) : !isNear(p) && inBox(p, EXTENTS.wide.box)) && (L === 3 || placeFame(p.id) <= L)).sort((a, b) => (a.id < b.id ? -1 : 1))));
+    PLACES.filter((p) => (near ? isNear(p) : !isNear(p) && inBox(p, EXTENTS.wide.box)) && (L === 3 || placeFame(p.id) <= L) && p.events.some((ev) => evFits(ev, L))).sort((a, b) => (a.id < b.id ? -1 : 1))));
   // an event at this place that fits the day: on easy days it must involve someone anyone knows; never the day's pilgrim
   function tapEvent(pl, L, pid, R) {
     const evs = pl.events.filter((ev, i) => !(ev.people || []).includes(pid) && !mentions(pid, ev.q) && !mentions(pid, PLACES_ES?.[pl.id]?.events?.[i] || ""));
-    const evFame = (ev) => (ev.people?.length ? Math.min(...ev.people.map(fame)) : 2);
-    const fit = evs.filter((ev) => evFame(ev) <= L);
+    const fit = evs.filter((ev) => evFits(ev, L));
     return fit.length ? pick(R, fit) : L === 1 || !evs.length ? null : pick(R, evs);
   }
   const TAP_ROUNDS = 3;
@@ -974,8 +996,9 @@
       const R = rng(seedOf("tap2" + dk)), L = levelOf(dk), pid = pilgrimId(dk), spot = pilgrimSpot(dk)?.pl.id, t = turn(dk);
       const take = (near, count, start, level = L) => {
         const order = tapOrder(level, near), out = [];
-        for (let i = 0; i < order.length && out.length < count; i++) {
-          const pl = order[mod(start + i, order.length)];
+        // a place that must be passed over is replaced from the far side of the rotation, not by tomorrow's
+        for (let i = 0, far = Math.floor(order.length / 2); i < order.length && out.length < count; i++) {
+          const pl = order[mod(start + (i < count ? i : far + i - count), order.length)];
           // two rounds of one day are never the same neighbourhood
           if (pl.id === spot || out.some((o) => haversine([o.pl.lon, o.pl.lat], [pl.lon, pl.lat]) < (near ? 15 : 150))) continue;
           const ev = tapEvent(pl, level, pid, R);
@@ -1014,7 +1037,7 @@
     const svg = d3.select(svgEl);
     let pin = null, proj, path, zoomT = d3.zoomIdentity, shown = null;
     const g = svg.append("g");
-    const zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", (e) => { zoomT = e.transform; g.attr("transform", zoomT); g.selectAll(".pin,.ans").attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k); g.selectAll(".gline").attr("stroke-width", 2.5 / zoomT.k); g.selectAll(".plabel").attr("font-size", 13.5 / zoomT.k); scaleLabels(g, zoomT.k); });
+    const zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", (e) => { zoomT = e.transform; g.attr("transform", zoomT); g.selectAll(".pin,.ans").attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k); g.selectAll(".gline").attr("stroke-width", 2.5 / zoomT.k); if (g.select(".plabel").size() && answered() && e.sourceEvent) { const r = rounds[st.i]; g.selectAll(".plabel,.plbg").remove(); placeLabel(g, proj([r.place.lon, r.place.lat]), svgEl.clientWidth || 600, r.place.name, 13.5, zoomT.k); } scaleLabels(g, zoomT.k); });
     // a second quick tap moves the pin; it must not zoom the map out from under the finger
     svg.call(zoom).on("dblclick.zoom", null);
     const answered = () => st.guesses.length > st.i;
@@ -1054,18 +1077,17 @@
     function drawAnswer(fresh = true) {
       const r = rounds[st.i], gs = st.guesses[st.i];
       const a = proj([r.place.lon, r.place.lat]), p = proj(gs.pin);
-      g.selectAll(".pin,.ans,.gline,.plabel").remove();
+      g.selectAll(".pin,.ans,.gline,.plabel,.plbg").remove();
       g.append("line").attr("class", `gline ${band(gs.s)}${fresh ? " new" : ""}`).attr("pathLength", 1).attr("x1", p[0]).attr("y1", p[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke-width", 2.5 / zoomT.k);
       g.append("circle").attr("class", "pin").attr("cx", p[0]).attr("cy", p[1]).attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k);
       g.append("circle").attr("class", "ans" + (fresh ? " drop" : "")).attr("cx", a[0]).attr("cy", a[1]).attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k).style("transform-origin", `${a[0]}px ${a[1]}px`);
-      // the name sits on whichever side of the dot has room for it
-      const left = a[0] > (svgEl.clientWidth || 600) * 0.62;
-      g.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -11 : 11)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 13.5 / zoomT.k).text(r.place.name);
+      placeLabel(g, a, svgEl.clientWidth || 600, r.place.name, 13.5, zoomT.k);
     }
+    const dots = () => rounds.map((_, i) => `<i class="${i < st.guesses.length ? band(st.guesses[i].s) : i === st.i ? "now" : ""}"></i>`).join("");
     function show() {
       if (st.guesses.length >= rounds.length && st.i >= rounds.length) return finish();
       const r = rounds[st.i];
-      $("#tapq", root).innerHTML = `<span class="tapmeta"><span class="eyebrow">${X(`Round ${st.i + 1} of ${rounds.length}`, `Ronda ${st.i + 1} de ${rounds.length}`)}</span><span class="rdots" aria-hidden="true">${rounds.map((_, i) => `<i class="${i < st.guesses.length ? band(st.guesses[i].s) : i === st.i ? "now" : ""}"></i>`).join("")}</span><span class="tapsum">${num(total())} ${X("pts", "puntos")}</span></span><b>${esc(r.event.q)}</b>`;
+      $("#tapq", root).innerHTML = `<span class="tapmeta"><span class="eyebrow">${X(`Round ${st.i + 1} of ${rounds.length}`, `Ronda ${st.i + 1} de ${rounds.length}`)}</span><span class="rdots" aria-hidden="true">${dots()}</span><span class="tapsum">${num(total())} ${X("pts", "puntos")}</span></span><b>${esc(r.event.q)}</b>`;
       pin = null;
       mapEl.classList.toggle("wideext", r.ext === "wide");
       if (answered()) reveal(false);
@@ -1105,6 +1127,7 @@
         <button class="qnext big" id="tapnext">${st.i + 1 < rounds.length ? X("Next round", "Siguiente ronda") : X("See score", "Ver puntuación")} ›</button></div></div>`;
       $("#tapnext", root).onclick = () => { if (!answered()) return; st.i++; save(); show(); if (st.i < rounds.length) window.scrollTo(0, 0); };
       $("#tapq .tapsum", root).textContent = `${num(total())} ${X("pts", "puntos")}`;
+      $("#tapq .rdots", root).innerHTML = dots();
       // the points count up
       if (fresh && !calm()) { const el = $("#tappts", root), t0 = performance.now(); const step = (t) => { if (!el.isConnected) return; const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(gs.s * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
     }
@@ -1138,8 +1161,7 @@
           s.append("line").attr("class", `gline ${band(st.guesses[i].s)}`).attr("x1", p[0]).attr("y1", p[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke-width", 2);
           s.append("circle").attr("class", "pin").attr("cx", p[0]).attr("cy", p[1]).attr("r", 5).attr("stroke-width", 2);
           s.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 5).attr("stroke-width", 2);
-          const left = a[0] > W * 0.6;
-          s.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -8 : 8)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 12).text(rounds[i].place.name);
+          placeLabel(s, a, W, rounds[i].place.name, 12);
         }
       }
     }
@@ -1230,6 +1252,7 @@
         const sc = g ? scoreGuess(g, ans.w) : [];
         const said = g ? `${X("Guess", "Intento")} ${r + 1}: ${letters.map((ch, i) => `${ch} ${NAME[sc[i]]}`).join(", ")}` : live ? `${X("Guess", "Intento")} ${r + 1}: ${cur || X("empty", "vacío")}` : "";
         const rowFx = (fx.flip === r ? " flip" : "") + (fx.bounce === r ? " bounce" : "") + (live && fx.shake ? " shake" : "");
+        if (!g && over()) continue;
         rows.push(`<div class="wrow${rowFx}"${said ? ` role="img" aria-label="${said}"` : ` aria-hidden="true"`}>${letters.map((ch, i) => `<span class="wt ${sc[i] || (ch.trim() ? "filled" : "")}${live && fx.pop && i === cur.length - 1 ? " pop" : ""}" style="--i:${i}">${ch.trim()}</span>`).join("")}</div>`);
       }
       $("#wgrid", root).innerHTML = rows.join("");
@@ -1330,7 +1353,8 @@
     // Word station: a telling word from their role or story (not their name)
     const pool = [...(p.role.match(WORD_RE) || []), ...(p.summary.match(WORD_RE) || [])].filter((w) => w.length >= 5 && w.length <= 9 && !STOP.has(w.toLowerCase()) && !names.some((n) => n.toLowerCase() === w.toLowerCase()) && w[0] === w[0].toLowerCase() || /^(King|Prophet|Patriarch|Judge|Priest|Apostle|Queen|Matriarch)$/.test(w));
     const roleWords = (p.role.match(WORD_RE) || []).filter((w) => w.length >= 4 && w.length <= 10 && !names.some((n) => plain(n) === plain(w)) && !/^(of|the|and|son|daughter|wife|husband|father|mother|brother|sister|hijo|hija|esposa|esposo|padre|madre|hermano|hermana)$/i.test(w));
-    const word = boardWord(roleWords.sort((a, b) => b.length - a.length)[0] || pool.sort((a, b) => b.length - a.length)[Math.floor(R() * Math.min(4, pool.length))] || X("faith", "creer"));
+    const handy = (a, b) => (a.length > 8) - (b.length > 8) || (a.length < 5) - (b.length < 5) || b.length - a.length;
+    const word = boardWord(roleWords.sort(handy)[0] || pool.sort((a, b) => b.length - a.length)[Math.floor(R() * Math.min(4, pool.length))] || X("faith", "creer"));
     let scr = word; for (let i = 0; i < 20 && scr === word; i++) scr = shuffle(R, [...word]).join("");
     // Place station (a place beyond the edge of the map cannot be tapped; the station is then left out)
     const spot = pilgrimSpot(dk);
@@ -1367,7 +1391,7 @@
       if (ans && decoys.length === 3) {
         const text = mask(vv.t).replace(new RegExp(`\\b${ans}\\b`), "_____");
         const up = ans[0] !== ans[0].toLowerCase();
-        if (text.includes("_____")) verse = { ref: `${vv.b} ${vv.c}:${vv.v}`, text, ans, opts: shuffle(R, [ans, ...decoys.map((d) => (up ? d[0].toUpperCase() + d.slice(1) : d))]) };
+        if (text.includes("_____")) verse = { ref: `${vv.b} ${vv.c}:${vv.v}`, text, raw: vv.t, ans, opts: shuffle(R, [ans, ...decoys.map((d) => (up ? d[0].toUpperCase() + d.slice(1) : d))]) };
       }
     }
     // Family station
@@ -1417,10 +1441,13 @@
     // the day ends when the pilgrim is named, the three guesses are spent, or the player asks to be told
     const over = () => st.won || wrong().length >= MAX_WRONG || !!st.gaveUp;
     const wasOver = over();
+    // a clue hides the name while the day is open, and says it once the day is over
+    const hid = (t) => (over() ? t : g.mask(t));
+    const quoted = (t) => (/[“”]/.test(t) ? t.trim() : `“${t.trim()}”`);
     const clue = (id) => ({
-      word: `${X("Role", "Función")}: ${g.mask(g.p.role)} · ${X("Era", "Época")}: ${g.p.era}`,
-      place: g.pl ? `${g.mask(g.ev.q)} ${g.pl.name}.` : "",
-      verse: g.verse ? `“${g.verse.text.replace("_____", g.verse.ans)}” (${C().refLabel(g.verse.ref)})` : "",
+      word: `${X("Role", "Función")}: ${hid(g.p.role)} · ${X("Era", "Época")}: ${g.p.era}`,
+      place: g.pl ? `${hid(g.ev.q)} ${g.pl.name}.` : "",
+      verse: g.verse ? `${quoted(over() ? g.verse.raw : g.verse.text.replace("_____", g.verse.ans))} (${C().refLabel(g.verse.ref)})` : "",
       family: g.family ? `${X("Relatives", "Familiares")}: ${g.family.right.map((id) => g.family.label[id]).join(", ")}` : "",
     }[id]);
     root.innerHTML = `<div class="game pilgrim">
@@ -1453,7 +1480,7 @@
         const done = st.done[x.id] || over();
         return `<li class="station${done ? " done" : ""}${st.good[x.id] ? " good" : ""}${!done && i === firstOpen() ? " open" : ""}" data-st="${x.id}">
           <div class="sthead">${stIcon(x, done)}<b>${esc(x.name)}</b>${done ? `<span class="stnote">${st.good[x.id] ? X("candle lit", "vela encendida") : st.done[x.id] ? X("clue only", "solo la pista") : X("not visited", "sin visitar")}</span>` : !done && i !== firstOpen() ? `<span class="stnote">${X("next", "después")}</span>` : ""}</div>
-          ${done ? `<p class="clue">${rich(clue(x.id))}</p>` : i === firstOpen() ? `<p class="sthint">${esc(x.hint)}</p><div class="stbody"></div><button class="stskip" data-skip="${x.id}">${X("Skip this station: just show the clue", "Saltar esta estación: solo mostrar la pista")}</button>` : ""}</li>`;
+          ${done ? `<p class="pclue">${rich(clue(x.id))}</p>` : i === firstOpen() ? `<p class="sthint">${esc(x.hint)}</p><div class="stbody"></div><button class="stskip" data-skip="${x.id}">${X("Skip this station: just show the clue", "Saltar esta estación: solo mostrar la pista")}</button>` : ""}</li>`;
       }).join("");
       const open = root.querySelector(".station.open .stbody");
       if (open) mountStation(open.closest(".station").dataset.st, open);
@@ -1467,7 +1494,7 @@
         const letters = [...g.scr];
         const draw = (missed) => {
           el.innerHTML = `<div class="tiles">${letters.map((ch, i) => `<button class="lt${cur.includes(i) ? " used" : ""}" data-i="${i}"${cur.includes(i) ? " disabled" : ""}>${ch}</button>`).join("")}</div>
-            <div class="answer${missed ? " shake" : ""}" aria-live="polite">${letters.map((_, k) => `<i>${cur[k] != null ? letters[cur[k]] : ""}</i>`).join("")}<button class="ghost small" id="wback" aria-label="${X("Delete", "Borrar")}"${cur.length ? "" : " disabled"}>⌫</button></div>
+            <div class="wans${missed ? " shake" : ""}" aria-live="polite">${letters.map((_, k) => `<i>${cur[k] != null ? letters[cur[k]] : ""}</i>`).join("")}<button class="ghost small" id="wback" aria-label="${X("Delete", "Borrar")}"${cur.length ? "" : " disabled"}>⌫</button></div>
             ${missed ? `<p class="qmeta">${X("Not that; try again.", "Así no; prueba otra vez.")}</p>` : ""}`;
           el.querySelectorAll(".lt").forEach((b) => b.onclick = () => {
             const i = +b.dataset.i; if (cur.includes(i)) return;
@@ -1496,7 +1523,7 @@
           mapBase(s, proj, d3.geoPath(proj), W, H, "pilclip");
           mapLabels(s, proj, ext, [[g.pl.lon, g.pl.lat]], 1, true);
           if (pin) { const [x, y] = proj(pin); s.append("circle").attr("class", "pin").attr("cx", x).attr("cy", y).attr("r", 6); }
-          if (locked) { const a = proj([g.pl.lon, g.pl.lat]); s.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 6); const left = a[0] > W * 0.6; s.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -9 : 9)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 13).text(g.pl.name); }
+          if (locked) { const a = proj([g.pl.lon, g.pl.lat]); s.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 6); placeLabel(s, a, W, g.pl.name, 13); }
         };
         watchSize(svgEl, paint);
         s.on("click", (e) => { if (locked || !proj) return; pin = proj.invert(d3.pointer(e, svgEl)); paint(); btn.disabled = false; buzz("tap"); });
@@ -1509,7 +1536,7 @@
           setTimeout(() => { if (here()) finishStation("place", good); else if (!st.done.place && !over()) { st.done.place = true; st.good.place = good; save(); } }, calm() ? 500 : 1300);
         };
       } else if (id === "verse") {
-        el.innerHTML = `<p class="vq">“${rich(g.verse.text.replace("_____", GAP))}” <span class="qmeta">${esc(C().refLabel(g.verse.ref))}</span></p><div class="vopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        el.innerHTML = `<p class="vq">${rich(quoted(g.verse.text.replace("_____", GAP)))} <span class="qmeta">${esc(C().refLabel(g.verse.ref))}</span></p><div class="vopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
         let picked = false;
         el.querySelectorAll("[data-o]").forEach((b) => b.onclick = async () => {
           if (picked) return; picked = true;
