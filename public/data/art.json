@@ -7,8 +7,8 @@
    "date": "c. 1423–1424",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AAll-Saints.jpg",
-   "w": 800,
-   "h": 538
+   "w": 720,
+   "h": 484
   },
   "angelus": {
    "src": "art/angelus.webp",
@@ -19,6 +19,16 @@
    "source": "https://commons.wikimedia.org/wiki/File%3AJean-Fran%C3%A7ois_Millet_Angelus.jpg",
    "w": 960,
    "h": 788
+  },
+  "annunciation": {
+   "src": "art/annunciation.webp",
+   "title": "The Annunciation",
+   "artist": "Fra Angelico",
+   "date": "c. 1433",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAngelico_Annunciation_%28Cortona%29.jpg",
+   "w": 685,
+   "h": 636
   },
   "baptism": {
    "src": "art/baptism.webp",
@@ -41,6 +51,16 @@
    "w": 1200,
    "h": 1122
   },
+  "calvary": {
+   "src": "art/calvary.webp",
+   "title": "The Way to Calvary",
+   "artist": "Giotto",
+   "date": "1304–1306",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._34_Scenes_from_the_Life_of_Christ_-_18._Road_to_Calvary_-_WGA09220.jpg",
+   "w": 760,
+   "h": 697
+  },
   "coronation": {
    "src": "art/coronation.webp",
    "title": "The Coronation of the Virgin",
@@ -48,8 +68,8 @@
    "date": "c. 1420",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGentile_da_Fabriano_-_Coronation_of_the_Virgin.jpg",
-   "w": 544,
-   "h": 720,
+   "w": 725,
+   "h": 960,
    "pos": "50% 25%"
   },
   "emmaus": {
@@ -170,8 +190,8 @@
   "noli": {
    "src": "art/noli.webp",
    "title": "Noli me tangere",
-   "artist": "Unknown artist (Musée Ingres-Bourdelle, Montauban)",
-   "date": "Taken on 1 February 2020",
+   "artist": "Antoine Rivalz",
+   "date": "c. 1700",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AMus%C3%A9e_Ingres-Bourdelle_-_Noli_me_tangere_ou_J%C3%A9sus_apparaissant_%C3%A0_Madeleine_-_Antoine_Rivalz_-_Joconde06070000238.jpg",
    "w": 781,
@@ -304,8 +324,8 @@
    "date": "c. 1562",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ALa_%C3%9Altima_Cena_%28Juan_de_Juanes%29_%28restaurada%29.jpg",
-   "w": 835,
-   "h": 558
+   "w": 960,
+   "h": 673
   },
   "transfiguration": {
    "src": "art/transfiguration.webp",
@@ -352,6 +372,7 @@
  },
  "seasons": {
   "advent": [
+   "annunciation",
    "immaculate",
    "reading"
   ],
@@ -364,11 +385,13 @@
   "lent": [
    "wilderness",
    "prodigal",
-   "gethsemane"
+   "gethsemane",
+   "calvary"
   ],
   "triduum": [
    "supper",
    "gethsemane",
+   "calvary",
    "lamentation"
   ],
   "easter": [
@@ -388,6 +411,7 @@
   ]
  },
  "feasts": {
+  "annunciation": "annunciation",
   "nativity": "nativity",
   "nativity_vigil": "nativity",
   "christmas_octave_5": "nativity",
@@ -404,6 +428,7 @@
   "holy_thursday": "supper",
   "holy_thursday_evening": "supper",
   "corpus_christi": "supper",
+  "good_friday": "calvary",
   "holy_saturday": "lamentation",
   "easter_sunday": "noli",
   "easter_sunday_vigil": "noli",
@@ -427,7 +452,8 @@
   "peter_paul_vigil": "peter",
   "chair_of_peter": "peter",
   "paul_conversion": "paul",
-  "matthew": "calling"
+  "matthew": "calling",
+  "visitation": "annunciation"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
@@ -453,11 +479,12 @@
   "chaplet": "sacredheart",
   "angelus": "angelus",
   "examen": "reading",
-  "stations": "lamentation",
+  "stations": "calvary",
   "confession": "prodigal",
   "massguide": "supper"
  },
  "mysteries": {
+  "joyful": "annunciation",
   "luminous": "wedding",
   "sorrowful": "gethsemane",
   "glorious": "noli"
