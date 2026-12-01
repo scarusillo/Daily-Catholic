@@ -114,7 +114,7 @@
     const readList = rd ? [["firstReading", rd.first], ["psalm", rd.psalm], ["secondReading", rd.second], ["gospel", rd.gospel], ...(rd.extra || []).map((x) => [x.label, x.ref])].filter(([, r]) => r) : [];
     const shortRef = (ref) => ctx.refLabel(ref).replace(/:.*$/, "");
     const bsaints = saints.filter((id) => !sotd.some(({ s }) => (s.people || []).includes(id)));
-    root.innerHTML = `<div class="today">
+    root.innerHTML = `<div class="today"><div class="tcol">
       <section class="hero" style="--lit:${colour}">
         ${art ? A().figure(art, { eager: true }) : ""}
         <div class="band"></div>
@@ -128,6 +128,7 @@
       </section>
 
       <section class="start" id="start"></section>
+      </div><div class="tcol">
 
       ${feat ? `<section class="tcard" aria-label="${esc(X("Today's game", "El juego de hoy"))}">
         <span class="eyebrow">${X("Today's game", "El juego de hoy")}</span>
@@ -163,7 +164,7 @@
         <div class="remindbox" id="remind"></div>
       </section>
       <section class="tsec" id="inbox" hidden></section>
-    </div>`;
+    </div></div>`;
     drawStart($("#start", root));
     if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
     root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));

@@ -12,6 +12,8 @@
   --line: #e2d8c4;
   --lapis: #27448f;
   --lapis-ink: #ffffff;
+  --primary: #27448f;
+  --on-primary: #ffffff;
   --gold: #8a6212;
   --gold-bright: #c99a2e;
   --rubric: #a3262a;
@@ -31,13 +33,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121318; --surface: #1b1c23; --raised: #22242c; --sunk: #0d0e12; --fg: #ece7dc; --muted: #aaa293; --faint: #7d7769;
-    --line: #2e3039; --lapis: #9db2f2; --lapis-ink: #10152a; --gold: #dcb865; --gold-bright: #e2c072; --rubric: #f0857f; color-scheme: dark;
+    --line: #2e3039; --lapis: #9db2f2; --lapis-ink: #10152a; --primary: #4062c2; --on-primary: #ffffff; --gold: #dcb865; --gold-bright: #e2c072; --rubric: #f0857f; color-scheme: dark;
     --shadow-1: 0 1px 2px rgb(0 0 0 / .4); --shadow-2: 0 10px 30px rgb(0 0 0 / .45);
   }
 }
 :root[data-theme="dark"] {
   --bg: #121318; --surface: #1b1c23; --raised: #22242c; --sunk: #0d0e12; --fg: #ece7dc; --muted: #aaa293; --faint: #7d7769;
-  --line: #2e3039; --lapis: #9db2f2; --lapis-ink: #10152a; --gold: #dcb865; --gold-bright: #e2c072; --rubric: #f0857f; color-scheme: dark;
+  --line: #2e3039; --lapis: #9db2f2; --lapis-ink: #10152a; --primary: #4062c2; --on-primary: #ffffff; --gold: #dcb865; --gold-bright: #e2c072; --rubric: #f0857f; color-scheme: dark;
   --shadow-1: 0 1px 2px rgb(0 0 0 / .4); --shadow-2: 0 10px 30px rgb(0 0 0 / .45);
 }
 @media (max-width: 640px) { :root { --dock-h: calc(62px + env(safe-area-inset-bottom, 0px)); } }
@@ -682,8 +684,8 @@ h3 { font-family: var(--font-ui); font-weight: 700; font-size: .78rem; letter-sp
 a { text-underline-offset: 2px; }
 
 /* buttons: one primary per screen, soft secondary, a small press on every tap */
-.qnext { background: var(--lapis); color: var(--lapis-ink); border-radius: 999px; padding: 10px 20px; min-height: 44px; font-family: var(--font-ui); font-size: 1rem;
-  box-shadow: 0 1px 0 rgb(255 255 255 / .15) inset, 0 2px 6px color-mix(in srgb, var(--lapis) 28%, transparent); }
+.qnext { background: var(--primary); color: var(--on-primary); border-radius: 999px; padding: 10px 20px; min-height: 44px; font-family: var(--font-ui); font-size: 1rem;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .15) inset, 0 2px 6px color-mix(in srgb, var(--primary) 28%, transparent); }
 .ghost { background: var(--surface); border-color: var(--line); color: var(--fg); min-height: 40px; }
 .ghost:hover { border-color: color-mix(in srgb, var(--lapis) 45%, var(--line)); }
 button, a.qnext, a.ghost, .gcard, .chip, .bookbtn, .chapbtn, .contcard, .rowlink, .dock a, .tabs a {
@@ -841,7 +843,7 @@ body.show-foot main { padding-bottom: var(--s5); }
 .featgame .gbadge .gico, .gdot .gbadge .gico { width: 32px; height: 32px; padding: 0; background: none; color: inherit; }
 .featgame b { font-family: var(--font-body); font-weight: 800; font-size: 1.25rem; display: block; }
 .featgame .gd { color: var(--muted); font-size: .98rem; line-height: 1.35; display: block; }
-.featgame .playpill { padding: 8px 16px; border-radius: 999px; background: var(--lapis); color: var(--lapis-ink); font-family: var(--font-ui); font-weight: 700; font-size: .95rem; }
+.featgame .playpill { padding: 8px 16px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-family: var(--font-ui); font-weight: 700; font-size: .95rem; }
 .featgame .playpill.done { background: color-mix(in srgb, var(--good) 15%, var(--surface)); color: var(--good); }
 .gdots { display: flex; gap: var(--s3); flex-wrap: wrap; padding-top: var(--s3); margin-top: var(--s1); border-top: 1px solid var(--line); align-items: center; }
 .gdots .lbl { font-family: var(--font-ui); font-size: .85rem; color: var(--muted); flex: 1 1 100%; }
@@ -1034,3 +1036,12 @@ h1, h2, .hero h1, .rnum, .profile b, .counters b, .chtitle, .startcard b.big { f
 body.on-me .footlinks { display: none; }
 .subnav a { padding: 8px 11px; }
 .prayhome { margin-top: 0; }
+.tcol { display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+@media (min-width: 1000px) {
+  .today { max-width: 1120px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .today > .tcol:first-child { position: sticky; top: calc(var(--bar-h) + var(--s4)); }
+  .today .hero .art { aspect-ratio: 4 / 3; }
+}
+.tcard, .me, .profile > div, .reader, .hub, .today .tcol { min-width: 0; }
+.tcard { grid-template-columns: minmax(0, 1fr); }
+.bk { position: relative; }
