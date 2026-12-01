@@ -97,6 +97,7 @@
     document.querySelectorAll(".tabs a, .dock a").forEach((a) => { const on = a.dataset.view === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const bh = $("#biblehead");
     bh.hidden = !BIBLE_SECTIONS.includes(section);
+    $("#prayback").hidden = !["music", "sacraments", "mass"].includes(section);
     document.querySelectorAll(".subnav a[data-sub]").forEach((a) => a.classList.toggle("on", a.dataset.sub === section));
     const B = document.body.classList;
     B.toggle("in-game", GAME_VIEWS.includes(view));

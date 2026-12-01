@@ -1073,3 +1073,6 @@ body.reading-ch .biblehead .search { display: none; }
   .me > .profile, .me > .settings { column-span: none; }
   .bookbtns { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 }
+.crumb { max-width: 1180px; margin: calc(-1 * var(--s3)) auto var(--s1); }
+.crumb .back { font-size: 1rem; }
+.gcard .gdesc { font-size: .98rem; line-height: 1.4; }
