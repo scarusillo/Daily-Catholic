@@ -51,31 +51,34 @@
   const patronOf = (s) => window.I18N.L(s).patron || s.patron;
   // only people count as "saints met"; feasts of the Lord and other celebrations have cards too but are not collected
   const isSaint = (s) => !s.kind || s.kind === "saint" || s.kind === "mary";
-  function saintCard(id, s) {
-    const ctx = C(), L = (o) => window.I18N.L(o), P = ctx.P, who = (s.people || []).filter((x) => P[x]);
-    return `<div class="saint"${isSaint(s) ? ` data-saint="${esc(id)}"` : ""}>
-      <b>${esc(L(s).title || s.name)}</b>${s.years ? ` <span class="qmeta">${esc(s.years)}</span>` : ""}
-      <p>${esc(L(s).bio)}</p>${L(s).quote ? `<blockquote>${esc(L(s).quote)}</blockquote>` : ""}${patronOf(s) ? `<p class="qmeta">${esc(patronOf(s))}</p>` : ""}
-      ${who.length ? `<div class="chips">${who.map((x) => ctx.chip(x)).join("")}</div>` : ""}</div>`;
-  }
-  // a saint card counts as read once it has really been on screen
-  function watchSaints(root) {
-    const cards = root.querySelectorAll(".saint[data-saint]");
-    if (!cards.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { H()?.collect("saints", e.target.dataset.saint); io.unobserve(e.target); } }), { threshold: 0.35 });
-    cards.forEach((c) => io.observe(c));
-  }
+  // drawn icons, one stroke weight, used for the four steps and the rows on Today
+  const ICON = {
+    word: '<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/>',
+    witness: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20.5c1-3.8 3.8-5.8 7-5.8s6 2 7 5.8"/><path d="M8.2 4.2a6 2 0 0 1 7.6 0" />',
+    play: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',
+    amen: '<path d="M12 3c1.6 2 2.6 3.4 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.6 1-3 2.6-5z"/><path d="M9 12.5h6v8.5H9z"/><path d="M6 21h12"/>',
+    person: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.6 3.6-5.6 7-5.6s6 2 7 5.6"/>',
+    path: '<path d="M5 20c3-1 4-4 7-6s6-2 7-7"/><circle cx="19" cy="7" r="1.6"/><circle cx="5" cy="20" r="1.6"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    star: '<path d="M12 3.5l2.4 5.1 5.6.6-4.2 3.8 1.2 5.5L12 15.7l-5 2.8 1.2-5.5L4 9.2l5.6-.6z"/>',
+  };
+  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const GCOL = { loaves: "var(--gold-bright)", links: "#3c7a4a", pilgrim: "#7a4fae", threads: "var(--lapis)", tap: "#b0552b", acrostic: "#5d5546", quiz: "#5d5546" };
+  // the three lead games, in the plan's order; whatever the games file calls them, never Hidden Name or the Quiz
+  const leadGames = (G) => { const ids = G.LEAD_IDS || ["loaves", "links", "pilgrim"]; return ids.map((id) => G.GAMES.find((g) => g.id === id)).filter(Boolean); };
+  const firstSentence = (t) => { const m = /^(.{30,150}?[.!?])(\s|$)/.exec(String(t || "")); return m ? m[1] : String(t || "").slice(0, 130).replace(/\s\S*$/, "") + "…"; };
+  const A = () => window.BPM_ART;
 
   async function renderToday(root) {
     const ctx = C(), T = (k) => window.I18N.T(k), L = (o) => window.I18N.L(o), loc = window.I18N.locale();
-    root.innerHTML = `<p class="loading">…</p>`;
+    if (!root.querySelector(".today")) root.innerHTML = `<div class="today"><div class="skel"><i class="tall"></i><i></i><i></i></div></div>`;
     try {
       [CAL, READ, SAINTS] = await Promise.all([CAL || ctx.getJSON("data/calendar.json"), READ || ctx.getJSON("data/readings.json").catch(() => ({})),
-        SAINTS || ctx.getJSON("data/saints.json").catch(() => ({}))]);
+        SAINTS || ctx.getJSON("data/saints.json").catch(() => ({})), A()?.ready()]);
     } catch { CAL = CAL || {}; READ = READ || {}; SAINTS = SAINTS || {}; }
     // Don't hold the page for the Bible text (the largest download): draw now, fill passages in when it arrives.
     const ready = ctx.bibleReady();
-    if (!ready) Promise.all([ctx.loadBible(), ctx.loadMentions()]).then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); else root.querySelectorAll(".passage p").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); }); }).catch(() => {});
+    if (!ready) Promise.all([ctx.loadBible(), ctx.loadMentions()]).then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); else root.querySelectorAll(".passage p[data-ref]").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); }); }).catch(() => {});
     const now = new Date(), dk = dayKey(now), day = CAL[dk];
     const fi = feastIndex();
     const saints = fi[dk.slice(5)] || [];
@@ -92,109 +95,164 @@
     const G = window.BPM_GAMES;
     // saint of the day: today's memorials/feasts with a write-up
     const sotd = cel.map((c) => c[3] && SAINTS[c[3]] ? { id: c[3], s: SAINTS[c[3]] } : null).filter(Boolean);
-    const dateStr = now.toLocaleDateString(loc, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    const dateStr = now.toLocaleDateString(loc, { weekday: "long", month: "long", day: "numeric" });
     const celTitle = (c, dayRow = null) => (c[3] && SAINTS[c[3]] ? L(SAINTS[c[3]]).title || c[0] : esTitle(c[0], dayRow) || c[0]);
-    // A day with no saint in the calendar still has a face: the saint remembered on this date. That file is
-    // only fetched on such days, after the page is drawn, and the page is whole without it.
     let also = null;
     const alsoReady = sotd.length ? Promise.resolve() : (BYDATE ? Promise.resolve(BYDATE) : ctx.getJSON("data/saints_by_date.json")).then((d) => { BYDATE = d; also = d?.[dk.slice(5)] || null; }).catch(() => {});
-    // tomorrow, for the line that closes the day: its saint or feast, and its game
     const tmr = new Date(now); tmr.setDate(tmr.getDate() + 1);
     const tk = dayKey(tmr), trow = CAL[tk], tcel = trow?.[4] || [], tc = tcel.find((c) => c[3] && SAINTS[c[3]]) || tcel[0];
-    const feat = G.featured(dk), playedN = G.GAMES.filter((g) => G.playedToday(g.id)).length;
-    RIT = { dk, gospel: rd?.gospel || null, gospelDay: rdate, game: feat, potd, colour: COLOURS[main?.[1]] || "var(--gold)", also: alsoReady,
+    const feat = G.featured(dk);
+    const colour = COLOURS[main?.[1]] || "var(--gold)";
+    const art = A()?.forDay(dk, day) || null;
+    RIT = { dk, gospel: rd?.gospel || null, gospelDay: rdate, game: feat, potd, colour, also: alsoReady, art,
       saint: () => (sotd.find(({ s }) => isSaint(s)) || sotd[0] || (also ? { id: also.id, s: also, also: true } : null)),
-      teaser: `${X("Tomorrow", "Mañana")}: ${[tc && celTitle(tc, trow), G.featured(tk).name].filter(Boolean).join(" · ")}` };
+      teaser: `${X("Tomorrow", "Mañana")}: ${[tc && celTitle(tc, trow), G.featured(tk)?.name].filter(Boolean).join(" · ")}` };
+    const colName = main?.[1] ? (T("colours." + main[1]) !== "colours." + main[1] ? T("colours." + main[1]) : main[1]) : "";
+    const seasonLine = day ? `${esc(T("season." + day[0]))}${day[1] ? ` · ${esc(X("Week", "Semana"))} ${day[1]}` : ""}${colName ? ` · <span class="cname">${esc(colName[0].toUpperCase() + colName.slice(1))}</span>` : ""}` : "";
+    const lead = leadGames(G), others = lead.filter((g) => g !== feat).slice(0, 2);
+    const fplayed = feat && G.playedToday(feat.id);
+    const readList = rd ? [["firstReading", rd.first], ["psalm", rd.psalm], ["secondReading", rd.second], ["gospel", rd.gospel], ...(rd.extra || []).map((x) => [x.label, x.ref])].filter(([, r]) => r) : [];
+    const shortRef = (ref) => ctx.refLabel(ref).replace(/:.*$/, "");
+    const bsaints = saints.filter((id) => !sotd.some(({ s }) => (s.people || []).includes(id)));
     root.innerHTML = `<div class="today">
-      <section class="tband" style="--lit:${COLOURS[main?.[1]] || "var(--gold)"}">
-        <div class="eyebrow">${esc(dateStr)}</div>
-        <h1>${esc(main ? celTitle(main, day) : T("today"))}</h1>
-        <p class="qmeta">${day ? `${esc(T("season." + day[0]))}${day[1] ? `, ${esc(T("week"))} ${day[1]}` : ""} · ${esc(T("colour"))}: ${esc(T("colours." + main?.[1]) !== "colours." + main?.[1] ? T("colours." + main?.[1]) : main?.[1] || "")}` : ""}</p>
-        ${cel.slice(1).length ? `<p>${esc(T("alsoToday"))} ${cel.slice(1).map((c) => esc(celTitle(c))).join("; ")}</p>` : ""}
+      <section class="hero" style="--lit:${colour}">
+        ${art ? A().figure(art, { eager: true }) : ""}
+        <div class="band"></div>
+        <div class="htext">
+          <span class="eyebrow">${esc(dateStr)}</span>
+          <h1>${esc(main ? celTitle(main, day) : T("today"))}</h1>
+          ${seasonLine ? `<p class="season"><i class="lcol" aria-hidden="true"></i>${seasonLine}</p>` : ""}
+          ${cel.slice(1).length ? `<p class="also">${esc(T("alsoToday"))} ${cel.slice(1).map((c) => esc(celTitle(c))).join("; ")}</p>` : ""}
+        </div>
+        <div class="hflame">${H()?.flame() || ""}</div>
       </section>
 
       <section class="start" id="start"></section>
-      ${ctx.store.get("bpm.welcomed", false) ? "" : `<section class="welcome" id="welcome"></section>`}
 
-      <section class="tsec"><h2>${rdate === dk ? esc(T("todayReadings")) : `${esc(T("sundayReadings"))} · ${new Date(rdate + "T12:00").toLocaleDateString(loc, { month: "long", day: "numeric" })}`}</h2>
-        ${rd ? `<p class="qmeta">${esc(rd.title ? L(rd.title) : celTitle(rday[4][0], rday))}${rd.confidence && rd.confidence !== "high" ? ` · ${esc(T("unverified"))}` : ""}</p>
+      ${feat ? `<section class="tcard" aria-label="${esc(X("Today's game", "El juego de hoy"))}">
+        <span class="eyebrow">${X("Today's game", "El juego de hoy")}</span>
+        <button class="featgame" data-go="${feat.id}" style="--gc:${GCOL[feat.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(feat.id)}</span>
+          <span><b>${esc(feat.name)}</b><span class="gd">${esc(feat.desc)}</span></span>
+          <span class="playpill${fplayed ? " done" : ""}">${fplayed ? X("✓ Played", "✓ Jugado") : X("Play", "Jugar")}</span></button>
+        ${others.length ? `<div class="gdots"><span class="lbl">${X("Also today", "También hoy")}</span>${others.map((g) => `<button class="gdot${G.playedToday(g.id) ? " done" : ""}" data-go="${g.id}" style="--gc:${GCOL[g.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(g.id)}</span><span>${esc(g.name)}<small>${G.playedToday(g.id) ? esc(X("Played", "Jugado")) : esc(X("Ready", "Listo"))}</small></span></button>`).join("")}</div>` : ""}
+      </section>` : ""}
+
+      <section class="tcard" id="tsaint"${sotd.length ? "" : " hidden"}>${sotd.length ? saintLine(sotd.find(({ s }) => isSaint(s)) || sotd[0]) : ""}</section>
+
+      ${rd ? `<details class="tcard readrow">
+        <summary><span class="ricon">${svg("word")}</span><span class="rl"><b>${rdate === dk ? esc(T("todayReadings")) : `${esc(T("sundayReadings"))} · ${new Date(rdate + "T12:00").toLocaleDateString(loc, { month: "long", day: "numeric" })}`}</b><span>${readList.map(([, ref]) => esc(shortRef(ref))).join(" · ")}</span></span><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="rbody">
+          <p class="qmeta">${esc(rd.title ? L(rd.title) : celTitle(rday[4][0], rday))}${rd.confidence && rd.confidence !== "high" ? ` · ${esc(T("unverified"))}` : ""}</p>
           ${rd.note ? `<p>${esc(L(rd.note))}</p>` : ""}
           ${T("scriptureEnglish") ? `<p class="qmeta">${esc(T("scriptureEnglish"))}</p>` : ""}
-          <div class="readings">${[["firstReading", rd.first], ["psalm", rd.psalm], ["secondReading", rd.second], ["gospel", rd.gospel], ...(rd.extra || []).map((x) => [x.label, x.ref])].filter(([, r]) => r).map(([lbl, ref]) => {
+          <div class="readings">${readList.map(([lbl, ref]) => {
             const r = ctx.parseRef(ref), who = ready ? peopleInRange(r).slice(0, 10) : [];
             return `<details class="reading" data-book="${esc(r?.b || "")}"${lbl === "gospel" && rdate === dk ? " data-gospel" : ""}><summary><span class="eyebrow">${esc(typeof lbl === "string" ? T(lbl) : L(lbl))}</span> <b>${esc(ctx.refLabel(ref))}</b>${who.length ? `<span class="who">${who.slice(0, 4).map((id) => esc(P[id].name)).join(", ")}${who.length > 4 ? "…" : ""}</span>` : ""}</summary>
               <div class="passage"><p data-ref="${esc(ref)}">${!ready ? "…" : r ? ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : ""}</p><button class="ghost small" data-speak-ref="${esc(ref)}">${esc(T("listen"))}</button></div>
               ${who.length ? `<div class="chips"><span class="qmeta">${esc(T("peopleInReading"))}</span>${who.map((id) => ctx.chip(id)).join("")}</div>` : ""}</details>`;
           }).join("")}</div>
-          <a class="qnext usccb" href="${usccb(rdate)}" target="_blank" rel="noopener">${X("Official readings (USCCB)", rdate === dk ? "Leer las lecturas de hoy en español" : "Leer las lecturas del domingo en español")} ↗</a>
-          <p class="gfoot">${esc(T("readingsNote"))}</p>` : ""}
+          <a class="ghost usccb" href="${usccb(rdate)}" target="_blank" rel="noopener">${X("Official readings (USCCB)", rdate === dk ? "Lecturas de hoy en español (USCCB)" : "Lecturas del domingo en español (USCCB)")} ↗</a>
+          <p class="gfoot">${esc(T("readingsNote"))}</p>
+        </div></details>` : ""}
+
+      <section class="tcard moretoday">
+        <h2>${X("More today", "Más para hoy")}</h2>
+        <button class="rowlink" data-id="${potd.id}"><span class="ricon">${svg("person")}</span><span><b>${esc(potd.name)}</b><span class="s">${esc(T("personOfDay"))} · ${esc(potd.role)}</span></span><span class="chev" aria-hidden="true">›</span></button>
+        ${bsaints.length ? `<div class="rowlink" role="group"><span class="ricon">${svg("star")}</span><span><b>${esc(T("biblicalSaints"))}</b><span class="chips" style="margin-top:6px">${bsaints.map((id) => ctx.chip(id)).join("")}</span></span><span></span></div>` : ""}
+        <div id="jcont"></div>
+        <div class="remindbox" id="remind"></div>
       </section>
-
-      ${sotd.length ? `<section class="tsec"><h2>${esc(T("saintOfDay"))}</h2>${sotd.map(({ id, s }) => saintCard(id, s)).join("")}</section>` : `<section class="tsec" id="also" hidden></section>`}
-
-      ${saints.filter((id) => !sotd.some(({ s }) => (s.people || []).includes(id))).length ? `<section class="tsec"><h2>${esc(T("biblicalSaints"))}</h2><div class="chips">${saints.map((id) => ctx.chip(id)).join("")}</div></section>` : ""}
-
-      <section class="tsec"><h2>${esc(T("personOfDay"))}</h2>
-        <button class="potd" data-id="${potd.id}"><span class="eyebrow">${esc(potd.role)} · ${esc(potd.era)}</span><b>${esc(potd.name)}</b><span>${esc(potd.summary)}</span></button>
-      </section>
-
-      <section class="tsec"><h2>${esc(T("todaysGames"))}</h2>
-        <p class="qmeta">${X(`${playedN} of ${G.GAMES.length} played today`, `${playedN} de ${G.GAMES.length} jugados hoy`)}</p>
-        <div class="gmini">${[feat, ...G.GAMES.filter((g) => g !== feat)].map((g) => `<button class="gm${g === feat ? " feat" : ""}" data-go="${g.id}"><b>${esc(g.name)}</b><span>${g === feat ? `${X("Featured today", "Destacado hoy")} · ` : ""}${G.playedToday(g.id) ? esc(T("played")) : esc(T("playNow"))}${G.streak(g.id) ? ` · ${G.streak(g.id)}🔥` : ""}</span></button>`).join("")}</div>
-      </section>
-
-      <section class="tsec" id="jcont"></section>
-      <section class="tsec" id="remind"></section>
       <section class="tsec" id="inbox" hidden></section>
     </div>`;
     drawStart($("#start", root));
-    if ($("#welcome", root)) renderWelcome($("#welcome", root));
-    // a reading that is opened lights its book in My pilgrimage; today's Gospel left open for ten seconds is a day with God
+    if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
+    root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));
+    // a reading that is opened lights its book in Me; today's Gospel left open for ten seconds is a day with God
     root.querySelectorAll("details.reading").forEach((d) => d.addEventListener("toggle", () => {
       if (!d.open) return;
       H()?.collect("books", d.dataset.book);
       if ("gospel" in d.dataset) setTimeout(() => { if (d.open && d.isConnected && !root.hidden && dayKey(new Date()) === dk) H()?.mark("gospel", dk); }, 10000);
     }));
     alsoReady.then(() => {
-      const el = $("#also", root);
-      if (!el || !also) return;
+      const el = $("#tsaint", root);
+      if (!el || !also || sotd.length) return;
       el.hidden = false;
-      el.innerHTML = `<h2>${X("Also remembered today", "También recordamos hoy")}</h2>${saintCard(also.id, also)}`;
-      watchSaints(el);
+      el.innerHTML = saintLine({ id: also.id, s: also, also: true });
     });
-    watchSaints(root);
     renderReminder($("#remind", root));
     syncReminders().catch(() => {});
     if (resume) { resume = false; openRitual(); }
-    // continue a journey
     try {
       JOURNEYS ??= await ctx.getJSON("data/journeys.json");
+      if (window.I18N?.lang === "es") JES ??= await ctx.getJSON("data/journeys_es.json").catch(() => null);
       const prog = ctx.store.get("bpm.journeys", {});
       const active = JOURNEYS.map(jx).find((j) => prog[j.id] && prog[j.id].length < j.steps.length);
-      if (active) {
+      const el = $("#jcont", root);
+      if (el && active) {
         const n = prog[active.id].length;
-        $("#jcont", root).innerHTML = `<h2>${X("Continue your journey", "Continúa tu camino")}</h2><button class="potd" data-go="journeys" data-journey="${active.id}"><span class="eyebrow">${esc(active.title)} · ${X("step", "paso")} ${n + 1} ${X("of", "de")} ${active.steps.length}</span><b>${esc(active.steps[n].title)}</b></button>`;
+        el.innerHTML = `<button class="rowlink" data-journey="${active.id}"><span class="ricon">${svg("path")}</span><span><b>${esc(active.steps[n].title)}</b><span class="s">${X("Continue your reading plan", "Continúa tu plan de lectura")} · ${esc(active.title)} · ${n + 1}/${active.steps.length}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
+      } else if (el) {
+        el.innerHTML = `<a class="rowlink" href="#journeys"><span class="ricon">${svg("path")}</span><span><b>${X("Reading plans", "Planes de lectura")}</b><span class="s">${X("Short guided paths through Scripture, one step a day", "Caminos breves por la Escritura, un paso al día")}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
       }
     } catch { /* journeys not available yet */ }
     renderInbox($("#inbox", root));
   }
+  // the saint in one line: a portrait (or their initial in the day's colour), the name and one sentence; tap for the story
+  function saintLine({ id, s, also: isAlso }) {
+    const L = (o) => window.I18N.L(o), name = L(s).title || s.name;
+    return `<span class="eyebrow">${isAlso ? X("Also remembered today", "También recordamos hoy") : esc(window.I18N.T("saintOfDay"))}</span>
+      <button class="saintline" data-saintsheet="${esc(id)}">${portrait(id, name)}
+        <span><b>${esc(name)}</b><span class="one">${esc(firstSentence(L(s).bio))}</span><span class="more">${X("Read more", "Leer más")} ›</span></span></button>`;
+  }
+  function portrait(id, name) {
+    const a = A()?.portrait(id);
+    const ini = String(name || "?").replace(/^(Saints?|Sts?\.?|San(ta|to)?|Santos|Blessed|Beato|Our Lady of|Nuestra Señora de)\s+/i, "").trim()[0] || "✦";
+    return `<span class="portrait" aria-hidden="true">${a ? `<img src="${esc(a.src)}" alt="" loading="lazy">` : esc(ini)}</span>`;
+  }
+  async function openSaint(id) {
+    if (!SAINTS?.[id]) { SAINTS ??= await C().getJSON("data/saints.json").catch(() => ({})); if (!SAINTS[id]) BYDATE ??= await C().getJSON("data/saints_by_date.json").catch(() => ({})); }
+    const s = SAINTS?.[id] || (BYDATE && Object.values(BYDATE).find((x) => x?.id === id));
+    if (!s) return;
+    const L = (o) => window.I18N.L(o), a = A()?.portrait(id), ctx = C(), who = (s.people || []).filter((x) => ctx.P[x]);
+    ctx.sheet(`<div class="sheet">${a ? `<div class="sheetart art">${A().img(a)}</div>` : ""}
+      <span class="eyebrow">${esc(window.I18N.T("saintOfDay"))}${s.years ? ` · ${esc(s.years)}` : ""}</span><h2>${esc(L(s).title || s.name)}</h2>
+      <p>${esc(L(s).bio)}</p>${L(s).quote ? `<blockquote class="say">${esc(L(s).quote)}</blockquote>` : ""}${patronOf(s) ? `<p class="qmeta">${esc(patronOf(s))}</p>` : ""}
+      ${who.length ? `<div class="chips">${who.map((x) => ctx.chip(x)).join("")}</div>` : ""}
+      ${a ? `<p class="gfoot">${esc(A().credit(a))}</p>` : ""}</div>`);
+    if (isSaint(s)) H()?.collect("saints", id);
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-saintsheet]"); if (b) openSaint(b.dataset.saintsheet); });
 
   /* ---------- Start today: four short steps and a finish line ----------
      Word (today's Gospel), Witness (the saint), Play (the featured game), Amen (a closing prayer). One screen at a
      time over the page, a bar of four on top, tap or swipe to go on, Skip on every step, and then it is over:
      "Done for today". The steps taken are kept in the habit state, so the day can be picked up where it was left. */
   let RIT = null, ritualOpen = null, resume = false;
+  // the closing prayer turns with the days: short, traditional, the same for everyone on a date
+  const CLOSING = [
+    { t: ["Glory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen.", "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."] },
+    { t: ["Lord, thank you for your Word today. Stay with me in all I do, and bring me back to you tomorrow. Amen.", "Señor, gracias por tu Palabra de hoy. Quédate conmigo en todo lo que haga y tráeme de nuevo a ti mañana. Amén."] },
+    { t: ["Day by day, dear Lord, of thee three things I pray: to see thee more clearly, love thee more dearly, follow thee more nearly, day by day.", "Día tras día, querido Señor, tres cosas te pido: verte con más claridad, amarte con más ternura y seguirte más de cerca, día tras día."], by: ["Saint Richard of Chichester", "San Ricardo de Chichester"] },
+    { t: ["Christ with me, Christ before me, Christ behind me, Christ in me, Christ beneath me, Christ above me. Amen.", "Cristo conmigo, Cristo delante de mí, Cristo detrás de mí, Cristo en mí, Cristo debajo de mí, Cristo sobre mí. Amén."], by: ["From the Breastplate of Saint Patrick", "De la Coraza de San Patricio"] },
+    { t: ["Lord, make me an instrument of your peace: where there is hatred, let me sow love; where there is injury, pardon. Amen.", "Señor, hazme un instrumento de tu paz: donde haya odio, que yo ponga amor; donde haya ofensa, perdón. Amén."], by: ["Prayer of Saint Francis", "Oración de San Francisco"] },
+    { t: ["Into your hands, Lord, I commend my spirit. Watch over me this day and keep me in your peace. Amen.", "En tus manos, Señor, encomiendo mi espíritu. Cuídame este día y guárdame en tu paz. Amén."], by: ["After Psalm 31", "Según el Salmo 31"] },
+  ];
   const STEPS = ["word", "witness", "play", "amen"];
   function drawStart(el) {
     const h = H(), r = RIT;
     if (!el || !r || !h) return;
     const st = h.ritual(r.dk), began = st.pos > 0 || Object.keys(st.steps).length > 0, at = Math.min(st.pos, STEPS.length - 1) + 1;
-    el.innerHTML = st.done
-      ? `<div class="startcard done"><span class="eyebrow">${X("Done for today", "Hecho por hoy")} ✓</span><b>${X("Go in peace.", "Ve en paz.")}</b>
-          ${h.flame()}<p class="qmeta">${esc(r.teaser)}</p>
-          <div class="gbtns"><button class="qnext" id="startshare">${X("Share today", "Compartir el día")}</button><button class="ghost" id="startbtn">${X("See today's steps again", "Ver de nuevo los pasos de hoy")}</button></div></div>`
-      : `<div class="startcard"><button class="qnext big" id="startbtn">${began ? X(`Continue today · step ${at} of ${STEPS.length}`, `Continuar hoy · paso ${at} de ${STEPS.length}`) : X("Start today", "Empezar hoy")}</button>
-          <p class="qmeta">${X("Gospel · saint · game · prayer. About 3 minutes.", "Evangelio · santo · juego · oración. Unos 3 minutos.")}</p>${h.flame()}</div>`;
+    const NAME = { word: X("Gospel", "Evangelio"), witness: X("Saint", "Santo"), play: X("Game", "Juego"), amen: X("Prayer", "Oración") };
+    const dots = `<ol class="steps4" aria-label="${X("Today's four steps", "Los cuatro pasos de hoy")}">${STEPS.map((k, i) => `<li class="${st.done || st.steps[k] === "done" ? "done" : !st.done && i === st.pos ? "next" : ""}"><span class="sic">${svg(k)}</span>${NAME[k]}</li>`).join("")}</ol>`;
+    if (st.done) {
+      const s = h.summary();
+      el.innerHTML = `<div class="startcard done"><div class="dtop"><span class="dflame">${h.flameIcon}</span><span><span class="eyebrow">${X("Done for today", "Hecho por hoy")} ✓</span><b class="big">${X("Go in peace.", "Ve en paz.")}</b><span class="qmeta">${esc(h.flameText(s))}</span></span></div>
+          <p class="teaser">${esc(r.teaser)}</p>
+          <div class="gbtns"><button class="qnext" id="startshare">${X("Share today", "Compartir el día")}</button><button class="ghost" id="startbtn">${X("See today's steps again", "Ver de nuevo los pasos")}</button></div></div>`;
+    } else {
+      el.innerHTML = `<div class="startcard">${dots}<button class="qnext big" id="startbtn">${began ? X(`Continue · step ${at} of ${STEPS.length}`, `Continuar · paso ${at} de ${STEPS.length}`) : X("Start today", "Empezar hoy")}</button>
+          <p class="sub">${X("About 3 minutes, then you're done for the day.", "Unos 3 minutos, y has terminado por hoy.")}</p></div>`;
+    }
     $("#startbtn", el).onclick = () => openRitual();
     const sh = $("#startshare", el);
     if (sh) sh.onclick = (e) => shareDay(e.currentTarget);
@@ -232,9 +290,9 @@
       play: () => `<span class="eyebrow">${X("Today's featured game", "El juego destacado de hoy")}</span><h2 class="gname">${G.icon(r.game.id)}${esc(r.game.name)}</h2><p>${esc(r.game.desc)}</p>
         ${G.playedToday(r.game.id) ? `<p class="rok">${X("✓ Played today", "✓ Jugado hoy")}</p>`
           : `<button class="qnext big" id="rplay">${X("Play now", "Jugar ahora")}</button><p class="qmeta">${X("You'll come back here when you finish. Or tap Next and leave the game for later.", "Volverás aquí al terminar. O toca Siguiente y deja el juego para después.")}</p>`}`,
-      amen: () => `<span class="eyebrow">${X("A closing prayer", "Oración final")}</span>
-        <blockquote class="rprayer">${X("In the name of the Father, and of the Son, and of the Holy Spirit.", "En el nombre del Padre, y del Hijo, y del Espíritu Santo.")}<br><br>${X("Lord, thank you for your Word today. Stay with me in all I do, and bring me back to you tomorrow.", "Señor, gracias por tu Palabra de hoy. Quédate conmigo en todo lo que haga y tráeme de nuevo a ti mañana.")}</blockquote>
-        <p class="qmeta">${X("Tap Amen to finish.", "Toca Amén para terminar.")}</p>`,
+      amen: () => { const pr = CLOSING[Math.floor(Date.parse(r.dk + "T12:00") / 864e5) % CLOSING.length]; return `<span class="eyebrow">${X("A closing prayer", "Oración final")}</span>
+        <blockquote class="rprayer">${X(...pr.t)}</blockquote>${pr.by ? `<p class="qmeta">${X(...pr.by)}</p>` : ""}
+        <p class="qmeta">${X("Tap Amen to finish.", "Toca Amén para terminar.")}</p>`; },
     };
     // what today added to the collection, told once at the end
     const news = () => (st.news || []).map(([k, id]) => (k === "saint"
@@ -242,7 +300,7 @@
       : `<p class="rnew">✦ ${X("New book heard", "Nuevo libro escuchado")}: <b>${esc(ctx.refLabel(`${id} 1`).replace(/ 1$/, ""))}</b> · ${X(`${h.count("books")} of ${ctx.BOOKS.length} books`, `${h.count("books")} de ${ctx.BOOKS.length} libros`)}</p>`)).join("");
     const doneHtml = () => { const s = h.summary(); return `<div class="rdone"><div class="rflame">${h.flameIcon}</div>
       <h2>${X("Done for today", "Hecho por hoy")}</h2><p class="rlead">${X("Go in peace.", "Ve en paz.")}</p>
-      <p><b>${esc(h.flameText(s))}</b></p><p class="qmeta">${X(`Best: ${h.nDays(s.best)} · In all: ${h.nDays(s.total)}`, `Mejor racha: ${h.nDays(s.best)} · En total: ${h.nDays(s.total)}`)}</p>
+      <div class="rnum" data-to="${s.current || s.total || 1}">${s.current || s.total || 1}</div><p><b>${esc(h.flameText(s))}</b></p><p class="qmeta">${X(`Best: ${h.nDays(s.best)} · In all: ${h.nDays(s.total)}`, `Mejor racha: ${h.nDays(s.best)} · En total: ${h.nDays(s.total)}`)}</p>
       ${news()}<p class="rteaser">${esc(r.teaser)}</p>
       <div class="gbtns"><button class="qnext" id="rshare">${X("Share today", "Compartir el día")}</button><button class="ghost" id="rdone">${X("Close", "Cerrar")}</button></div>
       <p class="gfoot">${X("That is everything for today. The rest of the app is here whenever you want more.", "Eso es todo por hoy. El resto de la app está aquí cuando quieras más.")}</p></div>`; };
@@ -253,9 +311,9 @@
       el.innerHTML = `<div class="rit">
         <div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${fin ? steps.length : pos}" aria-label="${X("Today's steps", "Pasos de hoy")}">${steps.map((_, i) => `<i class="${fin || i < pos ? "on" : i === pos ? "cur" : ""}"></i>`).join("")}</div>
         <div class="rtop"><span class="eyebrow">${fin ? X("Today", "Hoy") : `${X("Step", "Paso")} ${pos + 1} ${X("of", "de")} ${steps.length} · ${NAME[id]}`}</span>${fin || last ? "" : `<button class="ghost" id="rskip">${X("Skip", "Saltar")}</button>`}<button class="ghost" id="rclose" aria-label="${X("Close", "Cerrar")}">×</button></div>
-        <div class="rcard" id="rcard" tabindex="-1">${fin ? doneHtml() : body[id]()}</div>
+        <div class="rcard" id="rcard" tabindex="-1">${fin ? doneHtml() : `${stepArt(id)}<div class="rin">${body[id]()}</div>`}</div>
         ${fin ? "" : `<div class="rnav"><button class="ghost" id="rprev"${pos ? "" : " disabled"}>‹ ${X("Back", "Atrás")}</button><button class="qnext" id="rnext">${last ? X("Amen", "Amén") : X("Next", "Siguiente")} ›</button></div>`}</div>`;
-      if (fin) return $("#rshare", el).focus({ preventScroll: true });
+      if (fin) { countUp($(".rnum", el)); try { navigator.vibrate?.([12, 60, 12]); } catch { /* no haptics */ } return $("#rshare", el).focus({ preventScroll: true }); }
       const got = (k, v) => { if (v && h.collect(k === "saint" ? "saints" : "books", v)) { (st.news ??= []).push([k, v]); save(); } };
       if (id === "word") {
         got("book", ctx.parseRef(r.gospel)?.b);
@@ -264,6 +322,11 @@
       }
       if (id === "witness" && saint && isSaint(saint.s)) got("saint", saint.id);
       $("#rnext", el).focus({ preventScroll: true });
+    }
+    function stepArt(id) {
+      const a = A(); if (!a) return "";
+      const pick = id === "word" ? r.art : id === "witness" ? (saint && a.portrait(saint.id)) || a.step("witness") : a.step(id);
+      return pick ? a.figure(pick, { cls: `rart${id === "witness" ? " tall" : ""}` }) : "";
     }
     function step(d, how) {
       if (fin) return;
@@ -321,49 +384,67 @@
     syncReminders().catch(() => {});
   });
 
+  function countUp(el) {
+    if (!el) return;
+    const to = +el.dataset.to || 0;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || to < 1) return;
+    const from = Math.max(0, to - 1), t0 = performance.now();
+    const tick = (t) => { const k = Math.min(1, (t - t0) / 700); el.textContent = String(Math.round(from + (to - from) * k)); if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = String(from); setTimeout(() => requestAnimationFrame(tick), 250);
+  }
   /* ---------- first visit: three short screens, shown once ---------- */
   let wstep = 0;
-  function renderWelcome(el) {
+  function renderWelcome() {
     const ctx = C(), T = (k) => window.I18N.T(k), LN = window.Capacitor?.Plugins?.LocalNotifications;
     const canRemind = !!LN || !window.claude?.use; // file downloads are blocked in the Claude preview
     const installed = matchMedia("(display-mode: standalone)").matches || !!window.Capacitor;
-    const end = () => { ctx.store.set("bpm.welcomed", true); el.remove(); };
+    document.querySelector(".welcomex")?.remove();
+    const el = document.createElement("div"), back = document.activeElement;
+    el.className = "welcomex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", X("Welcome", "Bienvenida"));
+    document.body.append(el); document.documentElement.classList.add("welcome-on");
+    const end = (go) => { ctx.store.set("bpm.welcomed", true); el.remove(); document.documentElement.classList.remove("welcome-on"); wstep = 0; if (go) openRitual(); else back?.focus?.({ preventScroll: true }); };
+    const ART = ["welcome", "word", "amen"];
     const screens = [
-      () => `<h2>${X("Welcome to The Daily Catholic", "Bienvenido a The Daily Catholic")}</h2>
-        <p>${X("A few quiet minutes with God each day: the Gospel, the saint of the day, a short game and a prayer. And when you want more: the Rosary, everyone in the Bible, Mass and Confession near you.", "Unos minutos tranquilos con Dios cada día: el Evangelio, el santo del día, un juego breve y una oración. Y cuando quieras más: el Rosario, todas las personas de la Biblia, Misa y Confesión cerca de ti.")}</p>
-        <ul class="wlist"><li>${X("Free, forever", "Gratis, siempre")}</li><li>${X("No ads", "Sin anuncios")}</li><li>${X("No account: your progress stays on this device", "Sin cuenta: tu progreso se queda en este dispositivo")}</li></ul>
-        <div class="gbtns"><button class="qnext" id="wnext">${X("Next", "Siguiente")}</button><a class="ghost" href="#about">${X("Our promise", "Nuestra promesa")}</a></div>`,
-      () => `<h2>${X("When would you like to pray?", "¿A qué hora quieres orar?")}</h2>
-        <p>${X("Pick a time that already belongs to your day: with your coffee, on the bus, before bed.", "Elige una hora que ya sea parte de tu día: con el café, en el autobús, antes de dormir.")} ${canRemind ? (LN ? X("We'll remind you once a day, never more.", "Te lo recordaremos una vez al día, nunca más.") : X("Add a daily reminder to your phone's calendar.", "Agrega un recordatorio diario al calendario de tu teléfono.")) : ""}</p>
-        <div class="findform"><label for="wtime">${esc(T("reminderTime"))}</label><input id="wtime" type="time" value="${esc(ctx.store.get("bpm.remind", {}).time || "08:00")}">${canRemind ? `<button class="qnext" id="wset">${LN ? X("Remind me", "Recordármelo") : esc(T("addToCalendar"))}</button>` : ""}</div>
+      () => `<span class="brandmark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5v19M6 8.5h12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>The Daily Catholic</span>
+        <h1>${X("A few quiet minutes with God, every day.", "Unos minutos tranquilos con Dios, cada día.")}</h1>
+        <p>${X("Today's Gospel, the saint of the day, a short game and a prayer. Then you're done.", "El Evangelio de hoy, el santo del día, un juego breve y una oración. Y ya está.")}</p>
+        <ul class="wlist"><li>${X("Free", "Gratis")}</li><li>${X("No ads", "Sin anuncios")}</li><li>${X("No account", "Sin cuenta")}</li></ul>
+        <div class="langpick" role="group" aria-label="Language / Idioma"><button data-wlang="en" lang="en" class="${window.I18N.lang === "en" ? "on" : ""}">English</button><button data-wlang="es" lang="es" class="${window.I18N.lang === "es" ? "on" : ""}">Español</button></div>
+        <div class="wnav"><button class="qnext" id="wnext">${X("Continue", "Continuar")}</button></div>`,
+      () => `<h1>${X("When would you like to pray?", "¿A qué hora quieres orar?")}</h1>
+        <p>${X("Pick a time that already belongs to your day: with your coffee, on the bus, before bed.", "Elige una hora que ya sea parte de tu día: con el café, en el autobús, antes de dormir.")} ${canRemind ? (LN ? X("One reminder a day, never more.", "Un recordatorio al día, nunca más.") : X("We can add a daily reminder to your calendar.", "Podemos agregar un recordatorio diario a tu calendario.")) : ""}</p>
+        <div class="findform"><label for="wtime">${esc(T("reminderTime"))}</label><input id="wtime" type="time" value="${esc(ctx.store.get("bpm.remind", {}).time || "08:00")}">${canRemind ? `<button class="ghost" id="wset">${LN ? X("Remind me", "Recordármelo") : esc(T("addToCalendar"))}</button>` : ""}</div>
         <p class="qmeta" id="wmsg" aria-live="polite"></p>
-        <div class="gbtns"><button class="${canRemind ? "ghost" : "qnext"}" id="wnext">${canRemind ? X("Not now", "Ahora no") : X("Next", "Siguiente")}</button></div>`,
-      () => `<h2>${X("Start today", "Empieza hoy")}</h2>
-        <p>${X("Four short steps, about three minutes, and then you are done for the day. Each day you come keeps your days with God going; miss one and a rest day covers it.", "Cuatro pasos breves, unos tres minutos, y has terminado por hoy. Cada día que vienes continúan tus días con Dios; si faltas uno, un día de descanso lo cubre.")}</p>
-        ${installed ? "" : `<p class="qmeta">${X("Tip: add this page to your home screen to open it like an app, even offline. It also keeps your progress safe.", "Consejo: añade esta página a tu pantalla de inicio para abrirla como una app, incluso sin conexión. Así también se conserva tu progreso.")}</p>`}
-        <div class="gbtns"><button class="qnext big" id="wstart">${X("Start today", "Empezar hoy")}</button></div>`,
+        <div class="wnav"><button class="qnext" id="wnext">${X("Continue", "Continuar")}</button></div>`,
+      () => `<h1>${X("Ready for today?", "¿Listo para hoy?")}</h1>
+        <p>${X("Four short steps, about three minutes. Miss a day and a rest day covers it: no guilt, ever.", "Cuatro pasos breves, unos tres minutos. Si faltas un día, un día de descanso lo cubre: sin culpas.")}</p>
+        ${installed ? "" : `<p class="qmeta">${X("Tip: add this page to your home screen to open it like an app, even offline.", "Consejo: añade esta página a tu pantalla de inicio para abrirla como una app, incluso sin conexión.")}</p>`}
+        <div class="wnav"><button class="qnext" id="wstart">${X("Begin", "Comenzar")}</button><button class="ghost" id="wlater">${X("Look around first", "Explorar primero")}</button></div>`,
     ];
     const draw = (focus) => {
       wstep = Math.max(0, Math.min(wstep, screens.length - 1));
-      el.innerHTML = `<button class="wclose" id="wclose" aria-label="${X("Close the welcome", "Cerrar la bienvenida")}">×</button>${screens[wstep]()}
-        <div class="wdots" role="img" aria-label="${X(`Screen ${wstep + 1} of ${screens.length}`, `Pantalla ${wstep + 1} de ${screens.length}`)}">${screens.map((_, i) => `<i class="${i === wstep ? "on" : ""}"></i>`).join("")}</div>`;
-      if (focus) (el.querySelector("#wstart, #wset, #wnext"))?.focus({ preventScroll: true });
+      const a = window.BPM_ART?.step(ART[wstep]);
+      el.innerHTML = `<div class="wart">${a ? window.BPM_ART.figure(a, { eager: true }) : ""}</div>
+        <div class="wpane"><div class="wdots" role="img" aria-label="${X(`Step ${wstep + 1} of ${screens.length}`, `Paso ${wstep + 1} de ${screens.length}`)}">${screens.map((_, i) => `<i class="${i === wstep ? "on" : ""}"></i>`).join("")}</div>${screens[wstep]()}</div>`;
+      if (focus) (el.querySelector("#wstart, #wnext"))?.focus({ preventScroll: true });
     };
     el.onclick = async (e) => {
-      const on = (s) => e.target.closest(s);
-      if (on("#wclose")) return end();
+      const on = (q) => e.target.closest(q);
+      const wl = on("[data-wlang]");
+      if (wl) { window.I18N.set(wl.dataset.wlang); return; } // the page redraws in that language, this screen with it
+      if (on("#wlater")) return end(false);
       if (on("#wnext")) { const t = $("#wtime", el); if (t) ctx.store.set("bpm.remind", { ...ctx.store.get("bpm.remind", {}), time: t.value || "08:00" }); wstep++; return draw(true); }
       if (on("#wset")) {
         const msg = await setReminder($("#wtime", el).value || "08:00");
         if (!el.isConnected) return;
         $("#wmsg", el).textContent = msg;
-        const nb = $("#wnext", el); nb.textContent = X("Next", "Siguiente"); nb.className = "qnext"; on("#wset").className = "ghost";
         renderReminder($("#remind"));
         return;
       }
-      if (on("#wstart")) { end(); openRitual(); }
+      if (on("#wstart")) end(true);
     };
-    draw();
+    el.addEventListener("keydown", (e) => { if (e.key === "Escape") end(false); });
+    draw(true);
   }
 
   /* ---------- journeys ---------- */
@@ -532,5 +613,5 @@
     } catch { /* not readable */ }
   }
 
-  window.BPM_TODAY = { renderToday, renderJourneys, openRitual, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
+  window.BPM_TODAY = { renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
 })();

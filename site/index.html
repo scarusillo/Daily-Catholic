@@ -7,30 +7,31 @@
 
 <header class="bar">
   <div class="bar-inner">
-    <a class="brand" href="#today" aria-label="Home">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2v20M5 8h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    <a class="brand" href="#today" aria-label="The Daily Catholic, home">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5v19M6 8.5h12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
       <span>The Daily Catholic</span>
     </a>
-    <nav class="tabs" aria-label="Views">
-      <a href="#today" data-view="today" data-t="today">Today</a>
-      <a href="#pray" data-view="pray" data-t="pray">Pray</a>
-      <a href="#play" data-view="play" data-t="play">Play</a>
-      <a href="#map" data-view="bible" data-t="bible">Bible</a>
-      <a href="#journeys" data-view="journeys" data-t="journeys">Journeys</a>
-      <a href="#music" data-view="music" data-t="music">Music</a>
-      <a href="#sacraments" data-view="sacraments" data-t="sacraments">Sacraments</a>
-      <a href="#mass" data-view="mass" data-t="mass">Find a Church</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#today" data-view="today"><span data-t="today">Today</span><i class="newdot" hidden></i></a>
+      <a href="#pray" data-view="pray"><span data-t="pray">Pray</span><i class="newdot" hidden></i></a>
+      <a href="#play" data-view="play"><span data-t="play">Play</span><i class="newdot" hidden></i></a>
+      <a href="#read" data-view="bible"><span data-t="bible">Bible</span><i class="newdot" hidden></i></a>
+      <a href="#me" data-view="me"><span data-t="me">Me</span><i class="newdot" hidden></i></a>
     </nav>
-    <label class="search">
-      <span class="sr">Find a person</span>
-      <input id="q" type="search" placeholder="Find a person…" data-t-ph="findPerson" autocomplete="off">
-      <div id="qres" class="qres" hidden></div>
-    </label>
-    <div class="langtog" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en">EN</button><button data-lang="es" lang="es">ES</button></div>
+    <div class="baracts"><span data-flame hidden></span></div>
   </div>
 </header>
 
 <main>
+  <div id="biblehead" class="biblehead" hidden>
+    <nav class="subnav" aria-label="Bible views"><a href="#read" data-sub="read" data-t="read">Read</a><a href="#journeys" data-sub="journeys" data-t="plansShort">Plans</a><a href="#people" data-sub="people" data-t="people">People</a><a href="#map" data-sub="map" data-t="map">Map</a><a href="#canon" data-sub="canon" data-t="booksTab">Books</a></nav>
+    <label class="search">
+      <span class="sr" data-t="findPerson">Search the people of the Bible</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Search the people of the Bible" data-t-ph="findPerson" autocomplete="off">
+      <div id="qres" class="qres" hidden></div>
+    </label>
+  </div>
   <section id="view-today" class="view"></section>
   <section id="view-pray" class="view" hidden></section>
   <section id="view-play" class="view" hidden></section>
@@ -39,9 +40,9 @@
   <section id="view-sacraments" class="view" hidden></section>
   <section id="view-mass" class="view" hidden></section>
   <section id="view-about" class="view" hidden></section>
-  <section id="view-collection" class="view" hidden></section>
+  <section id="view-me" class="view" hidden></section>
+  <section id="view-read" class="view" hidden></section>
   <section id="view-map" class="view" hidden>
-    <nav class="subnav" aria-label="Bible views"><a href="#map" data-sub="map" data-t="map">Map</a><a href="#people" data-sub="people" data-t="people">People</a><a href="#canon" data-sub="canon" data-t="booksTab">Books</a></nav>
     <div class="map-head">
       <div>
         <h1 data-t="mapTitle">Everyone in the Catholic Bible, and how they connect</h1>
@@ -61,7 +62,6 @@
   </section>
 
   <section id="view-canon" class="view" hidden>
-    <nav class="subnav" aria-label="Bible views"><a href="#map" data-sub="map" data-t="map">Map</a><a href="#people" data-sub="people" data-t="people">People</a><a href="#canon" data-sub="canon" data-t="booksTab">Books</a></nav>
     <h1 data-t="canonTitle">Who appears where</h1>
     <p class="lede" data-t="canonLede">The 73 books of the Catholic canon run across the top. Each row is a person; the dot shows how many verses mention them in that book. Tap a row to open the person.</p>
     <div class="canon-tools">
@@ -76,7 +76,6 @@
   </section>
 
   <section id="view-people" class="view" hidden>
-    <nav class="subnav" aria-label="Bible views"><a href="#map" data-sub="map" data-t="map">Map</a><a href="#people" data-sub="people" data-t="people">People</a><a href="#canon" data-sub="canon" data-t="booksTab">Books</a></nav>
     <h1 data-t="people">People</h1>
     <div class="people-tools">
       <input id="pf" type="search" placeholder="Filter by name or role" data-t-ph="filterPeople" autocomplete="off">
@@ -95,25 +94,17 @@
 </aside>
 
 <footer class="foot">
-  <nav class="footlinks"><a href="#collection" data-t="collection">My pilgrimage</a><a href="#about" data-t="about">Our promise</a><a href="#privacy" data-t="privacy">Privacy</a><a href="#credits" data-t="credits">Credits</a><a href="#about" id="givelink" data-t="give" hidden>Give</a></nav>
+  <nav class="footlinks"><a href="#about" data-t="about">Our promise</a><a href="#privacy" data-t="privacy">Privacy</a><a href="#credits" data-t="credits">Credits</a><a href="#about" id="givelink" data-t="give" hidden>Give</a></nav>
   <span data-t="footer">Scripture: World English Bible, Catholic Edition (public domain). Teaching notes are study summaries; consult the Catechism of the Catholic Church for authoritative teaching.</span>
 </footer>
 
 <nav class="dock" aria-label="Main">
-  <a href="#today" data-view="today"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span data-t="today">Today</span></a>
-  <a href="#pray" data-view="pray"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 2 2.6 3.4 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.6 1-3 2.6-5z"/><path d="M9 12h6v9H9z"/><path d="M6 21h12"/></svg><span data-t="pray">Pray</span></a>
-  <a href="#play" data-view="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span data-t="play">Play</span></a>
-  <a href="#map" data-view="bible"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></svg><span data-t="bible">Bible</span></a>
-  <button type="button" id="morebtn" aria-expanded="false" aria-controls="moresheet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span data-t="more">More</span></button>
+  <a href="#today" data-view="today"><span class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fillme" cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg><i class="newdot" hidden></i></span><span data-t="today">Today</span></a>
+  <a href="#pray" data-view="pray"><span class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillme" d="M12 2.8c1.7 2.1 2.7 3.6 2.7 5.2a2.7 2.7 0 0 1-5.4 0c0-1.6 1-3.1 2.7-5.2z"/><path d="M9 12.5h6v8.5H9z"/><path d="M6 21h12"/></svg><i class="newdot" hidden></i></span><span data-t="pray">Pray</span></a>
+  <a href="#play" data-view="play"><span class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fillme" x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect class="fillme" x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><i class="newdot" hidden></i></span><span data-t="play">Play</span></a>
+  <a href="#read" data-view="bible"><span class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillme" d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></svg><i class="newdot" hidden></i></span><span data-t="bible">Bible</span></a>
+  <a href="#me" data-view="me"><span class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fillme" cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.9-3.900 3.900-6 7.500-6s6.600 2.100 7.500 6"/></svg><i class="newdot" hidden></i></span><span data-t="me">Me</span></a>
 </nav>
-<div id="moresheet" class="moresheet" hidden>
-  <a href="#journeys" data-view="journeys" data-t="journeys">Journeys</a>
-  <a href="#collection" data-view="collection" data-t="collection">My pilgrimage</a>
-  <a href="#music" data-view="music" data-t="music">Music</a>
-  <a href="#sacraments" data-view="sacraments" data-t="sacraments">Sacraments</a>
-  <a href="#mass" data-view="mass" data-t="mass">Find a Church</a>
-  <a href="#about" data-view="about" data-t="about">Our promise</a>
-</div>
 
 <script src="vendor/d3.min.js"></script>
 <script src="config.js"></script>
