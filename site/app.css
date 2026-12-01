@@ -1077,3 +1077,13 @@ body.reading-ch .biblehead .search { display: none; }
 .crumb .back { font-size: 1rem; }
 .gcard .gdesc { font-size: .98rem; line-height: 1.4; }
 body.on-today .baracts .flame { visibility: hidden; }
+.rgame { display: grid; justify-items: center; text-align: center; gap: 10px; padding: var(--s5) 0 var(--s3); }
+.rgame .gbadge { width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; background: color-mix(in srgb, var(--gc) 16%, var(--surface)); color: var(--gc); }
+.rgame .gbadge .gico { width: 56px; height: 56px; padding: 0; background: none; color: inherit; }
+.rgame p { color: var(--muted); max-width: 34ch; }
+.rin #rplay { justify-self: center; min-width: 200px; justify-content: center; }
+.rin .rok { text-align: center; }
+.rin:has(.rgame) > .qmeta { text-align: center; }
+.promises b { font-family: var(--font-body); font-weight: 800; font-size: 1.08rem; }
+.promises li { border-left-width: 3px; box-shadow: var(--shadow-1); }
+.saint b, .potd b, .badge b, .welcome h2 { font-family: var(--font-body); font-weight: 800; }
