@@ -1087,3 +1087,8 @@ body.on-today .baracts .flame { visibility: hidden; }
 .promises b { font-family: var(--font-body); font-weight: 800; font-size: 1.08rem; }
 .promises li { border-left-width: 3px; box-shadow: var(--shadow-1); }
 .saint b, .potd b, .badge b, .welcome h2 { font-family: var(--font-body); font-weight: 800; }
+main > .view, .biblehead, .crumb { max-width: 1080px; margin-inline: auto; width: 100%; }
+main > #view-map, main > #view-canon { max-width: 1180px; }
+.hub { margin-inline: auto; width: 100%; }
+.librow { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (min-width: 641px) { .librow .rowlink:nth-child(-n+3) { border-top: 1px solid var(--line); } .librow .rowlink:nth-child(-n+3):is(:nth-child(-n+3)) { border-top: 0; } }
