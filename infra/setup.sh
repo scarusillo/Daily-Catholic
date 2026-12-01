@@ -43,13 +43,15 @@ if ! aws s3api head-bucket --bucket "$STATE_BUCKET" 2>/dev/null; then
   aws s3api put-public-access-block --bucket "$STATE_BUCKET" --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 fi
 
-# Reuse the GitHub sign-in link if this account already has one
-OIDC=true
-if aws iam list-open-id-connect-providers --query "OpenIDConnectProviderList[].Arn" --output text | grep -q "token.actions.githubusercontent.com"; then OIDC=false; fi
-
-printf 'domain                      = "%s"\nbudget_email                = "%s"\ncreate_github_oidc_provider = %s\ndns_provider                = "%s"\n' "$DOMAIN" "$EMAIL" "$OIDC" "$DNS" > terraform.tfvars
 
 terraform init -input=false -backend-config="bucket=$STATE_BUCKET" -backend-config="key=daily-catholic/terraform.tfstate" -backend-config="region=$REGION"
+
+# Reuse the GitHub sign-in link if another project in this account already made one. If this setup made it
+# (it is in our own records), keep managing it: turning it off here would delete it and break deploys.
+OIDC=true
+if aws iam list-open-id-connect-providers --query "OpenIDConnectProviderList[].Arn" --output text | grep -q "token.actions.githubusercontent.com" \
+  && ! terraform state list 2>/dev/null | grep -q '^aws_iam_openid_connect_provider.github'; then OIDC=false; fi
+printf 'domain                      = "%s"\nbudget_email                = "%s"\ncreate_github_oidc_provider = %s\ndns_provider                = "%s"\n' "$DOMAIN" "$EMAIL" "$OIDC" "$DNS" > terraform.tfvars
 
 if [ "$DNS" = external ]; then
   # 1. the certificate first, so its proof-of-ownership records can be added at the DNS host
