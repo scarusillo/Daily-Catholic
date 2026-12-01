@@ -97,13 +97,16 @@
     document.querySelectorAll(".tabs a, .dock a").forEach((a) => { const on = a.dataset.view === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const bh = $("#biblehead");
     bh.hidden = !BIBLE_SECTIONS.includes(section);
-    $("#prayback").hidden = !["music", "sacraments", "mass"].includes(section);
+    const crumb = ["music", "sacraments", "mass"].includes(section) ? "pray" : section === "about" ? "me" : null, cb = $("#prayback");
+    cb.hidden = !crumb;
+    if (crumb) { cb.querySelector("a").href = "#" + crumb; const t = cb.querySelector("[data-t]"); t.dataset.t = crumb; t.textContent = window.I18N.T(crumb); }
     document.querySelectorAll(".subnav a[data-sub]").forEach((a) => a.classList.toggle("on", a.dataset.sub === section));
     const B = document.body.classList;
     B.toggle("in-game", GAME_VIEWS.includes(view));
     B.toggle("show-foot", section === "about" || section === "me");
     B.toggle("in-map", section === "map");
     B.toggle("on-me", section === "me");
+    B.toggle("on-today", section === "today");
     B.toggle("reading-ch", view === "read" && /\/\d+$/.test(readPath || ""));
     store.set("bpm.view", view);
     if (view === "read") store.set("bpm.readPath", readPath);

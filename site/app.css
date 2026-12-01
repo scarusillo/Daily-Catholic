@@ -948,7 +948,7 @@ html.welcome-on { overflow: hidden; }
 .beadcard h2 { font-family: var(--font-body); font-weight: 800; }
 
 /* ---------- Me ---------- */
-.me { max-width: 760px; }
+.me { max-width: 760px; display: grid; gap: var(--s4); }
 .profile { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; padding: var(--s5) var(--s4); border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
 .profile .bigflame { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; align-content: center; background: color-mix(in srgb, var(--gold-bright) 14%, var(--surface)); color: var(--gold-bright); grid-row: span 2; }
 .profile .bigflame svg { width: 30px; height: 30px; }
@@ -1076,3 +1076,4 @@ body.reading-ch .biblehead .search { display: none; }
 .crumb { max-width: 1180px; margin: calc(-1 * var(--s3)) auto var(--s1); }
 .crumb .back { font-size: 1rem; }
 .gcard .gdesc { font-size: .98rem; line-height: 1.4; }
+body.on-today .baracts .flame { visibility: hidden; }
