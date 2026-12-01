@@ -1092,3 +1092,4 @@ main > #view-map, main > #view-canon { max-width: 1180px; }
 .hub { margin-inline: auto; width: 100%; }
 .librow { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 @media (min-width: 641px) { .librow .rowlink:nth-child(-n+3) { border-top: 1px solid var(--line); } .librow .rowlink:nth-child(-n+3):is(:nth-child(-n+3)) { border-top: 0; } }
+.welcomex figcaption { display: none; }

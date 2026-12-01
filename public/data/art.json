@@ -10,6 +10,79 @@
    "w": 800,
    "h": 538
   },
+  "angelus": {
+   "src": "art/angelus.webp",
+   "title": "The Angelus",
+   "artist": "Jean-François Millet",
+   "date": "1857–1859",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJean-Fran%C3%A7ois_Millet_Angelus.jpg",
+   "w": 960,
+   "h": 788
+  },
+  "baptism": {
+   "src": "art/baptism.webp",
+   "title": "The Baptism of Jesus",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Baptism_of_Jesus_%28Bapt%C3%AAme_de_J%C3%A9sus%29_-_James_Tissot_-_overall.jpg",
+   "w": 500,
+   "h": 729,
+   "pos": "50% 35%"
+  },
+  "calling": {
+   "src": "art/calling.webp",
+   "title": "The Calling of Saint Matthew",
+   "artist": "Caravaggio",
+   "date": "1599–1600",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACaravaggio%2C_Michelangelo_Merisi_da_-_The_Calling_of_Saint_Matthew_-_1599-1600_%28hi_res%29.jpg",
+   "w": 1200,
+   "h": 1122
+  },
+  "coronation": {
+   "src": "art/coronation.webp",
+   "title": "The Coronation of the Virgin",
+   "artist": "Gentile da Fabriano",
+   "date": "c. 1420",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGentile_da_Fabriano_-_Coronation_of_the_Virgin.jpg",
+   "w": 544,
+   "h": 720,
+   "pos": "50% 25%"
+  },
+  "emmaus": {
+   "src": "art/emmaus.webp",
+   "title": "The Supper at Emmaus",
+   "artist": "Caravaggio",
+   "date": "1601",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASupper_at_Emmaus-Caravaggio_%281601%29.jpg",
+   "w": 1200,
+   "h": 853
+  },
+  "francis": {
+   "src": "art/francis.webp",
+   "title": "Saint Francis Receiving the Stigmata",
+   "artist": "Giotto",
+   "date": "c. 1295–1300",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
+   "w": 740,
+   "h": 1200,
+   "pos": "50% 30%"
+  },
+  "gethsemane": {
+   "src": "art/gethsemane.webp",
+   "title": "The Grotto of the Agony",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Grotto_of_the_Agony_%28La_Grotte_de_l%27agonie%29_-_James_Tissot.jpg",
+   "w": 500,
+   "h": 382
+  },
   "guadalupe": {
    "src": "art/guadalupe.webp",
    "title": "Our Lady of Guadalupe",
@@ -18,7 +91,71 @@
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AVirgen_de_Guadalupe_1531.jpg",
    "w": 480,
-   "h": 790
+   "h": 790,
+   "pos": "50% 12%"
+  },
+  "holyfamily": {
+   "src": "art/holyfamily.webp",
+   "title": "The Holy Family with a Little Bird",
+   "artist": "Bartolomé Esteban Murillo",
+   "date": "c. 1650",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASagrada_Familia_del_pajarito_%28Murillo%29.jpg",
+   "w": 1200,
+   "h": 900
+  },
+  "immaculate": {
+   "src": "art/immaculate.webp",
+   "title": "The Immaculate Conception",
+   "artist": "Bartolomé Esteban Murillo",
+   "date": "c. 1678",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMurillo_immaculate_conception.jpg",
+   "w": 818,
+   "h": 1200,
+   "pos": "50% 18%"
+  },
+  "jerome": {
+   "src": "art/jerome.webp",
+   "title": "Saint Jerome Writing",
+   "artist": "Caravaggio",
+   "date": "c. 1605–1606",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASan_Gerolamo_%28Caravaggio%29_September_2015-1a.jpg",
+   "w": 1200,
+   "h": 858,
+   "pos": "70% 40%"
+  },
+  "joseph": {
+   "src": "art/joseph.webp",
+   "title": "Saint Joseph the Carpenter",
+   "artist": "Georges de La Tour",
+   "date": "c. 1642",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGeorges_de_La_Tour._St._Joseph%2C_the_Carpenter.JPG",
+   "w": 869,
+   "h": 1200,
+   "pos": "40% 30%"
+  },
+  "lamentation": {
+   "src": "art/lamentation.webp",
+   "title": "The Deposition",
+   "artist": "Fra Angelico",
+   "date": "c. 1432–1434",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico_073.jpg",
+   "w": 1200,
+   "h": 1003
+  },
+  "magi": {
+   "src": "art/magi.webp",
+   "title": "The Adoration of the Magi",
+   "artist": "Fra Angelico and Filippo Lippi",
+   "date": "c. 1440–1460",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico%2C_Fra_Filippo_Lippi%2C_The_Adoration_of_the_Magi.jpg",
+   "w": 960,
+   "h": 960
   },
   "nativity": {
    "src": "art/nativity.webp",
@@ -29,6 +166,17 @@
    "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._17_Scenes_from_the_Life_of_Christ_-_1._Nativity_-_Birth_of_Jesus_-_WGA09193.jpg",
    "w": 950,
    "h": 966
+  },
+  "noli": {
+   "src": "art/noli.webp",
+   "title": "Noli me tangere",
+   "artist": "Unknown artist (Musée Ingres-Bourdelle, Montauban)",
+   "date": "Taken on 1 February 2020",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMus%C3%A9e_Ingres-Bourdelle_-_Noli_me_tangere_ou_J%C3%A9sus_apparaissant_%C3%A0_Madeleine_-_Antoine_Rivalz_-_Joconde06070000238.jpg",
+   "w": 781,
+   "h": 1200,
+   "pos": "50% 40%"
   },
   "palm": {
    "src": "art/palm.webp",
@@ -48,7 +196,85 @@
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_-_Apostle_Paul_-_WGA19120.jpg",
    "w": 685,
-   "h": 819
+   "h": 819,
+   "pos": "50% 22%"
+  },
+  "pentecost": {
+   "src": "art/pentecost.webp",
+   "title": "Pentecost",
+   "artist": "El Greco",
+   "date": "c. 1600",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APentecost%C3%A9s_%28El_Greco%2C_c._1600%29_Prado.jpg",
+   "w": 553,
+   "h": 1200,
+   "pos": "50% 20%"
+  },
+  "peter": {
+   "src": "art/peter.webp",
+   "title": "Saint Peter in Prison",
+   "artist": "Rembrandt",
+   "date": "1631",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_van_Rijn_-_St._Peter_in_Prison_%28The_Apostle_Peter_Kneeling%29_-_Google_Art_Project.jpg",
+   "w": 977,
+   "h": 1200,
+   "pos": "45% 30%"
+  },
+  "presentation": {
+   "src": "art/presentation.webp",
+   "title": "The Presentation in the Temple",
+   "artist": "Fra Angelico",
+   "date": "c. 1440",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico_-_Presentation_of_Jesus_in_the_Temple_%28Cell_10%29_-_WGA00544.jpg",
+   "w": 500,
+   "h": 707,
+   "pos": "50% 45%"
+  },
+  "prodigal": {
+   "src": "art/prodigal.webp",
+   "title": "The Return of the Prodigal Son",
+   "artist": "Rembrandt",
+   "date": "c. 1668",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg",
+   "w": 920,
+   "h": 1200,
+   "pos": "40% 45%"
+  },
+  "reading": {
+   "src": "art/reading.webp",
+   "title": "Old Woman Reading",
+   "artist": "Gerrit Dou",
+   "date": "c. 1631–1632",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGerard_Dou_-_Old_Woman_Reading_a_Bible_-_WGA06639.jpg",
+   "w": 500,
+   "h": 674,
+   "pos": "50% 35%"
+  },
+  "rosary": {
+   "src": "art/rosary.webp",
+   "title": "Virgin and Child with a Rosary",
+   "artist": "Bartolomé Esteban Murillo",
+   "date": "c. 1650–1655",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABartolom%C3%A9_Esteban_Perez_Murillo_-_Virgin_and_Child_with_a_Rosary_-_WGA16360.jpg",
+   "w": 500,
+   "h": 746,
+   "pos": "50% 25%"
+  },
+  "sacredheart": {
+   "src": "art/sacredheart.webp",
+   "title": "The Sacred Heart of Jesus",
+   "artist": "Stained-glass window, Córdoba",
+   "date": "2010-08-11 16:33:25",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASacred_heart_of_Jesus_Cordoba.jpg",
+   "w": 729,
+   "h": 1200,
+   "pos": "50% 30%"
   },
   "sermon": {
    "src": "art/sermon.webp",
@@ -58,7 +284,49 @@
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Sermon_of_the_Beatitudes_%28La_sermon_des_b%C3%A9atitudes%29_-_James_Tissot.jpg",
    "w": 533,
-   "h": 768
+   "h": 768,
+   "pos": "50% 25%"
+  },
+  "shepherds": {
+   "src": "art/shepherds.webp",
+   "title": "The Adoration of the Shepherds",
+   "artist": "Bartolomé Esteban Murillo",
+   "date": "c. 1650",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAdoration_of_the_Shepherds%2C_Murillo_%28Prado_Museum%29.jpg",
+   "w": 1200,
+   "h": 989
+  },
+  "supper": {
+   "src": "art/supper.webp",
+   "title": "The Last Supper",
+   "artist": "Juan de Juanes",
+   "date": "c. 1562",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALa_%C3%9Altima_Cena_%28Juan_de_Juanes%29_%28restaurada%29.jpg",
+   "w": 835,
+   "h": 558
+  },
+  "transfiguration": {
+   "src": "art/transfiguration.webp",
+   "title": "The Transfiguration",
+   "artist": "Fra Angelico",
+   "date": "c. 1440",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATransfiguration_by_fra_Angelico_%28San_Marco_Cell_6%29.jpg",
+   "w": 960,
+   "h": 1127,
+   "pos": "50% 22%"
+  },
+  "wedding": {
+   "src": "art/wedding.webp",
+   "title": "The Marriage at Cana",
+   "artist": "Giotto",
+   "date": "1304–1306",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._24_Scenes_from_the_Life_of_Christ_-_8._Marriage_at_Cana_-_WGA09202.jpg",
+   "w": 960,
+   "h": 889
   },
   "wilderness": {
    "src": "art/wilderness.webp",
@@ -69,17 +337,54 @@
    "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_Jesus_Tempted_in_the_Wilderness_%28J%C3%A9sus_tent%C3%A9_dans_le_d%C3%A9sert%29_-_James_Tissot_-_overall.jpg",
    "w": 768,
    "h": 514
+  },
+  "xavier": {
+   "src": "art/xavier.webp",
+   "title": "Saint Francis Xavier",
+   "artist": "Unknown Japanese artist (Kobe City Museum)",
+   "date": "early 17th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFranciscus_de_Xabier.jpg",
+   "w": 941,
+   "h": 1200,
+   "pos": "50% 18%"
   }
  },
  "seasons": {
+  "advent": [
+   "immaculate",
+   "reading"
+  ],
   "christmas": [
-   "nativity"
+   "nativity",
+   "shepherds",
+   "magi",
+   "holyfamily"
   ],
   "lent": [
-   "wilderness"
+   "wilderness",
+   "prodigal",
+   "gethsemane"
+  ],
+  "triduum": [
+   "supper",
+   "gethsemane",
+   "lamentation"
+  ],
+  "easter": [
+   "noli",
+   "emmaus",
+   "pentecost"
   ],
   "ordinary": [
-   "sermon"
+   "sermon",
+   "calling",
+   "wedding",
+   "transfiguration",
+   "baptism",
+   "prodigal",
+   "emmaus",
+   "angelus"
   ]
  },
  "feasts": {
@@ -89,20 +394,78 @@
   "christmas_octave_6": "nativity",
   "christmas_octave_7": "nativity",
   "mother_of_god": "nativity",
+  "epiphany": "magi",
+  "epiphany_vigil": "magi",
+  "holy_family": "holyfamily",
+  "presentation_of_lord": "presentation",
+  "baptism_of_lord": "baptism",
+  "transfiguration": "transfiguration",
   "palm_sunday": "palm",
+  "holy_thursday": "supper",
+  "holy_thursday_evening": "supper",
+  "corpus_christi": "supper",
+  "holy_saturday": "lamentation",
+  "easter_sunday": "noli",
+  "easter_sunday_vigil": "noli",
+  "pentecost": "pentecost",
+  "pentecost_vigil": "pentecost",
+  "bvm_immaculate": "immaculate",
   "bvm_guadalupe": "guadalupe",
   "juan_diego": "guadalupe",
+  "bvm_rosary": "rosary",
+  "assumption": "coronation",
+  "assumption_vigil": "coronation",
+  "bvm_queenship": "coronation",
   "all_saints": "allsaints",
-  "paul_conversion": "paul"
+  "sacred_heart": "sacredheart",
+  "francis_assisi": "francis",
+  "jerome": "jerome",
+  "joseph": "joseph",
+  "joseph_worker": "joseph",
+  "francis_xavier": "xavier",
+  "peter_paul": "peter",
+  "peter_paul_vigil": "peter",
+  "chair_of_peter": "peter",
+  "paul_conversion": "paul",
+  "matthew": "calling"
  },
  "portraits": {
+  "bvm_immaculate": "immaculate",
   "bvm_guadalupe": "guadalupe",
   "juan_diego": "guadalupe",
-  "paul_conversion": "paul"
+  "assumption": "coronation",
+  "assumption_vigil": "coronation",
+  "bvm_queenship": "coronation",
+  "francis_assisi": "francis",
+  "jerome": "jerome",
+  "joseph": "joseph",
+  "joseph_worker": "joseph",
+  "francis_xavier": "xavier",
+  "peter_paul": "peter",
+  "peter_paul_vigil": "peter",
+  "chair_of_peter": "peter",
+  "paul_conversion": "paul",
+  "matthew": "calling"
  },
- "devotions": {},
- "mysteries": {},
+ "devotions": {
+  "rosary": "rosary",
+  "decade": "rosary",
+  "chaplet": "sacredheart",
+  "angelus": "angelus",
+  "examen": "reading",
+  "stations": "lamentation",
+  "confession": "prodigal",
+  "massguide": "supper"
+ },
+ "mysteries": {
+  "luminous": "wedding",
+  "sorrowful": "gethsemane",
+  "glorious": "noli"
+ },
  "steps": {
-  "witness": "allsaints"
+  "word": "reading",
+  "witness": "allsaints",
+  "amen": "joseph",
+  "welcome": "angelus"
  }
 }

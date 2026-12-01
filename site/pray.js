@@ -107,7 +107,7 @@
     const mys = todaysMystery();
     const stationsWhy = sea === "lent" ? X("A devotion for Lent", "Devoción de Cuaresma") : friday ? X("A Friday devotion", "Devoción de los viernes") : "";
     const AR = window.BPM_ART;
-    const ART_OF = { rosary: AR?.mystery(todaysSet()) || AR?.devotion("rosary"), decade: AR?.mystery(mys.set) || AR?.devotion("decade") };
+    const ART_OF = { rosary: AR?.devotion("rosary"), decade: AR?.mystery(mys.set) || AR?.devotion("decade") };
     const tile = (kind, attrs, name, desc, mins, why = "") => { const a = ART_OF[kind] || AR?.devotion(kind); return `<button class="gcard pcard${why ? " feat" : ""}${prayed.includes(kind) ? " done" : ""}" ${attrs}>
         ${a ? AR.figure(a, { nocap: true }) : ""}<span class="pin">${why ? `<span class="eyebrow">${esc(why)}</span>` : ""}<span class="gname">${esc(name)}</span><span class="gdesc">${esc(desc)}</span>
         <span class="gstat">${prayed.includes(kind) ? `✓ ${esc(X("Prayed today", "Rezado hoy"))}` : esc(minutes(mins))}</span></span></button>`; };
