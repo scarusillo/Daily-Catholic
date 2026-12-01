@@ -119,7 +119,7 @@ self.addEventListener("fetch", (e) => {{
   }}
   if (SHELL.test(url.pathname)) {{
     e.respondWith(caches.match(e.request).then((hit) => {{
-      const net = fetch(e.request).then(keep);
+      const net = fetch(e.request, {{ cache: "no-cache" }}).then(keep);
       if (!hit) return net;
       return Promise.race([net, new Promise((res) => setTimeout(() => res(hit), 3000))]).catch(() => hit);
     }}));

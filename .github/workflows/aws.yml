@@ -31,5 +31,6 @@ jobs:
         run: |
           aws s3 sync dist/vendor "s3://${{ vars.S3_BUCKET }}/vendor" --delete --cache-control "public,max-age=31536000,immutable"
           aws s3 sync dist "s3://${{ vars.S3_BUCKET }}" --delete --exclude "vendor/*" --cache-control "public,max-age=300"
-          aws s3 cp dist/sw.js "s3://${{ vars.S3_BUCKET }}/sw.js" --cache-control "no-cache" --content-type "text/javascript"
+          # the page, scripts and styles are always rechecked, so a new version shows on the very next visit
+          aws s3 cp dist "s3://${{ vars.S3_BUCKET }}" --recursive --exclude "*" --include "*.html" --include "*.js" --include "*.css" --include "*.webmanifest" --exclude "vendor/*" --cache-control "no-cache"
       - run: aws cloudfront create-invalidation --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" --paths "/*"
