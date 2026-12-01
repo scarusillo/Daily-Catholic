@@ -1,0 +1,108 @@
+{
+ "items": {
+  "allsaints": {
+   "src": "art/allsaints.webp",
+   "title": "The Forerunners of Christ with Saints and Martyrs",
+   "artist": "Fra Angelico",
+   "date": "c. 1423–1424",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAll-Saints.jpg",
+   "w": 800,
+   "h": 538
+  },
+  "guadalupe": {
+   "src": "art/guadalupe.webp",
+   "title": "Our Lady of Guadalupe",
+   "artist": "Image on the tilma of Saint Juan Diego",
+   "date": "1531",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AVirgen_de_Guadalupe_1531.jpg",
+   "w": 480,
+   "h": 790
+  },
+  "nativity": {
+   "src": "art/nativity.webp",
+   "title": "The Nativity",
+   "artist": "Giotto",
+   "date": "1304–1306",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._17_Scenes_from_the_Life_of_Christ_-_1._Nativity_-_Birth_of_Jesus_-_WGA09193.jpg",
+   "w": 950,
+   "h": 966
+  },
+  "palm": {
+   "src": "art/palm.webp",
+   "title": "The Entry into Jerusalem",
+   "artist": "Giotto",
+   "date": "1304–1306",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._26_Scenes_from_the_Life_of_Christ_-_10._Entry_into_Jerusalem_-_WGA09206.jpg",
+   "w": 1000,
+   "h": 941
+  },
+  "paul": {
+   "src": "art/paul.webp",
+   "title": "The Apostle Paul",
+   "artist": "Rembrandt",
+   "date": "c. 1633",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_-_Apostle_Paul_-_WGA19120.jpg",
+   "w": 685,
+   "h": 819
+  },
+  "sermon": {
+   "src": "art/sermon.webp",
+   "title": "The Sermon of the Beatitudes",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Sermon_of_the_Beatitudes_%28La_sermon_des_b%C3%A9atitudes%29_-_James_Tissot.jpg",
+   "w": 533,
+   "h": 768
+  },
+  "wilderness": {
+   "src": "art/wilderness.webp",
+   "title": "Jesus Tempted in the Wilderness",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_Jesus_Tempted_in_the_Wilderness_%28J%C3%A9sus_tent%C3%A9_dans_le_d%C3%A9sert%29_-_James_Tissot_-_overall.jpg",
+   "w": 768,
+   "h": 514
+  }
+ },
+ "seasons": {
+  "christmas": [
+   "nativity"
+  ],
+  "lent": [
+   "wilderness"
+  ],
+  "ordinary": [
+   "sermon"
+  ]
+ },
+ "feasts": {
+  "nativity": "nativity",
+  "nativity_vigil": "nativity",
+  "christmas_octave_5": "nativity",
+  "christmas_octave_6": "nativity",
+  "christmas_octave_7": "nativity",
+  "mother_of_god": "nativity",
+  "palm_sunday": "palm",
+  "bvm_guadalupe": "guadalupe",
+  "juan_diego": "guadalupe",
+  "all_saints": "allsaints",
+  "paul_conversion": "paul"
+ },
+ "portraits": {
+  "bvm_guadalupe": "guadalupe",
+  "juan_diego": "guadalupe",
+  "paul_conversion": "paul"
+ },
+ "devotions": {},
+ "mysteries": {},
+ "steps": {
+  "witness": "allsaints"
+ }
+}

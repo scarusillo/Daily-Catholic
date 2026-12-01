@@ -103,6 +103,7 @@
     B.toggle("show-foot", section === "about" || section === "me");
     B.toggle("in-map", section === "map");
     B.toggle("on-me", section === "me");
+    B.toggle("reading-ch", view === "read" && /\/\d+$/.test(readPath || ""));
     store.set("bpm.view", view);
     if (view === "read") store.set("bpm.readPath", readPath);
     const el = $(`#view-${section}`);

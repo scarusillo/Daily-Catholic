@@ -1045,3 +1045,21 @@ body.on-me .footlinks { display: none; }
 .tcard, .me, .profile > div, .reader, .hub, .today .tcol { min-width: 0; }
 .tcard { grid-template-columns: minmax(0, 1fr); }
 .bk { position: relative; }
+body.reading-ch .biblehead .search { display: none; }
+.reader.chapter .ghead { margin-bottom: -8px; }
+.welcomex .wart { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--gold-bright) 28%, var(--bg)), var(--bg) 70%); }
+.art.noart img { display: none; }
+.profile .bigflame b, .profile .counters b, .rnum { font-family: var(--font-ui); font-weight: 800; letter-spacing: -.01em; }
+.setrow p:empty { display: none; }
+.setrow h2 { font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .prayhome .gcards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .prayhome .pcard .gdesc { display: none; }
+  .prayhome .pcard .pin { padding: 10px 12px 12px; }
+  .prayhome .pcard .gname { font-size: 1.02rem; line-height: 1.2; }
+  .prayhome .pcard .art { aspect-ratio: 4 / 3; }
+}
+.pcard:not(:has(.art)) .pin { padding-top: 14px; }
+.rcard { display: block; }
+.rcard > .rart { display: block; width: 100%; }
+.rcard > .rdone { min-height: 100%; }

@@ -355,7 +355,8 @@
           ${kinds.some((k) => times[k]) ? `<div class="chips">${kinds.filter((k) => times[k]).map((k) => `<span class="stamp">${esc(X(...PRAYERS[k]))} · ${times[k]}</span>`).join("")}</div>` : ""}</section>` : ""}
 
         <section class="tcard"><h2>${X("Badges", "Insignias")}</h2>
-          <div class="medals">${badges.map((b) => `<div class="medal${b.got ? " got" : ""}"><i aria-hidden="true">${b.got ? esc(b.ico) : "?"}</i><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join("")}</div></section>
+          <div class="medals">${[...badges.filter((b) => b.got), ...badges.filter((b) => !b.got).slice(0, 3)].map((b) => `<div class="medal${b.got ? " got" : ""}"><i aria-hidden="true">${b.got ? esc(b.ico) : "?"}</i><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join("")}</div>
+          ${badges.filter((b) => !b.got).length > 3 ? `<p class="qmeta">${X(`${badges.filter((b) => !b.got).length - 3} more to discover`, `${badges.filter((b) => !b.got).length - 3} más por descubrir`)}</p>` : ""}</section>
 
         <section class="tcard settings" id="settings"><h2>${X("Settings", "Ajustes")}</h2>
           <div class="setrow"><div class="sl"><b>${X("Language", "Idioma")}</b><div class="seg" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en" class="${lang === "en" ? "on" : ""}" aria-pressed="${lang === "en"}">English</button><button data-lang="es" lang="es" class="${lang === "es" ? "on" : ""}" aria-pressed="${lang === "es"}">Español</button></div></div></div>

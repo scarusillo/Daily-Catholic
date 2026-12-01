@@ -88,7 +88,7 @@
     if (!rdate) for (let i = 1; i < 8; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const k = dayKey(d); if (CAL[k]?.[5] && READ[CAL[k][5]]) { rdate = k; break; } }
     const rday = rdate && CAL[rdate], rd = rday && READ[rday[5] || rday[6]];
     const P = ctx.P;
-    const notable = ctx.PEOPLE.filter((p) => p.summary.length > 120 && p.mentions >= 10);
+    const notable = ctx.PEOPLE.filter((p) => (p._en?.summary ?? p.summary).length > 120 && p.mentions >= 10);
     const potd = notable[Math.floor((Date.parse(dk) / 864e5) * 7919) % notable.length];
     const cel = day?.[4] || [];
     const main = cel[0];
@@ -455,14 +455,14 @@
     try {
       JOURNEYS ??= await ctx.getJSON("data/journeys.json");
       if (window.I18N?.lang === "es") JES ??= await ctx.getJSON("data/journeys_es.json").catch(() => null);
-    } catch { root.innerHTML = `<h1>${X("Journeys", "Caminos")}</h1><p class="loading">…</p>`; return; }
+    } catch { root.innerHTML = `<h1>${X("Reading plans", "Planes de lectura")}</h1><p class="loading">…</p>`; return; }
     await ctx.loadBible();
     const prog = ctx.store.get("bpm.journeys", {});
     openId ??= ctx.store.get("bpm.journeyOpen", null);
     const jl = JOURNEYS.map(jx);
     const j = jl.find((x) => x.id === openId);
     if (!j) {
-      root.innerHTML = `<div class="hub"><div class="ghead"><h1>${X("Journeys", "Caminos")}</h1></div>
+      root.innerHTML = `<div class="hub"><div class="ghead"><h1>${X("Reading plans", "Planes de lectura")}</h1></div>
         <p class="lede">${X("Guided paths through Scripture, one person a day, with a short reading and a question to reflect on. Good for families, classrooms, OCIA and Bible studies.", "Caminos guiados por la Escritura, una persona al día, con una lectura breve y una pregunta para reflexionar. Para familias, clases, OCIA y grupos bíblicos.")}</p>
         <div class="gcards">${jl.map((x) => {
           const done = (prog[x.id] || []).length;
@@ -474,7 +474,7 @@
     ctx.store.set("bpm.journeyOpen", j.id);
     const done = new Set(prog[j.id] || []);
     const next = j.steps.findIndex((_, i) => !done.has(i));
-    root.innerHTML = `<div class="journey"><div class="ghead"><button class="back" data-journey="">‹ ${X("All journeys", "Todos los caminos")}</button><h1>${esc(j.title)}</h1></div>
+    root.innerHTML = `<div class="journey"><div class="ghead"><button class="back" data-journey="">‹ ${X("All reading plans", "Todos los planes")}</button><h1>${esc(j.title)}</h1></div>
       <p class="lede">${esc(j.blurb)}</p><span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>
       <ol class="steps">${j.steps.map((s, i) => {
         const r = ctx.parseRef(s.read), open = i === (next < 0 ? -1 : next);
