@@ -1,10 +1,14 @@
-/* Daily games: Threads (word-path search), Lineage Links (group four), Hidden Name (acrostic),
-   Holy Land Tap (map). Everything is seeded by the local date so everyone gets the same puzzle. */
+/* Daily games: Five Loaves (word), Lineage Links (group four), Pilgrimage (name the hidden figure),
+   Threads (word-path search), Holy Land Tap (map), and the older Hidden Name (acrostic).
+   Everything is seeded by the local date so everyone gets the same puzzle. The weekday sets the difficulty:
+   Sunday to Wednesday draw only on well-known people, places and themes; Thursday and Friday go a step further;
+   Saturday is the hard one. No two games on the same day give each other's answers away. */
 (() => {
   "use strict";
   const C = () => window.BPM; // shared context from app.js
   const SITE = window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/";
   const X = (en, es) => (window.I18N?.lang === "es" ? es : en);
+  const ES = () => window.I18N?.lang === "es";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -14,26 +18,52 @@
   const pick = (R, a) => a[Math.floor(R() * a.length)];
   // compare names without accents or case: "Moises" matches "Moisés"
   const plain = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+  // a word as a board spells it: capitals, no accents, Ñ kept as a letter of its own
+  const boardWord = (t) => String(t).replace(/ñ/gi, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ").toUpperCase();
   function shuffle(R, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const mod = (a, n) => ((a % n) + n) % n;
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const dayIndex = (dk) => Math.floor((Date.parse(dk) - Date.parse("2026-10-20")) / 864e5);
+  const EPOCH = "2026-10-20";
+  const dayIndex = (dk) => Math.floor((Date.parse(dk) - Date.parse(EPOCH)) / 864e5);
   const dayNumber = () => dayIndex(dayKey()) + 1;
   // whole-name match that also works for accented names, where \b fails ("Moisés", "José"),
   // and whether or not the text carries the accents ("Simon" also finds "Simón")
   const LET = "A-Za-zÀ-ÖØ-öø-ÿ";
   const ACC = { a: "[aáàâä]", e: "[eéèêë]", i: "[iíìîï]", o: "[oóòôö]", u: "[uúùûü]", n: "[nñ]" };
   const nameRe = (n) => new RegExp(`(^|[^${LET}])${plain(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[aeioun]/g, (c) => ACC[c])}(?![${LET}])`, "gi");
-  const maskNames = (names, t) => names.filter(Boolean).sort((a, b) => b.length - a.length).reduce((acc, n) => acc.replace(nameRe(n), "$1▢▢▢"), String(t ?? ""));
+  // a hidden name becomes a run of blank marks as long as the name (3 to 9), drawn as a ruled gap, never as boxes
+  const BL = "\uE000", GAP = "\uE001";
+  const maskNames = (names, t) => names.filter(Boolean).sort((a, b) => b.length - a.length).reduce((acc, n) => acc.replace(nameRe(n), (m, pre) => pre + BL.repeat(Math.max(3, Math.min(9, n.length)))), String(t ?? ""));
+  const rich = (t) => esc(t).replace(/\uE000+/g, (m) => `<span class="blank" style="width:${(m.length * 0.62).toFixed(2)}em" role="img" aria-label="${X("blank", "espacio en blanco")}"></span>`).replace(/\uE001/g, `<span class="gap" role="img" aria-label="${X("missing word", "palabra que falta")}">?</span>`);
+  const flat = (t) => String(t).replace(/\uE000+/g, "___").replace(/\uE001/g, "_____");
+
+  /* ---------- difficulty by weekday ---------- */
+  const DOW = (dk) => new Date(dk + "T12:00").getDay();
+  const LEVEL = [1, 1, 1, 1, 2, 2, 3]; // Sunday gentle, Monday-Wednesday easy, Thursday-Friday medium, Saturday hard
+  const levelOf = (dk) => LEVEL[DOW(dk)];
+  const levelName = (L) => [X("Easy", "Fácil"), X("Medium", "Intermedio"), X("Hard", "Difícil")][L - 1];
+  // each difficulty walks its own rotation: how many earlier days were of this day's kind (levels: the kinds counted together)
+  const turns = new Map();
+  function turn(dk, levels = [levelOf(dk)]) {
+    const k = dk + levels.join("");
+    if (turns.has(k)) return turns.get(k);
+    const idx = dayIndex(dk), e0 = DOW(EPOCH);
+    let n = 0;
+    for (let i = 0; i < idx; i++) if (levels.includes(LEVEL[(e0 + i) % 7])) n++;
+    turns.set(k, n);
+    return n;
+  }
 
   /* ---------- stats / streaks ---------- */
   function stats(game) { const s = C().store.get(`bpm.g.${game}`, null); return s && s.days && typeof s.days === "object" ? s : { days: {} }; }
   // a result belongs to the day of the puzzle it was earned on (dk), and is written once
   function record(game, result, dk = dayKey()) {
     const s = stats(game);
-    if (s.days[dk]) return;
+    if (s.days[dk]) return false;
     s.days[dk] = result;
     C().store.set(`bpm.g.${game}`, s);
     window.BPM_HABIT?.mark("game", dk); // any finished game also earns the day in the app-wide streak
+    return true;
   }
   // a streak stays alive until a whole day is missed, so before today's game it still counts through yesterday
   function streak(game) {
@@ -44,7 +74,6 @@
     return n;
   }
   const playedToday = (game) => !!stats(game).days[dayKey()];
-  const streakText = (game) => { const n = streak(game); return `${X("Streak", "Racha")}: ${n} ${X(n === 1 ? "day" : "days", n === 1 ? "día" : "días")}`; };
   // one day's saved progress; a damaged save starts fresh instead of breaking the game
   function load(key, fresh) { const v = C().store.get(key, null); return v && typeof v === "object" && !Array.isArray(v) ? { ...fresh, ...v } : fresh; }
   // per-day progress is only needed for a short while; old days are cleared so storage never fills up
@@ -54,28 +83,265 @@
       for (const k of Object.keys(localStorage)) { const m = /^bpm\.(threads|links|acrostic|tap|loaves|pilgrim)\.(?:es\.)?(\d{4}-\d\d-\d\d)$/.exec(k); if (m && m[2] < dayKey(cut)) localStorage.removeItem(k); }
     } catch { /* storage unavailable */ }
   }
+  // what the stats sheet shows for each game: who counts as a win, and how a day's result falls into the bars
+  const TALLY = {
+    loaves: { win: (r) => !!r.won, head: () => X("Guesses", "Intentos"), bars: ["1", "2", "3", "4", "5", "6", "✕"], at: (r) => (r.won ? Math.min(6, Math.max(1, r.tries)) - 1 : 6) },
+    links: { win: (r) => !!r.won, head: () => X("Mistakes", "Errores"), bars: ["0", "1", "2", "3", "✕"], at: (r) => (r.won ? Math.min(3, r.mistakes || 0) : 4) },
+    pilgrim: { win: (r) => !!r.won, head: () => X("Candles", "Velas"), bars: ["0", "1", "2", "3", "4", "5", "6"], at: (r) => Math.min(6, Math.max(0, r.candles || 0)) },
+    threads: { win: () => true, second: () => X("No hints", "Sin pistas"), secondVal: (rs) => `${rs.length ? Math.round((100 * rs.filter((r) => !r.hints).length) / rs.length) : 0}%`, head: () => X("Hints used", "Pistas usadas"), bars: ["0", "1", "2", "3+"], at: (r) => Math.min(3, r.hints || 0) },
+    tap: { win: () => true, second: () => X("Best", "Mejor"), secondVal: (rs) => `${Math.max(0, ...rs.map((r) => Math.round((100 * r.score) / (r.max || 5000))))}%`, head: () => X("Score", "Puntuación"), bars: ["0%", "20%", "40%", "60%", "80%"], at: (r) => Math.min(4, Math.floor((5 * r.score) / (r.max || 5000))) },
+    acrostic: { win: (r) => !r.lost, head: () => X("Hints used", "Pistas usadas"), bars: ["0", "1", "2", "3+"], at: (r) => Math.min(3, r.hints || 0) },
+  };
+  function summary(game) {
+    const days = stats(game).days, keys = Object.keys(days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && days[k] && typeof days[k] === "object").sort(), T = TALLY[game];
+    let best = 0, run = 0, prev = null;
+    for (const k of keys) { run = prev != null && Math.round((Date.parse(k) - Date.parse(prev)) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = k; }
+    const rs = keys.map((k) => days[k]), bars = T.bars.map(() => 0);
+    for (const r of rs) bars[T.at(r)]++;
+    return { played: keys.length, wins: rs.filter(T.win).length, cur: streak(game), best: Math.max(best, streak(game)), bars, rs, today: days[dayKey()] ? T.at(days[dayKey()]) : -1 };
+  }
 
   // a picture card through the phone's share sheet where it can take one; otherwise the text, copied as before
   const share = (text, btn, card) => window.BPM_HABIT.share(text, btn, card);
   const cardSub = (dk) => `#${dayIndex(dk) + 1} · ${new Date(dk + "T12:00").toLocaleDateString(window.I18N?.locale(), { month: "long", day: "numeric", year: "numeric" })}`;
 
-  let THEMES = null, PLACES = null, PLACES_ES = null, GEO = null, threadsAbort = null;
-  let THEMES_ES = null;
+  /* ---------- data ---------- */
+  let THEMES = null, THEMES_ES = null, PLACES = null, PLACES_ES = null, GEO = null, CUR = null, FAME = null, threadsAbort = null;
   // Spanish place names, notes and questions (places_es.json) are laid over the English data for display only,
   // field by field; which place and which event is picked never depends on the language
-  const esPlace = (pl) => { const o = window.I18N?.lang === "es" && PLACES_ES?.[pl.id]; return o ? { ...pl, name: o.name || pl.name, note: o.note || pl.note } : pl; };
-  const esEvent = (pl, ev) => { const q = window.I18N?.lang === "es" && PLACES_ES?.[pl.id]?.events?.[pl.events.indexOf(ev)]; return q ? { ...ev, q } : ev; };
-  async function places() {
-    [PLACES, GEO] = await Promise.all([PLACES || C().getJSON("data/places.json"), GEO || C().getJSON("data/geo.json")]);
-    if (window.I18N?.lang === "es") PLACES_ES ??= await C().getJSON("data/places_es.json").catch(() => ({}));
+  const esPlace = (pl) => { const o = ES() && PLACES_ES?.[pl.id]; return o ? { ...pl, name: o.name || pl.name, note: o.note || pl.note } : pl; };
+  const esEvent = (pl, ev) => { const q = ES() && PLACES_ES?.[pl.id]?.events?.[pl.events.indexOf(ev)]; return q ? { ...ev, q } : ev; };
+  // everything the games share: the familiarity tiers, the themes and the places. Loaded once; each game needs
+  // the others' picks to keep clear of them, so they all wait for the same small set of files.
+  let readying = null;
+  function ready() {
+    return (readying ??= (async () => {
+      const J = C().getJSON;
+      [CUR, THEMES, THEMES_ES, PLACES, GEO, PLACES_ES] = await Promise.all([
+        J("data/games.json").catch(() => ({ people: { a: [], b: [] }, short: {}, places: { a: [], b: [] }, labels: { near: [], wide: [] }, loaves: {} })),
+        J("data/themes.json"), J("data/themes_es.json").catch(() => ({})), J("data/places.json"), J("data/geo.json"), J("data/places_es.json").catch(() => ({})),
+      ]);
+      FAME = new Map([...CUR.people.b.map((id) => [id, 2]), ...CUR.people.a.map((id) => [id, 1])]);
+    })().catch((e) => { readying = null; throw e; }));
   }
-  async function themes() {
-    THEMES ??= await C().getJSON("data/themes.json");
-    if (window.I18N?.lang === "es") THEMES_ES ??= await C().getJSON("data/themes_es.json").catch(() => ({}));
-    return THEMES;
+  // 1 = known to almost anyone, 2 = known to most churchgoers, 3 = everyone else
+  const fame = (id) => FAME?.get(id) || 3;
+  const placeFame = (id) => (CUR.places.a.includes(id) ? 1 : CUR.places.b.includes(id) ? 2 : 3);
+  // theme text in the current language
+  const tx = (t, f) => (ES() && THEMES_ES?.[t.id]?.[f]) || t[f] || "";
+  // one puzzle per day and language is built once and kept
+  const memo = new Map();
+  const once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); };
+  const lang = () => (ES() ? "es" : "en");
+
+  /* ---------- names, icons ---------- */
+  const NAMES = {
+    loaves: () => X("Five Loaves", "Cinco Panes"), links: () => X("Lineage Links", "Linajes"), pilgrim: () => X("Pilgrimage", "Peregrinación"),
+    threads: () => X("Threads", "Hilos"), tap: () => X("Holy Land Tap", "Toca Tierra Santa"), acrostic: () => X("Hidden Name", "Nombre Oculto"), quiz: () => X("Daily Quiz", "Quiz diario"),
+  };
+  const svg = (d, cls = "gi") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const GAME_ICONS = {
+    pilgrim: '<path d="M12 2.500c1.600 1.900 2.300 3.200 2.300 4.300a2.300 2.300 0 0 1-4.600 0c0-1.100.7-2.400 2.300-4.300z" fill="currentColor" stroke="none"/><path d="M9 11.500h6v9H9z"/><path d="M6.500 20.500h11"/>',
+    loaves: '<path d="M4 13a8 5.500 0 0 1 16 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 11.500v3M12 10.500v4M15 11.500v3"/>',
+    threads: '<circle cx="5" cy="6" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="7" r="1.700"/><circle cx="8" cy="18.500" r="1.700"/><path d="M6.400 7.200l4.200 3.600M13.500 11l4.100-3M11.100 13.500l-2.200 3.600"/>',
+    links: '<rect x="3.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.600" fill="currentColor"/>',
+    acrostic: '<path d="M5 6h3M5 12h3M5 18h3"/><path d="M11 6h8M11 12h8M11 18h5"/>',
+    tap: '<path d="M12 21s-6.500-6.200-6.500-11a6.500 6.500 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.7.400-1.100.9-1.100 1.800"/><path d="M12 16.800v.2"/>',
+  };
+  const ICON = {
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.600 9.400a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1.100.9-1.100 1.800"/><path d="M12 16.900v.1"/>',
+    stats: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
+    share: '<path d="M12 15V4M8 7.500L12 3.500l4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+    check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+    word: '<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H12v16H6.500A2.500 2.500 0 0 0 4 21.500zM20 5.500A2.500 2.500 0 0 0 17.500 3H12v16h5.500a2.500 2.500 0 0 1 2.500 2.500z"/>',
+    place: '<path d="M12 21s-6.500-6.200-6.500-11a6.500 6.500 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>',
+    verse: '<path d="M6 17c2.500-1 4-3.200 4-6V7H5v5h3M15 17c2.500-1 4-3.200 4-6V7h-5v5h3"/>',
+    family: '<circle cx="8" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M2.500 20c.4-3.300 2.600-5.500 5.500-5.500s5.100 2.200 5.500 5.500M14.500 14.800c.6-.2 1.300-.3 2-.3 2.500 0 4.400 1.800 5 4.500"/>',
+  };
+  const candle = (lit, extra = "") => `<span class="cnd${lit ? " lit" : ""}${extra}" aria-hidden="true"><i class="fl"></i><i class="wax"></i></span>`;
+
+  /* ---------- feel: haptics, pacing, celebration ---------- */
+  const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+  // a pause for an animation to play; none when the player has asked for less motion
+  const wait = (ms) => new Promise((r) => setTimeout(r, calm() ? 0 : ms));
+  function buzz(kind) {
+    try {
+      const H = window.Capacitor?.Plugins?.Haptics;
+      if (H) { if (kind === "win") H.notification?.({ type: "SUCCESS" }); else if (kind === "bad") H.notification?.({ type: "WARNING" }); else H.impact?.({ style: "LIGHT" }); return; }
+      navigator.vibrate?.({ tap: 8, good: [12, 40, 18], bad: [30, 40, 30], win: [14, 50, 14, 50, 40] }[kind] || 8);
+    } catch { /* no haptics here */ }
   }
-  // theme text in the current language (the hidden words themselves stay as in the English Bible text)
-  const tx = (t, f) => (window.I18N?.lang === "es" && THEMES_ES?.[t.id]?.[f]) || t[f] || "";
+  // a win: warm light rises behind the board and a few sparks drift up, like candles being lit. Brief and quiet.
+  function celebrate(root) {
+    const g = $(".game", root); if (!g) return;
+    buzz("win");
+    g.querySelector(".glow")?.remove();
+    const el = document.createElement("div");
+    el.className = "glow"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<i class="halo"></i>${Array.from({ length: 14 }, (_, i) => `<i class="spark" style="--x:${(6 + ((i * 37) % 88))}%;--d:${(i % 7) * 90}ms;--s:${0.7 + ((i * 13) % 6) / 10}"></i>`).join("")}`;
+    g.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  /* ---------- sheets: how to play, results ---------- */
+  let sheet = null, ticker = null;
+  function closeSheet() {
+    if (!sheet) return;
+    const { el, from, onKey } = sheet; sheet = null;
+    document.removeEventListener("keydown", onKey, true);
+    el.remove();
+    if (from?.isConnected) from.focus({ preventScroll: true });
+  }
+  function openSheet(html, cls = "") {
+    const from = document.activeElement;
+    closeSheet();
+    const el = document.createElement("div");
+    el.className = "gsheet-wrap";
+    el.innerHTML = `<div class="gsheet ${cls}" role="dialog" aria-modal="true" tabindex="-1"><button class="gsheet-x" data-close aria-label="${X("Close", "Cerrar")}">×</button>${html}</div>`;
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); closeSheet(); }
+      // keep the keyboard inside the sheet while it is open
+      else if (e.key === "Tab") { const f = [...el.querySelectorAll("button:not([disabled]),a[href]")]; if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    };
+    el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) closeSheet(); });
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(el);
+    sheet = { el, from, onKey };
+    el.firstElementChild.focus({ preventScroll: true });
+    return el.firstElementChild;
+  }
+  window.addEventListener("hashchange", closeSheet);
+  // "Next puzzle in 07:12:33": the time to local midnight, kept current while it is on screen
+  function countdown() {
+    const now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0);
+    const s = Math.max(0, Math.floor((end - now) / 1000)), p = (n) => String(n).padStart(2, "0");
+    return `${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
+  }
+  function tick() {
+    clearInterval(ticker);
+    ticker = setInterval(() => {
+      const els = document.querySelectorAll("[data-countdown]");
+      if (!els.length) return clearInterval(ticker);
+      els.forEach((el) => (el.textContent = countdown()));
+    }, 1000);
+  }
+  const RULES = {
+    loaves: () => ({ steps: [X("Guess the five-letter word of faith in six tries.", "Adivina la palabra de fe, de cinco letras, en seis intentos."), X("Each guess must be a real word. The loaves change colour to show how close you are.", "Cada intento debe ser una palabra real. Los panes cambian de color para mostrar qué tan cerca estás."), X("It may be a word from the Mass or the Bible, or a person from Scripture.", "Puede ser una palabra de la Misa o de la Biblia, o un personaje bíblico. Los acentos no cuentan.")],
+      demo: `<div class="demo-row"><span class="wt correct">${X("G", "S")}</span><span class="wt">${X("R", "A")}</span><span class="wt present">${X("A", "L")}</span><span class="wt">${X("C", "M")}</span><span class="wt absent">${X("E", "O")}</span></div>
+        <ul class="demo-key"><li><span class="wt correct sm">${X("G", "S")}</span>${X("right letter, right place", "letra correcta, en su sitio")}</li><li><span class="wt present sm">${X("A", "L")}</span>${X("in the word, another place", "está en la palabra, en otro sitio")}</li><li><span class="wt absent sm">${X("E", "O")}</span>${X("not in the word", "no está en la palabra")}</li></ul>` }),
+    links: () => ({ steps: [X("Sixteen tiles hide four groups of four that share something.", "Dieciséis fichas esconden cuatro grupos de cuatro con algo en común."), X("Pick four and press Submit. You may miss four times.", "Elige cuatro y pulsa Enviar. Puedes fallar cuatro veces."), X("Groups run from the plainest (yellow) to the trickiest (purple).", "Los grupos van del más sencillo (amarillo) al más difícil (morado).")],
+      demo: `<div class="lgroup c1 demo"><b>${X("Gospel writers", "Evangelistas")}</b><span>${X("Matthew · Mark · Luke · John", "Mateo · Marcos · Lucas · Juan")}</span></div><div class="demo-dots"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>` }),
+    pilgrim: () => ({ steps: [X("Someone from Scripture is today's hidden pilgrim.", "Un personaje de la Escritura es el peregrino oculto de hoy."), X("Each station you complete lights a candle and gives a clue.", "Cada estación que completas enciende una vela y da una pista."), X("Name the pilgrim whenever you are ready. The sooner you do, the more candles stay lit; a wrong guess or a revealed letter puts one out.", "Di quién es cuando quieras. Cuanto antes aciertes, más velas quedan encendidas; un error o una letra revelada apaga una.")],
+      demo: `<div class="demo-row candles">${candle(true)}${candle(true)}${candle(true)}${candle(false)}${candle(false)}</div>` }),
+    threads: () => ({ steps: [X("Drag across touching letters to spell the words of today's theme.", "Arrastra el dedo por letras que se tocan para formar las palabras del tema de hoy."), X("Every letter is used exactly once. The golden thread names the theme and crosses the whole board.", "Cada letra se usa una sola vez. El hilo de oro nombra el tema y cruza todo el tablero."), X("Stuck? Any other real word you find fills the hint lamp: two words earn a hint.", "¿Sin salida? Cualquier otra palabra real que encuentres llena la lámpara: dos palabras valen una pista.")],
+      demo: `<div class="demo-row"><span class="tcell found">P</span><span class="tcell found">E</span><span class="tcell found">T</span><span class="tcell found">E</span><span class="tcell found">R</span></div><div class="demo-row"><span class="tcell span">${X("T", "D")}</span><span class="tcell span">${X("W", "O")}</span><span class="tcell span">${X("E", "C")}</span><span class="tcell span">${X("L", "E")}</span><span class="tcell span">${X("V", "…")}</span></div>` }),
+    tap: () => ({ steps: [X("Three moments from Scripture. Where did each one happen?", "Tres momentos de la Escritura. ¿Dónde ocurrió cada uno?"), X("Tap the map to drop your pin, then lock it in. The labelled towns and seas are there to help you reason.", "Toca el mapa para poner tu marca y confirma. Las ciudades y mares rotulados te ayudan a razonar."), X("The closer your pin, the more points: up to 1,000 a round.", "Cuanto más cerca, más puntos: hasta 1.000 por ronda.")],
+      demo: `<div class="demo-row demo-tap"><span class="dpin you"></span><i></i><span class="dpin ans"></span><b>${X("12 km · 950 pts", "12 km · 950 puntos")}</b></div>` }),
+  };
+  function showRules(id, first) {
+    const r = RULES[id]?.(); if (!r) return;
+    C().store.set(`bpm.seenRules.${id}`, true);
+    openSheet(`<span class="eyebrow">${X("How to play", "Cómo se juega")}</span><h2>${svg(GAME_ICONS[id], "gi")}${esc(NAMES[id]())}</h2>
+      <ol class="rules">${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><div class="demo">${r.demo}</div>
+      <p class="qmeta">${X("A new puzzle every day, the same for everyone. Sunday to Wednesday are gentle; Saturday is the hard one.", "Un juego nuevo cada día, el mismo para todos. De domingo a miércoles son suaves; el sábado es el difícil.")}</p>
+      <button class="qnext big" data-close>${first ? X("Play", "Jugar") : X("Got it", "Entendido")}</button>`, "rules");
+  }
+  // the header every game shares: back, name, number and difficulty, stats and help
+  const head = (id, dk = dayKey()) => `<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="bk" aria-hidden="true">‹</span><span class="bkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
+    <span class="gnum">#${dayIndex(dk) + 1}${id === "acrostic" ? "" : ` · <span class="lvl l${levelOf(dk)}">${levelName(levelOf(dk))}</span>`}</span>
+    ${TALLY[id] ? `<button class="gbtn" data-act="stats" aria-label="${X("Statistics", "Estadísticas")}">${svg(ICON.stats)}</button>` : ""}${RULES[id] ? `<button class="gbtn" data-act="help" aria-label="${X("How to play", "Cómo se juega")}">${svg(ICON.help)}</button>` : ""}</div>`;
+  // wires the header buttons; shows the rules once, the first time a game is opened unplayed
+  function wireHead(root, id, result) {
+    const g = $(".game", root);
+    g.style.setProperty("--gdock", dockH() + "px");
+    g.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-act]"); if (!a) return;
+      if (a.dataset.act === "help") showRules(id, false);
+      else if (a.dataset.act === "stats" || a.dataset.act === "results") (result?.() ? showResult(result()) : showStats(id));
+    });
+    if (RULES[id] && !C().store.get(`bpm.seenRules.${id}`, false) && !playedToday(id)) showRules(id, true);
+  }
+  // the height of the phone's bottom bar, however the page defines it (the --dock-h variable, or the bar itself)
+  function dockH() {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dock-h"));
+    if (v > 0) return v;
+    const d = document.querySelector(".dock");
+    return d && getComputedStyle(d).position === "fixed" && getComputedStyle(d).display !== "none" ? d.offsetHeight : 0;
+  }
+  const LEAD = ["loaves", "links", "pilgrim"], MORE = ["threads", "tap"];
+  function statsHtml(id) {
+    const s = summary(id), T = TALLY[id], top = Math.max(1, ...s.bars);
+    const cell = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
+    return `<div class="gstats">${cell(s.played, X("Played", "Jugados"))}${T.second ? cell(T.secondVal(s.rs), T.second()) : cell(`${s.played ? Math.round((100 * s.wins) / s.played) : 0}%`, X("Won", "Ganados"))}${cell(s.cur, X("Streak", "Racha"))}${cell(s.best, X("Best streak", "Mejor racha"))}</div>
+      <div class="ghist" role="img" aria-label="${esc(T.head())}: ${T.bars.map((b, i) => `${b}: ${s.bars[i]}`).join(", ")}"><span class="eyebrow">${esc(T.head())}</span>${T.bars.map((b, i) => `<div class="hrow${i === s.today ? " now" : ""}"><span>${b}</span><i style="width:${Math.max(7, Math.round((100 * s.bars[i]) / top))}%">${s.bars[i]}</i></div>`).join("")}</div>`;
+  }
+  // what to do next: the day's other games that are still unplayed, or the finish line
+  function nextHtml(id) {
+    const rest = [...LEAD, ...MORE].filter((g) => g !== id && !playedToday(g));
+    const all = LEAD.every((g) => playedToday(g));
+    return `<div class="gnextwrap"><p class="gcount">${X("Next puzzle in", "Próximo juego en")} <b data-countdown>${countdown()}</b></p>
+      ${rest.length ? `<div class="gnext">${rest.slice(0, 2).map((g, i) => `<button class="${i ? "ghost" : "qnext"}" data-go="${g}">${svg(GAME_ICONS[g])}${esc(NAMES[g]())} ›</button>`).join("")}</div>` : ""}
+      ${all ? `<p class="gpeace">${rest.length ? X("Today's three are done.", "Los tres de hoy están hechos.") : X("That is everything for today. Go in peace.", "Eso es todo por hoy. Ve en paz.")}</p>` : ""}</div>`;
+  }
+  function showStats(id) {
+    openSheet(`<span class="eyebrow">${X("Statistics", "Estadísticas")}</span><h2>${svg(GAME_ICONS[id])}${esc(NAMES[id]())}</h2>${statsHtml(id)}${nextHtml(id)}`, "stats");
+    tick();
+  }
+  /* The result sheet every game ends on. o: { id, dk, tone: win|lose, eyebrow, title, sub, grid (html), body (html),
+     text (share text), card (share picture spec) } */
+  function showResult(o) {
+    const el = openSheet(`<div class="rhead ${o.tone}"><span class="eyebrow">${esc(o.eyebrow)}</span><h2>${esc(o.title)}</h2>${o.sub ? `<p class="rsub">${esc(o.sub)}</p>` : ""}${o.grid ? `<div class="rgrid" aria-hidden="true">${o.grid}</div>` : ""}</div>
+      <button class="qnext big gshare" data-share>${svg(ICON.share)}${X("Share", "Compartir")}</button>
+      ${o.body ? `<div class="rbody">${o.body}</div>` : ""}${statsHtml(o.id)}${nextHtml(o.id)}`, `result ${o.tone}`);
+    el.querySelector("[data-share]").onclick = (e) => share(o.text, e.currentTarget, o.card);
+    tick();
+  }
+  // the card left on the page once a game is over, so coming back later still shows the answer and the way on
+  function doneCard(o) {
+    return `<div class="qcard gdone ${o.tone}"><span class="eyebrow">${esc(o.eyebrow)}</span><h2>${esc(o.title)}</h2>${o.body || ""}
+      <div class="gbtns"><button class="qnext" data-act="results">${svg(ICON.stats)}${X("See results", "Ver resultados")}</button><button class="ghost" data-share2>${svg(ICON.share)}${X("Share", "Compartir")}</button></div>
+      <p class="gcount">${X("Next puzzle in", "Próximo juego en")} <b data-countdown>${countdown()}</b></p></div>`;
+  }
+  // a game has just ended (fresh) or was already over when opened: leave the card; after a fresh finish, celebrate and raise the sheet
+  async function conclude(root, slot, o, fresh, delay = 900) {
+    const mine = mountId;
+    slot.innerHTML = doneCard(o);
+    slot.querySelector("[data-share2]").onclick = (e) => share(o.text, e.currentTarget, o.card);
+    tick();
+    if (!fresh) return;
+    if (o.tone === "win") celebrate(root); else buzz("bad");
+    await wait(delay);
+    if (mine === mountId && slot.isConnected) showResult(o);
+  }
+  // a short message over a line of the board; it clears itself, with or without animation
+  function say(el, t, tone = "") {
+    if (!el) return;
+    el.dataset.msg = t; el.dataset.tone = tone; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse");
+    clearTimeout(el._say); el._say = setTimeout(() => el.classList.remove("pulse"), 2100);
+  }
+  const unbuilt = () => `<p class="loading">${X("Today's puzzle could not be built. Try again tomorrow.", "No se pudo crear el juego de hoy. Vuelve mañana.")}</p>`;
+  const skeleton = (kind) => `<div class="game"><div class="gskel ${kind}" aria-busy="true" aria-label="${X("Loading…", "Cargando…")}">${Array.from({ length: kind === "grid" ? 30 : kind === "map" ? 1 : 16 }, () => "<i></i>").join("")}</div></div>`;
+
+  /* ---------- the day's hidden figure (Pilgrimage): everything else keeps clear of this person ---------- */
+  const short = (n) => String(n).replace(/\s*\(.*\)\s*$/, "").replace(/,.*$/, "").trim();
+  const rel = (p) => [p.father, p.mother, ...(p.spouses || []), ...(p.children || [])].filter((x) => x && C().P[x]);
+  const atPlace = () => once("atplace", () => { const m = {}; for (const pl of PLACES) for (const ev of pl.events) for (const id of ev.people || []) (m[id] ??= []).push({ pl, ev }); return m; });
+  // well-known people only, each tier in its own fixed shuffled rotation, so nobody repeats until all have had a day
+  const pilgrimPools = () => once("ppools", () => {
+    const P = C().P, at = atPlace();
+    const mk = (ids, seed) => shuffle(rng(seedOf(seed)), ids.filter((id) => P[id] && (P[id]._en || P[id]).summary.length > 100 && (rel(P[id]).length >= 2 || (at[id] || []).some((x) => inBox(x.pl, EXTENTS.wide.box)))).sort());
+    return { 1: mk(CUR.people.a, "pilgrim-a-v2"), 2: mk(CUR.people.b, "pilgrim-b-v2") };
+  });
+  function pilgrimId(dk) {
+    const easy = levelOf(dk) === 1, pool = pilgrimPools()[easy ? 1 : 2];
+    return pool.length ? pool[mod(turn(dk, easy ? [1] : [2, 3]), pool.length)] : null;
+  }
+  // every name the pilgrim goes by, in both languages
+  const allNames = (id) => { const p = C().P[id]; return p ? [...new Set([p.name, ...(p.aliases || []), p._en?.name, ...(p._en?.aliases || []), ...(CUR.short[id] || [])].filter(Boolean))] : []; };
+  // those names as single board words (JOHN, ZECHARIAH): no other game may show a namesake either
+  const pilgrimWords = (dk) => once("pwords" + dk, () => new Set(allNames(pilgrimId(dk)).map(boardWord).filter((w) => /^[A-ZÑ]+$/.test(w))));
+  const mentions = (id, text) => !!id && allNames(id).some((n) => nameRe(n).test(text));
 
   /* =====================================================================
      THREADS — find the theme words hidden as letter paths; the golden thread
@@ -112,88 +378,138 @@
     }
     return null;
   }
-  // every theme that fills one of the boards, in a fixed shuffled rotation: no theme returns until all have had a day
-  let THREAD_ORDER = null;
-  const shapesFor = (t) => SHAPES.filter(([rows, cols]) => t.spangram.length > Math.min(rows, cols) && subsetSum(rng(1), t.words, t.spangram.length, rows * cols));
-  function threadOrder() {
-    return (THREAD_ORDER ??= shuffle(rng(seedOf("threads-rotation-v1")), THEMES.filter((t) => t.words.length <= 12 && shapesFor(t).length)));
+  const themeWords = (t) => t.words.filter((w) => !w.person || C().P[w.person]);
+  // how well known a board word is: a person's tier; a thing is as plain as its theme
+  const wordFame = (t, w) => (w.person ? fame(w.person) : (t.difficulty || 2) <= 2 ? 1 : 2);
+  /* The words a theme can put on a board at this difficulty, in the board's language, or null when it has no place there.
+     Easy days: plain themes, well-known words, most of them known to anyone. Medium: one step further. Hard: the deep end.
+     Spanish boards exist for the themes that have a Spanish golden thread (themes_es.json). */
+  function threadSet(t, L) {
+    const o = ES() ? THEMES_ES?.[t.id] : null, d = t.difficulty || 2;
+    if ((ES() && !o?.span) || (L === 1 && d > 2) || (L === 2 && d > 3)) return null;
+    const span = ES() ? o.span : t.spangram, seen = new Set([span]);
+    const words = themeWords(t).map((w) => ({ w: ES() ? o.words?.[w.w] : w.w, en: w.w, person: w.person || null, f: wordFame(t, w) }))
+      .filter((w) => w.w && w.w.length >= 3 && (L === 3 || w.f <= 2) && !seen.has(w.w) && seen.add(w.w)).slice(0, 12);
+    const known = words.filter((w) => w.f === 1).length;
+    if (words.length < 3 || (L === 1 && known * 2 < words.length)) return null;
+    if (L === 3 && d < 3 && !words.some((w) => w.f === 3)) return null; // Saturday is not for the plain ones
+    const s = { t, span, words };
+    s.shapes = SHAPES.filter(([rows, cols]) => span.length > Math.min(rows, cols) && subsetSum(rng(1), words, span.length, rows * cols));
+    return s.shapes.length ? s : null;
   }
+  // each difficulty has its own fixed shuffled rotation of themes: none returns until all have had a day
+  const threadOrder = (L) => once(`torder${lang()}${L}`, () => {
+    let sets = THEMES.map((t) => threadSet(t, L)).filter(Boolean);
+    // a medium day is not an easy theme again, while there are enough others
+    if (L === 2) { const harder = sets.filter((s) => !threadSet(s.t, 1)); if (harder.length >= 10) sets = harder; }
+    return shuffle(rng(seedOf("threads-rotation-v2" + L)), sets);
+  });
   function buildThreads(dk) {
-    const R = rng(seedOf("threads" + dk));
-    const order = threadOrder(), n = order.length, at = ((dayIndex(dk) % n) + n) % n;
-    for (let step = 0; step < n; step++) {
-      const t = order[(at + step) % n];
-      for (const [rows, cols] of shapesFor(t)) {
-        const words = subsetSum(R, t.words, t.spangram.length, rows * cols);
-        for (let attempt = 0, path; attempt < 240; attempt++) {
-          // a fresh path every few tries; in between, only the order of the words along it changes
-          if (attempt % 6 === 0) path = hamiltonPath(R, rows, cols);
-          const items = shuffle(R, [...words.map((w) => ({ ...w, span: false })), { w: t.spangram, span: true }]);
-          let k = 0;
-          const placed = items.map((it) => { const cells = path.slice(k, k + it.w.length); k += it.w.length; return { ...it, cells }; });
-          const sp = placed.find((p) => p.span);
-          const rs = sp.cells.map((x) => Math.floor(x / cols)), cs = sp.cells.map((x) => x % cols);
-          const spans = (Math.min(...cs) === 0 && Math.max(...cs) === cols - 1) || (Math.min(...rs) === 0 && Math.max(...rs) === rows - 1);
-          if (!spans) continue;
-          const grid = new Array(rows * cols);
-          for (const p of placed) { if (R() < 0.5) p.cells.reverse(); p.cells.forEach((x, i) => (grid[x] = p.w[i])); }
-          return { theme: t, rows, cols, grid, placed };
+    return once(`threads${lang()}${dk}`, () => {
+      const L = levelOf(dk), R = rng(seedOf("threads2" + lang() + dk));
+      const order = threadOrder(L), n = order.length;
+      if (!n) return null;
+      const at = mod(turn(dk), n), links = buildLinks(dk) || [], pid = pilgrimId(dk), pw = pilgrimWords(dk);
+      const linkThemes = new Set(links.map((g) => g.t.id)), linkPeople = new Set(links.flatMap((g) => g.items.map((w) => w.person).filter(Boolean))), linkWords = new Set(links.flatMap((g) => g.items.map((w) => w.w)));
+      // never the day's pilgrim, never one of today's Lineage Links groups; and, while it can be helped, none of their sixteen tiles
+      const clash = (s, strict) => linkThemes.has(s.t.id) || s.t.words.some((w) => w.person === pid) || s.words.some((w) => pw.has(w.w) || pw.has(w.en)) || pw.has(s.span) || (strict && s.words.some((w) => (w.person && linkPeople.has(w.person)) || linkWords.has(w.en)));
+      for (const strict of [true, false]) for (let step = 0; step < n; step++) {
+        const s = order[(at + step) % n];
+        if (clash(s, strict)) continue;
+        for (const [rows, cols] of s.shapes) {
+          const words = subsetSum(R, s.words, s.span.length, rows * cols);
+          for (let attempt = 0, path; attempt < 240; attempt++) {
+            // a fresh path every few tries; in between, only the order of the words along it changes
+            if (attempt % 6 === 0) path = hamiltonPath(R, rows, cols);
+            const items = shuffle(R, [...words.map((w) => ({ ...w, span: false })), { w: s.span, span: true }]);
+            let k = 0;
+            const placed = items.map((it) => { const cells = path.slice(k, k + it.w.length); k += it.w.length; return { ...it, cells }; });
+            const sp = placed.find((p) => p.span);
+            const rs = sp.cells.map((x) => Math.floor(x / cols)), cs = sp.cells.map((x) => x % cols);
+            const spans = (Math.min(...cs) === 0 && Math.max(...cs) === cols - 1) || (Math.min(...rs) === 0 && Math.max(...rs) === rows - 1);
+            if (!spans) continue;
+            const grid = new Array(rows * cols);
+            for (const p of placed) { if (R() < 0.5) p.cells.reverse(); [...p.w].forEach((ch, i) => (grid[p.cells[i]] = ch)); }
+            return { theme: s.t, span: s.span, level: L, rows, cols, grid, placed };
+          }
         }
       }
-    }
-    return null;
+      return null;
+    });
   }
+  // real words that are not today's: any five-letter word of the word list, any name in the Bible, any other theme's word
+  const DICT = {};
+  function dict() {
+    const l = lang();
+    if (DICT[l]) return DICT[l];
+    const set = (DICT[l] = new Set());
+    for (const p of C().PEOPLE) { const w = boardWord(short(p.name)); if (/^[A-ZÑ]{4,}$/.test(w)) set.add(w); }
+    for (const t of THEMES) for (const w of t.words) { const x = ES() ? THEMES_ES?.[t.id]?.words?.[w.w] : w.w; if (x && x.length >= 4) set.add(x); }
+    C().getJSON(l === "es" ? "data/wordle_es.json" : "data/wordle.json").then((W) => { for (const w of W.valid) set.add(w); }).catch(() => {});
+    return set;
+  }
+  const STRAYS_PER_HINT = 2;
   function renderThreads(root) {
     const dk = dayKey();
     const pz = buildThreads(dk);
-    if (!pz) { root.innerHTML = `<p class="loading">${X("Today's puzzle could not be built. Try again tomorrow.", "No se pudo crear el juego de hoy. Vuelve mañana.")}</p>`; return; }
-    const COLS = pz.cols, key = `bpm.threads.${dk}`;
-    const fresh = () => ({ found: [], hints: 0, log: [], hinted: null });
+    if (!pz) { root.innerHTML = unbuilt(); return; }
+    const COLS = pz.cols, key = `bpm.threads.${X("", "es.")}${dk}`;
+    const fresh = () => ({ found: [], hints: 0, log: [], hinted: null, strays: [] });
     let st = load(key, fresh());
     // progress saved for a different board (the puzzle data changed) cannot be shown on this one
     const byWord = new Map(pz.placed.map((p) => [p.w, p]));
-    if (!Array.isArray(st.found) || !Array.isArray(st.log) || st.found.some((w) => !byWord.has(w)) || new Set(st.found).size !== st.found.length || (st.hinted && !byWord.has(st.hinted))) st = fresh();
+    if (!Array.isArray(st.found) || !Array.isArray(st.log) || !Array.isArray(st.strays) || st.found.some((w) => !byWord.has(w)) || new Set(st.found).size !== st.found.length || (st.hinted && !byWord.has(st.hinted))) st = fresh();
     const save = () => C().store.set(key, st);
-    let sel = [];
+    const words = dict();
+    let sel = [], wasOver = st.found.length === pz.placed.length;
     const adj = (a, b) => Math.abs(Math.floor(a / COLS) - Math.floor(b / COLS)) <= 1 && Math.abs((a % COLS) - (b % COLS)) <= 1 && a !== b;
     const total = pz.placed.length;
+    // one hint to begin with; every two other real words found earn another
+    const bank = () => 1 + Math.floor(st.strays.length / STRAYS_PER_HINT) - st.hints;
     root.innerHTML = `
-      <div class="game">
-        <div class="ghead"><button class="back" data-go="play">‹ ${X("Games", "Juegos")}</button><h1>Threads</h1><span class="qmeta">#${dayNumber()}</span></div>
+      <div class="game threads">
+        ${head("threads", dk)}
         <div class="tclue"><span class="eyebrow">${X("Today's theme", "Tema de hoy")}</span><b>${esc(tx(pz.theme, "clue") || tx(pz.theme, "title"))}</b></div>
-        <p class="qmeta" id="tprog" aria-live="polite"></p>
-        <div class="tgrid-wrap" style="width:min(100%,${COLS * 54}px)"><svg class="tlines" id="tlines" aria-hidden="true"></svg><div class="tgrid" id="tgrid" role="group" aria-label="${X("Letter board", "Tablero de letras")}" style="grid-template-columns:repeat(${COLS},1fr);grid-template-rows:repeat(${pz.rows},1fr)">${pz.grid.map((ch, i) => `<button class="tcell" data-i="${i}" aria-label="${ch}">${ch}</button>`).join("")}</div></div>
         <div class="tword" id="tword" aria-live="polite">&nbsp;</div>
-        <div class="gbtns"><button id="thint" class="ghost">${X("Hint", "Pista")}</button><button id="tclear" class="ghost">${X("Clear", "Borrar")}</button></div>
+        <div class="tgrid-wrap" style="width:min(100%,${COLS * 56}px)"><svg class="tlines" id="tlines" aria-hidden="true"></svg><div class="tgrid" id="tgrid" role="group" aria-label="${X("Letter board", "Tablero de letras")}" style="grid-template-columns:repeat(${COLS},1fr);grid-template-rows:repeat(${pz.rows},1fr)">${pz.grid.map((ch, i) => `<button class="tcell" data-i="${i}" aria-label="${ch}">${ch}</button>`).join("")}</div></div>
+        <div class="tbar"><span class="tprog" id="tprog" aria-live="polite"></span>
+          <span class="gbtns"><button id="tclear" class="ghost">${X("Clear", "Borrar")}</button><button id="thint" class="ghost thint"></button></span></div>
+        <p class="gfoot" id="tfoot">${X("Drag across touching letters, or tap them one by one and tap the last again.", "Arrastra por letras que se tocan, o tócalas una a una y toca otra vez la última.")}</p>
         <div id="tdone"></div>
-        <p class="gfoot">${X("Drag across touching letters (any direction, diagonals too), or tap letters one by one and tap the last letter again to submit. Every letter belongs to exactly one word. The <b>golden thread</b> names the theme and runs from one edge of the board to the opposite edge.", "Arrastra el dedo por letras que se tocan (en cualquier dirección, también en diagonal), o toca las letras una a una y toca de nuevo la última para enviar. Cada letra pertenece a una sola palabra. El <b>hilo de oro</b> nombra el tema y va de un borde del tablero al borde opuesto. Las palabras están en inglés, como en el texto bíblico.")}</p>
       </div>`;
     const cells = [...root.querySelectorAll(".tcell")];
-    const svg = $("#tlines", root);
+    const svgEl = $("#tlines", root);
     function center(i) { const el = cells[i], g = $("#tgrid", root).getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - g.left + r.width / 2, r.top - g.top + r.height / 2]; }
     const over = () => st.found.length === total;
-    function draw() {
+    function draw(just) {
       if (!$("#tgrid", root)) return; // navigated away
       const foundCells = new Map();
       for (const w of st.found) { const p = byWord.get(w); p.cells.forEach((c) => foundCells.set(c, p.span ? "span" : "found")); }
       const hintP = st.hinted && !st.found.includes(st.hinted) ? byWord.get(st.hinted) : null;
+      const justP = just ? byWord.get(just) : null;
       cells.forEach((el, i) => {
-        const f = foundCells.get(i), on = sel.includes(i);
-        el.className = "tcell" + (f ? " " + f : "") + (on ? " sel" : "") + (hintP?.cells.includes(i) ? " hinted" : "");
+        const f = foundCells.get(i), on = sel.includes(i), k = justP ? justP.cells.indexOf(i) : -1;
+        el.className = "tcell" + (f ? " " + f : "") + (on ? " sel" : "") + (hintP?.cells.includes(i) ? " hinted" : "") + (k >= 0 ? " pop" : "");
+        el.style.setProperty("--i", Math.max(0, k));
         el.setAttribute("aria-label", pz.grid[i] + (f ? `, ${X("found", "encontrada")}` : on ? `, ${X("selected", "seleccionada")}` : ""));
         el.disabled = !!f;
       });
       const g = $("#tgrid", root).getBoundingClientRect();
-      svg.setAttribute("viewBox", `0 0 ${g.width} ${g.height}`);
+      svgEl.setAttribute("viewBox", `0 0 ${g.width} ${g.height}`);
       let lines = "";
-      const seg = (arr, cls) => { for (let k = 1; k < arr.length; k++) { const [x1, y1] = center(arr[k - 1]), [x2, y2] = center(arr[k]); lines += `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; } };
-      for (const w of st.found) { const p = byWord.get(w); seg(p.cells, p.span ? "ls" : "lf"); }
+      const seg = (arr, cls, fresh) => { for (let k = 1; k < arr.length; k++) { const [x1, y1] = center(arr[k - 1]), [x2, y2] = center(arr[k]); lines += `<line class="${cls}${fresh ? " new" : ""}" style="--i:${k - 1}" pathLength="1" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; } };
+      for (const w of st.found) { const p = byWord.get(w); seg(p.cells, p.span ? "ls" : "lf", w === just); }
       seg(sel, "lsel");
-      svg.innerHTML = lines;
-      $("#tword", root).textContent = sel.map((i) => pz.grid[i]).join("") || " ";
-      $("#tprog", root).textContent = X(`${st.found.length} of ${total} theme words found`, `${st.found.length} de ${total} palabras encontradas`) + (st.hints ? ` · ${st.hints} ${X(st.hints > 1 ? "hints" : "hint", st.hints > 1 ? "pistas" : "pista")}` : "");
-      $("#thint", root).disabled = over() || !!hintP;
+      svgEl.innerHTML = lines;
+      if (!just) $("#tword", root).textContent = sel.map((i) => pz.grid[i]).join("") || " ";
+      const toNext = STRAYS_PER_HINT - (st.strays.length % STRAYS_PER_HINT);
+      $("#tprog", root).innerHTML = `<b>${st.found.length}</b> / ${total} ${X("words", "palabras")}`;
+      const hb = $("#thint", root);
+      hb.innerHTML = `${X("Hint", "Pista")} <span class="hbank${bank() > 0 ? " has" : ""}">${Math.max(0, bank())}</span><span class="hmeter" aria-hidden="true">${Array.from({ length: STRAYS_PER_HINT }, (_, i) => `<i class="${i < st.strays.length % STRAYS_PER_HINT ? "on" : ""}"></i>`).join("")}</span>`;
+      hb.setAttribute("aria-label", X(`Hint. ${Math.max(0, bank())} available. ${toNext} more other words earn the next one.`, `Pista. ${Math.max(0, bank())} disponibles. ${toNext} palabras más para ganar otra.`));
+      hb.disabled = over() || !!hintP || bank() <= 0;
       $("#tclear", root).disabled = !sel.length;
+      $("#tfoot", root).hidden = st.found.length > 0 || over();
       if (over()) finish();
     }
     function submit() {
@@ -203,14 +519,21 @@
       const hit = byWord.get(word);
       if (hit && !st.found.includes(word)) {
         st.found.push(hit.w); st.log.push(hit.span ? "S" : "W"); save();
-        sel = []; draw();
+        sel = []; buzz(hit.span ? "win" : "good");
         $("#tword", root).textContent = word;
-        flash(hit.span ? X("Golden thread!", "¡Hilo de oro!") : X("Found", "¡Encontrada!"));
+        flash(hit.span ? X("The golden thread!", "¡El hilo de oro!") : X("Found", "¡Encontrada!"), hit.span ? "gold" : "good");
+        draw(hit.w);
+      } else if (!hit && word.length >= 4 && words.has(word) && !st.strays.includes(word)) {
+        st.strays.push(word); save(); sel = []; buzz("tap");
+        const earned = st.strays.length % STRAYS_PER_HINT === 0;
+        draw();
+        flash(earned ? X("A hint earned!", "¡Ganaste una pista!") : X("A real word, though not today's. One more earns a hint.", "Palabra real, aunque no del tema. Una más y ganas una pista."), "good");
       } else {
-        sel = []; draw(); flash(hit ? X("Already found", "Ya la encontraste") : X("Not a theme word", "No es una palabra del tema"));
+        const again = hit || st.strays.includes(word);
+        sel = []; draw(); flash(again ? X("Already found", "Ya la encontraste") : X("Not a theme word", "No es una palabra del tema"), "bad");
       }
     }
-    function flash(t) { const el = $("#tword", root); el.dataset.msg = t; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+    const flash = (t, tone = "") => say($("#tword", root), t, tone);
     let down = false, moved = false, tapSubmit = false, lastPointer = -1e9;
     threadsAbort?.abort(); threadsAbort = new AbortController();
     const sig = { signal: threadsAbort.signal };
@@ -219,7 +542,7 @@
     // one tap: start, extend, or (on the last letter again) submit
     function tap(i) {
       const again = sel.length > 1 && sel[sel.length - 1] === i;
-      if (!again) { if (sel.length && adj(sel[sel.length - 1], i) && !sel.includes(i)) sel.push(i); else sel = [i]; }
+      if (!again) { if (sel.length && adj(sel[sel.length - 1], i) && !sel.includes(i)) sel.push(i); else sel = [i]; buzz("tap"); }
       draw();
       return again;
     }
@@ -255,127 +578,204 @@
     window.addEventListener("pointercancel", () => { if (down) { down = false; sel = []; draw(); } }, sig);
     $("#tclear", root).onclick = () => { sel = []; draw(); };
     $("#thint", root).onclick = () => {
-      if (st.hinted && !st.found.includes(st.hinted)) return; // the last hint is still on the board
+      if ((st.hinted && !st.found.includes(st.hinted)) || bank() <= 0) return; // the last hint is still on the board
       const left = pz.placed.filter((p) => !st.found.includes(p.w) && !p.span);
       const target = left[0] || pz.placed.find((p) => !st.found.includes(p.w));
       if (!target) return;
       st.hinted = target.w; st.hints++; st.log.push("H"); save(); draw();
+      flash(X(`${target.w.length} letters, lit in gold`, `${target.w.length} letras, iluminadas en oro`), "gold");
+    };
+    const result = () => {
+      if (!over()) return null;
+      const t = pz.theme, n = dayIndex(dk) + 1;
+      const emoji = st.log.map((x) => (x === "S" ? "✨" : x === "H" ? "🕯️" : "🧵")).join("");
+      const people = pz.placed.filter((p) => p.person).map((p) => C().chip(p.person)).join("");
+      const hints = st.hints ? X(`${st.hints} ${st.hints > 1 ? "hints" : "hint"}`, `${st.hints} ${st.hints > 1 ? "pistas" : "pista"}`) : X("No hints", "Sin pistas");
+      const body = `<p>${esc(tx(t, "explain"))} ${t.ref ? `<button class="ref" data-ref="${esc(t.ref)}">${esc(C().refLabel(t.ref))}</button>` : ""}</p>${people ? `<div class="chips">${people}</div>` : ""}`;
+      return { id: "threads", dk, tone: "win", eyebrow: `${X("Every thread found", "Todos los hilos encontrados")} · ${hints}`, title: tx(t, "title"), grid: `<span class="emo">${emoji}</span>`, body,
+        text: `The Daily Catholic · ${NAMES.threads()} #${n}\n“${tx(t, "title")}”\n${emoji}\n${SITE}`,
+        card: { title: NAMES.threads(), sub: cardSub(dk), rows: [emoji.length > 16 ? emoji.replace(/🧵/gu, "").concat(` 🧵×${st.log.filter((x) => x === "W").length}`) : emoji], big: hints } };
     };
     function finish() {
       if ($("#tdone", root).childElementCount) return;
-      record("threads", { hints: st.hints }, dk);
-      const t = pz.theme;
-      const emoji = st.log.map((x) => (x === "S" ? "✨" : x === "H" ? "🕯️" : "🧵")).join("");
-      const people = pz.placed.filter((p) => p.person).map((p) => C().chip(p.person)).join("");
-      $("#tdone", root).innerHTML = `<div class="qcard"><h2>${esc(tx(t, "title"))}</h2><p>${esc(tx(t, "explain"))} ${t.ref ? `<button class="ref" data-ref="${esc(t.ref)}">${esc(C().refLabel(t.ref))}</button>` : ""}</p>
-        <div class="chips">${people}</div><p class="qmeta">${streakText("threads")}</p><button class="qnext" id="tshare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#tshare", root).onclick = (e) => share(`The Daily Catholic · Threads #${dayIndex(dk) + 1}\n“${tx(t, "title")}”\n${emoji}\n${SITE}`, e.currentTarget,
-        { title: "Threads", sub: cardSub(dk), rows: [emoji.length > 16 ? emoji.replace(/🧵/gu, "").concat(` 🧵×${st.log.filter((x) => x === "W").length}`) : emoji], big: st.hints ? X(`${st.hints} ${st.hints > 1 ? "hints" : "hint"}`, `${st.hints} ${st.hints > 1 ? "pistas" : "pista"}`) : X("No hints", "Sin pistas") });
+      const isNew = record("threads", { hints: st.hints }, dk) && !wasOver;
+      root.querySelector(".tbar").hidden = true;
+      conclude(root, $("#tdone", root), result(), isNew, 1100);
     }
-    watchSize($("#tgrid", root), draw);
+    wireHead(root, "threads", result);
+    watchSize($("#tgrid", root), () => draw());
     draw();
   }
 
   /* =====================================================================
-     LINEAGE LINKS — sixteen names, four hidden groups of four.
+     LINEAGE LINKS — sixteen tiles, four hidden groups of four.
      ===================================================================== */
+  /* Each board is laid out by the day's difficulty. A group has a grade: 1 = a plain idea and four names anyone knows;
+     2 = names most churchgoers know; 3 = a subtler idea or a lesser-known name; 4 = the deep end.
+     Easy days are two 1s and two 2s; medium 1-2-2-3; Saturday 1-2-3-4. The colours follow the grades. */
   function buildLinks(dk) {
-    const R = rng(seedOf("links" + dk));
-    const P = C().P;
-    const pool = THEMES.filter((t) => t.conn && t.words.filter((w) => w.person && P[w.person]).length >= 4);
-    for (let attempt = 0; attempt < 500; attempt++) {
-      const chosen = [];
-      const byDiff = [1, 2, 3, 4].map((d) => shuffle(R, pool.filter((t) => (t.difficulty || 2) === d)));
-      for (let d = 0; d < 4; d++) { const t = byDiff[d].find((x) => !chosen.includes(x)) || pick(R, pool); chosen.push(t); }
-      if (new Set(chosen).size < 4) continue;
-      const groups = chosen.map((t) => ({ t, items: shuffle(R, t.words.filter((w) => w.person && P[w.person])).slice(0, 4) }));
-      const all = groups.flatMap((g) => g.items.map((w) => w.person));
-      if (new Set(all).size !== 16) continue;
-      if (new Set(groups.flatMap((g) => g.items.map((w) => w.w))).size !== 16) continue;
-      // a name may not also fit another chosen group
-      const ok = groups.every((g, gi) => groups.every((h, hi) => hi === gi || h.items.every((w) => !(g.t.excl || []).includes(w.person) && !g.t.words.some((x) => x.person === w.person))));
-      if (!ok) continue;
-      return groups;
-    }
-    return null;
+    return once("links" + dk, () => {
+      const R = rng(seedOf("links2" + dk)), L = levelOf(dk), pid = pilgrimId(dk);
+      const pw = pilgrimWords(dk);
+      const pool = THEMES.filter((t) => t.conn).map((t) => ({ t, words: themeWords(t).filter((w) => w.person !== pid && !pw.has(w.w) && !pw.has(THEMES_ES?.[t.id]?.words?.[w.w])) })).filter((x) => x.words.length >= 4 && !x.t.words.some((w) => w.person === pid));
+      const slots = { 1: [1, 1, 2, 2], 2: [1, 2, 2, 3], 3: [1, 2, 3, 4] }[L];
+      const gradeOf = (t, items) => { const d = t.difficulty || 2, f = Math.max(...items.map((w) => wordFame(t, w))); return d <= 2 && f === 1 ? 1 : d <= 3 && f <= 2 ? 2 : d <= 3 || f <= 2 ? 3 : 4; };
+      // four tiles of this theme that make a group no harder than the slot allows
+      const draw = (x, g) => {
+        const d = x.t.difficulty || 2;
+        if ((g === 1 && d > 2) || (g === 2 && d > 3)) return null;
+        const cap = g === 1 ? 1 : g === 2 || (g === 3 && d === 4) ? 2 : 3;
+        const c = x.words.filter((w) => wordFame(x.t, w) <= cap);
+        return c.length >= 4 ? shuffle(R, c).slice(0, 4) : null;
+      };
+      const esLabel = (t, w) => THEMES_ES?.[t.id]?.words?.[w.w] || w.w;
+      for (let attempt = 0; attempt < 900; attempt++) {
+        const groups = [];
+        for (const g of slots) {
+          let found = null;
+          // as hard as the slot asks where a theme can be, otherwise anything that fits under it
+          for (const exact of [true, false]) {
+            for (const x of shuffle(R, pool)) {
+              if (groups.some((h) => h.t === x.t)) continue;
+              const items = draw(x, g); if (!items) continue;
+              const grade = gradeOf(x.t, items);
+              if (exact && grade < g) continue;
+              found = { t: x.t, items, grade }; break;
+            }
+            if (found) break;
+          }
+          if (!found) break;
+          groups.push(found);
+        }
+        if (groups.length < 4 || groups.filter((g) => g.t.kind === "things").length > 2) continue;
+        const all = groups.flatMap((g) => g.items);
+        if (new Set(all.map((w) => w.w)).size !== 16 || new Set(groups.flatMap((g) => g.items.map((w) => esLabel(g.t, w)))).size !== 16) continue;
+        // a tile may not also fit another chosen group
+        const ok = groups.every((g) => groups.every((h) => h === g || h.items.every((w) => !g.t.words.some((x) => x.w === w.w || (w.person && x.person === w.person)) && !(w.person && (g.t.excl || []).includes(w.person)))));
+        if (!ok) continue;
+        // yellow, green, blue, purple: from the plainest group to the trickiest
+        groups.sort((a, b) => a.grade - b.grade || (a.t.difficulty || 2) - (b.t.difficulty || 2));
+        groups.forEach((g, i) => (g.c = i + 1));
+        return groups;
+      }
+      return null;
+    });
   }
   function renderLinks(root) {
     const dk = dayKey();
     const groups = buildLinks(dk);
-    if (!groups) { root.innerHTML = `<p class="loading">${X("Today's puzzle could not be built. Try again tomorrow.", "No se pudo crear el juego de hoy. Vuelve mañana.")}</p>`; return; }
+    if (!groups) { root.innerHTML = unbuilt(); return; }
     const key = `bpm.links.${dk}`;
-    const ids = groups.flatMap((g) => g.items.map((w) => w.person));
+    const ids = groups.flatMap((g) => g.items.map((w) => w.w));
     const fresh = () => ({ solved: [], mistakes: 0, guesses: [], tried: [], order: shuffle(rng(seedOf("linksorder" + dk)), ids) });
     let st = load(key, fresh());
     // progress saved for a different set of sixteen (the puzzle data changed) cannot be shown on this one
     if (!Array.isArray(st.order) || st.order.length !== 16 || st.order.some((id) => !ids.includes(id)) || new Set(st.order).size !== 16 || !Array.isArray(st.solved) || !Array.isArray(st.guesses) || !Array.isArray(st.tried)) st = fresh();
     const save = () => C().store.set(key, st);
-    let sel = [];
-    const groupOf = (id) => groups.findIndex((g) => g.items.some((w) => w.person === id));
-    // in Spanish the tiles carry the Spanish names (Rebeca, Isaías), as the solved groups and profiles do
-    const short = (id) => C().P[id].name.replace(/\s*\(.*\)\s*$/, "").replace(/,.*$/, "").trim();
-    const local = window.I18N?.lang === "es" && new Set(ids.map((id) => plain(short(id)))).size === 16;
-    const label = (id) => { if (local) return short(id); const w = groups.flatMap((g) => g.items).find((x) => x.person === id).w; return w[0] + w.slice(1).toLowerCase(); };
-    root.innerHTML = `<div class="game">
-      <div class="ghead"><button class="back" data-go="play">‹ ${X("Games", "Juegos")}</button><h1>Lineage Links</h1><span class="qmeta">#${dayNumber()}</span></div>
-      <p class="lede">${X("Find four groups of four people who share something: a family, an office, a book, a role in salvation history.", "Encuentra cuatro grupos de cuatro personas que tienen algo en común: una familia, un oficio, un libro, un papel en la historia de la salvación.")}</p>
+    let sel = [], busy = false, shown = null, wasOver = st.solved.length === 4 || st.mistakes >= 4;
+    const mine = mountId;
+    const groupOf = (id) => groups.findIndex((g) => g.items.some((w) => w.w === id));
+    const item = (id) => groups[groupOf(id)].items.find((w) => w.w === id);
+    // in Spanish the tiles carry the Spanish names (Rebeca, Isaías, Bautismo)
+    const cap = (w) => w[0] + w.slice(1).toLowerCase();
+    const label = (id) => cap((ES() && THEMES_ES?.[groups[groupOf(id)].t.id]?.words?.[id]) || id);
+    const over = () => st.solved.length === 4 || st.mistakes >= 4;
+    root.innerHTML = `<div class="game links">
+      ${head("links", dk)}
+      <p class="gline">${X("Find four groups of four that belong together.", "Encuentra cuatro grupos de cuatro que van juntos.")}</p>
       <div id="lsolved" class="lsolved"></div><div id="lgrid" class="lgrid"></div>
-      <p class="qmeta" id="lmist" aria-live="polite"></p>
-      <div class="gbtns"><button id="lshuf" class="ghost">${X("Shuffle", "Mezclar")}</button><button id="ldes" class="ghost">${X("Deselect", "Quitar selección")}</button><button id="lsub" class="qnext">${X("Submit", "Enviar")}</button></div>
+      <div class="lmist" id="lmist" aria-live="polite"></div>
+      <div class="gbtns lbtns"><button id="lshuf" class="ghost">${X("Shuffle", "Mezclar")}</button><button id="ldes" class="ghost">${X("Deselect", "Quitar")}</button><button id="lsub" class="qnext">${X("Submit", "Enviar")}</button></div>
       <div id="ldone"></div></div>`;
-    function draw() {
-      const over = st.solved.length === 4 || st.mistakes >= 4;
-      const shownGroups = over ? [...st.solved, ...[0, 1, 2, 3].filter((g) => !st.solved.includes(g))] : st.solved;
+    const here = () => mine === mountId && !!$("#lgrid", root);
+    function draw(fresh) {
+      const done = over();
+      const rest = [0, 1, 2, 3].filter((g) => !st.solved.includes(g));
+      // after a loss the groups that were left are shown one by one (shown counts them); a finished day shows all
+      const shownGroups = done ? [...st.solved, ...rest.slice(0, shown ?? rest.length)] : st.solved;
       $("#lsolved", root).innerHTML = shownGroups.map((gi) => {
-        const g = groups[gi];
-        return `<div class="lgroup d${g.t.difficulty || 2}"><b>${esc(tx(g.t, "title"))}</b><span>${g.items.map((w) => C().chip(w.person)).join(" ")}</span></div>`;
+        const g = groups[gi], missed = !st.solved.includes(gi);
+        return `<div class="lgroup c${g.c}${gi === fresh ? " new" : ""}${missed ? " missed" : ""}"><b>${esc(tx(g.t, "title"))}</b><span>${g.items.map((w) => esc(label(w.w))).join(" · ")}</span></div>`;
       }).join("");
       const left = st.order.filter((id) => !shownGroups.includes(groupOf(id)));
-      $("#lgrid", root).innerHTML = left.map((id) => `<button class="ltile${sel.includes(id) ? " on" : ""}" data-pid="${id}" aria-pressed="${sel.includes(id)}">${esc(label(id))}</button>`).join("");
-      $("#lmist", root).innerHTML = over ? "" : `${X("Mistakes left", "Errores restantes")}: ${"●".repeat(4 - st.mistakes)}${"○".repeat(st.mistakes)}`;
-      $("#lsub", root).disabled = sel.length !== 4 || over;
+      $("#lgrid", root).innerHTML = left.map((id) => `<button class="ltile${sel.includes(id) ? " on" : ""}${label(id).length > 9 ? " long" : ""}" data-w="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(label(id))}</button>`).join("");
+      $("#lgrid", root).hidden = !left.length;
+      $("#lmist", root).innerHTML = done ? "" : `<span>${X("Mistakes left", "Errores restantes")}</span><span class="mdots" role="img" aria-label="${4 - st.mistakes}">${[0, 1, 2, 3].map((i) => `<i class="${i < 4 - st.mistakes ? "" : "off"}"></i>`).join("")}</span>`;
+      $("#lsub", root).disabled = sel.length !== 4 || done;
       $("#ldes", root).disabled = !sel.length;
-      root.querySelector(".gbtns").hidden = over;
-      if (over) finish();
+      root.querySelector(".lbtns").hidden = done;
     }
     $("#lgrid", root).onclick = (e) => {
-      const b = e.target.closest(".ltile"); if (!b) return;
-      const id = b.dataset.pid;
-      if (sel.includes(id)) sel = sel.filter((x) => x !== id); else if (sel.length < 4) sel.push(id);
-      draw();
-      root.querySelector(`.ltile[data-pid="${id}"]`)?.focus({ preventScroll: true }); // the tiles are redrawn; keep the keyboard where it was
+      const b = e.target.closest(".ltile"); if (!b || busy) return;
+      const id = b.dataset.w;
+      if (sel.includes(id)) sel = sel.filter((x) => x !== id); else if (sel.length < 4) sel.push(id); else return;
+      buzz("tap");
+      // only this tile changes, so the others do not flicker and the keyboard stays where it was
+      b.classList.toggle("on", sel.includes(id)); b.setAttribute("aria-pressed", sel.includes(id));
+      $("#lsub", root).disabled = sel.length !== 4; $("#ldes", root).disabled = !sel.length;
     };
-    $("#lshuf", root).onclick = () => { st.order = shuffle(Math.random, st.order); save(); draw(); };
-    $("#ldes", root).onclick = () => { sel = []; draw(); };
-    $("#lsub", root).onclick = () => {
-      if (sel.length !== 4 || st.solved.length === 4 || st.mistakes >= 4) return;
+    $("#lshuf", root).onclick = () => { if (busy) return; st.order = shuffle(Math.random, st.order); save(); draw(); };
+    $("#ldes", root).onclick = () => { if (busy) return; sel = []; draw(); };
+    $("#lsub", root).onclick = async () => {
+      if (busy || sel.length !== 4 || over()) return;
       // the same four again costs nothing
       const sig = sel.slice().sort().join("|");
       if (st.tried.includes(sig)) return toast(X("Already guessed", "Ya lo intentaste"));
       const gs = sel.map(groupOf);
-      st.guesses.push(gs); st.tried.push(sig);
       const counts = {}; gs.forEach((g) => (counts[g] = (counts[g] || 0) + 1));
-      const best = Math.max(...Object.values(counts));
-      if (best === 4) { st.solved.push(gs[0]); sel = []; }
-      else { st.mistakes++; toast(best === 3 ? X("One away…", "Te falta uno…") : X("Not a group", "No es un grupo")); }
-      save(); draw();
+      const best = Math.max(...Object.values(counts)), hit = best === 4;
+      st.guesses.push(gs); st.tried.push(sig);
+      if (hit) st.solved.push(gs[0]); else st.mistakes++;
+      save(); // settled at once: leaving mid-animation loses nothing
+      busy = true;
+      const tiles = sel.map((id) => [...root.querySelectorAll(".ltile")].find((b) => b.dataset.w === id)).filter(Boolean);
+      tiles.forEach((el, i) => { el.style.setProperty("--i", i); el.classList.add("jump"); });
+      await wait(620);
+      if (!here()) return;
+      if (hit) { buzz("good"); tiles.forEach((el) => el.classList.add("gone")); await wait(240); if (!here()) return; sel = []; draw(gs[0]); }
+      else {
+        buzz("bad"); tiles.forEach((el) => { el.classList.remove("jump"); el.classList.add("shake"); });
+        toast(best === 3 ? X("One away…", "Te falta uno…") : X("Not a group", "No es un grupo"));
+        await wait(460); if (!here()) return;
+        if (over()) sel = [];
+        draw();
+        root.querySelector(".mdots i.off")?.classList.add("pop");
+      }
+      busy = false;
+      if (over()) end(true);
     };
-    function toast(t) { $("#lmist", root).dataset.msg = t; const el = $("#lmist", root); el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
-    function finish() {
-      if ($("#ldone", root).childElementCount) return;
+    const toast = (t) => say($("#lmist", root), t, "bad");
+    const result = () => {
+      if (!over()) return null;
+      const won = st.solved.length === 4, n = dayIndex(dk) + 1;
+      const sq = ["", "🟨", "🟩", "🟦", "🟪"];
+      const grid = st.guesses.map((gs) => gs.map((g) => sq[groups[g].c]).join("")).join("\n");
+      const body = groups.map((g) => `<details class="why c${g.c}"><summary><i></i>${esc(tx(g.t, "title"))}</summary><p>${esc(tx(g.t, "explain"))} ${g.t.ref ? `<button class="ref" data-ref="${esc(g.t.ref)}">${esc(C().refLabel(g.t.ref))}</button>` : ""}</p>${g.items.some((w) => w.person) ? `<div class="chips">${g.items.map((w) => (w.person ? C().chip(w.person) : "")).join("")}</div>` : ""}</details>`).join("");
+      return { id: "links", dk, tone: won ? "win" : "lose", eyebrow: `${NAMES.links()} #${n}`,
+        title: won ? (st.mistakes ? X("Solved!", "¡Resuelto!") : X("Perfect!", "¡Perfecto!")) : X("So close", "Casi"),
+        sub: won ? (st.mistakes ? X(`${st.mistakes} ${st.mistakes > 1 ? "mistakes" : "mistake"}`, `${st.mistakes} ${st.mistakes > 1 ? "errores" : "error"}`) : X("No mistakes", "Sin errores")) : X("Here is how they belong together. A new board tomorrow.", "Así es como van juntos. Mañana hay tablero nuevo."),
+        grid: st.guesses.map((gs) => `<div class="sqrow">${gs.map((g) => `<i class="c${groups[g].c}"></i>`).join("")}</div>`).join(""), body,
+        text: `The Daily Catholic · ${NAMES.links()} #${n}\n${grid}\n${SITE}`,
+        card: { title: NAMES.links(), sub: cardSub(dk), cells: st.guesses.map((gs) => gs.map((g) => groups[g].c)), big: won ? (st.mistakes ? X("Solved", "Resuelto") : X("Perfect", "Perfecto")) : "" } };
+    };
+    async function end(fresh) {
       const won = st.solved.length === 4;
-      record("links", { won, mistakes: st.mistakes }, dk);
-      const sq = ["", "⚪", "🟢", "🔴", "🟣"];
-      const grid = st.guesses.map((gs) => gs.map((g) => sq[groups[g].t.difficulty || 2]).join("")).join("\n");
-      $("#ldone", root).innerHTML = `<div class="qcard"><h2>${won ? (st.mistakes ? X("Solved", "¡Resuelto!") : X("Perfect!", "¡Perfecto!")) : X("Out of tries", "Sin más intentos")}</h2>
-        ${groups.map((g) => `<p><b>${esc(tx(g.t, "title"))}.</b> ${esc(tx(g.t, "explain"))}</p>`).join("")}
-        <p class="qmeta">${streakText("links")}</p><button class="qnext" id="lshare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#lshare", root).onclick = (e) => share(`The Daily Catholic · Lineage Links #${dayIndex(dk) + 1}\n${grid}\n${SITE}`, e.currentTarget,
-        { title: "Lineage Links", sub: cardSub(dk), cells: st.guesses.map((gs) => gs.map((g) => groups[g].t.difficulty || 2)), big: won ? (st.mistakes ? X("Solved", "Resuelto") : X("Perfect", "Perfecto")) : "" });
+      const isNew = record("links", { won, mistakes: st.mistakes }, dk) && fresh && !wasOver;
+      if (isNew && !won) {
+        // the groups that were missed come up one at a time, so the day still teaches
+        const rest = 4 - st.solved.length;
+        for (shown = 0; shown <= rest; shown++) { const gi = [0, 1, 2, 3].filter((g) => !st.solved.includes(g))[shown - 1]; draw(gi); if (shown < rest) await wait(800); if (!here()) return; }
+      }
+      shown = null;
+      if (!isNew) draw();
+      conclude(root, $("#ldone", root), result(), isNew, won ? 1000 : 700);
     }
+    wireHead(root, "links", result);
     draw();
+    if (over()) end(false);
   }
 
+  const streakText = (game) => { const n = streak(game); return `${X("Streak", "Racha")}: ${n} ${X(n === 1 ? "day" : "days", n === 1 ? "día" : "días")}`; };
   /* =====================================================================
      HIDDEN NAME — an acrostic: solve each clue; the first letters of the
      answers spell a hidden biblical figure.
@@ -388,7 +788,7 @@
     const good = PEOPLE.filter((p) => ALPHA.test(p.name) && p.name.length >= 3 && p.name.length <= 10 && p.mentions >= 6 && p.summary.length > 60);
     // a clue has to say something once the name is blanked out of it
     const byLetter = {};
-    for (const p of good) if (acrosticClue(p).replace(/▢/g, "").trim().length >= 30) (byLetter[initial(p.name)] ??= []).push(p);
+    for (const p of good) if (acrosticClue(p).replace(/\uE000/g, "").trim().length >= 30) (byLetter[initial(p.name)] ??= []).push(p);
     const others = (h, ch) => (byLetter[ch] || []).filter((p) => p.id !== h.id && plain(p.name) !== plain(h.name));
     const spellable = (h) => { const need = {}; for (const ch of plain(h.name).toUpperCase()) need[ch] = (need[ch] || 0) + 1; return Object.entries(need).every(([ch, k]) => others(h, ch).length >= k); };
     // the hidden names take turns in a fixed shuffled rotation, so none returns until all have had a day
@@ -414,7 +814,7 @@
   function renderAcrostic(root) {
     const dk = dayKey();
     const pz = buildAcrostic(dk);
-    if (!pz) { root.innerHTML = `<p class="loading">${X("Today's puzzle could not be built. Try again tomorrow.", "No se pudo crear el juego de hoy. Vuelve mañana.")}</p>`; return; }
+    if (!pz) { root.innerHTML = unbuilt(); return; }
     // names differ by language, so each language has its own puzzle and its own progress
     const key = `bpm.acrostic.${X("", "es.")}${dk}`;
     const fresh = () => ({ solved: [], reveals: {}, who: pz.hidden.id, gaveUp: false });
@@ -422,7 +822,7 @@
     if (st.who !== pz.hidden.id || !Array.isArray(st.solved) || st.solved.some((i) => !pz.clues[i]) || typeof st.reveals !== "object" || !st.reveals) st = fresh();
     const save = () => C().store.set(key, st);
     root.innerHTML = `<div class="game">
-      <div class="ghead"><button class="back" data-go="play">‹ ${X("Games", "Juegos")}</button><h1>Hidden Name</h1><span class="qmeta">#${dayNumber()}</span></div>
+      ${head("acrostic", dk)}
       <p class="lede">${X("Name each person from the clue. The first letters of the answers spell a hidden figure from Scripture.", "Nombra a cada persona según la pista. Las primeras letras de las respuestas forman el nombre de un personaje bíblico oculto.")}</p>
       <div class="ahidden" id="ahid" role="img"></div>
       <ol class="aclues" id="aclues"></ol>
@@ -430,7 +830,7 @@
       <div id="adone"></div></div>`;
     $("#aclues", root).innerHTML = pz.clues.map((p, i) => `
       <li class="aclue" data-i="${i}">
-        <p>${esc(acrosticClue(p))}</p>
+        <p>${rich(acrosticClue(p))}</p>
         <div class="arow"><input id="ac${i}" class="ain" maxlength="${p.name.length}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-label="${X(`Answer ${i + 1}, ${p.name.length} letters`, `Respuesta ${i + 1}, ${p.name.length} letras`)}" placeholder="${"_ ".repeat(p.name.length).trim()}">
         <span class="qmeta">${p.name.length} ${X("letters", "letras")}</span><button class="ghost small" data-hint="${i}">${X("Hint", "Pista")}</button></div>
         <p class="qmeta ahint" id="ah${i}" aria-live="polite"></p>
@@ -445,7 +845,7 @@
       pz.clues.forEach((p, i) => {
         const inp = $(`#ac${i}`, root), done = open(i);
         if (done) { inp.value = p.name.toUpperCase(); inp.disabled = true; if (st.solved.includes(i)) inp.closest(".aclue").classList.add("ok"); }
-        const r = st.reveals[i] || 0, role = `${X("Role", "Función")}: ${maskText(p, p.role)}`;
+        const r = st.reveals[i] || 0, role = `${X("Role", "Función")}: ${flat(maskText(p, p.role))}`;
         $(`#ah${i}`, root).textContent = r ? (r === 1 ? role : `${X("Starts with", "Empieza por")} ${p.name.slice(0, r - 1).toUpperCase()}…  ·  ${role}`) : "";
         root.querySelector(`[data-hint="${i}"]`).disabled = done || r >= p.name.length;
       });
@@ -491,18 +891,20 @@
       $("#adone", root).innerHTML = `<div class="qcard"><span class="eyebrow">${lost ? X("The hidden name was", "El nombre oculto era") : X("The hidden name", "El nombre oculto")}</span><h2>${esc(h.name)}</h2><p>${esc(h.summary)}</p>
         <div class="chips">${C().chip(h.id)}${pz.clues.map((p) => C().chip(p.id)).join("")}</div>
         <p class="qmeta">${hints ? `${hints} ${X(hints > 1 ? "hints used" : "hint used", hints > 1 ? "pistas usadas" : "pista usada")} · ` : `${X("No hints!", "¡Sin pistas!")} · `}${streakText("acrostic")}</p><button class="qnext" id="ashare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#ashare", root).onclick = (e) => share(`The Daily Catholic · Hidden Name #${dayIndex(dk) + 1}\n${pz.clues.map((_, i) => (!st.solved.includes(i) ? "▫️" : st.reveals[i] ? "🕯️" : "✝️")).join("")}${lost ? " ✖️" : ""} ${h.name.length} ${X("letters", "letras")}\n${SITE}`, e.currentTarget,
-        { title: "Hidden Name", sub: cardSub(dk), cells: [pz.clues.map((_, i) => (!st.solved.includes(i) ? "off" : st.reveals[i] ? "present" : "on"))], big: lost ? X("Not today", "Hoy no") : hints ? X(`${hints} ${hints > 1 ? "hints" : "hint"}`, `${hints} ${hints > 1 ? "pistas" : "pista"}`) : X("No hints", "Sin pistas") });
+      $("#ashare", root).onclick = (e) => share(`The Daily Catholic · ${NAMES.acrostic()} #${dayIndex(dk) + 1}\n${pz.clues.map((_, i) => (!st.solved.includes(i) ? "▫️" : st.reveals[i] ? "🕯️" : "✝️")).join("")}${lost ? " ✖️" : ""} ${h.name.length} ${X("letters", "letras")}\n${SITE}`, e.currentTarget,
+        { title: NAMES.acrostic(), sub: cardSub(dk), cells: [pz.clues.map((_, i) => (!st.solved.includes(i) ? "off" : st.reveals[i] ? "present" : "on"))], big: lost ? X("Not today", "Hoy no") : hints ? X(`${hints} ${hints > 1 ? "hints" : "hint"}`, `${hints} ${hints > 1 ? "pistas" : "pista"}`) : X("No hints", "Sin pistas") });
     }
+    wireHead(root, "acrostic", null);
     draw();
   }
 
   /* =====================================================================
-     HOLY LAND TAP — five events a day; tap where they happened.
+     HOLY LAND TAP — three events a day; tap where they happened.
      ===================================================================== */
+  // full: within this many km scores 1,000; zero: beyond this scores nothing; hide: a labelled town this close to the answer is left off the map
   const EXTENTS = {
-    near: { box: [33.6, 29.3, 37.2, 33.9], full: 4, zero: 90 },
-    wide: { box: [9, 21, 56, 44], full: 30, zero: 1100 },
+    near: { box: [33.6, 29.3, 37.2, 33.9], full: 8, zero: 150, hide: 12 },
+    wide: { box: [9, 21, 56, 44], full: 40, zero: 1500, hide: 150 },
   };
   function haversine(a, b) {
     const R = 6371, t = Math.PI / 180;
@@ -511,6 +913,7 @@
     return 2 * R * Math.asin(Math.sqrt(h));
   }
   function inBox(p, box) { return p.lon >= box[0] && p.lon <= box[2] && p.lat >= box[1] && p.lat <= box[3]; }
+  const isNear = (p) => inBox(p, EXTENTS.near.box);
   // sea, land and lakes, drawn only where the map data reaches; a tall phone shows blank margin beyond it instead of
   // a false sea over Europe and Arabia. (The data's straight southern edge bows up to 19.8°N when projected.)
   function mapBase(g, proj, path, W, H, clipId) {
@@ -521,48 +924,112 @@
     m.append("rect").attr("class", "sea").attr("x", x0).attr("y", y0).attr("width", x1 - x0).attr("height", y1 - y0);
     m.append("path").attr("class", "land").attr("d", path(GEO.land));
     m.selectAll(".lake").data(GEO.water.features).join("path").attr("class", "lake").attr("d", path);
+    m.append("path").attr("class", "river").attr("d", d3.line()(GEO.jordan.map((p) => proj(p))));
     return m;
   }
-  const tapScore = (d, ext) => { const e = EXTENTS[ext]; if (d <= e.full) return 1000; return Math.round(1000 * Math.max(0, 1 - (d - e.full) / (e.zero - e.full)) ** 1.6); };
+  /* The labels that turn guessing into reasoning: regions, waters and a few anchor towns, always the same ones.
+     A town that would sit on top of the answer (hide: [lon, lat] points) is left off. k = the current zoom. */
+  const LABEL_SIZE = { c: 11.5, r: 10, w: 10.5 };
+  function mapLabels(g, proj, ext, hide = [], k = 1, small = false) {
+    const e = EXTENTS[ext], L = g.append("g").attr("class", "mlabels");
+    for (const [kind, en, es, lon, lat, side] of CUR.labels?.[ext] || []) {
+      if (kind === "c" && hide.some((h) => haversine(h, [lon, lat]) < e.hide)) continue;
+      if (small && kind === "r") continue;
+      const [x, y] = proj([lon, lat]), left = side === "l";
+      if (kind === "c") L.append("circle").attr("class", "mdot").attr("cx", x).attr("cy", y).attr("data-r", 2.6).attr("r", 2.6 / k);
+      const t = L.append("text").attr("class", `mlabel ${kind}`).attr("data-s", LABEL_SIZE[kind] * (small ? 0.9 : 1)).attr("font-size", (LABEL_SIZE[kind] * (small ? 0.9 : 1)) / k)
+        .attr("x", x).attr("y", y).attr("dx", kind === "c" ? (left ? -6 : 6) / k : 0).attr("dy", kind === "c" ? 3.5 / k : 0).attr("data-dx", kind === "c" ? (left ? -6 : 6) : 0).attr("data-dy", kind === "c" ? 3.5 : 0)
+        .attr("text-anchor", kind === "c" ? (left ? "end" : "start") : side === "s" ? "start" : "middle");
+      // a long water name sits on two lines
+      const words = X(en, es).split(" ");
+      if (kind === "w" && words.length > 1 && X(en, es).length > 9 && side !== "s") { t.append("tspan").attr("x", x).text(words.slice(0, -1).join(" ")); t.append("tspan").attr("x", x).attr("dy", "1.15em").text(words.at(-1)); }
+      else t.text(X(en, es));
+    }
+  }
+  function scaleLabels(g, k) {
+    g.selectAll(".mlabel").each(function () { const s = +this.dataset.s; this.setAttribute("font-size", s / k); this.setAttribute("dx", +this.dataset.dx / k); this.setAttribute("dy", +this.dataset.dy / k); });
+    g.selectAll(".mdot").each(function () { this.setAttribute("r", +this.dataset.r / k); });
+  }
+  const tapScore = (d, ext) => { const e = EXTENTS[ext]; if (d <= e.full) return 1000; return Math.round(1000 * Math.max(0, 1 - (d - e.full) / (e.zero - e.full)) ** 1.3); };
+  // where on the map part of the pilgrim's story happened (the Place station of Pilgrimage); Holy Land Tap never asks it
+  const pilgrimSpot = (dk) => once("spot" + dk, () => {
+    const id = pilgrimId(dk), list = (atPlace()[id] || []).filter((x) => inBox(x.pl, EXTENTS.wide.box));
+    if (!list.length) return null;
+    const known = list.filter((x) => placeFame(x.pl.id) <= 2);
+    return pick(rng(seedOf("pilgrimspot" + dk)), known.length ? known : list);
+  });
+  // places by difficulty, near (the Holy Land map) and far (the wider biblical world), each in a fixed shuffled rotation
+  const tapOrder = (L, near) => once(`taporder${L}${near}`, () => shuffle(rng(seedOf(`tap-rotation-v2${L}${near}`)),
+    PLACES.filter((p) => (near ? isNear(p) : !isNear(p) && inBox(p, EXTENTS.wide.box)) && (L === 3 || placeFame(p.id) <= L)).sort((a, b) => (a.id < b.id ? -1 : 1))));
+  // an event at this place that fits the day: on easy days it must involve someone anyone knows; never the day's pilgrim
+  function tapEvent(pl, L, pid, R) {
+    const evs = pl.events.filter((ev, i) => !(ev.people || []).includes(pid) && !mentions(pid, ev.q) && !mentions(pid, PLACES_ES?.[pl.id]?.events?.[i] || ""));
+    const evFame = (ev) => (ev.people?.length ? Math.min(...ev.people.map(fame)) : 2);
+    const fit = evs.filter((ev) => evFame(ev) <= L);
+    return fit.length ? pick(R, fit) : L === 1 || !evs.length ? null : pick(R, evs);
+  }
+  const TAP_ROUNDS = 3;
   function buildTap(dk) {
-    const R = rng(seedOf("tap" + dk));
-    const near = PLACES.filter((p) => inBox(p, EXTENTS.near.box) && p.certainty !== "traditional" || (inBox(p, EXTENTS.near.box) && R() < 0.3));
-    const far = PLACES.filter((p) => !inBox(p, EXTENTS.near.box));
-    // a place beyond the edge of the wide map (Tarshish, Sheba) cannot be tapped, so it is never asked
-    const picks = [...shuffle(R, near).slice(0, 3), ...shuffle(R, far).filter((p) => inBox(p, EXTENTS.wide.box)).slice(0, 2)];
-    return shuffle(R, picks).map((pl) => { const ev = pick(R, pl.events); return { place: esPlace(pl), event: esEvent(pl, ev), ext: inBox(pl, EXTENTS.near.box) ? "near" : "wide" }; });
+    return once(`tap${lang()}${dk}`, () => {
+      const R = rng(seedOf("tap2" + dk)), L = levelOf(dk), pid = pilgrimId(dk), spot = pilgrimSpot(dk)?.pl.id, t = turn(dk);
+      const take = (near, count, start, level = L) => {
+        const order = tapOrder(level, near), out = [];
+        for (let i = 0; i < order.length && out.length < count; i++) {
+          const pl = order[mod(start + i, order.length)];
+          // two rounds of one day are never the same neighbourhood
+          if (pl.id === spot || out.some((o) => haversine([o.pl.lon, o.pl.lat], [pl.lon, pl.lat]) < (near ? 15 : 150))) continue;
+          const ev = tapEvent(pl, level, pid, R);
+          if (ev) out.push({ pl, ev });
+        }
+        return out;
+      };
+      // two on the Holy Land map and one in the wider world
+      let picks = [...take(true, 2, 2 * t), ...take(false, 1, t)];
+      if (picks.length < TAP_ROUNDS) picks = [...take(true, 2, 2 * t, 3), ...take(false, 1, t, 3)];
+      return shuffle(R, picks).map(({ pl, ev }) => ({ place: esPlace(pl), event: esEvent(pl, ev), ext: isNear(pl) ? "near" : "wide" }));
+    });
   }
   async function renderTap(root) {
     const mine = mountId;
-    root.innerHTML = `<p class="loading">${X("Loading the map…", "Cargando el mapa…")}</p>`;
-    await places();
-    if (mine !== mountId) return; // another view was opened while the map loaded
     const dk = dayKey();
     const rounds = buildTap(dk);
+    if (!rounds.length) { root.innerHTML = unbuilt(); return; }
+    const MAX = rounds.length * 1000;
     const key = `bpm.tap.${dk}`;
     const fresh = () => ({ i: 0, guesses: [] });
     let st = load(key, fresh());
     if (!Array.isArray(st.guesses) || st.guesses.length > rounds.length || st.guesses.some((x) => !x || !Array.isArray(x.pin) || !isFinite(x.d) || !isFinite(x.s)) || !(st.i >= 0)) st = fresh();
     st.i = Math.min(st.i, st.guesses.length, rounds.length); // never past the first unanswered round
     const save = () => C().store.set(key, st);
+    const wasOver = st.guesses.length >= rounds.length && st.i >= rounds.length;
     const LABEL = { near: X("The Holy Land", "Tierra Santa"), wide: X("The biblical world", "El mundo bíblico") };
-    root.innerHTML = `<div class="game">
-      <div class="ghead"><button class="back" data-go="play">‹ ${X("Games", "Juegos")}</button><h1>Holy Land Tap</h1><span class="qmeta">#${dayNumber()}</span></div>
+    const num = (v) => v.toLocaleString(window.I18N?.locale());
+    root.innerHTML = `<div class="game tap">
+      ${head("tap", dk)}
       <div class="tapq" id="tapq" aria-live="polite"></div>
-      <div class="tapmap"><svg id="tapsvg" role="img" aria-label="${X("Map", "Mapa")}"></svg><div class="maptag" id="maptag"></div></div>
+      <div class="tapmap" id="tapmap"><svg id="gmap" role="img" aria-label="${X("Map", "Mapa")}"></svg><div class="mtag" id="mtag"></div></div>
       <div class="tapbar" id="tapbar" aria-live="polite"></div>
       <div id="tapdone"></div></div>`;
-    const svgEl = $("#tapsvg", root);
+    const svgEl = $("#gmap", root), mapEl = $("#tapmap", root);
     const svg = d3.select(svgEl);
     let pin = null, proj, path, zoomT = d3.zoomIdentity, shown = null;
     const g = svg.append("g");
-    const zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", (e) => { zoomT = e.transform; g.attr("transform", zoomT); g.selectAll(".dot,.pin,.ans").attr("r", 6 / zoomT.k).attr("stroke-width", 2 / zoomT.k); g.selectAll(".gline").attr("stroke-width", 2 / zoomT.k); g.selectAll(".plabel").attr("font-size", 13 / zoomT.k); });
+    const zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", (e) => { zoomT = e.transform; g.attr("transform", zoomT); g.selectAll(".pin,.ans").attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k); g.selectAll(".gline").attr("stroke-width", 2.5 / zoomT.k); g.selectAll(".plabel").attr("font-size", 13.5 / zoomT.k); scaleLabels(g, zoomT.k); });
     // a second quick tap moves the pin; it must not zoom the map out from under the finger
     svg.call(zoom).on("dblclick.zoom", null);
     const answered = () => st.guesses.length > st.i;
+    const total = () => st.guesses.reduce((a, x) => a + x.s, 0);
+    // the map takes the room that is left on the screen, so the question above it and the button below it are both in view
+    function fit() {
+      if (!mapEl.isConnected || mapEl.hidden) return;
+      const top = mapEl.getBoundingClientRect().top + window.scrollY, bar = Math.max(64, $("#tapbar", root).offsetHeight);
+      let h = Math.max(230, Math.min(620, window.innerHeight - top - bar - dockH() - 22));
+      if (rounds[Math.min(st.i, rounds.length - 1)].ext === "wide") h = Math.min(h, Math.max(230, mapEl.clientWidth / 1.25)); // the wide map is a landscape strip
+      mapEl.style.height = h + "px";
+    }
     // the map for the round on screen, with its pin or its answer; redrawn as it is when the map changes size
     function drawMap(keepZoom) {
-      const ext = rounds[st.i].ext;
+      const r = rounds[st.i], ext = r.ext;
       const W = svgEl.clientWidth || 600, H = svgEl.clientHeight || 500;
       svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
       zoom.extent([[0, 0], [W, H]]).translateExtent([[-W / 2, -H / 2], [W * 1.5, H * 1.5]]);
@@ -571,48 +1038,50 @@
       proj = d3.geoMercator().fitSize([W, H], boxGeo);
       path = d3.geoPath(proj);
       g.selectAll("*").remove();
-      const m = mapBase(g, proj, path, W, H, "tapclip");
-      m.append("path").attr("class", "river").attr("d", d3.line()(GEO.jordan.map((p) => proj(p))));
+      mapBase(g, proj, path, W, H, "tapclip");
       if (!keepZoom) svg.call(zoom.transform, d3.zoomIdentity);
-      $("#maptag", root).textContent = `${LABEL[ext]} · ${X("pinch or scroll to zoom", "pellizca o desplaza para acercar")}`;
-      if (answered()) drawAnswer(); else if (pin) drawPin();
+      mapLabels(g, proj, ext, [[r.place.lon, r.place.lat]], zoomT.k);
+      $("#mtag", root).textContent = `${LABEL[ext]} · ${X("pinch to zoom", "pellizca para acercar")}`;
+      if (answered()) drawAnswer(false); else if (pin) drawPin(false);
       shown = `${W}x${H}`;
     }
-    function drawPin() {
+    function drawPin(fresh = true) {
       const [x, y] = proj(pin);
       g.selectAll(".pin").remove();
-      g.append("circle").attr("class", "pin").attr("cx", x).attr("cy", y).attr("r", 6 / zoomT.k).attr("stroke-width", 2 / zoomT.k);
+      g.append("circle").attr("class", "pin" + (fresh ? " drop" : "")).attr("cx", x).attr("cy", y).attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k).style("transform-origin", `${x}px ${y}px`);
     }
-    function drawAnswer() {
+    const band = (s) => (s >= 700 ? "good" : s >= 300 ? "mid" : "low");
+    function drawAnswer(fresh = true) {
       const r = rounds[st.i], gs = st.guesses[st.i];
       const a = proj([r.place.lon, r.place.lat]), p = proj(gs.pin);
       g.selectAll(".pin,.ans,.gline,.plabel").remove();
-      g.append("line").attr("class", "gline").attr("x1", p[0]).attr("y1", p[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke-width", 2 / zoomT.k);
-      g.append("circle").attr("class", "pin").attr("cx", p[0]).attr("cy", p[1]).attr("r", 6 / zoomT.k).attr("stroke-width", 2 / zoomT.k);
-      g.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 6 / zoomT.k).attr("stroke-width", 2 / zoomT.k);
+      g.append("line").attr("class", `gline ${band(gs.s)}${fresh ? " new" : ""}`).attr("pathLength", 1).attr("x1", p[0]).attr("y1", p[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke-width", 2.5 / zoomT.k);
+      g.append("circle").attr("class", "pin").attr("cx", p[0]).attr("cy", p[1]).attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k);
+      g.append("circle").attr("class", "ans" + (fresh ? " drop" : "")).attr("cx", a[0]).attr("cy", a[1]).attr("r", 7 / zoomT.k).attr("stroke-width", 2.5 / zoomT.k).style("transform-origin", `${a[0]}px ${a[1]}px`);
       // the name sits on whichever side of the dot has room for it
       const left = a[0] > (svgEl.clientWidth || 600) * 0.62;
-      g.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -9 : 9)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 13 / zoomT.k).text(r.place.name);
+      g.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -11 : 11)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 13.5 / zoomT.k).text(r.place.name);
     }
     function show() {
       if (st.guesses.length >= rounds.length && st.i >= rounds.length) return finish();
       const r = rounds[st.i];
-      $("#tapq", root).innerHTML = `<span class="eyebrow">${X(`Round ${st.i + 1} of ${rounds.length}`, `Ronda ${st.i + 1} de ${rounds.length}`)}</span><b>${esc(r.event.q)}</b>`;
+      $("#tapq", root).innerHTML = `<span class="tapmeta"><span class="eyebrow">${X(`Round ${st.i + 1} of ${rounds.length}`, `Ronda ${st.i + 1} de ${rounds.length}`)}</span><span class="rdots" aria-hidden="true">${rounds.map((_, i) => `<i class="${i < st.guesses.length ? band(st.guesses[i].s) : i === st.i ? "now" : ""}"></i>`).join("")}</span><span class="tapsum">${num(total())} ${X("pts", "puntos")}</span></span><b>${esc(r.event.q)}</b>`;
       pin = null;
-      root.querySelector(".tapmap").classList.toggle("wideext", r.ext === "wide"); // the wide map is a landscape strip
-      drawMap();
-      if (answered()) reveal();
+      mapEl.classList.toggle("wideext", r.ext === "wide");
+      if (answered()) reveal(false);
       else {
-        $("#tapbar", root).innerHTML = `<span class="qmeta">${X("Tap the map to drop a pin.", "Toca el mapa para marcar un punto.")}</span><button class="qnext" id="tapok" disabled>${X("Lock in", "Confirmar")}</button>`;
+        $("#tapbar", root).innerHTML = `<span class="qmeta" id="taphint">${X("Tap the map to drop your pin.", "Toca el mapa para poner tu marca.")}</span><button class="qnext big" id="tapok" disabled>${X("Lock in", "Confirmar")}</button>`;
         $("#tapok", root).onclick = lock;
       }
+      fit(); drawMap();
     }
     svg.on("click", (e) => {
       if (answered() || st.i >= rounds.length) return;
       const [mx, my] = zoomT.invert(d3.pointer(e, svgEl));
       pin = proj.invert([mx, my]);
-      drawPin();
+      drawPin(); buzz("tap");
       const b = $("#tapok", root); if (b) b.disabled = false;
+      const h = $("#taphint", root); if (h) h.textContent = X("Tap again to move it.", "Toca otra vez para moverla.");
     });
     function lock() {
       if (!pin || answered()) return;
@@ -620,39 +1089,76 @@
       const d = haversine(pin, [r.place.lon, r.place.lat]);
       st.guesses.push({ pin, d, s: tapScore(d, r.ext) }); save();
       window.BPM_HABIT?.collect("places", r.place.id); // seen on the map: a stamp in My pilgrimage
-      if (st.guesses.length === rounds.length) record("tap", { score: st.guesses.reduce((a, x) => a + x.s, 0) }, dk);
+      if (st.guesses.length === rounds.length) record("tap", { score: total(), max: MAX }, dk);
       svg.call(zoom.transform, d3.zoomIdentity); // step back so the pin and the answer are both in view
-      drawAnswer(); reveal();
+      buzz(st.guesses.at(-1).s >= 700 ? "good" : "tap");
+      reveal(true); fit(); drawMap(); drawAnswer(true);
     }
     const km = (d) => (d < 1 ? X("spot on", "justo en el punto") : X(`${Math.round(d)} km away`, `a ${Math.round(d)} km`));
     const CERT = { probable: X("probable location", "ubicación probable"), traditional: X("traditional location", "ubicación tradicional") };
-    function reveal() {
+    function reveal(fresh) {
       const r = rounds[st.i], gs = st.guesses[st.i];
       const people = (r.event.people || []).filter((id) => C().P[id]).map((id) => C().chip(id)).join("");
-      $("#tapbar", root).innerHTML = `<div class="tapres"><div><b>${esc(r.place.name)}</b> · ${km(gs.d)} · <b>${gs.s}</b> ${X("pts", "puntos")}</div>
+      $("#tapbar", root).innerHTML = `<div class="tapres ${band(gs.s)}"><div class="tapline"><b>${esc(r.place.name)}</b><span>${km(gs.d)}</span><span class="tappts"><b id="tappts">${fresh && !calm() ? 0 : gs.s}</b> ${X("pts", "puntos")}</span></div>
         <p class="qmeta">${esc(r.place.note || "")}${CERT[r.place.certainty] ? ` (${CERT[r.place.certainty]})` : ""}</p>
-        <div class="chips">${people}<button class="ref" data-ref="${esc(r.event.ref)}">${esc(C().refLabel(r.event.ref))}</button></div>
-        <button class="qnext" id="tapnext">${st.i + 1 < rounds.length ? X("Next round", "Siguiente ronda") : X("See score", "Ver puntuación")}</button></div>`;
-      $("#tapnext", root).onclick = () => { if (!answered()) return; st.i++; save(); show(); };
+        <div class="tapend"><div class="chips">${people}<button class="ref" data-ref="${esc(r.event.ref)}">${esc(C().refLabel(r.event.ref))}</button></div>
+        <button class="qnext big" id="tapnext">${st.i + 1 < rounds.length ? X("Next round", "Siguiente ronda") : X("See score", "Ver puntuación")} ›</button></div></div>`;
+      $("#tapnext", root).onclick = () => { if (!answered()) return; st.i++; save(); show(); if (st.i < rounds.length) window.scrollTo(0, 0); };
+      $("#tapq .tapsum", root).textContent = `${num(total())} ${X("pts", "puntos")}`;
+      // the points count up
+      if (fresh && !calm()) { const el = $("#tappts", root), t0 = performance.now(); const step = (t) => { if (!el.isConnected) return; const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(gs.s * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+    }
+    const result = () => {
+      if (st.guesses.length < rounds.length) return null;
+      const sum = total(), n = dayIndex(dk) + 1;
+      const bar = (s) => (s >= 900 ? "📍" : s >= 500 ? "🧭" : s > 0 ? "🐾" : "▫️");
+      const marks = st.guesses.map((x) => bar(x.s)).join("");
+      const good = sum >= MAX / 2;
+      const body = rounds.map((r, i) => `<p class="taprow ${band(st.guesses[i].s)}"><i></i><span><b>${esc(r.place.name)}</b> <span class="qmeta">${Math.round(st.guesses[i].d)} km · ${st.guesses[i].s} ${X("pts", "puntos")}</span><br>${esc(r.event.q)}</span></p>`).join("");
+      return { id: "tap", dk, tone: good ? "win" : "lose", eyebrow: sum >= MAX * 0.8 ? X("A true pilgrim", "Todo un peregrino") : good ? X("Well travelled", "Buen viajero") : X("The map grows familiar with time", "El mapa se vuelve familiar con el tiempo"),
+        title: `${num(sum)} / ${num(MAX)}`, grid: `<span class="emo">${marks}</span>`, body,
+        text: `The Daily Catholic · ${NAMES.tap()} #${n}\n${marks} ${sum}/${MAX}\n${SITE}`,
+        card: { title: NAMES.tap(), sub: cardSub(dk), rows: [marks], big: `${num(sum)} / ${num(MAX)}` } };
+    };
+    // the day on one map: every pin, every answer and the line between them
+    function summaryMaps(slot) {
+      for (const ext of ["near", "wide"]) {
+        const idx = rounds.map((r, i) => i).filter((i) => rounds[i].ext === ext);
+        if (!idx.length) continue;
+        const box = document.createElement("div"); box.className = `tapmap sum ${ext}`;
+        box.innerHTML = `<svg role="img" aria-label="${esc(LABEL[ext])}"></svg><div class="mtag">${esc(LABEL[ext])}</div>`;
+        slot.appendChild(box);
+        const el = box.firstElementChild, W = el.clientWidth || 320, H = el.clientHeight || 200, b = EXTENTS[ext].box, s = d3.select(el);
+        el.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        const pr = d3.geoMercator().fitSize([W, H], { type: "MultiPoint", coordinates: [[b[0], b[1]], [b[2], b[3]]] });
+        mapBase(s, pr, d3.geoPath(pr), W, H, "tapsum" + ext);
+        mapLabels(s, pr, ext, idx.map((i) => [rounds[i].place.lon, rounds[i].place.lat]), 1, true);
+        for (const i of idx) {
+          const a = pr([rounds[i].place.lon, rounds[i].place.lat]), p = pr(st.guesses[i].pin);
+          s.append("line").attr("class", `gline ${band(st.guesses[i].s)}`).attr("x1", p[0]).attr("y1", p[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke-width", 2);
+          s.append("circle").attr("class", "pin").attr("cx", p[0]).attr("cy", p[1]).attr("r", 5).attr("stroke-width", 2);
+          s.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 5).attr("stroke-width", 2);
+          const left = a[0] > W * 0.6;
+          s.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -8 : 8)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 12).text(rounds[i].place.name);
+        }
+      }
     }
     function finish() {
-      const total = st.guesses.reduce((a, x) => a + x.s, 0);
-      record("tap", { score: total }, dk);
-      const bar = (s) => (s >= 900 ? "📍" : s >= 500 ? "🧭" : s > 0 ? "🐾" : "▫️");
-      const num = (v) => v.toLocaleString(window.I18N?.locale());
-      $("#tapq", root).innerHTML = `<span class="eyebrow">${X("Final score", "Puntuación final")}</span><b>${num(total)} / ${num(rounds.length * 1000)}</b>`;
-      root.querySelector(".tapmap").hidden = true;
-      $("#tapbar", root).innerHTML = "";
-      $("#tapdone", root).innerHTML = `<div class="qcard">${rounds.map((r, i) => `<p>${bar(st.guesses[i].s)} <b>${esc(r.place.name)}</b>: ${esc(r.event.q)} <span class="qmeta">${Math.round(st.guesses[i].d)} km · ${st.guesses[i].s} ${X("pts", "puntos")}</span></p>`).join("")}
-        <p class="qmeta">${streakText("tap")}</p><button class="qnext" id="tapshare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#tapshare", root).onclick = (e) => share(`The Daily Catholic · Holy Land Tap #${dayIndex(dk) + 1}\n${st.guesses.map((x) => bar(x.s)).join("")} ${total}/${rounds.length * 1000}\n${SITE}`, e.currentTarget,
-        { title: "Holy Land Tap", sub: cardSub(dk), rows: [st.guesses.map((x) => bar(x.s)).join("")], big: `${num(total)} / ${num(rounds.length * 1000)}` });
+      const isNew = record("tap", { score: total(), max: MAX }, dk) || !wasOver;
+      $("#tapq", root).innerHTML = "";
+      mapEl.hidden = true;
+      $("#tapbar", root).innerHTML = ""; $("#tapbar", root).hidden = true;
+      const slot = $("#tapdone", root);
+      if (slot.childElementCount) return;
+      slot.innerHTML = `<div class="tapsums"></div><div id="tapcard"></div>`;
+      summaryMaps(slot.firstElementChild);
+      conclude(root, $("#tapcard", root), result(), isNew && !wasOver, 700);
     }
+    wireHead(root, "tap", result);
     // a phone's address bar sliding away resizes the map; redraw it in place and keep the player's pin and zoom
-    watchSize(svgEl, () => { if (svgEl.isConnected && svgEl.clientWidth && st.i < rounds.length && shown !== `${svgEl.clientWidth}x${svgEl.clientHeight}`) drawMap(true); });
+    watchSize(svgEl, () => { if (mine === mountId && svgEl.isConnected && svgEl.clientWidth && st.i < rounds.length && shown !== `${svgEl.clientWidth}x${svgEl.clientHeight}`) drawMap(true); });
     show();
   }
-
 
   /* =====================================================================
      FIVE LOAVES — guess the five-letter word of the day in six tries.
@@ -664,10 +1170,31 @@
     for (let i = 0; i < 5; i++) if (res[i] !== "correct" && left[g[i]]) { res[i] = "present"; left[g[i]]--; }
     return res;
   }
+  // every word the day's other games hide: the pilgrim's names, the Lineage Links tiles, the Threads words, the map's places
+  function dayWords(dk) {
+    const out = new Set(), add = (t) => { for (const w of boardWord(t).split(/[^A-ZÑ]+/)) if (w) out.add(w); };
+    allNames(pilgrimId(dk)).forEach(add);
+    for (const g of buildLinks(dk) || []) for (const w of g.items) { add(w.w); add(THEMES_ES?.[g.t.id]?.words?.[w.w] || ""); }
+    const th = buildThreads(dk); if (th) for (const p of th.placed) add(p.w);
+    for (const r of buildTap(dk)) { add(r.place.name); add(PLACES.find((p) => p.id === r.place.id)?.name || ""); }
+    const spot = pilgrimSpot(dk); if (spot) add(spot.pl.name);
+    return out;
+  }
+  /* The word of the day. Only words chosen by hand may be the answer (no plurals, no verb forms, nothing odd), in three
+     lists by difficulty; each list is walked in its own fixed shuffled order. A word another of today's games hides is passed over. */
+  function loavesAnswer(W, l, dk) {
+    const tiers = CUR.loaves?.[l], by = new Map(W.answers.map((a) => [a.w, a]));
+    if (!tiers?.easy?.length) return W.answers[mod(dayIndex(dk), W.answers.length)];
+    const L = levelOf(dk);
+    const list = once(`loaves${l}${L}`, () => shuffle(rng(seedOf("loaves-v2" + l + L)), tiers[["easy", "medium", "hard"][L - 1]].filter((w) => by.has(w))));
+    const avoid = dayWords(dk), pid = pilgrimId(dk);
+    // the stand-in for a passed-over word comes from the far side of the rotation, so it is not met again next week
+    for (let i = 0, at = turn(dk), far = Math.floor(list.length / 2); i < list.length; i++) { const a = by.get(list[mod(at + (i ? far + i - 1 : 0), list.length)]); if (!(a.person && a.person === pid) && !avoid.has(a.w)) return a; }
+    return by.get(list[0]);
+  }
   async function renderLoaves(root) {
     const mine = mountId;
-    root.innerHTML = `<p class="loading">${X("Loading…", "Cargando…")}</p>`;
-    const es = window.I18N?.lang === "es";
+    const es = ES();
     let W;
     if (es) { WORDLE_ES ??= await C().getJSON("data/wordle_es.json").catch(() => null); W = WORDLE_ES; }
     if (!W) { WORDLE ??= await C().getJSON("data/wordle.json"); W = WORDLE; }
@@ -675,61 +1202,73 @@
     const spanish = W === WORDLE_ES;
     const VALID = new Set(W.valid);
     const dk = dayKey(), n = dayIndex(dk) + 1;
-    const ans = W.answers[((n - 1) % W.answers.length + W.answers.length) % W.answers.length];
+    const ans = loavesAnswer(W, spanish ? "es" : "en", dk);
     const key = `bpm.loaves.${spanish ? "es." : ""}${dk}`;
-    let st = load(key, { guesses: [] });
-    if (!Array.isArray(st.guesses) || st.guesses.length > 6 || st.guesses.some((g) => typeof g !== "string" || g.length !== 5)) st = { guesses: [] };
+    let st = load(key, { guesses: [], w: ans.w });
+    // progress made on a different word (the word list changed) starts again
+    if (!Array.isArray(st.guesses) || st.guesses.length > 6 || st.guesses.some((g) => typeof g !== "string" || g.length !== 5) || (st.w && st.w !== ans.w)) st = { guesses: [], w: ans.w };
+    st.w = ans.w;
     const save = () => C().store.set(key, st);
-    let cur = "";
+    let cur = "", busy = false;
     const KB = spanish ? ["QWERTYUIOP", "ASDFGHJKLÑ", "↵ZXCVBNM⌫"] : ["QWERTYUIOP", "ASDFGHJKL", "↵ZXCVBNM⌫"];
     root.innerHTML = `<div class="game loaves">
-      <div class="ghead"><button class="back" data-go="play">‹ ${X("Games", "Juegos")}</button><h1>Five Loaves</h1><span class="qmeta">#${n}</span></div>
-      <p class="lede">${X("Guess today's five-letter word of faith in six tries. It may be a word from the Mass, the Bible or Church life, or a person from Scripture.", "Adivina la palabra de fe de hoy, de cinco letras, en seis intentos: términos de la Misa, la Biblia, la vida de la Iglesia o personajes bíblicos. Los acentos no cuentan.")}</p>
+      ${head("loaves", dk)}
+      <p class="tword wmsg" id="wmsg" aria-live="assertive">&nbsp;</p>
       <div class="wgrid" id="wgrid"></div>
-      <p class="tword" id="wmsg" aria-live="assertive">&nbsp;</p>
       <div class="kb" id="kb">${KB.map((r) => `<div class="kbrow">${[...r].map((k) => `<button data-k="${k}" class="${k === "↵" || k === "⌫" ? "wide" : ""}" aria-label="${k === "↵" ? X("Enter", "Enviar") : k === "⌫" ? X("Delete", "Borrar") : k}">${k === "↵" ? X("Enter", "Enviar") : k}</button>`).join("")}</div>`).join("")}</div>
       <div id="wdone"></div></div>`;
-    const over = () => st.guesses.includes(ans.w) || st.guesses.length >= 6;
+    const won = () => st.guesses.includes(ans.w);
+    const over = () => won() || st.guesses.length >= 6;
+    const wasOver = over();
     const NAME = { correct: X("correct", "correcta"), present: X("in the word, wrong place", "en otra posición"), absent: X("not in the word", "no está") };
-    function draw() {
+    // fx: { flip: row just guessed, pop: a letter was just typed, shake: the row was refused, bounce: the winning row }
+    function draw(fx = {}) {
       const rows = [];
       for (let r = 0; r < 6; r++) {
         const g = st.guesses[r], live = r === st.guesses.length && !over();
         const letters = g ? [...g] : live ? [...cur.padEnd(5)] : [..."     "];
         const sc = g ? scoreGuess(g, ans.w) : [];
         const said = g ? `${X("Guess", "Intento")} ${r + 1}: ${letters.map((ch, i) => `${ch} ${NAME[sc[i]]}`).join(", ")}` : live ? `${X("Guess", "Intento")} ${r + 1}: ${cur || X("empty", "vacío")}` : "";
-        rows.push(`<div class="wrow"${said ? ` role="img" aria-label="${said}"` : ` aria-hidden="true"`}>${letters.map((ch, i) => `<span class="wt ${sc[i] || (ch.trim() ? "filled" : "")}">${ch.trim()}</span>`).join("")}</div>`);
+        const rowFx = (fx.flip === r ? " flip" : "") + (fx.bounce === r ? " bounce" : "") + (live && fx.shake ? " shake" : "");
+        rows.push(`<div class="wrow${rowFx}"${said ? ` role="img" aria-label="${said}"` : ` aria-hidden="true"`}>${letters.map((ch, i) => `<span class="wt ${sc[i] || (ch.trim() ? "filled" : "")}${live && fx.pop && i === cur.length - 1 ? " pop" : ""}" style="--i:${i}">${ch.trim()}</span>`).join("")}</div>`);
       }
       $("#wgrid", root).innerHTML = rows.join("");
-      const best = {};
-      const rank = { correct: 3, present: 2, absent: 1 };
+      if (fx.flip == null) keys();
+    }
+    // the keyboard takes its colours once the loaves have turned, not before
+    function keys() {
+      const best = {}, rank = { correct: 3, present: 2, absent: 1 };
       for (const g of st.guesses) scoreGuess(g, ans.w).forEach((v, i) => { if ((rank[v] || 0) > (rank[best[g[i]]] || 0)) best[g[i]] = v; });
       root.querySelectorAll("#kb button").forEach((b) => {
         b.className = (b.className.includes("wide") ? "wide " : "") + (best[b.dataset.k] || "");
         if (best[b.dataset.k]) b.setAttribute("aria-label", `${b.dataset.k}, ${NAME[best[b.dataset.k]]}`);
       });
-      if (over()) finish();
     }
-    function msg(t) { const el = $("#wmsg", root); el.textContent = t; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
-    function press(k) {
-      if (over()) return;
+    function msg(t, tone = "") { const el = $("#wmsg", root); el.textContent = t; el.dataset.tone = tone; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+    const refuse = (t) => { msg(t, "bad"); buzz("bad"); draw({ shake: true }); };
+    async function press(k) {
+      if (over() || busy) return;
       if (k !== "↵") $("#wmsg", root).textContent = " "; // typing on clears the last message
-      if (k === "⌫") cur = cur.slice(0, -1);
-      else if (k === "↵") {
-        if (cur.length < 5) return msg(X("Not enough letters", "Faltan letras"));
-        if (!VALID.has(cur)) return msg(X("Not in the word list", "No está en la lista de palabras"));
-        if (st.guesses.includes(cur)) return msg(X("Already tried", "Ya la probaste"));
-        st.guesses.push(cur); cur = ""; save();
-        if (st.guesses.at(-1) === ans.w) msg((spanish ? ["¡Milagroso!", "¡Glorioso!", "¡Maravilloso!", "¡Muy bien!", "¡Bien!", "¡Uf!"] : ["Miraculous!", "Glorious!", "Wonderful!", "Well done!", "Good!", "Phew!"])[st.guesses.length - 1]);
-        else $("#wmsg", root).textContent = " ";
-      } else if ((spanish ? /^[A-ZÑ]$/ : /^[A-Z]$/).test(k) && cur.length < 5) cur += k;
-      else return;
-      draw();
+      if (k === "⌫") { cur = cur.slice(0, -1); return draw(); }
+      if (k !== "↵") { if (!(spanish ? /^[A-ZÑ]$/ : /^[A-Z]$/).test(k) || cur.length >= 5) return; cur += k; buzz("tap"); return draw({ pop: true }); }
+      if (cur.length < 5) return refuse(X("Not enough letters", "Faltan letras"));
+      if (!VALID.has(cur)) return refuse(X("Not in the word list", "No está en la lista de palabras"));
+      if (st.guesses.includes(cur)) return refuse(X("Already tried", "Ya la probaste"));
+      st.guesses.push(cur); cur = ""; save();
+      const row = st.guesses.length - 1;
+      busy = true;
+      draw({ flip: row });
+      await wait(5 * 230 + 340);
+      if (mine !== mountId || !$("#wgrid", root)) return;
+      busy = false; keys();
+      if (won()) { draw({ bounce: row }); msg((spanish ? ["¡Milagroso!", "¡Glorioso!", "¡Maravilloso!", "¡Muy bien!", "¡Bien!", "¡Uf!"] : ["Miraculous!", "Glorious!", "Wonderful!", "Well done!", "Good!", "Phew!"])[row], "good"); }
+      else { buzz("tap"); if (over()) msg(ans.shown || ans.w, "bad"); }
+      if (over()) finish(true);
     }
     $("#kb", root).addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) press(b.dataset.k); });
     loavesAbort?.abort(); loavesAbort = new AbortController();
     window.addEventListener("keydown", (e) => {
-      if (!root.isConnected || !$("#wgrid", root) || root.closest("[hidden]") || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,textarea,select")) return;
+      if (!root.isConnected || !$("#wgrid", root) || root.closest("[hidden]") || sheet || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,textarea,select")) return;
       // Enter on a focused link or button (Back, the language switch, Share) must still press that control
       if (e.key === "Enter" && e.target.closest?.("a,button,summary") && !e.target.closest("#kb")) return;
       if (e.key === "Enter") { if (!e.repeat) press("↵"); }
@@ -739,71 +1278,96 @@
       else return;
       e.preventDefault();
     }, { signal: loavesAbort.signal });
-    function finish() {
-      if ($("#wdone", root).childElementCount) return;
-      const won = st.guesses.includes(ans.w);
-      record("loaves", { won, tries: st.guesses.length }, dk);
-      $("#kb", root).hidden = true;
+    const result = () => {
+      if (!over()) return null;
+      const w = won(), tries = st.guesses.length;
       const grid = st.guesses.map((g) => scoreGuess(g, ans.w).map((v) => (v === "correct" ? "🍞" : v === "present" ? "🐟" : "▫️")).join("")).join("\n");
-      $("#wdone", root).innerHTML = `<div class="qcard"><span class="eyebrow">${won ? X(`Solved in ${st.guesses.length}`, `Resuelto en ${st.guesses.length}`) : X("Today's word", "La palabra de hoy")}</span><h2>${esc(ans.shown || ans.w)}</h2>
-        <p>${esc(ans.explain)}</p>
-        <div class="chips">${ans.person ? C().chip(ans.person) : ""}${ans.ref ? `<button class="ref" data-ref="${esc(ans.ref)}">${esc(C().refLabel(ans.ref))}</button>` : ""}</div>
-        <p class="qmeta">${streakText("loaves")}</p><button class="qnext" id="wshare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#wshare", root).onclick = (e) => share(`The Daily Catholic · Five Loaves #${n} ${won ? st.guesses.length : "X"}/6\n${grid}\n${SITE}`, e.currentTarget,
-        { title: "Five Loaves", sub: cardSub(dk), cells: st.guesses.map((g) => scoreGuess(g, ans.w)), big: `${won ? st.guesses.length : "X"}/6` });
+      const body = `<p>${esc(ans.explain)}</p><div class="chips">${ans.person ? C().chip(ans.person) : ""}${ans.ref ? `<button class="ref" data-ref="${esc(ans.ref)}">${esc(C().refLabel(ans.ref))}</button>` : ""}</div>`;
+      return { id: "loaves", dk, tone: w ? "win" : "lose", eyebrow: w ? X(`Solved in ${tries}`, `Resuelto en ${tries}`) : X("Today's word was", "La palabra de hoy era"), title: ans.shown || ans.w,
+        grid: st.guesses.map((g) => `<div class="sqrow">${scoreGuess(g, ans.w).map((v) => `<i class="${v}"></i>`).join("")}</div>`).join(""), body,
+        text: `The Daily Catholic · ${NAMES.loaves()} #${n} ${w ? tries : "X"}/6\n${grid}\n${SITE}`,
+        card: { title: NAMES.loaves(), sub: cardSub(dk), cells: st.guesses.map((g) => scoreGuess(g, ans.w)), big: `${w ? tries : "X"}/6` } };
+    };
+    function finish(fresh) {
+      if ($("#wdone", root).childElementCount) return;
+      const isNew = record("loaves", { won: won(), tries: st.guesses.length }, dk) && fresh && !wasOver;
+      $("#kb", root).hidden = true;
+      conclude(root, $("#wdone", root), result(), isNew, won() ? 1500 : 1100);
     }
+    wireHead(root, "loaves", result);
     draw();
+    if (over()) finish(false);
   }
-
 
   /* =====================================================================
      PILGRIMAGE — our own daily game. A hidden figure from Scripture; four
-     stations (Word, Place, Verse, Family) each unlock a clue. Name the
-     pilgrim as early as you can. Candles measure how well you did.
+     stations (Word, Place, Verse, Family) each light a candle and give a clue.
+     Name the pilgrim as early as you can; candles measure how well you did.
      ===================================================================== */
   const WORD_RE = /[A-Za-zÀ-ÿ]+/g;
+  // words that can stand in for one another in a verse: the missing word and its three wrong choices come from one family
+  const FAMILIES = ["father mother brother sister husband wife servant cousin friend neighbor master uncle",
+    "sons daughters brothers servants children fathers elders priests prophets disciples angels enemies kings shepherds",
+    "mountain river desert city temple house garden field wilderness valley sea land tent well vineyard village palace tomb road gate altar",
+    "bread water wine stone sword staff fire cloud crown gold silver oil blood honey milk robe ark",
+    "lamb lion sheep serpent dove donkey ram fish raven camel goat calf eagle wolf",
+    "king queen prophet priest judge shepherd angel prince captain governor scribe carpenter",
+    "one two three four five six seven ten twelve forty hundred thousand",
+    "heart hand eyes face voice mouth feet head soul spirit name",
+    "morning evening night day sabbath year hour week",
+    "heaven earth kingdom covenant glory mercy peace wisdom truth faith love grace salvation righteousness judgment",
+    "dream vision sign word commandment blessing promise prayer song law"].map((f) => f.split(" "));
+  const STOP = new Set(["which", "their", "there", "about", "after", "later", "first", "where", "would", "under", "whose", "other", "being", "these", "those", "should", "could", "shall", "before", "because", "against", "among", "every", "while", "until", "upon", "unto", "therefore", "himself", "herself", "themselves", "people", "great", "things", "again", "whom", "what", "when", "also", "into", "from", "with", "said", "says", "saying"]);
+  // the name the boxes spell: short and plain ("Mary", "John the Baptist"), in the player's language
+  const pilgrimName = (p) => CUR.short[p.id]?.[ES() ? 1 : 0] || short(p.name).replace(/\s+(of|de|del|the|el|la|son|hijo|hija|daughter|wife|king|rey)\b.*$/i, "");
   function pickPilgrim(dk) {
-    const R = rng(seedOf("pilgrim" + dk));
-    const P = C().P;
-    const atPlace = {};
-    for (const pl of PLACES) for (const ev of pl.events) for (const id of ev.people || []) (atPlace[id] ??= []).push({ pl, ev });
-    const rel = (p) => [p.father, p.mother, ...p.spouses, ...p.children].filter((x) => x && P[x]);
-    // judged on the English profile, so both languages share the same pilgrim each day
-    const cands = C().PEOPLE.filter((p) => atPlace[p.id] && /^[A-Za-z]{3,10}$/.test((p._en || p).name) && p.mentions >= 12 && (p._en || p).summary.length > 100 && p.keyPassages.length && rel(p).length >= 2);
-    // a fixed shuffled rotation, so nobody repeats until everyone has had a day
-    const order = shuffle(rng(seedOf("pilgrim-rotation-v1")), cands.sort((x, y) => (x.id < y.id ? -1 : 1)));
-    const idx = dayIndex(dk);
-    const p = order[((idx % order.length) + order.length) % order.length];
-    const names = [p.name, ...p.aliases].filter(Boolean);
+    const R = rng(seedOf("pilgrim2" + dk));
+    const P = C().P, p = P[pilgrimId(dk)];
+    if (!p) return null;
+    const shown = pilgrimName(p);
+    const names = [...new Set([...allNames(p.id), shown, shown.split(" ")[0]].filter((n) => n && n.length >= 3))];
     const mask = (t) => maskNames(names, t);
     // Word station: a telling word from their role or story (not their name)
-    const bad = new Set(["which", "their", "there", "about", "after", "later", "first", "where", "would", "under", "whose", "other", "being", "these", "those", "should", "could", "shall", "before", "because", "against", "among", "every", "while", "until", "upon", "unto", "therefore", "himself", "herself", "themselves", "people", "great", "things", "again", "whom", "what", "when", "also", "into", "from", "with", "said", "says", "saying"]);
-    const pool = [...(p.role.match(WORD_RE) || []), ...(p.summary.match(WORD_RE) || [])].filter((w) => w.length >= 5 && w.length <= 9 && !bad.has(w.toLowerCase()) && !names.some((n) => n.toLowerCase() === w.toLowerCase()) && w[0] === w[0].toLowerCase() || /^(King|Prophet|Patriarch|Judge|Priest|Apostle|Queen|Matriarch)$/.test(w));
-    const roleWords = (p.role.match(WORD_RE) || []).filter((w) => w.length >= 4 && w.length <= 10 && !names.some((n) => n.toLowerCase() === w.toLowerCase()) && !/^(of|the|and|son|daughter|wife|husband|father|mother|brother|sister)$/i.test(w));
-    const word = (roleWords.sort((a, b) => b.length - a.length)[0] || pool.sort((a, b) => b.length - a.length)[Math.floor(R() * Math.min(4, pool.length))] || "faith").toUpperCase();
+    const pool = [...(p.role.match(WORD_RE) || []), ...(p.summary.match(WORD_RE) || [])].filter((w) => w.length >= 5 && w.length <= 9 && !STOP.has(w.toLowerCase()) && !names.some((n) => n.toLowerCase() === w.toLowerCase()) && w[0] === w[0].toLowerCase() || /^(King|Prophet|Patriarch|Judge|Priest|Apostle|Queen|Matriarch)$/.test(w));
+    const roleWords = (p.role.match(WORD_RE) || []).filter((w) => w.length >= 4 && w.length <= 10 && !names.some((n) => plain(n) === plain(w)) && !/^(of|the|and|son|daughter|wife|husband|father|mother|brother|sister|hijo|hija|esposa|esposo|padre|madre|hermano|hermana)$/i.test(w));
+    const word = boardWord(roleWords.sort((a, b) => b.length - a.length)[0] || pool.sort((a, b) => b.length - a.length)[Math.floor(R() * Math.min(4, pool.length))] || X("faith", "creer"));
     let scr = word; for (let i = 0; i < 20 && scr === word; i++) scr = shuffle(R, [...word]).join("");
-    // Place station
-    // (a place beyond the edge of the map cannot be tapped; another of their places stands in, or the station is left out)
-    const onMap = (x) => inBox(x.pl, EXTENTS.wide.box);
-    let spot = atPlace[p.id][Math.floor(R() * atPlace[p.id].length)];
-    if (!onMap(spot)) spot = atPlace[p.id].find(onMap) || null;
+    // Place station (a place beyond the edge of the map cannot be tapped; the station is then left out)
+    const spot = pilgrimSpot(dk);
     const { pl, ev } = spot || {};
-    // Verse station: a key-passage verse naming them; blank another word, 4 choices
+    // Verse station: a key-passage verse naming them, with one word missing and four choices of the same kind
+    const en = [...new Set([(p._en || p).name, ...((p._en || p).aliases || []), CUR.short[p.id]?.[0], short((p._en || p).name)].filter(Boolean))];
     const verses = [];
-    for (const ref of p.keyPassages) { const r = C().parseRef(ref); if (r) for (const v of C().verses(r)) if (names.some((n) => v.t.includes(n))) verses.push({ ...v, b: r.b }); }
-    const vv = verses.length ? verses[Math.floor(R() * verses.length)] : null;
+    for (const ref of p.keyPassages || []) { const r = C().parseRef(ref); if (r) for (const v of C().verses(r) || []) if (v.t.length <= 240 && en.some((n) => nameRe(n).test(v.t))) verses.push({ ...v, b: r.b }); }
     let verse = null;
+    const lower = (v) => (v.t.toLowerCase().match(/[a-z]+/g) || []);
+    const famOf = (w) => FAMILIES.find((f) => f.includes(w));
+    const usable = (v) => lower(v).filter((w) => famOf(w) && !en.some((n) => plain(n) === w));
+    const withFam = verses.filter((v) => usable(v).length);
+    const vv = withFam.length ? pick(R, withFam) : verses.length ? pick(R, verses) : null;
     if (vv) {
-      const words = (vv.t.match(/[A-Za-z]{5,}/g) || []).filter((w) => !names.includes(w) && !bad.has(w.toLowerCase()));
-      if (words.length) {
-        const ans = words[Math.floor(R() * words.length)];
-        // the verse is English in both languages, so the wrong choices come from the English profiles too
-        const stock = C().PEOPLE.slice(0, 400).flatMap((x) => ((x._en || x).summary.match(/\b[a-z]{5,9}\b/g) || [])).filter((w) => !bad.has(w) && w !== ans.toLowerCase());
-        const decoys = [...new Set(shuffle(R, stock.filter((w) => Math.abs(w.length - ans.length) <= 2)))].slice(0, 3);
-        // a very long answer has few words its own size: fill up with the longest there are
-        if (decoys.length < 3) for (const w of [...new Set(shuffle(R, stock))].sort((a, b) => b.length - a.length)) { if (decoys.length >= 3) break; if (!decoys.includes(w)) decoys.push(w); }
+      const inVerse = new Set(lower(vv));
+      let ans = null, decoys = [];
+      const fam = usable(vv);
+      if (fam.length) {
+        const w = pick(R, fam);
+        ans = vv.t.match(new RegExp(`\\b${w}\\b`, "i"))[0];
+        decoys = shuffle(R, famOf(w).filter((x) => !inVerse.has(x))).slice(0, 3);
+      } else {
+        // no such word in the verse: take a telling word, and wrong choices of the same shape from the same stories
+        const words = (vv.t.match(/[A-Za-z]{5,}/g) || []).filter((w) => !en.includes(w) && !STOP.has(w.toLowerCase()));
+        if (words.length) {
+          ans = pick(R, words);
+          const shape = (w) => (/ing$/.test(w) ? 1 : /ed$/.test(w) ? 2 : /ly$/.test(w) ? 3 : /s$/.test(w) ? 4 : 0), cap = ans[0] !== ans[0].toLowerCase();
+          const near = (p.keyPassages || []).flatMap((ref) => { const r = C().parseRef(ref); return r ? (C().verses(r) || []).flatMap((v) => v.t.match(/[A-Za-z]{4,}/g) || []) : []; })
+            .filter((w) => (w[0] !== w[0].toLowerCase()) === cap && !inVerse.has(w.toLowerCase()) && !STOP.has(w.toLowerCase()) && shape(w.toLowerCase()) === shape(ans.toLowerCase()) && Math.abs(w.length - ans.length) <= 3 && !en.some((n) => plain(n) === plain(w)));
+          decoys = [...new Set(shuffle(R, near).map((w) => w.toLowerCase()))].slice(0, 3);
+        }
+      }
+      if (ans && decoys.length === 3) {
         const text = mask(vv.t).replace(new RegExp(`\\b${ans}\\b`), "_____");
-        if (text.includes("_____")) verse = { ref: `${vv.b} ${vv.c}:${vv.v}`, text, ans, opts: shuffle(R, [ans, ...decoys.map((d) => (ans[0] === ans[0].toUpperCase() ? d[0].toUpperCase() + d.slice(1) : d))]) };
+        const up = ans[0] !== ans[0].toLowerCase();
+        if (text.includes("_____")) verse = { ref: `${vv.b} ${vv.c}:${vv.v}`, text, ans, opts: shuffle(R, [ans, ...decoys.map((d) => (up ? d[0].toUpperCase() + d.slice(1) : d))]) };
       }
     }
     // Family station
@@ -814,94 +1378,113 @@
     // shown without the "(son of …)" that would point at the pilgrim, or at the family
     const label = (x) => { const t = x.name.replace(/\s*\(.*\)\s*$/, "").replace(/,?\s+(son|daughter|wife|husband|father|mother|brother|sister|hijo|hija|esposa|mujer|esposo|marido|padre|madre|hermano|hermana)\s+(of|de)\s.*$/i, ""); return mask(t) === t && t ? t : mask(x.name); };
     const famPickNames = new Set();
-    const decoyPeople = shuffle(R, C().PEOPLE.filter((x) => x.era === p.era && x.id !== p.id && !famIds.has(x.id) && x.mentions >= 5 && !rel(x).includes(p.id)))
-      .filter((x) => !kin.has(x.id) && mask(x.name) === x.name && !fam.some((id) => plain(label(P[id])) === plain(label(x))) && !famPickNames.has(plain(label(x))) && famPickNames.add(plain(label(x))))
+    // the wrong choices are people a newcomer has heard of too, so the station is about the family, not about obscure names
+    const others = C().PEOPLE.filter((x) => x.id !== p.id && !famIds.has(x.id) && !rel(x).includes(p.id) && !kin.has(x.id) && mask(x.name) === x.name);
+    const sameEra = others.filter((x) => x.era === p.era && fame(x.id) <= 2), anyEra = others.filter((x) => fame(x.id) <= 2);
+    const decoyPeople = [...shuffle(R, sameEra), ...shuffle(R, anyEra), ...shuffle(R, others.filter((x) => x.era === p.era && x.mentions >= 5))]
+      .filter((x) => !fam.some((id) => plain(label(P[id])) === plain(label(x))) && !famPickNames.has(plain(label(x))) && famPickNames.add(plain(label(x))))
       .slice(0, 6 - Math.min(fam.length, 3));
-    const famPick = shuffle(R, fam).slice(0, 3);
+    // the best-known relatives are the ones asked for
+    const famSeen = new Set();
+    const famPick = shuffle(R, fam).sort((a, b) => fame(a) - fame(b)).filter((id) => !famSeen.has(plain(label(P[id]))) && famSeen.add(plain(label(P[id])))).slice(0, 3);
     const opts = shuffle(R, [...famPick, ...decoyPeople.map((x) => x.id)]);
-    const family = { right: famPick, opts, label: Object.fromEntries(opts.map((id) => [id, label(P[id])])) };
-    return { p, names, mask, word, scr, pl: pl && esPlace(pl), ev: ev && esEvent(pl, ev), verse, family };
+    const family = famPick.length >= 2 ? { right: famPick, opts, label: Object.fromEntries(opts.map((id) => [id, label(P[id])])) } : null;
+    return { p, shown, names, mask, word, scr, pl: pl && esPlace(pl), ev: ev && esEvent(pl, ev), verse, family, level: levelOf(dk) };
   }
-  async function renderPilgrimage(root) {
+  function renderPilgrimage(root) {
     const mine = mountId;
-    root.innerHTML = `<p class="loading">${X("Loading…", "Cargando…")}</p>`;
-    await places();
-    await C().loadBible();
-    if (mine !== mountId) return; // another view was opened while the Bible loaded
     const dk = dayKey(), n = dayIndex(dk) + 1;
     const g = pickPilgrim(dk);
-    const P = C().P;
+    if (!g) { root.innerHTML = unbuilt(); return; }
     const key = `bpm.pilgrim.${dk}`;
-    const fresh = () => ({ done: {}, good: {}, guesses: [], won: false, who: g.p.id });
+    const fresh = () => ({ done: {}, good: {}, guesses: [], won: false, letters: 0, who: g.p.id });
     let st = load(key, fresh());
     if ((st.who && st.who !== g.p.id) || !Array.isArray(st.guesses) || typeof st.done !== "object" || !st.done || typeof st.good !== "object" || !st.good) st = fresh();
-    st.who = g.p.id;
+    st.who = g.p.id; st.letters = Math.max(0, +st.letters || 0);
     const save = () => C().store.set(key, st);
     const STATIONS = [
-      { id: "word", icon: "✠", name: X("The Word", "La Palabra"), hint: X("Unscramble a word from this person's story.", "Ordena las letras de una palabra de su historia.") },
-      { id: "place", icon: "⌖", name: X("The Place", "El Lugar"), hint: X("Find on the map where part of their story happened.", "Encuentra en el mapa dónde ocurrió parte de su historia.") },
-      { id: "verse", icon: "¶", name: X("The Verse", "El Versículo"), hint: X("Complete a verse that speaks of them.", "Completa un versículo que habla de esta persona.") },
-      { id: "family", icon: "⚭", name: X("The Family", "La Familia"), hint: X("Pick out their relatives.", "Elige a sus familiares.") },
-    ].filter((x) => (x.id !== "verse" || g.verse) && (x.id !== "place" || g.pl));
+      { id: "word", icon: ICON.word, name: X("The Word", "La Palabra"), hint: X(`Unscramble this ${g.word.length}-letter word from their story.`, `Ordena esta palabra de ${g.word.length} letras de su historia.`) },
+      { id: "place", icon: ICON.place, name: X("The Place", "El Lugar"), hint: X("Find on the map where part of their story happened.", "Encuentra en el mapa dónde ocurrió parte de su historia.") },
+      { id: "verse", icon: ICON.verse, name: X("The Verse", "El Versículo"), hint: X("Choose the word missing from a verse that speaks of them.", "Elige la palabra que falta en un versículo que habla de esta persona.") },
+      { id: "family", icon: ICON.family, name: X("The Family", "La Familia"), hint: X("Pick out their relatives.", "Elige a sus familiares.") },
+    ].filter((x) => (x.id !== "verse" || g.verse) && (x.id !== "place" || g.pl) && (x.id !== "family" || g.family));
     const MAX_WRONG = 3;
+    const LETTERS = [...boardWord(g.shown)].filter((ch) => ch !== " ");
     const wrong = () => st.guesses.filter((x) => x !== "✓");
     const allDone = () => STATIONS.every((x) => st.done[x.id]);
-    const candles = () => Math.max(0, STATIONS.filter((x) => st.good[x.id]).length + (st.won ? 1 : 0) + (st.won && st.wonEarly ? 1 : 0) - wrong().length);
+    const candles = () => Math.max(0, STATIONS.filter((x) => st.good[x.id]).length + (st.won ? 1 : 0) + (st.won && st.wonEarly ? 1 : 0) - wrong().length - st.letters);
     const maxC = STATIONS.length + 2;
     // the day ends when the pilgrim is named, the three guesses are spent, or the player asks to be told
     const over = () => st.won || wrong().length >= MAX_WRONG || !!st.gaveUp;
+    const wasOver = over();
     const clue = (id) => ({
       word: `${X("Role", "Función")}: ${g.mask(g.p.role)} · ${X("Era", "Época")}: ${g.p.era}`,
       place: g.pl ? `${g.mask(g.ev.q)} ${g.pl.name}.` : "",
-      verse: g.verse ? `${g.verse.text.replace("_____", g.verse.ans)} (${C().refLabel(g.verse.ref)})` : "",
-      family: `${X("Relatives", "Familiares")}: ${g.family.right.map((id) => g.family.label[id]).join(", ")}`,
+      verse: g.verse ? `“${g.verse.text.replace("_____", g.verse.ans)}” (${C().refLabel(g.verse.ref)})` : "",
+      family: g.family ? `${X("Relatives", "Familiares")}: ${g.family.right.map((id) => g.family.label[id]).join(", ")}` : "",
     }[id]);
     root.innerHTML = `<div class="game pilgrim">
-      <div class="ghead"><button class="back" data-go="play">‹ ${X("Games", "Juegos")}</button><h1>${X("Pilgrimage", "Peregrinación")}</h1><span class="qmeta">#${n}</span></div>
-      <p class="lede">${X(`Someone from Scripture is today's pilgrim. Visit the stations; each one you complete reveals a clue. Name the pilgrim as early as you can to light more candles. You have ${MAX_WRONG} guesses.`, `Un personaje de la Escritura es el peregrino de hoy. Visita las estaciones; cada una que completes revela una pista. Adivina quién es lo antes posible para encender más velas. Tienes ${MAX_WRONG} intentos.`)}</p>
-      <div class="candles" id="pcand" role="img"></div>
+      ${head("pilgrim", dk)}
+      <div class="pboard">
+        <div class="candles" id="pcand" role="img"></div>
+        <div class="pname" id="pname" aria-hidden="true"></div>
+        <div class="pguess" id="pguess"></div>
+      </div>
       <ol class="stations" id="pst"></ol>
-      <div class="pguess" id="pguess"></div>
       <div id="pdone"></div></div>`;
     const here = () => root.contains($("#pst", root)) && mine === mountId; // still this game on screen
-    function drawCandles() { const c = candles(); $("#pcand", root).setAttribute("aria-label", `${c} / ${maxC} ${X("candles", "velas")}`); $("#pcand", root).innerHTML = Array.from({ length: maxC }, (_, i) => `<span class="cdl ${i < c ? "lit" : ""}" aria-hidden="true"></span>`).join("") + `<span class="qmeta" aria-hidden="true">${c} / ${maxC} ${X("candles", "velas")}</span>`; }
+    let lastC = candles();
+    function drawCandles() {
+      const c = candles(), el = $("#pcand", root);
+      el.setAttribute("aria-label", `${c} / ${maxC} ${X("candles", "velas")}`);
+      el.innerHTML = Array.from({ length: maxC }, (_, i) => candle(i < c, i < c && i >= lastC ? " new" : i >= c && i < lastC ? " out" : "")).join("") + `<span class="ccount" aria-hidden="true"><b>${c}</b> / ${maxC}</span>`;
+      if (c > lastC) buzz("good");
+      lastC = c;
+    }
+    // the name as boxes: revealed letters in gold, what is being typed in ink; everything once the day is over
+    function drawName() {
+      const typed = [...boardWord($("#pgi", root)?.value || "")].filter((ch) => /[A-ZÑ]/.test(ch));
+      let k = 0;
+      $("#pname", root).innerHTML = boardWord(g.shown).split(" ").map((w) => `<span class="pw">${[...w].map((ch) => { const i = k++; return over() ? `<i class="${st.won ? "won" : "told"}">${ch}</i>` : typed[i] ? `<i class="typed">${typed[i]}</i>` : i < st.letters ? `<i class="rev">${ch}</i>` : "<i></i>"; }).join("")}</span>`).join("");
+    }
+    const stIcon = (x, done) => (done ? candle(!!st.good[x.id]) : svg(x.icon, "sti"));
     function drawStations() {
       $("#pst", root).innerHTML = STATIONS.map((x, i) => {
         const done = st.done[x.id] || over();
-        return `<li class="station${done ? " done" : ""}${!done && i === firstOpen() ? " open" : ""}" data-st="${x.id}">
-          <div class="sthead"><span class="sticon" aria-hidden="true">${x.icon}</span><b>${esc(x.name)}</b>${done ? `<span class="qmeta">${st.good[x.id] ? "✓" : "·"}</span>` : ""}</div>
-          ${done ? `<p class="clue">${esc(clue(x.id))}</p>` : `<p class="qmeta">${esc(x.hint)}</p><div class="stbody"></div>`}</li>`;
+        return `<li class="station${done ? " done" : ""}${st.good[x.id] ? " good" : ""}${!done && i === firstOpen() ? " open" : ""}" data-st="${x.id}">
+          <div class="sthead">${stIcon(x, done)}<b>${esc(x.name)}</b>${done ? `<span class="stnote">${st.good[x.id] ? X("candle lit", "vela encendida") : st.done[x.id] ? X("clue only", "solo la pista") : X("not visited", "sin visitar")}</span>` : !done && i !== firstOpen() ? `<span class="stnote">${X("next", "después")}</span>` : ""}</div>
+          ${done ? `<p class="clue">${rich(clue(x.id))}</p>` : i === firstOpen() ? `<p class="sthint">${esc(x.hint)}</p><div class="stbody"></div><button class="stskip" data-skip="${x.id}">${X("Skip this station: just show the clue", "Saltar esta estación: solo mostrar la pista")}</button>` : ""}</li>`;
       }).join("");
       const open = root.querySelector(".station.open .stbody");
       if (open) mountStation(open.closest(".station").dataset.st, open);
     }
     const firstOpen = () => STATIONS.findIndex((x) => !st.done[x.id]);
-    function finishStation(id, good) { if (st.done[id] || over()) return; st.done[id] = true; st.good[id] = good; save(); refresh(); }
+    function finishStation(id, good) { if (st.done[id] || over()) return; st.done[id] = true; st.good[id] = good; save(); if (!good) buzz("tap"); refresh(); }
+    $("#pst", root).addEventListener("click", (e) => { const b = e.target.closest("[data-skip]"); if (b) finishStation(b.dataset.skip, false); });
     function mountStation(id, el) {
       if (id === "word") {
         let cur = [];
         const letters = [...g.scr];
         const draw = (missed) => {
           el.innerHTML = `<div class="tiles">${letters.map((ch, i) => `<button class="lt${cur.includes(i) ? " used" : ""}" data-i="${i}"${cur.includes(i) ? " disabled" : ""}>${ch}</button>`).join("")}</div>
-            <div class="answer${missed ? " shake" : ""}" aria-live="polite">${cur.map((i) => letters[i]).join("") || (missed ? X("Not that; try again", "Así no; prueba otra vez") : "&nbsp;")}</div>
-            <div class="gbtns"><button class="ghost small" id="wback" aria-label="${X("Delete", "Borrar")}"${cur.length ? "" : " disabled"}>⌫</button><button class="ghost small" id="wskip">${X("Reveal", "Revelar")}</button></div>`;
+            <div class="answer${missed ? " shake" : ""}" aria-live="polite">${letters.map((_, k) => `<i>${cur[k] != null ? letters[cur[k]] : ""}</i>`).join("")}<button class="ghost small" id="wback" aria-label="${X("Delete", "Borrar")}"${cur.length ? "" : " disabled"}>⌫</button></div>
+            ${missed ? `<p class="qmeta">${X("Not that; try again.", "Así no; prueba otra vez.")}</p>` : ""}`;
           el.querySelectorAll(".lt").forEach((b) => b.onclick = () => {
             const i = +b.dataset.i; if (cur.includes(i)) return;
-            cur.push(i);
+            cur.push(i); buzz("tap");
             if (cur.length < letters.length) return draw();
             if (cur.map((k) => letters[k]).join("") === g.word) return finishStation("word", true);
-            cur = []; draw(true);
+            cur = []; buzz("bad"); draw(true);
           });
           el.querySelector("#wback").onclick = () => { cur.pop(); draw(); };
-          el.querySelector("#wskip").onclick = () => finishStation("word", false);
         };
         draw();
       } else if (id === "place") {
-        el.innerHTML = `<p><b>${esc(g.mask(g.ev.q))}</b></p><div class="tapmap small"><svg role="img" aria-label="${X("Map", "Mapa")}"></svg></div><div class="gbtns"><button class="qnext" disabled>${X("Lock in", "Confirmar")}</button><span class="qmeta">${X("Tap the map to drop a pin.", "Toca el mapa para marcar un punto.")}</span></div>`;
+        el.innerHTML = `<p class="stq">${rich(g.mask(g.ev.q))}</p><div class="tapmap small"><svg role="img" aria-label="${X("Map", "Mapa")}"></svg></div><div class="gbtns"><button class="qnext" disabled>${X("Lock in", "Confirmar")}</button><span class="qmeta">${X("Tap the map to drop your pin.", "Toca el mapa para poner tu marca.")}</span></div>`;
         const svgEl = el.querySelector("svg"), btn = el.querySelector("button");
-        const near = inBox(g.pl, EXTENTS.near.box);
-        const b = EXTENTS[near ? "near" : "wide"].box;
-        const svg = d3.select(svgEl);
+        const near = isNear(g.pl), ext = near ? "near" : "wide";
+        const b = EXTENTS[ext].box;
+        const s = d3.select(svgEl);
         let pin = null, locked = false, proj = null;
         // drawn to the size the map has now; a turned phone or a resized window redraws it with the pin kept
         const paint = () => {
@@ -909,123 +1492,146 @@
           if (!W || !H) return;
           svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
           proj = d3.geoMercator().fitSize([W, H], { type: "MultiPoint", coordinates: [[b[0], b[1]], [b[2], b[3]]] });
-          const path = d3.geoPath(proj);
-          svg.selectAll("*").remove();
-          mapBase(svg, proj, path, W, H, "pilclip");
-          if (pin) { const [x, y] = proj(pin); svg.append("circle").attr("class", "pin").attr("cx", x).attr("cy", y).attr("r", 6); }
-          if (locked) { const a = proj([g.pl.lon, g.pl.lat]); svg.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 6); }
+          s.selectAll("*").remove();
+          mapBase(s, proj, d3.geoPath(proj), W, H, "pilclip");
+          mapLabels(s, proj, ext, [[g.pl.lon, g.pl.lat]], 1, true);
+          if (pin) { const [x, y] = proj(pin); s.append("circle").attr("class", "pin").attr("cx", x).attr("cy", y).attr("r", 6); }
+          if (locked) { const a = proj([g.pl.lon, g.pl.lat]); s.append("circle").attr("class", "ans").attr("cx", a[0]).attr("cy", a[1]).attr("r", 6); const left = a[0] > W * 0.6; s.append("text").attr("class", "plabel").attr("x", a[0] + (left ? -9 : 9)).attr("y", a[1] + 4).attr("text-anchor", left ? "end" : "start").attr("font-size", 13).text(g.pl.name); }
         };
         watchSize(svgEl, paint);
-        svg.on("click", (e) => { if (locked || !proj) return; pin = proj.invert(d3.pointer(e, svgEl)); paint(); btn.disabled = false; });
+        s.on("click", (e) => { if (locked || !proj) return; pin = proj.invert(d3.pointer(e, svgEl)); paint(); btn.disabled = false; buzz("tap"); });
         btn.onclick = () => {
           if (!pin || locked) return;
           locked = true; btn.disabled = true; paint();
           window.BPM_HABIT?.collect("places", g.pl.id);
-          const good = haversine(pin, [g.pl.lon, g.pl.lat]) <= (near ? 25 : 300);
+          const good = haversine(pin, [g.pl.lon, g.pl.lat]) <= (near ? 30 : 350);
           // a moment to see where it was; if the player has left by then, the station is still settled
-          setTimeout(() => { if (here()) finishStation("place", good); else if (!st.done.place && !over()) { st.done.place = true; st.good.place = good; save(); } }, 900);
+          setTimeout(() => { if (here()) finishStation("place", good); else if (!st.done.place && !over()) { st.done.place = true; st.good.place = good; save(); } }, calm() ? 500 : 1300);
         };
       } else if (id === "verse") {
-        el.innerHTML = `<p class="vq">“${esc(g.verse.text)}” <span class="qmeta">${esc(C().refLabel(g.verse.ref))}</span></p><div class="qopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
-        el.querySelectorAll("[data-o]").forEach((b) => b.onclick = () => finishStation("verse", b.dataset.o === g.verse.ans));
+        el.innerHTML = `<p class="vq">“${rich(g.verse.text.replace("_____", GAP))}” <span class="qmeta">${esc(C().refLabel(g.verse.ref))}</span></p><div class="vopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        let picked = false;
+        el.querySelectorAll("[data-o]").forEach((b) => b.onclick = async () => {
+          if (picked) return; picked = true;
+          const good = b.dataset.o === g.verse.ans;
+          b.classList.add(good ? "right" : "wrong");
+          if (!good) [...el.querySelectorAll("[data-o]")].find((x) => x.dataset.o === g.verse.ans)?.classList.add("right");
+          buzz(good ? "good" : "bad");
+          // settled at once; shown for a moment
+          st.done.verse = true; st.good.verse = good; save();
+          await wait(800);
+          if (here()) refresh();
+        });
       } else if (id === "family") {
-        const sel = new Set();
+        const sel = new Set(), need = g.family.right.length;
         const draw = (focus) => {
-          el.innerHTML = `<p>${X(`Choose the ${g.family.right.length} relatives of today's pilgrim.`, `Elige a los ${g.family.right.length} familiares del peregrino de hoy.`)}</p>
-            <div class="chips">${g.family.opts.map((id) => `<button class="pchip${sel.has(id) ? " on" : ""}" data-f="${id}" aria-pressed="${sel.has(id)}">${esc(g.family.label[id])}</button>`).join("")}</div>
-            <div class="gbtns"><button class="qnext" id="fok" ${sel.size === g.family.right.length ? "" : "disabled"}>${X("Check", "Comprobar")}</button></div>`;
-          el.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { const id = b.dataset.f; sel.has(id) ? sel.delete(id) : sel.size < g.family.right.length && sel.add(id); draw(id); });
+          el.innerHTML = `<p class="stq">${X(`Choose the ${need} who belong to the pilgrim's family.`, `Elige a los ${need} que son de la familia del peregrino.`)}</p>
+            <div class="chips">${g.family.opts.map((id) => `<button class="pchip${sel.has(id) ? " on" : ""}" data-f="${id}" aria-pressed="${sel.has(id)}">${rich(g.family.label[id])}</button>`).join("")}</div>
+            <div class="gbtns"><button class="qnext" id="fok" ${sel.size === need ? "" : "disabled"}>${X("Check", "Comprobar")}</button><span class="qmeta">${sel.size} / ${need}</span></div>`;
+          el.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { const id = b.dataset.f; if (sel.has(id)) sel.delete(id); else if (sel.size < need) sel.add(id); else return; buzz("tap"); draw(id); });
           el.querySelector("#fok").onclick = () => finishStation("family", g.family.right.every((id) => sel.has(id)));
           if (focus) el.querySelector(`[data-f="${focus}"]`)?.focus({ preventScroll: true });
         };
         draw();
       }
     }
-    function drawGuess(note) {
-      if (over()) { $("#pguess", root).innerHTML = ""; return; }
-      const len = g.p.name.length, typed = $("#pgi", root)?.value || "", left = MAX_WRONG - wrong().length;
-      $("#pguess", root).innerHTML = `<form id="pgf" class="findform"><label for="pgi">${X("Who is the pilgrim?", "¿Quién es el peregrino?")}</label>
-        <input id="pgi" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="send" maxlength="${Math.max(len, ...g.names.map((x) => x.length))}" placeholder="${"_ ".repeat(len).trim()}" aria-label="${X(`Who is the pilgrim? ${len} letters`, `¿Quién es el peregrino? ${len} letras`)}"><button class="qnext">${X("Guess", "Adivinar")}</button>${allDone() ? `<button type="button" class="ghost" id="pgive">${X("Show me", "Mostrar respuesta")}</button>` : ""}</form>
-        <p class="qmeta" id="pgnote" aria-live="polite">${len} ${X("letters", "letras")} · ${X(left === 1 ? "1 guess left" : `${left} guesses left`, left === 1 ? "queda 1 intento" : `quedan ${left} intentos`)} · ${X("a wrong guess blows out a candle", "cada error apaga una vela")}${wrong().length ? ` · ${wrong().map(esc).join(", ")}` : ""}</p>`;
+    function drawGuess(note, tone) {
+      if (over()) { $("#pguess", root).innerHTML = ""; drawName(); return; }
+      const typed = $("#pgi", root)?.value || "", left = MAX_WRONG - wrong().length;
+      const canReveal = st.letters < LETTERS.length - 1;
+      $("#pguess", root).innerHTML = `<form id="pgf" class="pgform"><input id="pgi" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="send" maxlength="${Math.max(...g.names.map((x) => x.length))}" placeholder="${X("Who is the pilgrim?", "¿Quién es el peregrino?")}" aria-label="${X(`Who is the pilgrim? ${LETTERS.length} letters`, `¿Quién es el peregrino? ${LETTERS.length} letras`)}"><button class="qnext">${X("Guess", "Adivinar")}</button></form>
+        <p class="pnote" id="pgnote" aria-live="polite"><span>${X(left === 1 ? "1 guess left" : `${left} guesses left`, left === 1 ? "queda 1 intento" : `quedan ${left} intentos`)}${wrong().length ? ` · <s>${wrong().map(esc).join("</s>, <s>")}</s>` : ""}</span>
+          <span class="plinks">${canReveal ? `<button type="button" class="linkish" id="plet">${X("Reveal a letter", "Revelar una letra")} <small>−1 ${X("candle", "vela")}</small></button>` : ""}${allDone() ? `<button type="button" class="linkish" id="pgive">${X("Show me", "Mostrar respuesta")}</button>` : ""}</span></p>`;
       $("#pgi", root).value = typed;
-      if (note) { const el = $("#pgnote", root); el.dataset.msg = note; el.classList.add("pulse"); }
+      $("#pgi", root).oninput = drawName;
+      drawName();
+      if (note) say($("#pgnote", root), note, tone);
       $("#pgf", root).onsubmit = (e) => {
         e.preventDefault();
         const v = $("#pgi", root).value.trim();
         if (!v || over()) return;
         if (g.names.some((nm) => plain(nm) === plain(v))) { st.won = true; st.wonEarly = !allDone(); st.guesses.push("✓"); }
-        else if (wrong().some((x) => plain(x) === plain(v))) { $("#pgi", root).value = ""; return drawGuess(X("Already guessed", "Ya lo intentaste")); }
+        else if (wrong().some((x) => plain(x) === plain(v))) { $("#pgi", root).value = ""; return drawGuess(X("Already guessed", "Ya lo intentaste"), "bad"); }
         else st.guesses.push(v);
         save(); $("#pgi", root).value = "";
         // a miss only costs a candle; the station in progress is left as the player has it
-        if (over()) refresh(); else { drawCandles(); drawGuess(X("Not the pilgrim", "No es el peregrino")); $("#pgi", root).focus(); }
+        if (over()) refresh(true);
+        else { buzz("bad"); drawCandles(); drawGuess(X("Not the pilgrim. A candle goes out.", "No es el peregrino. Se apaga una vela."), "bad"); $("#pname", root).classList.remove("shake"); void $("#pname", root).offsetWidth; $("#pname", root).classList.add("shake"); $("#pgi", root).focus({ preventScroll: true }); }
       };
+      const let1 = $("#plet", root);
+      if (let1) let1.onclick = () => { if (over() || st.letters >= LETTERS.length - 1) return; st.letters++; save(); buzz("tap"); drawCandles(); drawGuess(); };
       const give = $("#pgive", root);
-      if (give) give.onclick = () => { st.gaveUp = true; save(); refresh(); };
+      if (give) give.onclick = () => { st.gaveUp = true; save(); refresh(true); };
     }
-    function finish() {
-      if (!over()) { $("#pdone", root).innerHTML = ""; return; }
+    const result = () => {
+      if (!over()) return null;
       const c = candles();
-      record("pilgrim", { won: st.won, candles: c }, dk);
-      $("#pdone", root).innerHTML = `<div class="qcard"><span class="eyebrow">${st.won ? X("You found today's pilgrim", "Encontraste al peregrino de hoy") : X("Today's pilgrim was", "El peregrino de hoy era")}</span>
-        <h2>${esc(g.p.name)}</h2><p>${esc(g.p.summary)}</p><div class="chips">${C().chip(g.p.id)}</div>
-        <p class="qmeta">${c} / ${maxC} ${X("candles", "velas")} · ${streakText("pilgrim")}</p>
-        <button class="qnext" id="pshare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#pshare", root).onclick = (e) => share(`The Daily Catholic · ${X("Pilgrimage", "Peregrinación")} #${n}\n${STATIONS.map((x) => (st.good[x.id] ? "🕯️" : "▫️")).join("")}${st.won ? (st.wonEarly ? " ✨" : " ✝️") : " ✖️"}  ${c}/${maxC}\n${SITE}`, e.currentTarget,
-        { title: X("Pilgrimage", "Peregrinación"), sub: cardSub(dk), cells: [Array.from({ length: maxC }, (_, i) => (i < c ? "on" : "off"))], big: `${c} / ${maxC} ${X("candles", "velas")}` });
+      const body = `<p>${esc(firstSentence(g.p.summary))}</p><div class="chips">${C().chip(g.p.id)}</div>${STATIONS.map((x) => `<p class="rclue">${candle(!!st.good[x.id])}<span><b>${esc(x.name)}.</b> ${rich(clue(x.id))}</span></p>`).join("")}`;
+      return { id: "pilgrim", dk, tone: st.won ? "win" : "lose", eyebrow: st.won ? X("You found today's pilgrim", "Encontraste al peregrino de hoy") : X("Today's pilgrim was", "El peregrino de hoy era"), title: short(g.p.name),
+        sub: `${c} / ${maxC} ${X("candles", "velas")}${st.won && st.wonEarly ? ` · ${X("named early", "antes de terminar")}` : ""}`,
+        grid: `<span class="candles mini">${Array.from({ length: maxC }, (_, i) => candle(i < c)).join("")}</span>`, body,
+        text: `The Daily Catholic · ${NAMES.pilgrim()} #${n}\n${STATIONS.map((x) => (st.good[x.id] ? "🕯️" : "▫️")).join("")}${st.won ? (st.wonEarly ? " ✨" : " ✝️") : " ✖️"}  ${c}/${maxC}\n${SITE}`,
+        card: { title: NAMES.pilgrim(), sub: cardSub(dk), cells: [Array.from({ length: maxC }, (_, i) => (i < c ? "on" : "off"))], big: `${c} / ${maxC} ${X("candles", "velas")}` } };
+    };
+    function finish(fresh) {
+      if (!over()) { $("#pdone", root).innerHTML = ""; return; }
+      if ($("#pdone", root).childElementCount) return;
+      const isNew = record("pilgrim", { won: st.won, candles: candles() }, dk) && fresh && !wasOver;
+      conclude(root, $("#pdone", root), result(), isNew, 1300);
     }
-    function refresh() { drawCandles(); drawStations(); drawGuess(); finish(); }
-    refresh();
+    function refresh(fresh) { drawCandles(); drawStations(); drawGuess(); finish(fresh); }
+    wireHead(root, "pilgrim", result);
+    refresh(false);
   }
 
   /* =====================================================================
-     HUB
+     HUB — three games lead the day; two more wait underneath.
      ===================================================================== */
-  const GAMES = [
-    { id: "pilgrim", get name() { return X("Pilgrimage", "Peregrinación"); }, get desc() { return X("Our signature game: four stations, one hidden figure from Scripture.", "Nuestro juego principal: cuatro estaciones, un personaje bíblico oculto."); }, needs: "places" },
-    { id: "loaves", name: "Five Loaves", get desc() { return X("Guess the five-letter word of faith in six tries.", "Adivina la palabra de fe de cinco letras en seis intentos."); }, needs: "wordle" },
-    { id: "threads", name: "Threads", get desc() { return X("Find the hidden names in a grid of letters. One golden thread names today's theme.", "Encuentra los nombres ocultos en una cuadrícula de letras. Un hilo de oro nombra el tema."); }, needs: "themes" },
-    { id: "links", name: "Lineage Links", get desc() { return X("Sixteen people, four hidden groups. Find what connects them.", "Dieciséis personas, cuatro grupos ocultos. Descubre qué los une."); }, needs: "themes" },
-    { id: "acrostic", name: "Hidden Name", get desc() { return X("Solve the clues; their first letters spell a mystery figure.", "Resuelve las pistas; sus primeras letras forman un nombre misterioso."); }, needs: null },
-    { id: "tap", name: "Holy Land Tap", get desc() { return X("Five moments from Scripture. Tap where on the map they happened.", "Cinco momentos de la Escritura. Toca en el mapa dónde ocurrieron."); }, needs: "places" },
-    { id: "quiz", get name() { return X("Daily Quiz", "Quiz diario"); }, get desc() { return X("Five questions on who's who, in three difficulty levels.", "Cinco preguntas sobre personajes bíblicos, en tres niveles."); }, needs: null },
-  ];
-  // one small line drawing per game, so the hub reads at a glance
-  const gicon = (d) => `<svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const GAME_ICONS = {
-    pilgrim: '<path d="M12 3v18M7 8h10"/><path d="M5 21h14"/>',
-    loaves: '<path d="M4 13a8 5 0 0 1 16 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 11.5v3M12 10.5v4M15 11.5v3"/>',
-    threads: '<circle cx="5" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="8" cy="18" r="1.6"/><path d="M6.3 7.100l4.400 3.800M13.400 11l4.3-3M11 13.3l-2 3.3"/>',
-    links: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><path d="M11 7.5h4a2 2 0 0 1 2 2V13"/>',
-    acrostic: '<path d="M5 6h3M5 12h3M5 18h3"/><path d="M11 6h8M11 12h8M11 18h5"/>',
-    tap: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
-    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.400-1.100.9-1.100 1.800"/><path d="M12 16.800v.2"/>',
+  const DESC = {
+    loaves: () => X("Guess the five-letter word of faith in six tries.", "Adivina la palabra de fe de cinco letras en seis intentos."),
+    links: () => X("Sixteen tiles, four hidden groups. Find what connects them.", "Dieciséis fichas, cuatro grupos ocultos. Descubre qué los une."),
+    pilgrim: () => X("Four stations, four clues, one hidden figure from Scripture.", "Cuatro estaciones, cuatro pistas, un personaje bíblico oculto."),
+    threads: () => X("Trace the hidden words through a board of letters.", "Sigue las palabras ocultas por un tablero de letras."),
+    tap: () => X("Three moments from Scripture. Tap where they happened.", "Tres momentos de la Escritura. Toca dónde ocurrieron."),
   };
-  // One game is the day's headline, in turn through the week, so there is one clear thing to play;
-  // Sunday is always Pilgrimage, our own game. Decided by the date alone: the same for everyone.
-  const WEEK = ["pilgrim", "loaves", "threads", "links", "tap", "acrostic", "quiz"];
-  const featured = (dk = dayKey()) => GAMES.find((g) => g.id === WEEK[new Date(dk + "T12:00").getDay()]);
+  const GAMES = [...LEAD, ...MORE].map((id) => ({ id, lead: LEAD.includes(id), get name() { return NAMES[id](); }, get desc() { return DESC[id](); } }));
+  // One of the three lead games is the day's headline, in turn through the week, so there is one clear thing to play.
+  // Decided by the date alone: the same for everyone.
+  const WEEK = ["pilgrim", "loaves", "links", "loaves", "pilgrim", "links", "loaves"];
+  const featured = (dk = dayKey()) => GAMES.find((g) => g.id === WEEK[DOW(dk)]);
+  // today's result in two or three words, for the game's card
+  function resultLine(id) {
+    const r = stats(id).days[dayKey()];
+    if (!r) return "";
+    if (id === "loaves") return r.won ? X(`Solved in ${r.tries}`, `Resuelto en ${r.tries}`) : X("Played", "Jugado");
+    if (id === "links") return r.won ? (r.mistakes ? X(`Solved · ${r.mistakes} ${r.mistakes > 1 ? "mistakes" : "mistake"}`, `Resuelto · ${r.mistakes} ${r.mistakes > 1 ? "errores" : "error"}`) : X("Perfect", "Perfecto")) : X("Played", "Jugado");
+    if (id === "pilgrim") return `${r.candles} ${X(r.candles === 1 ? "candle" : "candles", r.candles === 1 ? "vela" : "velas")}`;
+    if (id === "threads") return r.hints ? X(`Done · ${r.hints} ${r.hints > 1 ? "hints" : "hint"}`, `Hecho · ${r.hints} ${r.hints > 1 ? "pistas" : "pista"}`) : X("Done · no hints", "Hecho · sin pistas");
+    if (id === "tap") return `${(r.score || 0).toLocaleString(window.I18N?.locale())} ${X("pts", "puntos")}`;
+    return X("Played", "Jugado");
+  }
   function renderHub(root) {
-    const ctx = C();
     prune();
-    const explored = ctx.explored();
-    const feat = featured(), played = GAMES.filter((g) => playedToday(g.id)).length;
+    const dk = dayKey(), feat = featured(dk), L = levelOf(dk);
+    const doneN = LEAD.filter(playedToday).length, allFive = [...LEAD, ...MORE].every(playedToday);
     const card = (g) => {
       const done = playedToday(g.id), s = streak(g.id);
-      return `<button class="gcard${done ? " done" : ""}${g === feat ? " featured" : ""}" data-go="${g.id}">${g === feat ? `<span class="eyebrow">${X("Today's featured game", "El juego destacado de hoy")}</span>` : ""}<span class="gname">${gicon(GAME_ICONS[g.id] || "")}${g.name}</span><span class="gdesc">${g.desc}</span>
-        <span class="gstat">${done ? X("✓ Played today", "✓ Jugado hoy") : X("Ready", "Listo")}${s ? ` · ${X(`${s}-day streak`, `racha de ${s} días`)}` : ""}</span></button>`;
+      return `<button class="gcard g-${g.id}${g.lead ? " lead" : ""}${done ? " done" : ""}${g === feat && !done ? " featured" : ""}" data-go="${g.id}" aria-label="${esc(g.name)}. ${done ? esc(resultLine(g.id)) : X("Ready to play", "Listo para jugar")}">
+        <span class="gbadge">${svg(GAME_ICONS[g.id])}${done ? `<i class="gtick">${svg(ICON.check)}</i>` : ""}</span>
+        <span class="gtext"><span class="gname">${esc(g.name)}${g === feat && !done ? `<em>${X("Today's pick", "El de hoy")}</em>` : ""}</span><span class="gdesc">${done ? esc(resultLine(g.id)) : esc(g.desc)}</span>${s >= 2 ? `<span class="gstreak">${X(`${s} days in a row`, `${s} días seguidos`)}</span>` : ""}</span>
+        <span class="ggo" aria-hidden="true">${done ? "" : "›"}</span></button>`;
     };
+    const weekday = new Date().toLocaleDateString(window.I18N?.locale(), { weekday: "long" });
     root.innerHTML = `<div class="hub">
-      <div class="ghead"><h1>${X("Play", "Jugar")}</h1><span class="qmeta">${new Date().toLocaleDateString(window.I18N?.locale(), { weekday: "long", month: "long", day: "numeric" })} · ${X("new puzzles every day", "nuevos juegos cada día")}</span></div>
-      ${window.BPM_HABIT?.flame() || ""}
-      <div class="gcards one">${card(feat)}</div>
-      <h2>${X("More games today", "Más juegos de hoy")}</h2>
-      <p class="qmeta">${played === GAMES.length ? X("All seven played. That's everything for today.", "Los siete jugados. Eso es todo por hoy.") : X(`${played} of ${GAMES.length} played today`, `${played} de ${GAMES.length} jugados hoy`)}</p>
-      <div class="gcards">${GAMES.filter((g) => g !== feat).map(card).join("")}</div>
-      <h2>${X("Your progress", "Tu progreso")}</h2>
-      <p class="qmeta">${X(`You've opened ${explored} of ${ctx.PEOPLE.length} people.`, `Has abierto ${explored} de ${ctx.PEOPLE.length} personas.`)}</p>
-      <div class="gbtns"><a class="ghost" href="#collection">${X("My pilgrimage: saints, places, books and badges", "Mi camino: santos, lugares, libros e insignias")} ›</a></div>
+      <div class="hubhead"><div><span class="eyebrow">${new Date().toLocaleDateString(window.I18N?.locale(), { weekday: "long", month: "long", day: "numeric" })}</span><h1>${X("Play", "Jugar")}</h1></div>
+        <div class="hdots" role="img" aria-label="${X(`${doneN} of today's three played`, `${doneN} de los tres de hoy jugados`)}">${LEAD.map((id) => `<i class="g-${id}${playedToday(id) ? " on" : ""}"></i>`).join("")}</div></div>
+      <p class="hubline">${[X(`${weekday[0].toUpperCase() + weekday.slice(1)}'s puzzles are gentle: well-known names only.`, `Los juegos de hoy son suaves: solo nombres conocidos.`), X("Today's puzzles go a step further.", "Los juegos de hoy van un paso más allá."), X("Saturday: the tough ones.", "Sábado: los difíciles.")][L - 1]}</p>
+      <div class="gcards leads">${GAMES.filter((g) => g.lead).map(card).join("")}</div>
+      <h2>${X("More games", "Más juegos")}</h2>
+      <div class="gcards mores">${GAMES.filter((g) => !g.lead).map(card).join("")}</div>
+      <p class="gcount">${doneN === 3 ? `<span class="gpeace">${allFive ? X("That is everything for today. Go in peace.", "Eso es todo por hoy. Ve en paz.") : X("Today's three are done. Well played.", "Los tres de hoy están hechos. ¡Bien jugado!")}</span><br>` : ""}${X("New puzzles in", "Nuevos juegos en")} <b data-countdown>${countdown()}</b></p>
     </div>`;
+    tick();
   }
 
   // counts every mount, so a game that was still loading when the player moved on does not draw over the next view
@@ -1033,20 +1639,29 @@
   // size observers belong to the game on screen; they are stopped when it leaves
   function watchSize(el, f) { const ro = new ResizeObserver(f); ro.observe(el); watched.push(ro); }
   async function mount(view, root) {
-    mountId++;
+    const mine = ++mountId;
     // the last game's listeners go with it (letter keys, drag tracking, size observers, the quiz's answer buttons)
-    threadsAbort?.abort(); loavesAbort?.abort(); root.onclick = null;
+    threadsAbort?.abort(); loavesAbort?.abort(); root.onclick = null; closeSheet();
     for (const ro of watched.splice(0)) ro.disconnect();
     try {
       if (view === "play") return renderHub(root);
-      if (view === "threads" || view === "links") { await themes(); return view === "threads" ? renderThreads(root) : renderLinks(root); }
       if (view === "acrostic") return renderAcrostic(root);
-      if (view === "loaves") return renderLoaves(root);
-      if (view === "pilgrim") return renderPilgrimage(root);
-      if (view === "tap") return renderTap(root);
+      const render = { threads: renderThreads, links: renderLinks, loaves: renderLoaves, pilgrim: renderPilgrimage, tap: renderTap }[view];
+      if (!render) return;
+      if (!CUR || (view === "pilgrim")) root.innerHTML = skeleton(view === "tap" ? "map" : view === "loaves" ? "grid" : "tiles");
+      await ready();
+      if (view === "pilgrim") await C().loadBible();
+      if (mine !== mountId) return; // another view was opened while the data loaded
+      return await render(root);
     } catch (e) {
-      root.innerHTML = `<p class="loading">${X("This game could not load", "Este juego no se pudo cargar")} (${esc(e.message)}). ${X("Reload to try again.", "Recarga la página para intentarlo de nuevo.")}</p>`;
+      if (mine === mountId) root.innerHTML = `<p class="loading">${X("This game could not load", "Este juego no se pudo cargar")} (${esc(e.message)}). ${X("Reload to try again.", "Recarga la página para intentarlo de nuevo.")}</p>`;
     }
   }
-  window.BPM_GAMES = { mount, playedToday, streak, GAMES, dayKey, featured, icon: (id) => gicon(GAME_ICONS[id] || ""), onMap: (p) => inBox(p, EXTENTS.wide.box), _score: scoreGuess, _pilgrim: (d) => pickPilgrim(d), _build: { threads: buildThreads, links: buildLinks, acrostic: buildAcrostic, tap: (d) => (PLACES ? buildTap(d) : null) }, _acrosticClues: (pz) => pz.clues.map(acrosticClue), _tapScore: tapScore };
+  // the test hooks build the same puzzles the screens show; they answer null until the shared data has loaded (_ready)
+  const loaded = (f) => (...a) => (CUR && THEMES && PLACES ? f(...a) : null);
+  window.BPM_GAMES = { mount, playedToday, streak, GAMES, dayKey, featured, icon: (id) => svg(GAME_ICONS[id] || "", "gico"), onMap: (p) => inBox(p, EXTENTS.wide.box),
+    _score: scoreGuess, _pilgrim: loaded((d) => pickPilgrim(d)), _build: { threads: loaded(buildThreads), links: loaded(buildLinks), acrostic: buildAcrostic, tap: loaded(buildTap) },
+    _acrosticClues: (pz) => pz.clues.map(acrosticClue), _tapScore: tapScore,
+    _ready: ready, _level: levelOf, _fame: (id) => fame(id), _names: loaded(allNames), _spot: loaded(pilgrimSpot), _dayWords: loaded(dayWords),
+    _loaves: async (dk, l) => { await ready(); const W = await C().getJSON(l === "es" ? "data/wordle_es.json" : "data/wordle.json"); return loavesAnswer(W, l, dk); } };
 })();

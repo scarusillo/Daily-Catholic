@@ -55,28 +55,27 @@ SHORT = {
 PLACES_A = """jerusalem bethlehem nazareth jericho sea-of-galilee capernaum cana jordan-baptism-site golgotha gethsemane
 mount-of-olives bethany emmaus mount-tabor mount-carmel mount-nebo mount-moriah jacobs-well mount-of-beatitudes valley-of-elah
 joppa caesarea-philippi damascus road-to-damascus hebron bethel sodom nain bethsaida samaria
-mount-sinai red-sea-crossing rome babylon nineveh ararat ur ephesus corinth athens antioch-syria tarsus patmos malta goshen
-haran philippi alexandria""".split()
-PLACES_B = """beersheba shechem shiloh gaza tyre sidon pool-of-siloam pool-of-bethesda mount-gilboa endor en-gedi zarephath
+mount-sinai red-sea-crossing rome babylon nineveh ararat ur ephesus corinth athens antioch-syria tarsus patmos malta philippi""".split()
+PLACES_B = """goshen haran alexandria beersheba shechem shiloh gaza tyre sidon pool-of-siloam pool-of-bethesda mount-gilboa endor en-gedi zarephath
 gibeon dothan megiddo caesarea-maritima lydda mamre peniel jezreel dan ai mizpah ramah anathoth kursi shunem
 susa thessalonica troas lystra miletus cyrene kadesh-barnea midian raamses on ezion-geber paphos salamis iconium
 antioch-pisidia berea smyrna puteoli ecbatana""".split()
 # always-visible map labels: [kind, English, Spanish, lon, lat]; kind c = town (dot), r = region, w = water
 LABELS = {
     "near": [
-        ["c", "Jerusalem", "Jerusalén", 35.23, 31.78], ["c", "Nazareth", "Nazaret", 35.30, 32.70], ["c", "Jericho", "Jericó", 35.46, 31.87],
+        ["c", "Jerusalem", "Jerusalén", 35.23, 31.78, "l"], ["c", "Nazareth", "Nazaret", 35.30, 32.70, "l"], ["c", "Jericho", "Jericó", 35.46, 31.87],
         ["c", "Joppa", "Jope", 34.75, 32.05], ["c", "Beersheba", "Berseba", 34.79, 31.25], ["c", "Damascus", "Damasco", 36.30, 33.51],
         ["r", "GALILEE", "GALILEA", 35.33, 32.93], ["r", "SAMARIA", "SAMARIA", 35.22, 32.28], ["r", "JUDEA", "JUDEA", 35.02, 31.52],
-        ["r", "SINAI", "SINAÍ", 34.2, 29.9], ["r", "MOAB", "MOAB", 35.95, 31.35],
-        ["w", "Mediterranean Sea", "Mar Mediterráneo", 34.15, 32.75], ["w", "Sea of Galilee", "Mar de Galilea", 35.59, 32.82],
-        ["w", "Dead Sea", "Mar Muerto", 35.48, 31.45], ["w", "Jordan", "Jordán", 35.56, 32.25],
+        ["r", "SINAI", "SINAÍ", 34.2, 29.9], ["r", "MOAB", "MOAB", 35.95, 31.2],
+        ["w", "Mediterranean Sea", "Mar Mediterráneo", 34.15, 32.75], ["w", "Sea of Galilee", "Mar de Galilea", 35.74, 32.9, "s"],
+        ["w", "Dead Sea", "Mar Muerto", 35.7, 31.4, "s"], ["w", "Jordan", "Jordán", 35.68, 32.32, "s"],
     ],
     "wide": [
-        ["c", "Jerusalem", "Jerusalén", 35.23, 31.78], ["c", "Rome", "Roma", 12.48, 41.89], ["c", "Athens", "Atenas", 23.73, 37.98],
+        ["c", "Jerusalem", "Jerusalén", 35.23, 31.78], ["c", "Rome", "Roma", 12.48, 41.89], ["c", "Athens", "Atenas", 23.73, 37.98, "l"],
         ["c", "Babylon", "Babilonia", 44.42, 32.54], ["c", "Nineveh", "Nínive", 43.15, 36.36], ["c", "Ephesus", "Éfeso", 27.34, 37.94],
         ["c", "Antioch", "Antioquía", 36.16, 36.2], ["c", "Mt Sinai", "Monte Sinaí", 33.97, 28.54],
         ["r", "EGYPT", "EGIPTO", 30.3, 27.2], ["r", "ARABIA", "ARABIA", 42.5, 26.5], ["r", "PERSIA", "PERSIA", 51.5, 33.0],
-        ["r", "ASIA MINOR", "ASIA MENOR", 32.0, 39.2], ["r", "GREECE", "GRECIA", 21.9, 39.6], ["r", "ITALY", "ITALIA", 14.3, 42.6],
+        ["r", "ASIA MINOR", "ASIA MENOR", 33.0, 39.4],
         ["w", "Mediterranean Sea", "Mar Mediterráneo", 21.5, 34.3], ["w", "Black Sea", "Mar Negro", 34.5, 43.2],
         ["w", "Red Sea", "Mar Rojo", 37.6, 22.6], ["w", "Persian Gulf", "Golfo Pérsico", 51.3, 27.6],
     ],
