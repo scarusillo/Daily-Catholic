@@ -41,15 +41,19 @@ def main():
         shutil.copy(SITE / f, DIST / f)
     shutil.copytree(DATA, DIST / "data", dirs_exist_ok=True)
     shutil.copytree(SITE / "vendor", DIST / "vendor", dirs_exist_ok=True)
+    # sacred art: copied as is, never precached (the service worker keeps each painting once it has been shown)
+    if (SITE / "art").exists():
+        shutil.copytree(SITE / "art", DIST / "art", dirs_exist_ok=True)
     body = (SITE / "index.html").read_text(encoding="utf-8")
     url = re.search(r'siteUrl:\s*"([^"]+)"', (SITE / "config.js").read_text(encoding="utf-8")).group(1)
-    desc = "Daily Mass readings, the saint of the day, prayers and a guided Rosary, seven daily games, and every person in the Catholic Bible and how they connect. Free, no ads, no account."
+    desc = "Daily Mass readings, the saint of the day, prayers and a guided Rosary, short daily Bible games, and every person in the Catholic Bible and how they connect. Free, no ads, no account."
     head = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#27448f">
+<meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121318" media="(prefers-color-scheme: dark)">
 <meta name="description" content="{DESC}">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
@@ -86,7 +90,7 @@ def main():
     (DIST / "manifest.webmanifest").write_text(json.dumps({
         "name": "The Daily Catholic", "short_name": "Daily Catholic", "start_url": "./#today", "display": "standalone",
         "description": desc, "lang": "en", "categories": ["education", "lifestyle", "books"],
-        "background_color": "#eef0f3", "theme_color": "#27448f",
+        "background_color": "#f5efe3", "theme_color": "#27448f",
         "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
@@ -98,7 +102,7 @@ def main():
 const CACHE = "bpm-{version}";
 const FILES = {json.dumps(files)};
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FILES.map((f) => c.add(f)))).then(() => self.skipWaiting())));
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== "bpm-art").map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 // The app itself (page, scripts, styles) comes from the network when online, so a new version shows on the
 // first visit after it ships; the saved copy is the fallback offline or on a slow connection (3 s).
 // Data and fonts are served from the saved copy at once and refreshed in the background.
@@ -108,6 +112,11 @@ self.addEventListener("fetch", (e) => {{
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
   const keep = (r) => {{ if (r.ok) {{ const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }} return r; }};
+  // paintings: kept in their own cache across versions, fetched only when first shown
+  if (/[/]art[/]/.test(url.pathname)) {{
+    e.respondWith(caches.open("bpm-art").then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {{ if (r.ok) c.put(e.request, r.clone()); return r; }}))));
+    return;
+  }}
   if (SHELL.test(url.pathname)) {{
     e.respondWith(caches.match(e.request).then((hit) => {{
       const net = fetch(e.request).then(keep);

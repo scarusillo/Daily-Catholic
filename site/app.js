@@ -23,15 +23,6 @@
     eraColor = (e) => s(eraIdx(e));
   }
 
-  /* ---------- phone "More" sheet ---------- */
-  function closeMore() { const m = $("#moresheet"); if (m) { m.hidden = true; $("#morebtn").setAttribute("aria-expanded", "false"); } }
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("#morebtn"), sheet = $("#moresheet");
-    if (btn) { sheet.hidden = !sheet.hidden; btn.setAttribute("aria-expanded", String(!sheet.hidden)); }
-    else if (!sheet.hidden) closeMore();
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
-
   /* ---------- data ---------- */
   async function getJSON(u) {
     const r = await fetch(u);
@@ -82,32 +73,45 @@
   }
 
   /* ---------- routing ---------- */
-  const VIEWS = ["today", "pray", "map", "canon", "people", "journeys", "play", "music", "sacraments", "mass", "about", "collection"];
+  const VIEWS = ["today", "pray", "map", "canon", "people", "journeys", "play", "music", "sacraments", "mass", "about", "me", "read"];
   const PRAY_VIEWS = ["pray", "rosary", "chaplet", "confession", "massguide", "decade", "angelus", "examen", "stations"];
   const GAME_VIEWS = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz"];
+  const BIBLE_SECTIONS = ["read", "journeys", "people", "map", "canon"];
+  // which tab of the five lights up for each page
+  const TAB_OF = { map: "bible", canon: "bible", people: "bible", read: "bible", journeys: "bible", music: "pray", sacraments: "pray", mass: "pray", about: "me", me: "me" };
   const rendered = {};
-  let routedDay = null;
+  let routedDay = null, lastSection = null;
   function route() {
     routedDay = todayKey();
-    const h = location.hash.slice(1);
-    let anchor = null;
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (h === "collection") h = "me"; // the old name of the Me page
+    let anchor = null, readPath = null;
     if (h === "privacy" || h === "credits" || h === "backup") { anchor = h; }
-    let view = VIEWS.includes(h) || GAME_VIEWS.includes(h) || PRAY_VIEWS.includes(h) || ["confess", "myparish"].includes(h) ? h : anchor ? "about" : null;
-    if (!view && P[h]) { openPerson(h, false); view = store.get("bpm.view", "today"); }
+    if (/^read\//.test(h)) { readPath = h.slice(5); h = "read"; }
+    let view = VIEWS.includes(h) || GAME_VIEWS.includes(h) || PRAY_VIEWS.includes(h) || ["confess", "myparish"].includes(h) ? h : anchor === "backup" ? "me" : anchor ? "about" : null;
+    if (!view && P[h]) { openPerson(h, false); view = store.get("bpm.view", "today"); if (view === "read") readPath = store.get("bpm.readPath", null); }
     view ||= "today";
     const section = GAME_VIEWS.includes(view) ? "play" : PRAY_VIEWS.includes(view) ? "pray" : ["confess", "myparish"].includes(view) ? "mass" : view;
     for (const v of VIEWS) $(`#view-${v}`).hidden = v !== section;
-    const tab = ["map", "canon", "people"].includes(section) ? "bible" : section;
-    document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.view === tab));
-    // phone dock: four main sections, everything else lives under More
-    const docked = ["today", "pray", "play", "bible"].includes(tab);
-    document.querySelectorAll(".dock a").forEach((a) => a.classList.toggle("on", a.dataset.view === tab));
-    document.querySelectorAll(".moresheet a").forEach((a) => a.classList.toggle("on", a.dataset.view === tab));
-    $("#morebtn").classList.toggle("on", !docked);
-    closeMore();
-    document.querySelectorAll(".subnav a").forEach((a) => a.classList.toggle("on", a.dataset.sub === section));
+    const tab = TAB_OF[section] || section;
+    document.querySelectorAll(".tabs a, .dock a").forEach((a) => { const on = a.dataset.view === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const bh = $("#biblehead");
+    bh.hidden = !BIBLE_SECTIONS.includes(section);
+    const crumb = ["music", "sacraments", "mass"].includes(section) ? "pray" : section === "about" ? "me" : null, cb = $("#prayback");
+    cb.hidden = !crumb;
+    if (crumb) { cb.querySelector("a").href = "#" + crumb; const t = cb.querySelector("[data-t]"); t.dataset.t = crumb; t.textContent = window.I18N.T(crumb); }
+    document.querySelectorAll(".subnav a[data-sub]").forEach((a) => a.classList.toggle("on", a.dataset.sub === section));
+    const B = document.body.classList;
+    B.toggle("in-game", GAME_VIEWS.includes(view));
+    B.toggle("show-foot", section === "about" || section === "me");
+    B.toggle("in-map", section === "map");
+    B.toggle("on-me", section === "me");
+    B.toggle("on-today", section === "today");
+    B.toggle("reading-ch", view === "read" && /\/\d+$/.test(readPath || ""));
     store.set("bpm.view", view);
+    if (view === "read") store.set("bpm.readPath", readPath);
     const el = $(`#view-${section}`);
+    if (section !== lastSection) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastSection = section; }
     if (section === "today") window.BPM_TODAY.renderToday(el);
     else if (section === "journeys") window.BPM_TODAY.renderJourneys(el, journeyReq);
     else if (view === "quiz") renderQuiz(el);
@@ -115,7 +119,8 @@
     else if (section === "music") window.BPM_PARISH.renderMusic(el, subReq);
     else if (section === "sacraments") window.BPM_PARISH.renderSacraments(el, subReq);
     else if (section === "about") { window.BPM_ABOUT.renderAbout(el); if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView(), 0); }
-    else if (section === "collection") window.BPM_HABIT.renderCollection(el);
+    else if (section === "me") { window.BPM_HABIT.renderCollection(el).then(() => { if (anchor) document.getElementById(anchor)?.scrollIntoView(); }); if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView(), 0); }
+    else if (section === "read") renderRead(el, readPath);
     else if (view === "myparish") { rendered.mass = "parish"; window.BPM_ABOUT.renderParish(el); }
     else if (section === "mass") {
       const mode = view === "confess" ? "confession" : "mass";
@@ -126,6 +131,78 @@
     journeyReq = undefined; subReq = undefined;
     if (view === "map") resizeMap();
     if (section !== "map" && !anchor) window.scrollTo(0, 0);
+    newDots();
+  }
+  /* "something new today": a small gold dot on a tab until today's thing there is done. Never a number. */
+  function newDots() {
+    const H = window.BPM_HABIT, G = window.BPM_GAMES, dk = todayKey();
+    let rit = false, game = false;
+    try { rit = !H.ritual(dk).done; } catch { /* habit not ready */ }
+    try { const f = G.featured(dk); game = !!f && !G.playedToday(f.id); } catch { /* games not ready */ }
+    const want = { today: rit, play: game };
+    H?.redrawFlame?.();
+    document.querySelectorAll(".tabs a, .dock a").forEach((a) => {
+      const d = a.querySelector(".newdot"), on = !!want[a.dataset.view];
+      if (d) d.hidden = !on;
+      a.dataset.new = on ? "1" : "";
+      const lbl = a.querySelector("[data-t]")?.textContent || "";
+      a.setAttribute("aria-label", on ? `${lbl} (${window.I18N?.lang === "es" ? "nuevo hoy" : "new today"})` : lbl);
+    });
+  }
+  window.addEventListener("bpm:habit", () => setTimeout(newDots, 0));
+
+  /* ---------- a sheet that slides up over the page (the person panel's frame, for any content) ---------- */
+  function sheet(html) {
+    current = null;
+    $("#pbody").innerHTML = html;
+    $("#panel").hidden = false; $("#panel").scrollTop = 0;
+    $("#panel").classList.remove("enter"); void $("#panel").offsetWidth; $("#panel").classList.add("enter");
+    $("#pclose").focus({ preventScroll: true });
+  }
+
+  /* ---------- the Bible reader: books, then chapters, then the text ---------- */
+  const SEC_ES = { Pentateuch: "Pentateuco", Historical: "Libros históricos", Wisdom: "Libros sapienciales", Prophets: "Profetas", Gospels: "Evangelios", Acts: "Hechos", Letters: "Cartas", Revelation: "Apocalipsis" };
+  const SEC_EN = { Historical: "History", Wisdom: "Wisdom", Letters: "Letters" };
+  const bookName = (b) => { const es = window.I18N.lang === "es" ? window.I18N.T("books." + b.id) : null; return es && es !== "books." + b.id ? es : b.name; };
+  async function renderRead(root, path) {
+    const es = window.I18N.lang === "es", X = (en, sp) => (es ? sp : en);
+    const [bid, chs] = String(path || "").split("/"), bk = BOOK[bid], ch = +chs || 0;
+    const last = store.get("bpm.read", null);
+    if (!bk) {
+      const secs = [];
+      for (const b of BOOKS) { let s = secs.find((x) => x.name === b.section); if (!s) secs.push(s = { name: b.section, t: b.testament, books: [] }); s.books.push(b); }
+      const lb = last && BOOK[last.b];
+      root.innerHTML = `<div class="reader">
+        <div class="ghead"><h1>${X("The Bible", "La Biblia")}</h1><span class="qmeta">${X("73 books · World English Bible, Catholic Edition", "73 libros · World English Bible, edición católica (en inglés)")}</span></div>
+        ${lb ? `<a class="contcard" href="#read/${lb.id}/${last.c}"><span class="eyebrow">${X("Continue reading", "Seguir leyendo")}</span><b>${esc(bookName(lb))} ${last.c}</b><span class="chev" aria-hidden="true">›</span></a>`
+          : `<div class="startread"><a class="contcard" href="#read/luk/1"><span class="eyebrow">${X("New to the Bible? Start here", "¿Nuevo en la Biblia? Empieza aquí")}</span><b>${X("The Gospel of Luke", "El Evangelio de Lucas")}</b><span class="chev" aria-hidden="true">›</span></a><a class="contcard" href="#read/psa/23"><span class="eyebrow">${X("A prayer to begin", "Una oración para empezar")}</span><b>${X("Psalm 23", "Salmo 23")}</b><span class="chev" aria-hidden="true">›</span></a></div>`}
+        ${["OT", "NT"].map((t) => `<section class="tsec"><h2>${t === "OT" ? X("Old Testament", "Antiguo Testamento") : X("New Testament", "Nuevo Testamento")}</h2>
+          ${secs.filter((s) => s.t === t).map((s) => `<h3 class="secname">${esc(es ? SEC_ES[s.name] || s.name : SEC_EN[s.name] || s.name)}</h3><div class="bookbtns">${s.books.map((b) => `<a class="bookbtn" href="#read/${b.id}">${esc(bookName(b))}</a>`).join("")}</div>`).join("")}</section>`).join("")}
+      </div>`;
+      return;
+    }
+    if (!ch) {
+      root.innerHTML = `<div class="reader"><div class="ghead"><a class="back" href="#read">‹ ${X("Books", "Libros")}</a><h1>${esc(bookName(bk))}</h1><span class="qmeta">${X(`${bk.chapters} chapters`, `${bk.chapters} capítulos`)}</span></div>
+        <div class="chapgrid">${Array.from({ length: bk.chapters }, (_, i) => `<a class="chapbtn${last?.b === bk.id && last.c === i + 1 ? " on" : ""}" href="#read/${bk.id}/${i + 1}">${i + 1}</a>`).join("")}</div></div>`;
+      return;
+    }
+    const c = Math.min(ch, bk.chapters);
+    store.set("bpm.read", { b: bk.id, c });
+    const head = `<div class="ghead"><a class="back" href="#read/${bk.id}">‹ ${esc(bookName(bk))}</a></div>`;
+    const ready = !!BIBLE;
+    if (!ready) root.innerHTML = `<div class="reader">${head}<div class="skel"><i></i><i></i><i></i><i></i><i></i></div></div>`;
+    try { await loadBible(); } catch { root.innerHTML = `<div class="reader">${head}<p class="loading">${X("The Bible text could not load. Check your connection and try again.", "No se pudo cargar el texto bíblico. Revisa tu conexión e inténtalo de nuevo.")}</p></div>`; return; }
+    if (root.hidden || store.get("bpm.readPath", "") !== `${bk.id}/${chs}`) return;
+    const vs = verses({ b: bk.id, c1: c, v1: 1, c2: c, v2: 999 });
+    const ref = `${bk.id} ${c}`, prev = c > 1 ? `${bk.id}/${c - 1}` : null, next = c < bk.chapters ? `${bk.id}/${c + 1}` : null;
+    window.BPM_HABIT?.collect("books", bk.id);
+    root.innerHTML = `<article class="reader chapter">${head}
+      <h1 class="chtitle">${esc(bookName(bk))} <span>${c}</span></h1>
+      <div class="gbtns">${"speechSynthesis" in window ? `<button class="ghost small" data-speak-ref="${esc(ref)}">${esc(window.I18N.T("listen"))}</button>` : ""}${es ? `<a class="ghost small" href="https://bible.usccb.org/es/bible" target="_blank" rel="noopener">Biblia en español (USCCB) ↗</a>` : ""}</div>
+      ${es ? `<p class="qmeta">${esc(window.I18N.T("scriptureEnglish"))}</p>` : ""}
+      <div class="chtext">${vs.map((v) => (v.v === "" ? `<h4 class="chhead">${esc(v.t)}</h4>` : `<span class="vs"><sup>${v.v}</sup>${esc(v.t)} </span>`)).join("")}</div>
+      <nav class="chnav">${prev ? `<a class="ghost" href="#read/${prev}">‹ ${X("Chapter", "Capítulo")} ${c - 1}</a>` : "<span></span>"}${next ? `<a class="qnext" href="#read/${next}">${X("Chapter", "Capítulo")} ${c + 1} ›</a>` : `<a class="qnext" href="#read">${X("All books", "Todos los libros")}</a>`}</nav>
+    </article>`;
   }
   let journeyReq, subReq;
 
@@ -307,7 +384,10 @@
 
   /* ---------- canon matrix ---------- */
   function renderCanon() {
-    const sel = $("#canonFilter");
+    const sel = $("#canonFilter"), es = window.I18N.lang === "es";
+    const OPT = { top: ["Most mentioned", "Más mencionados"], cross: ["Cross the Testaments", "En ambos Testamentos"], deutero: ["In the deuterocanonical books", "En los libros deuterocanónicos"], women: ["Women", "Mujeres"] };
+    sel.querySelectorAll("option").forEach((o) => { o.textContent = OPT[o.value][es ? 1 : 0]; });
+    if (sel.parentNode.firstChild.nodeType === 3) sel.parentNode.firstChild.textContent = es ? "Mostrar " : "Show ";
     sel.value = store.get("bpm.canon", "top");
     const draw = () => {
       store.set("bpm.canon", sel.value);
@@ -361,8 +441,8 @@
       const rows = PEOPLE.filter((p) => (!era || p.era === era) && (!bk || bk in p.books) &&
         (!t || p.name.toLowerCase().includes(t) || p.role.toLowerCase().includes(t) || p.aliases.some((a) => a.toLowerCase().includes(t))));
       rows.sort((a, b) => (bk ? (b.books[bk] || 0) - (a.books[bk] || 0) : 0) || b.mentions - a.mentions);
-      $("#pcount").textContent = `${rows.length} of ${PEOPLE.length} people`;
-      $("#plist").innerHTML = rows.slice(0, 400).map((p) => `<li><button data-id="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.role)}${p.role && p.era ? " · " : ""}${esc(p.era)} · ${p.mentions} verses</span></button></li>`).join("");
+      $("#pcount").textContent = es ? `${rows.length} de ${PEOPLE.length} personas` : `${rows.length} of ${PEOPLE.length} people`;
+      $("#plist").innerHTML = rows.slice(0, 400).map((p) => `<li><button data-id="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.role)}${p.role && p.era ? " · " : ""}${esc(p.era)} · ${p.mentions} ${es ? "versículos" : "verses"}</span></button></li>`).join("");
     };
     ["#pf", "#pera", "#pbook"].forEach((s) => $(s).addEventListener("input", draw));
     $("#plist").onclick = (e) => { const b = e.target.closest("button[data-id]"); if (b) openPerson(b.dataset.id); };
@@ -513,7 +593,8 @@
   function closePanel() {
     $("#panel").hidden = true; current = null;
     if (G) { G.sel = null; G.draw(); }
-    history.replaceState(null, "", "#" + store.get("bpm.view", "today"));
+    const v = store.get("bpm.view", "today"), rp = v === "read" && store.get("bpm.readPath", null);
+    history.replaceState(null, "", "#" + (rp ? `read/${rp}` : v));
   }
 
   /* ---------- daily quiz ---------- */
@@ -757,7 +838,7 @@
       return;
     }
     window.BPM = {
-      store, getJSON, esc, chip, refLabel, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user, _quiz: makeQuiz,
+      store, getJSON, esc, chip, sheet, newDots, refLabel, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user, _quiz: makeQuiz,
       get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS,
     };
     if (window.BPM_CONFIG?.donateUrl) { const g = document.getElementById("givelink"); if (g) g.hidden = false; }

@@ -77,7 +77,7 @@
 
   async function render(view, root) {
     wire(root);
-    root.innerHTML = `<p class="loading">…</p>`;
+    root.innerHTML = `<div class="skel" aria-busy="true"><i class="tall"></i><i></i><i></i><i></i></div>`;
     try {
       if (view === "confession") {
         CONF ??= await C().getJSON("data/confession.json");
@@ -106,9 +106,11 @@
     const prayed = prayedToday(), sea = season(), friday = new Date().getDay() === 5;
     const mys = todaysMystery();
     const stationsWhy = sea === "lent" ? X("A devotion for Lent", "Devoción de Cuaresma") : friday ? X("A Friday devotion", "Devoción de los viernes") : "";
-    const tile = (kind, attrs, name, desc, mins, why = "") => `<button class="gcard pcard${why ? " feat" : ""}${prayed.includes(kind) ? " done" : ""}" ${attrs}>
-        ${why ? `<span class="eyebrow">${esc(why)}</span>` : ""}<span class="gname">${esc(name)}</span><span class="gdesc">${esc(desc)}</span>
-        <span class="gstat">${prayed.includes(kind) ? `✓ ${esc(X("Prayed today", "Rezado hoy"))}` : esc(minutes(mins))}</span></button>`;
+    const AR = window.BPM_ART;
+    const ART_OF = { rosary: AR?.devotion("rosary"), decade: AR?.mystery(mys.set) || AR?.devotion("decade") };
+    const tile = (kind, attrs, name, desc, mins, why = "") => { const a = ART_OF[kind] || AR?.devotion(kind); return `<button class="gcard pcard${why ? " feat" : ""}${prayed.includes(kind) ? " done" : ""}" ${attrs}>
+        ${a ? AR.figure(a, { nocap: true }) : ""}<span class="pin">${why ? `<span class="eyebrow">${esc(why)}</span>` : ""}<span class="gname">${esc(name)}</span><span class="gdesc">${esc(desc)}</span>
+        <span class="gstat">${prayed.includes(kind) ? `✓ ${esc(X("Prayed today", "Rezado hoy"))}` : esc(minutes(mins))}</span></span></button>`; };
     const tiles = [
       ["rosary", tile("rosary", `data-go="rosary"`, T("startRosary"), `${T("todaysMysteries")}: ${L(PR.rosary.mysteries[todaysSet()])}`, 20)],
       ["decade", tile("decade", `data-dev="decade"`, X("Pray one decade", "Reza un misterio"), `${X("Today's mystery", "Misterio de hoy")}: ${L(mys.item)}`, 4)],
@@ -120,18 +122,45 @@
       ["stations", tile("stations", `data-dev="stations"`, L(PR.stations.title), X("Walk with Jesus from Pilate's court to the tomb, in fourteen stations.", "Acompaña a Jesús desde el pretorio hasta el sepulcro, en catorce estaciones."), 20, stationsWhy)],
     ];
     if (stationsWhy) tiles.unshift(tiles.pop());
-    const guidedBtn = (p) => (p.guided ? `<button class="ghost small" data-dev="${esc(p.guided.split(":")[0])}"${p.guided.includes(":") ? ` data-set="${esc(p.guided.split(":")[1])}"` : ""}>${esc(X("Pray it step by step", "Rezar paso a paso"))}</button>` : "");
-    root.innerHTML = `${subnav("pray")}<div class="hub">
-      <div class="ghead"><h1>${esc(T("pray"))}</h1></div><p class="lede">${esc(T("prayLede"))}</p>
+    const ic = (d) => `<span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+    const LIB = [
+      ["#mass", X("Find a Church", "Buscar Iglesia"), X("Mass and Confession times near you", "Horarios de Misa y Confesión cerca de ti"), '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 6.5v6M9.5 8.5h5"/>'],
+      ["#confession", X("Going to Confession", "Cómo confesarse"), X("A gentle guide and examination of conscience", "Una guía sencilla y examen de conciencia"), '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'],
+      ["#massguide", X("The Mass explained", "La Misa explicada"), X("What happens, what to say, when to stand", "Qué sucede, qué decir, cuándo ponerse de pie"), '<path d="M7 21h10M9 21l1-8h4l1 8"/><path d="M8 7a4 4 0 0 0 8 0z"/><path d="M12 3v1"/>'],
+      ["#sacraments", X("Sacraments", "Sacramentos"), X("What you'll need for Baptism, marriage and more", "Lo que necesitas para el Bautismo, el matrimonio y más"), '<path d="M12 3v18M5 9h14"/><circle cx="12" cy="9" r="3"/>'],
+      ["#music", X("Music at Mass", "Música en la Misa"), X("The hymns and sung parts, explained", "Los himnos y las partes cantadas, explicados"), '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'],
+    ];
+    root.innerHTML = `<div class="hub prayhome">
+      <div class="ghead"><h1>${esc(T("pray"))}</h1></div><p class="lede">${esc(X("Guided prayer, one step at a time, and every prayer a Catholic knows.", "Oración guiada, paso a paso, y todas las oraciones que un católico conoce."))}</p>
       ${prayed.length ? `<p class="prayedtoday" role="status"><b>✓ ${esc(X("Prayed today", "Rezado hoy"))}:</b> ${prayed.filter((k) => KIND[k]).map((k) => esc(X(...KIND[k]))).join(" · ")}</p>` : ""}
       <section class="tsec"><h2>${esc(X("Guided prayer", "Oración guiada"))}</h2><div class="gcards two">${tiles.map((t) => t[1]).join("")}</div></section>
-      ${order.filter((g) => groups[g]).map((g) => `<section class="tsec"><h2>${esc(T("group." + g))}</h2>
-        ${groups[g].map((p) => `<details class="prayer" id="pr-${p.id}"><summary>${esc(L(p).title)}</summary><div class="ptext">${lines(L(p).text)}</div>
-          ${L(p).note ? `<p class="qmeta">${esc(L(p).note)} ${refBtn(p.ref)}</p>` : ""}
-          <div class="gbtns">${guidedBtn(p)}<button class="ghost small" data-speak-text="${esc((L(p).text || []).join(" "))}">${esc(T("listen"))}</button></div></details>`).join("")}</section>`).join("")}
+      <section class="tsec"><h2>${esc(X("Mass and the sacraments", "La Misa y los sacramentos"))}</h2><div class="librow">${LIB.map(([h, n, d, i]) => `<a class="rowlink" href="${h}">${ic(i)}<span><b>${esc(n)}</b><span class="s">${esc(d)}</span></span><span class="chev" aria-hidden="true">›</span></a>`).join("")}</div></section>
+      <section class="tsec"><h2>${esc(X("Prayers", "Oraciones"))}</h2>
+      ${order.filter((g) => groups[g]).map((g) => `<h3>${esc(T("group." + g))}</h3><div class="praychips">${groups[g].map((p) => `<button class="chip" data-prayer="${esc(p.id)}">${esc(L(p).title)}</button>`).join("")}</div>`).join("")}</section>
     </div>`;
     if (!CAL) loadSeason().then(() => { if (["lent", "easter"].includes(season()) && !sub && !root.hidden && location.hash === "#pray" && $(".hub", root)) renderPrayers(root); });
   }
+
+  // a prayer opens in a sheet over the list: its words, Listen, and the guided version where there is one
+  function openPrayer(id) {
+    const p = PR && P(id); if (!p) return;
+    const g = p.guided ? p.guided.split(":") : null;
+    C().sheet(`<div class="sheet"><span class="eyebrow">${esc(T("group." + p.group))}</span><h2>${esc(L(p).title)}</h2><div class="ptext">${lines(L(p).text)}</div>
+      ${L(p).note ? `<p class="qmeta">${esc(L(p).note)} ${refBtn(p.ref)}</p>` : ""}
+      <div class="gbtns">${"speechSynthesis" in window ? `<button class="ghost" data-speak-text="${esc((L(p).text || []).join(" "))}">${esc(T("listen"))}</button>` : ""}${g ? `<button class="qnext" data-devopen="${esc(g[0])}"${g[1] ? ` data-set="${esc(g[1])}"` : ""}>${esc(X("Pray it step by step", "Rezar paso a paso"))}</button>` : ""}</div></div>`);
+  }
+  document.addEventListener("click", (e) => {
+    const pr = e.target.closest("[data-prayer]");
+    if (pr) return openPrayer(pr.dataset.prayer);
+    const d = e.target.closest("[data-devopen]");
+    if (d) {
+      document.getElementById("pclose")?.click();
+      const kind = d.dataset.devopen;
+      if (d.dataset.set) C().store.set(`bpm.${kind}`, { day: new Date().toDateString(), set: d.dataset.set, pos: 0 });
+      if (kind === "rosary" || kind === "chaplet") { location.hash = kind; return; }
+      if (location.hash !== "#pray") { location.hash = "pray"; setTimeout(() => openDevotion(kind, prayRoot()), 80); } else openDevotion(kind, prayRoot());
+    }
+  });
 
   /* ---------- guided prayer: the steps of each devotion ---------- */
   function todaysSet() {
@@ -197,7 +226,8 @@
   // One card for any step: a mystery, a prayer by id, or a card with its own title, versicles, reflection and text.
   function stepCard(st) {
     if (st.step === "announce-mystery" && st.mys) {
-      return `<div class="beadcard"><span class="eyebrow">${st.of ? `${esc(st.of)} · ${esc(T("mystery"))} ${st.decadeNo}` : `${esc(T("decade"))} ${st.decadeNo} · ${esc(T("mystery"))}`}</span><h2>${esc(L(st.mys))}</h2>
+      const ma = window.BPM_ART?.mystery(CUR_SET);
+      return `<div class="beadcard">${ma ? window.BPM_ART.figure(ma, { cls: "mart" }) : ""}<span class="eyebrow">${st.of ? `${esc(st.of)} · ${esc(T("mystery"))} ${st.decadeNo}` : `${esc(T("decade"))} ${st.decadeNo} · ${esc(T("mystery"))}`}</span><h2>${esc(L(st.mys))}</h2>
         ${st.mys.meditation ? `<p>${esc(L(st.mys.meditation))}</p>` : ""}${st.mys.fruit ? `<p class="qmeta">${esc(T("fruit"))}: ${esc(L(st.mys.fruit))}</p>` : ""}${refBtn(st.mys.ref)}</div>`;
     }
     const p = st.step ? P(st.step) : null, also = st.pray ? P(st.pray) : null;
@@ -217,6 +247,7 @@
 
   /* ---------- guided prayer: one engine for every devotion ----------
      Position is kept per devotion in "bpm.<kind>" as { day, set, pos } and resumes for the rest of that day. */
+  let CUR_SET = null;
   function renderGuided(root, name) {
     const ctx = C(), dev = DEV[name](), key = `bpm.${name}`;
     const saved = ctx.store.get(key, {}) || {};
@@ -228,6 +259,7 @@
     const save = () => ctx.store.set(key, { day: new Date().toDateString(), set: setId, pos });
     const pick = (v) => (typeof v === "function" ? v(setId) : v);
     function draw(focus) {
+      CUR_SET = String(setId || "").split(":")[0];
       const done = pos >= steps.length;
       const body = done
         ? `<div class="beadcard amen" role="status"><span class="amenmark" aria-hidden="true">✓</span><h2>${esc(X("Amen — prayed today", "Amén — rezado hoy"))}</h2>

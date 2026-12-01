@@ -75,8 +75,13 @@
   }
   const FLAME = `<svg class="flico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.200 4.500 5.300 4.500 9.700A4.500 4.500 0 0 1 12 16.500a4.500 4.500 0 0 1-4.500-4.800c0-1.500.6-2.700 1.500-3.700.2 1.300.8 2.200 1.700 2.700C10.200 8 10.700 4.500 12 2z"/><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="M7 20.500h10"/></svg>`;
   // the streak as a button to My pilgrimage; redrawn wherever it stands when the day is earned
-  const flame = () => { const s = summary(); return `<a class="flame${s.doneToday ? " lit" : ""}" href="#collection" data-flame>${FLAME}<span>${esc(flameText(s))}</span></a>`; };
-  function redraw() { document.querySelectorAll("[data-flame]").forEach((el) => { const t = document.createElement("template"); t.innerHTML = flame(); el.replaceWith(t.content.firstChild); }); }
+  // the streak as a small chip to Me, shown once there is a streak to show (a bare zero is never shown)
+  const flame = () => {
+    const s = summary();
+    if (!s.current) return `<span data-flame hidden></span>`;
+    return `<a class="flame${s.doneToday ? " lit" : ""}" href="#me" data-flame aria-label="${esc(flameText(s))}">${FLAME}<b>${s.current}</b><span class="fltxt">${esc(X("with God", "con Dios"))}</span></a>`;
+  };
+  function redraw() { document.querySelectorAll("[data-flame]").forEach((el) => { const t = document.createElement("template"); t.innerHTML = flame(); el.replaceWith(t.content.firstElementChild); }); }
 
   /* ---------- recording ---------- */
   let asked = false;
@@ -189,6 +194,16 @@
     const g = cv.getContext("2d");
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, INK.lapis); bg.addColorStop(1, INK.deep);
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // the day's painting as a faint layer behind everything (same origin, so the canvas stays shareable)
+    if (spec.art) {
+      try {
+        const im = new Image(); im.src = spec.art; await im.decode();
+        const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+        g.globalAlpha = 0.28; g.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih); g.globalAlpha = 1;
+        const veil = g.createLinearGradient(0, 0, 0, H); veil.addColorStop(0, "rgba(28,50,112,.55)"); veil.addColorStop(1, "rgba(20,30,70,.8)");
+        g.fillStyle = veil; g.fillRect(0, 0, W, H);
+      } catch { /* the plain card */ }
+    }
     g.strokeStyle = INK.gold; g.lineWidth = 4; g.strokeRect(36, 36, W - 72, H - 72);
     g.lineWidth = 1.5; g.strokeRect(50, 50, W - 100, H - 100);
     // the cross from the app icon
@@ -261,7 +276,35 @@
         foot: X("“His mercies are new every morning.”", "«Su misericordia se renueva cada mañana.»") });
   }
 
-  /* ---------- My pilgrimage: everything collected so far ---------- */
+  /* ---------- sacred art: public-domain paintings (data/art.json), chosen by feast, season, saint and devotion ----------
+     Files live in art/ and are fetched only when shown (the offline cache keeps the ones that have been seen). */
+  let ART = null, artP = null;
+  const artReady = () => (artP ??= fetch("data/art.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { ART = d && d.items ? d : { items: {} }; return ART; }));
+  const item = (k) => (k && ART?.items?.[k] ? { key: k, ...ART.items[k] } : null);
+  const doy = (dk) => Math.floor(Date.parse(dk + "T12:00") / 864e5);
+  const BPM_ART = {
+    ready: artReady,
+    item,
+    forDay(dk, day) {
+      if (!ART) return null;
+      for (const c of day?.[4] || []) if (ART.feasts?.[c[3]]) return item(ART.feasts[c[3]]);
+      if (ART.dates?.[dk.slice(5)]) return item(ART.dates[dk.slice(5)]);
+      const pool = ART.seasons?.[day?.[0]] || ART.seasons?.ordinary || [];
+      return pool.length ? item(pool[doy(dk) % pool.length]) : null;
+    },
+    portrait: (id) => item(ART?.portraits?.[id]),
+    step: (k) => item(ART?.steps?.[k]),
+    devotion: (k) => item(ART?.devotions?.[k]),
+    mystery: (set) => item(ART?.mysteries?.[set]),
+    caption: (a) => `${a.artist}${a.title ? `, ${a.title}` : ""}`,
+    credit: (a) => `${X("Art", "Arte")}: ${a.title}, ${a.artist}${a.date ? ` (${a.date})` : ""}. ${X("Public domain, via Wikimedia Commons.", "Dominio público, vía Wikimedia Commons.")}`,
+    img: (a, o = {}) => `<img src="${esc(a.src)}" alt="${esc(`${a.title}, ${a.artist}`)}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${a.pos ? ` style="object-position:${esc(a.pos)}"` : ""} onload="this.classList.add('in')" onerror="this.parentNode.classList.add('noart')">`,
+    figure: (a, o = {}) => `<figure class="art ${o.cls || ""}" style="margin:0">${BPM_ART.img(a, o)}${o.nocap ? "" : `<figcaption>${esc(BPM_ART.caption(a))}</figcaption>`}</figure>`,
+  };
+  window.BPM_ART = BPM_ART;
+  artReady();
+
+  /* ---------- Me: the streak, what has been collected, and the settings ---------- */
   const PRAYERS = { rosary: ["Rosary", "Rosario"], decade: ["One decade", "Un misterio"], chaplet: ["Divine Mercy Chaplet", "Coronilla de la Divina Misericordia"],
     stations: ["Stations of the Cross", "Vía Crucis"], angelus: ["Angelus", "Ángelus"], examen: ["Daily Examen", "Examen diario"] };
   let SAINTS = null, BYDATE = null, PLACES = null, PLACES_ES = null;
@@ -274,9 +317,6 @@
     const ctx = C(), es = window.I18N?.lang === "es", L = (o) => window.I18N.L(o);
     const draw = () => {
       const st = state(), s = summary();
-      const of = (n, m, what) => X(`${n} of ${m} ${what[0]}`, `${n} de ${m} ${what[1]}`);
-      const bar = (n, m) => `<span class="pbar wide"><i style="width:${m ? Math.min(100, (n / m) * 100) : 0}%"></i></span>`;
-      // the saints there are to meet: every person with a card in the calendar, and the one remembered on each date
       const all = Object.fromEntries(Object.entries(SAINTS || {}).filter(([, e]) => !e.kind || e.kind === "saint" || e.kind === "mary"));
       for (const e of Object.values(BYDATE || {})) if (e?.id && !all[e.id]) all[e.id] = e;
       const met = Object.keys(st.saints).filter((id) => all[id]).sort((a, b) => String(st.saints[b]).localeCompare(String(st.saints[a])));
@@ -287,44 +327,81 @@
       for (const kinds of Object.values(prayed)) if (Array.isArray(kinds)) for (const k of kinds) times[k] = (times[k] || 0) + 1;
       const kinds = Object.keys(PRAYERS), people = ctx.explored();
       const bname = (b) => (es ? window.I18N.T("books." + b.id) : b.name);
-      root.innerHTML = `<div class="hub coll">
-        <div class="ghead"><h1>${X("My pilgrimage", "Mi camino")}</h1></div>
-        <section class="flamebox${s.doneToday ? " lit" : ""}">
-          <div class="flnum">${FLAME}<b>${s.current || "✦"}</b></div>
-          <div><h2>${esc(flameText(s))}</h2>
-            <p class="qmeta">${X(`Best: ${nDays(s.best)}`, `Mejor racha: ${nDays(s.best)}`)} · ${X(`In all: ${nDays(s.total)}`, `En total: ${nDays(s.total)}`)} · ${X(`Rest days saved: ${s.rest}`, `Días de descanso guardados: ${s.rest}`)}</p></div>
-          <p class="gfoot">${esc(restText(s))}</p>
-          <div class="gbtns"><button class="qnext" id="cshare">${X("Share my days", "Compartir mis días")}</button><a class="ghost" href="#today">${X("Today", "Hoy")}</a></div>
+      const sname = (id) => L(all[id]).title || all[id].name;
+      const ini = (n) => String(n || "?").replace(/^(Saints?|Sts?\.?|San(ta|to)?|Santos|Blessed|Beato|Our Lady of|Nuestra Señora de)\s+/i, "").trim()[0] || "✦";
+      // this month, with a gold dot on each day kept
+      const now = new Date(), y = now.getFullYear(), m = now.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), today = dayKey();
+      const wd = Array.from({ length: 7 }, (_, i) => new Date(2026, 10, 1 + i).toLocaleDateString(window.I18N.locale(), { weekday: "narrow" }));
+      const cal = `${wd.map((d) => `<span class="h">${esc(d)}</span>`).join("")}${"<span></span>".repeat(first)}${Array.from({ length: dim }, (_, i) => {
+        const dk = `${y}-${String(m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`, kept = (st.days[dk] || []).length;
+        return `<span class="${kept ? "k" : ""}${dk === today ? " t" : ""}"${kept ? ` aria-label="${i + 1}: ${X("kept", "cumplido")}"` : ""}>${i + 1}</span>`; }).join("")}`;
+      const badges = [{ name: X("First day", "Primer día"), desc: X("Your first day with God", "Tu primer día con Dios"), got: s.total >= 1, ico: "✦" },
+        { name: X("A week", "Una semana"), desc: X("7 days with God", "7 días con Dios"), got: s.best >= 7, ico: "7" },
+        ...ctx.badges().map((b, i) => ({ ...b, ico: ["☩", "✠", "✎", "✶", "XII", "✧", "♥", "⛰"][i] || "✦" }))];
+      const lang = window.I18N.lang;
+      root.innerHTML = `<div class="me">
+        <section class="profile${s.doneToday ? " lit" : ""}">
+          <div class="bigflame">${FLAME}${s.current || s.total ? `<b>${s.current || s.total}</b>` : ""}</div>
+          <div><h1>${esc(s.total ? flameText(s) : X("Your days with God", "Tus días con Dios"))}</h1>
+            <p class="ptag">${s.total ? `${X(`Best ${nDays(s.best)}`, `Mejor racha: ${nDays(s.best)}`)} · ${X(`${s.rest} rest day${s.rest === 1 ? "" : "s"} saved`, `${s.rest} día${s.rest === 1 ? "" : "s"} de descanso`)}` : X("Finish Start today and your first day appears here.", "Termina «Empezar hoy» y tu primer día aparecerá aquí.")}</p></div>
+          ${s.total || met.length || heard.length ? `<div class="counters"><div><b>${s.total}</b><span>${X("days in all", "días en total")}</span></div><div><b>${met.length}</b><span>${X("saints met", "santos conocidos")}</span></div><div><b>${heard.length}</b><span>${X("books heard", "libros escuchados")}</span></div></div>` : ""}
+          <div class="gbtns">${s.total ? `<button class="qnext" id="cshare">${X("Share my days", "Compartir mis días")}</button>` : `<a class="qnext" href="#today">${X("Start today", "Empezar hoy")}</a>`}</div>
+          <details class="gfoot"><summary>${X("How days are counted", "Cómo se cuentan los días")}</summary><p>${esc(restText(s))}</p></details>
         </section>
-        <section class="tsec"><h2>${X("Books of the Bible heard", "Libros de la Biblia escuchados")}</h2>
-          <p class="qmeta">${of(heard.length, books.length, ["books", "libros"])} · ${X("a book lights up when you open one of its readings", "un libro se ilumina cuando abres una de sus lecturas")}</p>${bar(heard.length, books.length)}
-          <div class="bookgrid">${books.map((b) => `<span class="bk${st.books[b.id] ? " on" : ""}" title="${esc(bname(b))}">${esc(bname(b).replace(/^(\d) /, "$1").slice(0, 4))}<span class="sr">${st.books[b.id] ? X(", heard", ", escuchado") : ""}</span></span>`).join("")}</div></section>
-        <section class="tsec"><h2>${X("Saints met", "Santos conocidos")}</h2>
-          <p class="qmeta">${of(met.length, Object.keys(all).length, ["saints", "santos"])} · ${X("you meet a saint by reading their card on their day", "conoces a un santo al leer su ficha en su día")}</p>${bar(met.length, Object.keys(all).length)}
-          ${met.length ? `<div class="chips">${met.map((id) => `<span class="stamp">${esc(L(all[id]).title || all[id].name)}</span>`).join("")}</div>` : ""}</section>
-        <section class="tsec"><h2>${X("Holy Land places visited", "Lugares de Tierra Santa visitados")}</h2>
-          <p class="qmeta">${of(been.length, onMap.length, ["places", "lugares"])} · ${X("from Holy Land Tap and Pilgrimage", "de Holy Land Tap y Peregrinación")}</p>${bar(been.length, onMap.length)}
-          ${been.length ? `<div class="chips">${been.map((p) => `<span class="stamp">${esc((es && PLACES_ES?.[p.id]?.name) || p.name)}</span>`).join("")}</div>` : ""}
-          <div class="gbtns"><a class="ghost" href="#tap">Holy Land Tap</a></div></section>
-        <section class="tsec"><h2>${X("People of the Bible opened", "Personas de la Biblia abiertas")}</h2>
-          <p class="qmeta">${of(people, ctx.PEOPLE.length, ["people", "personas"])}</p>${bar(people, ctx.PEOPLE.length)}
-          <div class="gbtns"><a class="ghost" href="#people">${X("Meet someone new", "Conocer a alguien nuevo")}</a></div></section>
-        <section class="tsec"><h2>${X("Devotions prayed", "Devociones rezadas")}</h2>
-          <p class="qmeta">${of(kinds.filter((k) => times[k]).length, kinds.length, ["devotions", "devociones"])}</p>${bar(kinds.filter((k) => times[k]).length, kinds.length)}
-          <div class="chips">${kinds.map((k) => `<span class="stamp${times[k] ? "" : " off"}">${esc(X(...PRAYERS[k]))}${times[k] ? ` · ${times[k]}` : ""}</span>`).join("")}</div>
-          <div class="gbtns"><a class="ghost" href="#pray">${X("Pray", "Orar")}</a></div></section>
-        <section class="tsec"><h2>${X("Badges", "Insignias")}</h2>
-          <div class="badges">${ctx.badges().map((b) => `<div class="badge${b.got ? " got" : ""}"><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join("")}</div></section>
-        <p class="gfoot">${X("All of this is kept only on this device.", "Todo esto se guarda solo en este dispositivo.")} <a href="#backup">${X("Back up my progress", "Hacer una copia de mi progreso")}</a></p>
+
+        <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div></section>
+
+        <section class="tcard"><h2>${X("Saints met", "Santos conocidos")}</h2>
+          ${met.length ? `<div class="saintgrid">${met.slice(0, 24).map((id) => { const a = window.BPM_ART?.portrait(id); return `<button class="sg chip" style="border:0;background:none;padding:0" data-saintsheet="${esc(id)}"><span class="portrait">${a ? `<img src="${esc(a.src)}" alt="" loading="lazy">` : esc(ini(sname(id)))}</span>${esc(sname(id))}</button>`; }).join("")}</div>${met.length > 24 ? `<p class="qmeta">${X(`and ${met.length - 24} more`, `y ${met.length - 24} más`)}</p>` : ""}`
+            : `<p class="empty">${X("Meet your first saint in today's Start today, or open the saint of the day on Today.", "Conoce a tu primer santo en «Empezar hoy» o abre el santo del día en Hoy.")}</p>`}</section>
+
+        <section class="tcard"><h2>${X("Books of the Bible heard", "Libros de la Biblia escuchados")}</h2>
+          ${heard.length ? `<p class="qmeta">${X(`${heard.length} of ${books.length}`, `${heard.length} de ${books.length}`)}</p><span class="pbar wide"><i style="width:${(heard.length / books.length) * 100}%"></i></span><div class="chips">${heard.map((b) => `<a class="stamp" href="#read/${b.id}">${esc(bname(b))}</a>`).join("")}</div>
+            <details class="allbooks"><summary class="qmeta">${X("See all 73 books", "Ver los 73 libros")}</summary><div class="bookgrid">${books.map((b) => `<span class="bk${st.books[b.id] ? " on" : ""}" title="${esc(bname(b))}">${esc(bname(b).replace(/^(\d) /, "$1").slice(0, 4))}<span class="sr">${st.books[b.id] ? X(", heard", ", escuchado") : ""}</span></span>`).join("")}</div></details>`
+            : `<p class="empty">${X("A book lights up when you open one of its readings. Today's Gospel is a good first.", "Un libro se ilumina cuando abres una de sus lecturas. El Evangelio de hoy es un buen comienzo.")}</p>`}</section>
+
+        ${been.length || people || kinds.some((k) => times[k]) ? `<section class="tcard"><h2>${X("Along the way", "Por el camino")}</h2>
+          ${been.length ? `<p class="qmeta">${X(`Holy Land places visited: ${been.length}`, `Lugares de Tierra Santa visitados: ${been.length}`)}</p><div class="chips">${been.map((p) => `<span class="stamp">${esc((es && PLACES_ES?.[p.id]?.name) || p.name)}</span>`).join("")}</div>` : ""}
+          ${people ? `<p class="qmeta">${X(`People of the Bible opened: ${people}`, `Personas de la Biblia abiertas: ${people}`)}</p>` : ""}
+          ${kinds.some((k) => times[k]) ? `<div class="chips">${kinds.filter((k) => times[k]).map((k) => `<span class="stamp">${esc(X(...PRAYERS[k]))} · ${times[k]}</span>`).join("")}</div>` : ""}</section>` : ""}
+
+        <section class="tcard"><h2>${X("Badges", "Insignias")}</h2>
+          <div class="medals">${[...badges.filter((b) => b.got), ...badges.filter((b) => !b.got).slice(0, 3)].map((b) => `<div class="medal${b.got ? " got" : ""}"><i aria-hidden="true">${b.got ? esc(b.ico) : "?"}</i><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join("")}</div>
+          ${badges.filter((b) => !b.got).length > 3 ? `<p class="qmeta">${X(`${badges.filter((b) => !b.got).length - 3} more to discover`, `${badges.filter((b) => !b.got).length - 3} más por descubrir`)}</p>` : ""}</section>
+
+        <section class="tcard settings" id="settings"><h2>${X("Settings", "Ajustes")}</h2>
+          <div class="setrow"><div class="sl"><b>${X("Language", "Idioma")}</b><div class="seg" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en" class="${lang === "en" ? "on" : ""}" aria-pressed="${lang === "en"}">English</button><button data-lang="es" lang="es" class="${lang === "es" ? "on" : ""}" aria-pressed="${lang === "es"}">Español</button></div></div></div>
+          <div class="setrow" id="meremind"></div>
+          <div class="setrow" id="backup"><b>${X("Back up my progress", "Copia de mi progreso")}</b>
+            <p class="qmeta" style="margin:0">${X("Everything here lives only on this device. Save it to a file you keep, and bring it back here or on a new phone.", "Todo esto vive solo en este dispositivo. Guárdalo en un archivo tuyo y recupéralo aquí o en un teléfono nuevo.")}</p>
+            <div class="gbtns"><button class="ghost" id="bexport">${X("Export", "Exportar")}</button><button class="ghost" id="bimport">${X("Import a backup", "Importar una copia")}</button><input type="file" id="bfile" accept="application/json,.json" hidden aria-label="${X("Backup file", "Archivo de copia")}"></div>
+            <p class="qmeta" id="bmsg" aria-live="polite" style="margin:0"></p></div>
+          <a class="rowlink" href="#about"><span><b>${X("Our promise", "Nuestra promesa")}</b><span class="s">${X("Free, no ads, no account, no tracking", "Gratis, sin anuncios, sin cuenta, sin rastreo")}</span></span><span></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="rowlink" href="#privacy"><span><b>${X("Privacy", "Privacidad")}</b></span><span></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="rowlink" href="#credits"><span><b>${X("Credits and licenses", "Créditos y licencias")}</b><span class="s">${X("Scripture, sacred art, maps and fonts", "Escritura, arte sacro, mapas y fuentes")}</span></span><span></span><span class="chev" aria-hidden="true">›</span></a>
+        </section>
       </div>`;
-      $("#cshare", root).onclick = (e) => shareStreak(e.currentTarget);
+      $("#cshare", root)?.addEventListener("click", (e) => shareStreak(e.currentTarget));
+      const rem = $("#meremind", root);
+      if (window.BPM_TODAY?.renderReminder) window.BPM_TODAY.renderReminder(rem); else rem.remove();
+      const say = (t) => { $("#bmsg", root).textContent = t; };
+      $("#bexport", root).onclick = () => { download(); say(X("A file with your progress was saved to your downloads.", "Se guardó un archivo con tu progreso en tus descargas.")); };
+      $("#bimport", root).onclick = () => $("#bfile", root).click();
+      $("#bfile", root).onchange = async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        let ok = false;
+        try { ok = f.size < 5e6 && importData(JSON.parse(await f.text())); } catch { /* not a backup file */ }
+        e.target.value = "";
+        say(ok ? X("Your progress is back. Days and collections were added to what was already here.", "Tu progreso ha vuelto. Los días y las colecciones se sumaron a lo que ya había aquí.") : X("That file is not a Daily Catholic backup.", "Ese archivo no es una copia de The Daily Catholic."));
+      };
     };
     draw();
-    if (SAINTS && PLACES && (!es || PLACES_ES)) return;
+    if (SAINTS && PLACES && (!es || PLACES_ES) && ART) return;
     const get = (u) => ctx.getJSON(u).catch(() => null);
-    [SAINTS, BYDATE, PLACES, PLACES_ES] = await Promise.all([SAINTS || get("data/saints.json"), BYDATE || get("data/saints_by_date.json"), PLACES || get("data/places.json"), PLACES_ES || (es ? get("data/places_es.json") : null)]);
-    if (root.isConnected && !root.hidden && $(".coll", root)) draw();
+    [SAINTS, BYDATE, PLACES, PLACES_ES] = await Promise.all([SAINTS || get("data/saints.json"), BYDATE || get("data/saints_by_date.json"), PLACES || get("data/places.json"), PLACES_ES || (es ? get("data/places_es.json") : null), artReady()]);
+    if (root.isConnected && !root.hidden && $(".me", root)) draw();
   }
 
-  window.BPM_HABIT = { summary, flame, flameText, flameIcon: FLAME, mark, collect, has, count, ritual, setRitual, share, shareStreak, renderCollection, exportData, download, importData, dayKey, nDays, _card: card, _state: state };
+  window.BPM_HABIT = { summary, flame, redrawFlame: redraw, flameText, flameIcon: FLAME, mark, collect, has, count, ritual, setRitual, share, shareStreak, renderCollection, exportData, download, importData, dayKey, nDays, _card: card, _state: state };
 })();

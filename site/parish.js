@@ -25,7 +25,7 @@
   }
   async function renderMusic(root, songId) {
     const ctx = C();
-    root.innerHTML = `<p class="loading">…</p>`;
+    root.innerHTML = `<div class="skel" aria-busy="true"><i class="tall"></i><i></i><i></i><i></i></div>`;
     try {
       MUSIC_EN ??= await ctx.getJSON("data/music.json");
       if (ES()) MUSIC_ES ??= await ctx.getJSON("data/music_es.json").catch(() => null);
@@ -101,7 +101,7 @@
   };
   async function renderSacraments(root, id) {
     const ctx = C();
-    root.innerHTML = `<p class="loading">…</p>`;
+    root.innerHTML = `<div class="skel" aria-busy="true"><i class="tall"></i><i></i><i></i><i></i></div>`;
     let SAC;
     try {
       SAC_EN ??= await ctx.getJSON("data/sacraments.json");
