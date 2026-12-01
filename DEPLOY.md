@@ -9,6 +9,11 @@ AWS console → Route 53 → Registered domains → Register domain (e.g. thedai
 Route 53 creates the hosted zone automatically. (If you buy elsewhere, create a Route 53 hosted zone
 and point the registrar's nameservers at it.)
 
+### Bought the domain at Cloudflare instead?
+That works too, and AWS never needs to own the domain. Leave Cloudflare's nameservers as they are, and in step 2
+add the word `cloudflare` at the end of the command. The script then prints the DNS records to add in Cloudflare
+(DNS → Records → Add record, **Proxy status: DNS only**, the grey cloud) and waits for them.
+
 ## 2. Create the AWS resources (one command)
 In the AWS console, open **CloudShell** (the `>_` icon in the top bar). It is a terminal already signed in
 to your account. Paste this, with your own domain and email:

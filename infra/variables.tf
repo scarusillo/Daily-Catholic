@@ -32,3 +32,13 @@ variable "budget_usd" {
   type        = number
   default     = 5
 }
+
+variable "dns_provider" {
+  description = "\"route53\" when the domain's DNS is in Route 53; \"external\" (e.g. Cloudflare) to print the records instead"
+  type        = string
+  default     = "route53"
+  validation {
+    condition     = contains(["route53", "external"], var.dns_provider)
+    error_message = "dns_provider must be \"route53\" or \"external\"."
+  }
+}

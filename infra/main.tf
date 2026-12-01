@@ -26,7 +26,14 @@ data "aws_caller_identity" "me" {}
 
 # ---------- DNS ----------
 # If you register the domain in Route 53, AWS creates this hosted zone for you; we look it up.
+# With dns_provider = "external" (e.g. a domain bought at Cloudflare) nothing here touches Route 53:
+# the DNS records are printed as outputs and added by hand at the domain's DNS host.
+locals {
+  route53 = var.dns_provider == "route53"
+}
+
 data "aws_route53_zone" "site" {
+  count        = local.route53 ? 1 : 0
   name         = var.domain
   private_zone = false
 }
@@ -41,8 +48,8 @@ resource "aws_acm_certificate" "site" {
 }
 
 resource "aws_route53_record" "cert_validation" {
-  for_each = { for o in aws_acm_certificate.site.domain_validation_options : o.domain_name => o }
-  zone_id  = data.aws_route53_zone.site.zone_id
+  for_each = local.route53 ? { for o in aws_acm_certificate.site.domain_validation_options : o.domain_name => o } : {}
+  zone_id  = data.aws_route53_zone.site[0].zone_id
   name     = each.value.resource_record_name
   type     = each.value.resource_record_type
   records  = [each.value.resource_record_value]
@@ -50,9 +57,10 @@ resource "aws_route53_record" "cert_validation" {
 }
 
 resource "aws_acm_certificate_validation" "site" {
-  provider                = aws.use1
-  certificate_arn         = aws_acm_certificate.site.arn
-  validation_record_fqdns = [for r in aws_route53_record.cert_validation : r.fqdn]
+  provider        = aws.use1
+  certificate_arn = aws_acm_certificate.site.arn
+  # external DNS: waits until the validation records printed by setup.sh have been added
+  validation_record_fqdns = local.route53 ? [for r in aws_route53_record.cert_validation : r.fqdn] : null
 }
 
 # ---------- Storage ----------
@@ -181,8 +189,8 @@ resource "aws_cloudfront_distribution" "site" {
 }
 
 resource "aws_route53_record" "apex" {
-  for_each = toset(["A", "AAAA"])
-  zone_id  = data.aws_route53_zone.site.zone_id
+  for_each = local.route53 ? toset(["A", "AAAA"]) : toset([])
+  zone_id  = data.aws_route53_zone.site[0].zone_id
   name     = var.domain
   type     = each.value
   alias {
@@ -193,8 +201,8 @@ resource "aws_route53_record" "apex" {
 }
 
 resource "aws_route53_record" "www" {
-  for_each = toset(["A", "AAAA"])
-  zone_id  = data.aws_route53_zone.site.zone_id
+  for_each = local.route53 ? toset(["A", "AAAA"]) : toset([])
+  zone_id  = data.aws_route53_zone.site[0].zone_id
   name     = "www.${var.domain}"
   type     = each.value
   alias {
