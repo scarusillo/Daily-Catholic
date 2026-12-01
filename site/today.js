@@ -451,7 +451,7 @@
   /* ---------- journeys ---------- */
   async function renderJourneys(root, openId) {
     const ctx = C();
-    root.innerHTML = `<p class="loading">Loading journeys…</p>`;
+    root.innerHTML = `<div class="skel" aria-busy="true"><i></i><i></i><i class="tall"></i></div>`;
     try {
       JOURNEYS ??= await ctx.getJSON("data/journeys.json");
       if (window.I18N?.lang === "es") JES ??= await ctx.getJSON("data/journeys_es.json").catch(() => null);

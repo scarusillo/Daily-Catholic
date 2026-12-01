@@ -77,7 +77,7 @@
 
   async function render(view, root) {
     wire(root);
-    root.innerHTML = `<p class="loading">…</p>`;
+    root.innerHTML = `<div class="skel" aria-busy="true"><i class="tall"></i><i></i><i></i><i></i></div>`;
     try {
       if (view === "confession") {
         CONF ??= await C().getJSON("data/confession.json");

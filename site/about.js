@@ -74,7 +74,7 @@
   const dayName = (d) => DAYNAME[window.I18N.lang === "es" ? "es" : "en"][d] || d;
   async function renderParish(root, slug) {
     const ctx = C();
-    root.innerHTML = `<p class="loading">…</p>`;
+    root.innerHTML = `<div class="skel" aria-busy="true"><i class="tall"></i><i></i><i></i><i></i></div>`;
     try { INDEX ??= await ctx.getJSON("data/parishes/index.json"); } catch { INDEX = []; }
     slug ??= ctx.store.get("bpm.parish", null);
     const head = `<div class="levels finder-switch" role="group"><a href="#mass">${X("Mass", "Misa")}</a><a href="#confess">${X("Confession", "Confesión")}</a><a href="#myparish" class="on">${X("My parish", "Mi parroquia")}</a></div>`;

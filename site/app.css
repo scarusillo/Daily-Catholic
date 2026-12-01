@@ -1063,3 +1063,13 @@ body.reading-ch .biblehead .search { display: none; }
 .rcard { display: block; }
 .rcard > .rart { display: block; width: 100%; }
 .rcard > .rdone { min-height: 100%; }
+.me, .reader, .biblehead { margin-inline: auto; width: 100%; }
+.reader, .biblehead { max-width: 980px; }
+.reader.chapter { max-width: 760px; }
+.profile .bigflame svg:only-child { width: 40px; height: 40px; }
+@media (min-width: 1000px) {
+  .me { display: block; max-width: 1080px; columns: 2; column-gap: var(--s5); }
+  .me > * { break-inside: avoid; margin-bottom: var(--s4); }
+  .me > .profile, .me > .settings { column-span: none; }
+  .bookbtns { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}

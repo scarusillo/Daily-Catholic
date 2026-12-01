@@ -331,10 +331,10 @@
       const lang = window.I18N.lang;
       root.innerHTML = `<div class="me">
         <section class="profile${s.doneToday ? " lit" : ""}">
-          <div class="bigflame">${FLAME}<b>${s.current || s.total || 0}</b></div>
+          <div class="bigflame">${FLAME}${s.current || s.total ? `<b>${s.current || s.total}</b>` : ""}</div>
           <div><h1>${esc(s.total ? flameText(s) : X("Your days with God", "Tus días con Dios"))}</h1>
             <p class="ptag">${s.total ? `${X(`Best ${nDays(s.best)}`, `Mejor racha: ${nDays(s.best)}`)} · ${X(`${s.rest} rest day${s.rest === 1 ? "" : "s"} saved`, `${s.rest} día${s.rest === 1 ? "" : "s"} de descanso`)}` : X("Finish Start today and your first day appears here.", "Termina «Empezar hoy» y tu primer día aparecerá aquí.")}</p></div>
-          <div class="counters"><div><b>${s.total}</b><span>${X("days in all", "días en total")}</span></div><div><b>${met.length}</b><span>${X("saints met", "santos conocidos")}</span></div><div><b>${heard.length}</b><span>${X("books heard", "libros escuchados")}</span></div></div>
+          ${s.total || met.length || heard.length ? `<div class="counters"><div><b>${s.total}</b><span>${X("days in all", "días en total")}</span></div><div><b>${met.length}</b><span>${X("saints met", "santos conocidos")}</span></div><div><b>${heard.length}</b><span>${X("books heard", "libros escuchados")}</span></div></div>` : ""}
           <div class="gbtns">${s.total ? `<button class="qnext" id="cshare">${X("Share my days", "Compartir mis días")}</button>` : `<a class="qnext" href="#today">${X("Start today", "Empezar hoy")}</a>`}</div>
           <details class="gfoot"><summary>${X("How days are counted", "Cómo se cuentan los días")}</summary><p>${esc(restText(s))}</p></details>
         </section>
