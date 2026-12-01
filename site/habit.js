@@ -194,6 +194,16 @@
     const g = cv.getContext("2d");
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, INK.lapis); bg.addColorStop(1, INK.deep);
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // the day's painting as a faint layer behind everything (same origin, so the canvas stays shareable)
+    if (spec.art) {
+      try {
+        const im = new Image(); im.src = spec.art; await im.decode();
+        const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+        g.globalAlpha = 0.28; g.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih); g.globalAlpha = 1;
+        const veil = g.createLinearGradient(0, 0, 0, H); veil.addColorStop(0, "rgba(28,50,112,.55)"); veil.addColorStop(1, "rgba(20,30,70,.8)");
+        g.fillStyle = veil; g.fillRect(0, 0, W, H);
+      } catch { /* the plain card */ }
+    }
     g.strokeStyle = INK.gold; g.lineWidth = 4; g.strokeRect(36, 36, W - 72, H - 72);
     g.lineWidth = 1.5; g.strokeRect(50, 50, W - 100, H - 100);
     // the cross from the app icon

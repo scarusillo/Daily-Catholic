@@ -263,7 +263,7 @@
     const r = RIT, h = H(), s = h.summary(), st = h.ritual(r.dk);
     const date = new Date(r.dk + "T12:00").toLocaleDateString(window.I18N.locale(), { weekday: "long", month: "long", day: "numeric" });
     return h.share(`The Daily Catholic · ${date}\n${X("Today's Gospel, saint, game and prayer: done.", "Evangelio, santo, juego y oración de hoy: hecho.")}${s.current ? `\n${h.flameText(s)}` : ""}\n${SITE()}`, btn,
-      { title: X("Today with God", "Hoy con Dios"), sub: date, cells: [STEPS.map((x) => (st.steps[x] === "done" ? "on" : "off"))], big: X("Done for today", "Hecho por hoy"), foot: r.gospel ? C().refLabel(r.gospel) : "" });
+      { title: X("Today with God", "Hoy con Dios"), sub: date, cells: [STEPS.map((x) => (st.steps[x] === "done" ? "on" : "off"))], big: X("Done for today", "Hecho por hoy"), foot: r.gospel ? C().refLabel(r.gospel) : "", art: r.art?.src });
   }
   async function openRitual() {
     if (ritualOpen || !RIT || !H()) return;
