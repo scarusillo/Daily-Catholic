@@ -15,6 +15,12 @@ variable "github_repo" {
   default     = "scarusillo/Daily-Catholic"
 }
 
+variable "github_repo_ids" {
+  description = "The same repository with GitHub's permanent ids, as GitHub's deploy sign-in names it (owner@id/name@id)"
+  type        = string
+  default     = "scarusillo@140547250/Daily-Catholic@1428373722"
+}
+
 variable "create_github_oidc_provider" {
   description = "Set false if this AWS account already has the GitHub OIDC provider (e.g. from another project)"
   type        = bool
