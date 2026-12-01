@@ -262,6 +262,7 @@
   function wireHead(root, id, result) {
     const g = $(".game", root);
     g.style.setProperty("--gdock", dockH() + "px");
+    g.style.setProperty("--gtop", topH() + "px");
     g.addEventListener("click", (e) => {
       const a = e.target.closest("[data-act]"); if (!a) return;
       if (a.dataset.act === "help") showRules(id, false);
@@ -275,6 +276,12 @@
     if (v > 0) return v;
     const d = document.querySelector(".dock");
     return d && getComputedStyle(d).position === "fixed" && getComputedStyle(d).display !== "none" ? d.offsetHeight : 0;
+  }
+  // the height of a page header that stays at the top of the screen, if there is one showing
+  function topH() {
+    let h = 0;
+    for (const el of document.querySelectorAll("header, .bar")) { const cs = getComputedStyle(el), r = el.getBoundingClientRect(); if ((cs.position === "sticky" || cs.position === "fixed") && cs.display !== "none" && r.height && r.top <= 1 && r.height < 160) h = Math.max(h, r.bottom); }
+    return Math.round(h);
   }
   const LEAD = ["loaves", "links", "pilgrim"], MORE = ["threads", "tap"];
   function statsHtml(id) {
@@ -1344,7 +1351,7 @@
   // the name the boxes spell: short and plain ("Mary", "John the Baptist"), in the player's language
   const pilgrimName = (p) => CUR.short[p.id]?.[ES() ? 1 : 0] || short(p.name).replace(/\s+(of|de|del|the|el|la|son|hijo|hija|daughter|wife|king|rey)\b.*$/i, "");
   function pickPilgrim(dk) {
-    const R = rng(seedOf("pilgrim2" + dk));
+    let R = rng(seedOf("pilgrim2" + dk));
     const P = C().P, p = P[pilgrimId(dk)];
     if (!p) return null;
     const shown = pilgrimName(p);
@@ -1364,6 +1371,8 @@
     const verses = [];
     for (const ref of p.keyPassages || []) { const r = C().parseRef(ref); if (r) for (const v of C().verses(r) || []) if (v.t.length <= 240 && en.some((n) => nameRe(n).test(v.t))) verses.push({ ...v, b: r.b }); }
     let verse = null;
+    // the verse and the family are drawn on their own, so they are the same in both languages whatever the word station used
+    R = rng(seedOf("pilgrimverse" + dk));
     const lower = (v) => (v.t.toLowerCase().match(/[a-z]+/g) || []);
     const famOf = (w) => FAMILIES.find((f) => f.includes(w));
     const usable = (v) => lower(v).filter((w) => famOf(w) && !en.some((n) => plain(n) === w));
@@ -1395,6 +1404,7 @@
       }
     }
     // Family station
+    R = rng(seedOf("pilgrimfamily" + dk));
     const fam = rel(p);
     const famIds = new Set(fam);
     // a wrong choice must be plainly wrong: no brother, grandparent, grandchild or in-law, nobody whose listing names the pilgrim, no namesake
@@ -1429,7 +1439,7 @@
     const STATIONS = [
       { id: "word", icon: ICON.word, name: X("The Word", "La Palabra"), hint: X(`Unscramble this ${g.word.length}-letter word from their story.`, `Ordena esta palabra de ${g.word.length} letras de su historia.`) },
       { id: "place", icon: ICON.place, name: X("The Place", "El Lugar"), hint: X("Find on the map where part of their story happened.", "Encuentra en el mapa dónde ocurrió parte de su historia.") },
-      { id: "verse", icon: ICON.verse, name: X("The Verse", "El Versículo"), hint: X("Choose the word missing from a verse that speaks of them.", "Elige la palabra que falta en un versículo que habla de esta persona.") },
+      { id: "verse", icon: ICON.verse, name: X("The Verse", "El Versículo"), hint: X("Choose the word missing from a verse that speaks of them.", "Elige la palabra que falta en un versículo que habla de esta persona (el texto bíblico está en inglés).") },
       { id: "family", icon: ICON.family, name: X("The Family", "La Familia"), hint: X("Pick out their relatives.", "Elige a sus familiares.") },
     ].filter((x) => (x.id !== "verse" || g.verse) && (x.id !== "place" || g.pl) && (x.id !== "family" || g.family));
     const MAX_WRONG = 3;
