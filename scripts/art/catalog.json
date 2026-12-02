@@ -3762,10 +3762,57 @@
    "date": "18th century",
    "era": "Colonial Americas",
    "pools": [],
+   "pos": "40% 45%",
+   "note": {
+    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier, lies wounded in bed as the Virgin and Child appear to him; during that long recovery he turned to God. He went on to write the Spiritual Exercises and found the Society of Jesus, the Jesuits. Miguel Cabrera, the leading painter of 18th-century Mexico, worked often for the Jesuits.",
+    "es": "San Ignacio de Loyola (1491-1556), soldado vasco, yace herido en su lecho mientras se le aparecen la Virgen y el Niño; durante aquella larga convalecencia se convirtió a Dios. Después escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Miguel Cabrera, el pintor más destacado del México del siglo XVIII, trabajó a menudo para los jesuitas."
+   }
+  },
+  "john_of_cross": {
+   "file": "File:Diego de Sanabria - Saint John of the Cross - Google Art Project.jpg",
+   "width": 1958,
+   "title": "Saint John of the Cross",
+   "title_es": "San Juan de la Cruz",
+   "artist": "Diego de Sanabria",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [],
    "pos": "50% 25%",
    "note": {
-    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier, turned to God while recovering from a wound, reading the lives of Christ and the saints. He went on to write the Spiritual Exercises and found the Society of Jesus, the Jesuits. Miguel Cabrera, the leading painter of 18th-century Mexico, worked often for the Jesuits.",
-    "es": "San Ignacio de Loyola (1491-1556), soldado vasco, se convirtió a Dios mientras se recuperaba de una herida, leyendo la vida de Cristo y de los santos. Después escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Miguel Cabrera, el pintor más destacado del México del siglo XVIII, trabajó a menudo para los jesuitas."
+    "en": "Saint John of the Cross (1542–1591), a Carmelite friar and poet, worked with Saint Teresa of Ávila to reform the Carmelites and wrote The Dark Night of the Soul. He is a Doctor of the Church.",
+    "es": "San Juan de la Cruz (1542-1591), fraile carmelita y poeta, trabajó con santa Teresa de Jesús en la reforma del Carmen y escribió la Noche oscura del alma. Es doctor de la Iglesia."
+   }
+  },
+  "jrj_carmen": {
+   "file": "File:Juan Rodríguez Juárez - The Virgin of the Carmen with Saint Theresa and Saint John of the Cross - Google Art Project.jpg",
+   "width": 2052,
+   "title": "Our Lady of Mount Carmel with Saint Teresa and Saint John of the Cross",
+   "title_es": "La Virgen del Carmen con santa Teresa y san Juan de la Cruz",
+   "artist": "Juan Rodríguez Juárez",
+   "date": "early 18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Our Lady of Mount Carmel with the two great saints of the Carmelite reform, Teresa of Ávila and John of the Cross. Juan Rodríguez Juárez, brother of Nicolás, was one of the leading painters of Mexico City in the early 18th century.",
+    "es": "La Virgen del Carmen con los dos grandes santos de la reforma carmelita, Teresa de Jesús y Juan de la Cruz. Juan Rodríguez Juárez, hermano de Nicolás, fue uno de los pintores más destacados de la Ciudad de México a principios del siglo XVIII."
+   }
+  },
+  "claver": {
+   "file": "File:Petrus Claver, 8B6291045.jpg",
+   "width": 1074,
+   "title": "Saint Peter Claver",
+   "title_es": "San Pedro Claver",
+   "artist": "Engraving from the Galerie illustrée de la Compagnie de Jésus",
+   "date": "19th century",
+   "era": "19th century",
+   "pools": [],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Saint Peter Claver (1580–1654), a Spanish Jesuit, spent nearly forty years in Cartagena de Indias, in present-day Colombia, meeting the slave ships, nursing and baptizing the enslaved Africans; he called himself “the slave of the slaves forever.”",
+    "es": "San Pedro Claver (1580-1654), jesuita español, pasó casi cuarenta años en Cartagena de Indias, en la actual Colombia, recibiendo los barcos de esclavos y cuidando y bautizando a los africanos esclavizados; se llamaba a sí mismo «esclavo de los esclavos para siempre»."
    }
   }
  },
@@ -3861,7 +3908,9 @@
   "patrick": "patrick",
   "scholastica": "champaigne_scholastica",
   "elizabeth_of_hungary": "merle_elizabeth",
-  "therese_lisieux": "therese"
+  "therese_lisieux": "therese",
+  "john_of_cross": "john_of_cross",
+  "claver": "claver"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
@@ -3919,7 +3968,9 @@
   "patrick": "patrick",
   "scholastica": "champaigne_scholastica",
   "elizabeth_of_hungary": "merle_elizabeth",
-  "therese_lisieux": "therese"
+  "therese_lisieux": "therese",
+  "john_of_cross": "john_of_cross",
+  "claver": "claver"
  },
  "devotions": {
   "rosary": "rosary",
