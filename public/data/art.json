@@ -3,464 +3,729 @@
   "allsaints": {
    "src": "art/allsaints.webp",
    "title": "The Forerunners of Christ with Saints and Martyrs",
+   "title_es": "Los precursores de Cristo con santos y mártires",
    "artist": "Fra Angelico",
    "date": "c. 1423–1424",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AAll-Saints.jpg",
    "w": 720,
-   "h": 484
+   "h": 484,
+   "note": {
+    "en": "Christ in glory surrounded by the prophets, apostles, martyrs and virgins of the Church. It was the central panel of Fra Angelico's Fiesole altarpiece, now in the National Gallery, London.",
+    "es": "Cristo en la gloria rodeado de profetas, apóstoles, mártires y vírgenes de la Iglesia. Era la tabla central del retablo de Fiesole de Fra Angélico, hoy en la National Gallery de Londres."
+   }
   },
   "angelus": {
    "src": "art/angelus.webp",
    "title": "The Angelus",
+   "title_es": "El Ángelus",
    "artist": "Jean-François Millet",
    "date": "1857–1859",
+   "era": "19th century",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AJean-Fran%C3%A7ois_Millet_Angelus.jpg",
    "w": 960,
-   "h": 788
+   "h": 788,
+   "note": {
+    "en": "Two peasants stop their work in the potato field to pray the Angelus as a distant church bell rings at dusk. Millet said it was inspired by memories of his grandmother pausing to pray.",
+    "es": "Dos campesinos dejan su trabajo en el campo para rezar el Ángelus mientras suena a lo lejos la campana de una iglesia al atardecer. Millet dijo que lo inspiró el recuerdo de su abuela deteniéndose a rezar."
+   }
   },
   "annunciation": {
    "src": "art/annunciation.webp",
    "title": "The Annunciation",
+   "title_es": "La Anunciación",
    "artist": "Fra Angelico",
    "date": "c. 1433",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AAngelico_Annunciation_%28Cortona%29.jpg",
    "w": 685,
-   "h": 636
+   "h": 583,
+   "note": {
+    "en": "The angel Gabriel greets Mary, who bows to accept God's will, while Adam and Eve are driven from Eden in the distance. Fra Angelico painted it for San Domenico in Cortona.",
+    "es": "El ángel Gabriel saluda a María, que se inclina aceptando la voluntad de Dios, mientras a lo lejos Adán y Eva salen del Edén. Fra Angélico la pintó para Santo Domingo de Cortona."
+   }
   },
   "baptism": {
    "src": "art/baptism.webp",
    "title": "The Baptism of Jesus",
+   "title_es": "El bautismo de Jesús",
    "artist": "James Tissot",
    "date": "1886–1894",
+   "era": "19th century",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Baptism_of_Jesus_%28Bapt%C3%AAme_de_J%C3%A9sus%29_-_James_Tissot_-_overall.jpg",
    "w": 500,
    "h": 729,
-   "pos": "50% 35%"
+   "pos": "50% 35%",
+   "note": {
+    "en": "Jesus is baptized by John in the Jordan as the Spirit descends like a dove. Tissot made hundreds of Gospel scenes after travelling to the Holy Land to study its people and places.",
+    "es": "Jesús es bautizado por Juan en el Jordán mientras el Espíritu desciende como paloma. Tissot pintó cientos de escenas del Evangelio tras viajar a Tierra Santa para estudiar sus gentes y lugares."
+   }
   },
   "calling": {
    "src": "art/calling.webp",
    "title": "The Calling of Saint Matthew",
+   "title_es": "La vocación de san Mateo",
    "artist": "Caravaggio",
    "date": "1599–1600",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ACaravaggio%2C_Michelangelo_Merisi_da_-_The_Calling_of_Saint_Matthew_-_1599-1600_%28hi_res%29.jpg",
    "w": 1200,
-   "h": 1122
+   "h": 1122,
+   "note": {
+    "en": "Christ points to the tax collector Matthew at his counting table, and a shaft of light follows his hand. It hangs in San Luigi dei Francesi in Rome, where Caravaggio painted it.",
+    "es": "Cristo señala al recaudador Mateo en su mesa de cuentas, y un rayo de luz sigue su mano. Está en San Luis de los Franceses, en Roma, donde Caravaggio la pintó."
+   }
   },
   "calvary": {
    "src": "art/calvary.webp",
    "title": "The Way to Calvary",
+   "title_es": "Camino del Calvario",
    "artist": "Giotto",
    "date": "1304–1306",
+   "era": "Medieval",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._34_Scenes_from_the_Life_of_Christ_-_18._Road_to_Calvary_-_WGA09220.jpg",
    "w": 760,
-   "h": 697
+   "h": 697,
+   "note": {
+    "en": "Jesus carries his cross out of Jerusalem while his mother follows behind. It is one of the frescoes Giotto painted in the Scrovegni Chapel in Padua.",
+    "es": "Jesús carga con su cruz al salir de Jerusalén mientras su madre le sigue. Es uno de los frescos que Giotto pintó en la capilla de los Scrovegni, en Padua."
+   }
+  },
+  "cat_priscilla": {
+   "src": "art/cat_priscilla.webp",
+   "title": "Virgin and Child with a Prophet",
+   "title_es": "La Virgen con el Niño y un profeta",
+   "artist": "Fresco, Catacomb of Priscilla, Rome",
+   "date": "late 2nd–3rd century",
+   "era": "Early Christian",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMadonna_catacomb.jpg",
+   "w": 796,
+   "h": 939,
+   "pos": "50% 15%",
+   "note": {
+    "en": "Mary holds the Child while a prophet beside her points to a star. Painted on a catacomb ceiling, it is often called the oldest surviving image of the Virgin Mary.",
+    "es": "María sostiene al Niño mientras un profeta a su lado señala una estrella. Pintada en el techo de una catacumba, a menudo se considera la imagen más antigua que se conserva de la Virgen María."
+   }
+  },
+  "cat_shepherd": {
+   "src": "art/cat_shepherd.webp",
+   "title": "The Good Shepherd",
+   "title_es": "El Buen Pastor",
+   "artist": "Fresco, Catacomb of Priscilla, Rome",
+   "date": "3rd century",
+   "era": "Early Christian",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGood_shepherd_02b_close_slightly_improved.jpg",
+   "w": 602,
+   "h": 881,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Christ as a young shepherd carrying a lamb on his shoulders, painted in a Roman catacomb where early Christians buried their dead. The Good Shepherd is one of the oldest ways Christians pictured Jesus.",
+    "es": "Cristo como un joven pastor que lleva un cordero sobre los hombros, pintado en una catacumba romana donde los primeros cristianos enterraban a sus difuntos. El Buen Pastor es una de las formas más antiguas en que los cristianos representaron a Jesús."
+   }
   },
   "coronation": {
    "src": "art/coronation.webp",
    "title": "The Coronation of the Virgin",
+   "title_es": "La coronación de la Virgen",
    "artist": "Gentile da Fabriano",
    "date": "c. 1420",
+   "era": "Medieval",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGentile_da_Fabriano_-_Coronation_of_the_Virgin.jpg",
-   "w": 725,
-   "h": 960,
-   "pos": "50% 25%"
+   "w": 544,
+   "h": 720,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Christ crowns his mother Queen of Heaven while angels make music below. Gentile da Fabriano painted it in the richly gilded International Gothic style.",
+    "es": "Cristo corona a su madre como Reina del Cielo mientras los ángeles tocan música. Gentile da Fabriano la pintó en el estilo gótico internacional, rico en oro."
+   }
   },
   "emmaus": {
    "src": "art/emmaus.webp",
    "title": "The Supper at Emmaus",
+   "title_es": "La cena de Emaús",
    "artist": "Caravaggio",
    "date": "1601",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ASupper_at_Emmaus-Caravaggio_%281601%29.jpg",
    "w": 1200,
-   "h": 853
+   "h": 853,
+   "note": {
+    "en": "The risen Jesus blesses the bread, and the two disciples suddenly recognize him. Caravaggio painted Christ beardless, a detail that has puzzled viewers ever since.",
+    "es": "Jesús resucitado bendice el pan y los dos discípulos le reconocen de repente. Caravaggio pintó a Cristo sin barba, un detalle que ha intrigado a los espectadores desde entonces."
+   }
   },
   "francis": {
    "src": "art/francis.webp",
    "title": "Saint Francis Receiving the Stigmata",
+   "title_es": "San Francisco recibe los estigmas",
    "artist": "Giotto",
    "date": "c. 1295–1300",
+   "era": "Medieval",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
    "w": 740,
    "h": 1200,
-   "pos": "50% 30%"
+   "pos": "50% 30%",
+   "note": {
+    "en": "On Mount La Verna, Francis receives the wounds of Christ from a seraph in the form of the crucified Lord. Giotto's scenes did much to spread the saint's story.",
+    "es": "En el monte Alverna, Francisco recibe las llagas de Cristo de un serafín con la forma del Señor crucificado. Las escenas de Giotto ayudaron mucho a difundir la historia del santo."
+   }
   },
   "gethsemane": {
    "src": "art/gethsemane.webp",
    "title": "The Grotto of the Agony",
+   "title_es": "La gruta de la agonía",
    "artist": "James Tissot",
    "date": "1886–1894",
+   "era": "19th century",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Grotto_of_the_Agony_%28La_Grotte_de_l%27agonie%29_-_James_Tissot.jpg",
    "w": 500,
-   "h": 382
+   "h": 382,
+   "note": {
+    "en": "Jesus prays alone in the garden on the night before he died. Tissot set the scene in a grotto, following a tradition kept at Gethsemane.",
+    "es": "Jesús ora a solas en el huerto la noche antes de morir. Tissot situó la escena en una gruta, según una tradición que se conserva en Getsemaní."
+   }
   },
   "guadalupe": {
    "src": "art/guadalupe.webp",
    "title": "Our Lady of Guadalupe",
+   "title_es": "Nuestra Señora de Guadalupe",
    "artist": "Image on the tilma of Saint Juan Diego",
    "date": "1531",
+   "era": "Colonial Americas",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AVirgen_de_Guadalupe_1531.jpg",
    "w": 480,
    "h": 790,
-   "pos": "50% 12%"
+   "pos": "50% 12%",
+   "note": {
+    "en": "Mary appeared to Saint Juan Diego on the hill of Tepeyac in 1531 and left this image on his cloak. The tilma is kept in the Basilica of Guadalupe in Mexico City.",
+    "es": "María se apareció a san Juan Diego en el cerro del Tepeyac en 1531 y dejó esta imagen en su tilma. La tilma se conserva en la Basílica de Guadalupe, en la Ciudad de México."
+   }
   },
   "holyfamily": {
    "src": "art/holyfamily.webp",
    "title": "The Holy Family with a Little Bird",
+   "title_es": "La Sagrada Familia del pajarito",
    "artist": "Bartolomé Esteban Murillo",
    "date": "c. 1650",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ASagrada_Familia_del_pajarito_%28Murillo%29.jpg",
    "w": 1200,
-   "h": 900
+   "h": 900,
+   "note": {
+    "en": "Joseph holds a little bird out of reach of the family dog while the Child Jesus watches and Mary looks up from her spinning. Murillo shows the holiness of ordinary family life.",
+    "es": "José sostiene un pajarito lejos del perro mientras el Niño Jesús mira y María levanta la vista de su labor. Murillo muestra la santidad de la vida familiar sencilla."
+   }
   },
   "immaculate": {
    "src": "art/immaculate.webp",
    "title": "The Immaculate Conception",
+   "title_es": "La Inmaculada Concepción",
    "artist": "Bartolomé Esteban Murillo",
    "date": "c. 1678",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AMurillo_immaculate_conception.jpg",
    "w": 818,
    "h": 1200,
-   "pos": "50% 18%"
+   "pos": "50% 18%",
+   "note": {
+    "en": "Mary stands on the moon in white and blue, surrounded by cherubs. Murillo painted the Immaculate Conception many times; this version is in the Prado.",
+    "es": "María, de blanco y azul, se alza sobre la luna rodeada de querubines. Murillo pintó la Inmaculada muchas veces; esta versión está en el Prado."
+   }
   },
   "jerome": {
    "src": "art/jerome.webp",
    "title": "Saint Jerome Writing",
+   "title_es": "San Jerónimo escribiendo",
    "artist": "Caravaggio",
    "date": "c. 1605–1606",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ASan_Gerolamo_%28Caravaggio%29_September_2015-1a.jpg",
    "w": 1200,
    "h": 858,
-   "pos": "70% 40%"
+   "pos": "70% 40%",
+   "note": {
+    "en": "The aged Jerome, who translated the Bible into Latin, reads and writes beside a skull, a reminder of death. It hangs in the Galleria Borghese in Rome.",
+    "es": "El anciano Jerónimo, que tradujo la Biblia al latín, lee y escribe junto a una calavera, recuerdo de la muerte. Está en la Galería Borghese de Roma."
+   }
   },
   "joseph": {
    "src": "art/joseph.webp",
    "title": "Saint Joseph the Carpenter",
+   "title_es": "San José carpintero",
    "artist": "Georges de La Tour",
    "date": "c. 1642",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGeorges_de_La_Tour._St._Joseph%2C_the_Carpenter.JPG",
    "w": 869,
    "h": 1200,
-   "pos": "40% 30%"
+   "pos": "40% 30%",
+   "note": {
+    "en": "The boy Jesus holds a candle while Joseph bores a hole in a beam of wood. The candlelight on the Child's face is typical of Georges de La Tour.",
+    "es": "El Niño Jesús sostiene una vela mientras José taladra una viga. La luz de la vela sobre el rostro del Niño es típica de Georges de La Tour."
+   }
   },
   "lamentation": {
    "src": "art/lamentation.webp",
    "title": "The Deposition",
+   "title_es": "El descendimiento",
    "artist": "Fra Angelico",
    "date": "c. 1432–1434",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico_073.jpg",
    "w": 1200,
-   "h": 1003
+   "h": 1003,
+   "note": {
+    "en": "Disciples lower the body of Jesus from the cross as his mother and friends kneel to receive him. Fra Angelico painted it for the Holy Trinity church in Florence.",
+    "es": "Los discípulos bajan de la cruz el cuerpo de Jesús mientras su madre y sus amigos se arrodillan para recibirlo. Fra Angélico la pintó para la iglesia de la Santa Trinidad de Florencia."
+   }
   },
   "magi": {
    "src": "art/magi.webp",
    "title": "The Adoration of the Magi",
+   "title_es": "La adoración de los Magos",
    "artist": "Fra Angelico and Filippo Lippi",
    "date": "c. 1440–1460",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico%2C_Fra_Filippo_Lippi%2C_The_Adoration_of_the_Magi.jpg",
    "w": 960,
-   "h": 960
+   "h": 960,
+   "note": {
+    "en": "The Magi and a great procession come to worship the Child in Bethlehem. This round panel, the Cook Tondo, was begun by Fra Angelico and finished by Filippo Lippi.",
+    "es": "Los Magos y un gran cortejo llegan a adorar al Niño en Belén. Esta tabla redonda, el tondo Cook, la empezó Fra Angélico y la terminó Filippo Lippi."
+   }
   },
   "nativity": {
    "src": "art/nativity.webp",
    "title": "The Nativity",
+   "title_es": "La Natividad",
    "artist": "Giotto",
    "date": "1304–1306",
+   "era": "Medieval",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._17_Scenes_from_the_Life_of_Christ_-_1._Nativity_-_Birth_of_Jesus_-_WGA09193.jpg",
    "w": 950,
-   "h": 966
+   "h": 966,
+   "note": {
+    "en": "Mary lies beside her newborn son while angels sing above the stable and shepherds receive the news. Giotto painted it in the Scrovegni Chapel in Padua.",
+    "es": "María reposa junto a su hijo recién nacido mientras los ángeles cantan sobre el establo y los pastores reciben la noticia. Giotto la pintó en la capilla de los Scrovegni, en Padua."
+   }
   },
   "noli": {
    "src": "art/noli.webp",
    "title": "Noli me tangere",
+   "title_es": "Noli me tangere",
    "artist": "Antoine Rivalz",
    "date": "c. 1700",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AMus%C3%A9e_Ingres-Bourdelle_-_Noli_me_tangere_ou_J%C3%A9sus_apparaissant_%C3%A0_Madeleine_-_Antoine_Rivalz_-_Joconde06070000238.jpg",
-   "w": 781,
-   "h": 1200,
-   "pos": "50% 40%"
+   "w": 726,
+   "h": 1145,
+   "pos": "50% 40%",
+   "note": {
+    "en": "On Easter morning the risen Jesus tells Mary Magdalene, “Do not cling to me,” and sends her to tell the disciples. The Latin title means “Do not touch me.”",
+    "es": "En la mañana de Pascua, Jesús resucitado le dice a María Magdalena: «Suéltame», y la envía a avisar a los discípulos. El título latino significa «No me toques»."
+   }
   },
   "palm": {
    "src": "art/palm.webp",
    "title": "The Entry into Jerusalem",
+   "title_es": "La entrada en Jerusalén",
    "artist": "Giotto",
    "date": "1304–1306",
+   "era": "Medieval",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._26_Scenes_from_the_Life_of_Christ_-_10._Entry_into_Jerusalem_-_WGA09206.jpg",
    "w": 1000,
-   "h": 941
+   "h": 941,
+   "note": {
+    "en": "Jesus rides into Jerusalem on a donkey while the crowd spreads cloaks before him. Giotto painted it in the Scrovegni Chapel in Padua.",
+    "es": "Jesús entra en Jerusalén montado en un asno mientras la gente extiende sus mantos ante él. Giotto la pintó en la capilla de los Scrovegni, en Padua."
+   }
   },
   "paul": {
    "src": "art/paul.webp",
    "title": "The Apostle Paul",
+   "title_es": "El apóstol Pablo",
    "artist": "Rembrandt",
    "date": "c. 1633",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_-_Apostle_Paul_-_WGA19120.jpg",
    "w": 685,
    "h": 819,
-   "pos": "50% 22%"
+   "pos": "50% 22%",
+   "note": {
+    "en": "Saint Paul sits at his desk, deep in thought over the letters he wrote to the early churches. Rembrandt painted the apostle several times.",
+    "es": "San Pablo está sentado ante su mesa, absorto en las cartas que escribió a las primeras iglesias. Rembrandt pintó al apóstol varias veces."
+   }
   },
   "pentecost": {
    "src": "art/pentecost.webp",
    "title": "Pentecost",
+   "title_es": "Pentecostés",
    "artist": "El Greco",
    "date": "c. 1600",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3APentecost%C3%A9s_%28El_Greco%2C_c._1600%29_Prado.jpg",
    "w": 553,
    "h": 1200,
-   "pos": "50% 20%"
+   "pos": "50% 20%",
+   "note": {
+    "en": "The Holy Spirit descends as a dove and tongues of fire on Mary and the apostles. El Greco painted it near the end of his life in Toledo.",
+    "es": "El Espíritu Santo desciende como paloma y lenguas de fuego sobre María y los apóstoles. El Greco la pintó al final de su vida, en Toledo."
+   }
   },
   "peter": {
    "src": "art/peter.webp",
    "title": "Saint Peter in Prison",
+   "title_es": "San Pedro en la prisión",
    "artist": "Rembrandt",
    "date": "1631",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_van_Rijn_-_St._Peter_in_Prison_%28The_Apostle_Peter_Kneeling%29_-_Google_Art_Project.jpg",
    "w": 977,
    "h": 1200,
-   "pos": "45% 30%"
+   "pos": "45% 30%",
+   "note": {
+    "en": "Saint Peter kneels in prayer in his cell, the keys of the kingdom at his side. Rembrandt painted it at about twenty-five.",
+    "es": "San Pedro reza de rodillas en su celda, con las llaves del Reino a su lado. Rembrandt lo pintó hacia los veinticinco años."
+   }
   },
   "presentation": {
    "src": "art/presentation.webp",
    "title": "The Presentation in the Temple",
+   "title_es": "La presentación en el templo",
    "artist": "Fra Angelico",
    "date": "c. 1440",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico_-_Presentation_of_Jesus_in_the_Temple_%28Cell_10%29_-_WGA00544.jpg",
    "w": 500,
    "h": 707,
-   "pos": "50% 45%"
+   "pos": "50% 45%",
+   "note": {
+    "en": "Mary and Joseph present the infant Jesus in the Temple, where old Simeon takes him in his arms. Fra Angelico painted it on a friar's cell wall in San Marco, Florence.",
+    "es": "María y José presentan al Niño Jesús en el Templo, donde el anciano Simeón lo toma en brazos. Fra Angélico la pintó en la celda de un fraile en San Marcos, Florencia."
+   }
   },
   "prodigal": {
    "src": "art/prodigal.webp",
    "title": "The Return of the Prodigal Son",
+   "title_es": "El regreso del hijo pródigo",
    "artist": "Rembrandt",
    "date": "c. 1668",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg",
    "w": 920,
    "h": 1200,
-   "pos": "40% 45%"
+   "pos": "40% 45%",
+   "note": {
+    "en": "The father embraces his son, who has come home in rags, while the elder brother looks on. It is one of Rembrandt's last great works and hangs in the Hermitage.",
+    "es": "El padre abraza a su hijo, que vuelve a casa harapiento, mientras el hermano mayor observa. Es una de las últimas grandes obras de Rembrandt y está en el Hermitage."
+   }
+  },
+  "rav_shepherd": {
+   "src": "art/rav_shepherd.webp",
+   "title": "The Good Shepherd",
+   "title_es": "El Buen Pastor",
+   "artist": "Mosaic, Mausoleum of Galla Placidia, Ravenna",
+   "date": "c. 425–450",
+   "era": "Early Christian",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3A%22The_good_Shepherd%22_mosaic_-_Mausoleum_of_Galla_Placidia.jpg",
+   "w": 1000,
+   "h": 633,
+   "pos": "50% 45%",
+   "note": {
+    "en": "Christ, robed in gold and purple and holding a tall cross, sits among his sheep and feeds one from his hand. The tiny mausoleum in Ravenna is covered in some of the oldest Christian mosaics in the world.",
+    "es": "Cristo, vestido de oro y púrpura y con una alta cruz, está sentado entre sus ovejas y da de comer a una con la mano. El pequeño mausoleo de Rávena está cubierto de algunos de los mosaicos cristianos más antiguos del mundo."
+   }
   },
   "reading": {
    "src": "art/reading.webp",
    "title": "Old Woman Reading",
+   "title_es": "Anciana leyendo",
    "artist": "Gerrit Dou",
    "date": "c. 1631–1632",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGerard_Dou_-_Old_Woman_Reading_a_Bible_-_WGA06639.jpg",
    "w": 500,
    "h": 674,
-   "pos": "50% 35%"
+   "pos": "50% 35%",
+   "note": {
+    "en": "An old woman reads a large Bible, every wrinkle and letter painted with care. Dou trained in Rembrandt's studio, and the model is often said to be Rembrandt's mother.",
+    "es": "Una anciana lee una gran Biblia, con cada arruga y cada letra pintadas con esmero. Dou se formó en el taller de Rembrandt, y a menudo se dice que la modelo es la madre de Rembrandt."
+   }
   },
   "rosary": {
    "src": "art/rosary.webp",
    "title": "Virgin and Child with a Rosary",
+   "title_es": "La Virgen del Rosario",
    "artist": "Bartolomé Esteban Murillo",
    "date": "c. 1650–1655",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ABartolom%C3%A9_Esteban_Perez_Murillo_-_Virgin_and_Child_with_a_Rosary_-_WGA16360.jpg",
    "w": 500,
    "h": 746,
-   "pos": "50% 25%"
+   "pos": "50% 25%",
+   "note": {
+    "en": "Mary holds the Christ Child, who dangles a rosary from his hand. Murillo painted it in Seville; it is now in the Prado.",
+    "es": "María sostiene al Niño Jesús, que deja colgar un rosario de su mano. Murillo la pintó en Sevilla; hoy está en el Prado."
+   }
   },
   "sacredheart": {
    "src": "art/sacredheart.webp",
    "title": "The Sacred Heart of Jesus",
+   "title_es": "El Sagrado Corazón de Jesús",
    "artist": "Stained-glass window, Córdoba",
    "date": "",
+   "era": "19th century",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ASacred_heart_of_Jesus_Cordoba.jpg",
    "w": 729,
    "h": 1200,
-   "pos": "50% 30%"
+   "pos": "50% 30%",
+   "note": {
+    "en": "Jesus shows his heart, crowned with thorns and burning with love for all people. This stained-glass window is in Córdoba.",
+    "es": "Jesús muestra su corazón, coronado de espinas y ardiendo de amor por todos. Esta vidriera está en Córdoba."
+   }
   },
   "sermon": {
    "src": "art/sermon.webp",
    "title": "The Sermon of the Beatitudes",
+   "title_es": "El sermón de las Bienaventuranzas",
    "artist": "James Tissot",
    "date": "1886–1894",
+   "era": "19th century",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_The_Sermon_of_the_Beatitudes_%28La_sermon_des_b%C3%A9atitudes%29_-_James_Tissot.jpg",
    "w": 533,
    "h": 768,
-   "pos": "50% 25%"
+   "pos": "50% 25%",
+   "note": {
+    "en": "Jesus teaches the crowds on a hillside above the Sea of Galilee. Tissot made the scene part of his Life of Christ series.",
+    "es": "Jesús enseña a la multitud en una ladera sobre el mar de Galilea. Tissot incluyó la escena en su serie de la Vida de Cristo."
+   }
   },
   "shepherds": {
    "src": "art/shepherds.webp",
    "title": "The Adoration of the Shepherds",
+   "title_es": "La adoración de los pastores",
    "artist": "Bartolomé Esteban Murillo",
    "date": "c. 1650",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AAdoration_of_the_Shepherds%2C_Murillo_%28Prado_Museum%29.jpg",
    "w": 1200,
-   "h": 989
+   "h": 989,
+   "note": {
+    "en": "Shepherds kneel with a lamb and a basket of eggs before the Child, whom Mary uncovers for them to see. Murillo used the faces of ordinary people of Seville as his models.",
+    "es": "Los pastores se arrodillan con un cordero y una cesta de huevos ante el Niño, a quien María descubre para que lo vean. Murillo tomó como modelos los rostros de la gente sencilla de Sevilla."
+   }
   },
   "supper": {
    "src": "art/supper.webp",
    "title": "The Last Supper",
+   "title_es": "La Última Cena",
    "artist": "Juan de Juanes",
    "date": "c. 1562",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ALa_%C3%9Altima_Cena_%28Juan_de_Juanes%29_%28restaurada%29.jpg",
-   "w": 960,
-   "h": 673
+   "w": 835,
+   "h": 558,
+   "note": {
+    "en": "Jesus holds up the Eucharistic bread at the Last Supper, while Judas sits apart with the money bag. Juan de Juanes painted it in Valencia; it hangs in the Prado.",
+    "es": "Jesús eleva el pan eucarístico en la Última Cena, mientras Judas se sienta aparte con la bolsa del dinero. Juan de Juanes la pintó en Valencia; está en el Prado."
+   }
+  },
+  "tissot_wept": {
+   "src": "art/tissot_wept.webp",
+   "title": "Jesus Wept",
+   "title_es": "Jesús lloró",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_Jesus_Wept_%28J%C3%A9sus_pleura%29_-_James_Tissot.jpg",
+   "w": 1200,
+   "h": 925,
+   "pos": "50% 40%",
+   "note": {
+    "en": "Jesus weeps with Martha and Mary on the way to the tomb of their brother Lazarus, before raising him to life. “Jesus wept” is the shortest verse in the Gospels.",
+    "es": "Jesús llora con Marta y María camino del sepulcro de su hermano Lázaro, antes de devolverle la vida. «Jesús se echó a llorar» es uno de los versículos más breves de los Evangelios."
+   }
   },
   "transfiguration": {
    "src": "art/transfiguration.webp",
    "title": "The Transfiguration",
+   "title_es": "La Transfiguración",
    "artist": "Fra Angelico",
    "date": "c. 1440",
+   "era": "Renaissance",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ATransfiguration_by_fra_Angelico_%28San_Marco_Cell_6%29.jpg",
    "w": 960,
    "h": 1127,
-   "pos": "50% 22%"
+   "pos": "50% 22%",
+   "note": {
+    "en": "On the mountain Jesus shines in white with Moses and Elijah beside him as Peter, James and John fall back in awe. Fra Angelico painted it in a cell of San Marco.",
+    "es": "En el monte, Jesús resplandece de blanco con Moisés y Elías a su lado mientras Pedro, Santiago y Juan retroceden asombrados. Fra Angélico la pintó en una celda de San Marcos."
+   }
   },
   "wedding": {
    "src": "art/wedding.webp",
    "title": "The Marriage at Cana",
+   "title_es": "Las bodas de Caná",
    "artist": "Giotto",
    "date": "1304–1306",
+   "era": "Medieval",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AGiotto_di_Bondone_-_No._24_Scenes_from_the_Life_of_Christ_-_8._Marriage_at_Cana_-_WGA09202.jpg",
    "w": 960,
-   "h": 889
+   "h": 889,
+   "note": {
+    "en": "At Mary's word, Jesus turns water into wine at a wedding feast, his first sign. Giotto painted it in the Scrovegni Chapel in Padua.",
+    "es": "Por intercesión de María, Jesús convierte el agua en vino en una boda, su primer signo. Giotto la pintó en la capilla de los Scrovegni, en Padua."
+   }
   },
   "wilderness": {
    "src": "art/wilderness.webp",
    "title": "Jesus Tempted in the Wilderness",
+   "title_es": "Jesús tentado en el desierto",
    "artist": "James Tissot",
    "date": "1886–1894",
+   "era": "19th century",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Museum_-_Jesus_Tempted_in_the_Wilderness_%28J%C3%A9sus_tent%C3%A9_dans_le_d%C3%A9sert%29_-_James_Tissot_-_overall.jpg",
    "w": 768,
-   "h": 514
+   "h": 514,
+   "note": {
+    "en": "After his baptism, Jesus fasts forty days in the desert and is tempted. Tissot painted him alone on a rocky height.",
+    "es": "Tras su bautismo, Jesús ayuna cuarenta días en el desierto y es tentado. Tissot lo pintó solo sobre una altura rocosa."
+   }
   },
   "xavier": {
    "src": "art/xavier.webp",
    "title": "Saint Francis Xavier",
+   "title_es": "San Francisco Javier",
    "artist": "Unknown Japanese artist (Kobe City Museum)",
    "date": "early 17th century",
+   "era": "Baroque",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File%3AFranciscus_de_Xabier.jpg",
    "w": 941,
    "h": 1200,
-   "pos": "50% 18%"
+   "pos": "50% 18%",
+   "note": {
+    "en": "Francis Xavier, the Jesuit missionary to India and Japan, gazes toward heaven with his burning heart. This portrait was painted in Japan and is kept in the Kobe City Museum.",
+    "es": "Francisco Javier, el misionero jesuita de la India y Japón, mira al cielo con su corazón ardiente. Este retrato se pintó en Japón y se conserva en el Museo de la Ciudad de Kobe."
+   }
   }
  },
  "seasons": {
   "advent": [
    "annunciation",
-   "immaculate",
+   "cat_priscilla",
    "reading"
   ],
   "christmas": [
-   "nativity",
-   "shepherds",
-   "magi",
-   "holyfamily"
+   "cat_priscilla",
+   "presentation",
+   "shepherds"
   ],
   "lent": [
-   "wilderness",
-   "prodigal",
    "gethsemane",
-   "calvary"
+   "prodigal",
+   "tissot_wept",
+   "wilderness"
   ],
   "triduum": [
-   "supper",
-   "gethsemane",
-   "calvary",
-   "lamentation"
+   "gethsemane"
   ],
   "easter": [
-   "noli",
+   "allsaints",
+   "cat_shepherd",
+   "coronation",
    "emmaus",
-   "pentecost"
+   "rav_shepherd"
   ],
   "ordinary": [
-   "sermon",
-   "calling",
-   "wedding",
-   "transfiguration",
+   "angelus",
    "baptism",
-   "prodigal",
+   "cat_priscilla",
+   "cat_shepherd",
    "emmaus",
-   "angelus"
+   "holyfamily",
+   "joseph",
+   "prodigal",
+   "rav_shepherd",
+   "reading",
+   "sermon",
+   "wedding"
   ]
  },
  "feasts": {
-  "annunciation": "annunciation",
   "nativity": "nativity",
-  "nativity_vigil": "nativity",
-  "christmas_octave_5": "nativity",
-  "christmas_octave_6": "nativity",
-  "christmas_octave_7": "nativity",
-  "mother_of_god": "nativity",
-  "epiphany": "magi",
-  "epiphany_vigil": "magi",
   "holy_family": "holyfamily",
-  "presentation_of_lord": "presentation",
+  "epiphany": "magi",
   "baptism_of_lord": "baptism",
-  "transfiguration": "transfiguration",
+  "presentation_of_lord": "presentation",
+  "paul_conversion": "paul",
+  "joseph": "joseph",
+  "annunciation": "annunciation",
   "palm_sunday": "palm",
   "holy_thursday": "supper",
   "holy_thursday_evening": "supper",
-  "corpus_christi": "supper",
   "good_friday": "calvary",
   "holy_saturday": "lamentation",
+  "easter_sunday_vigil": "lamentation",
   "easter_sunday": "noli",
-  "easter_sunday_vigil": "noli",
-  "pentecost": "pentecost",
-  "pentecost_vigil": "pentecost",
-  "bvm_immaculate": "immaculate",
-  "bvm_guadalupe": "guadalupe",
-  "juan_diego": "guadalupe",
-  "bvm_rosary": "rosary",
-  "assumption": "coronation",
-  "assumption_vigil": "coronation",
-  "bvm_queenship": "coronation",
-  "all_saints": "allsaints",
-  "sacred_heart": "sacredheart",
-  "francis_assisi": "francis",
-  "jerome": "jerome",
-  "joseph": "joseph",
   "joseph_worker": "joseph",
-  "francis_xavier": "xavier",
+  "pentecost": "pentecost",
   "peter_paul": "peter",
-  "peter_paul_vigil": "peter",
-  "chair_of_peter": "peter",
-  "paul_conversion": "paul",
+  "mary_magdalene": "noli",
+  "transfiguration": "transfiguration",
+  "bvm_queenship": "coronation",
   "matthew": "calling",
-  "visitation": "annunciation"
+  "jerome": "jerome",
+  "francis_assisi": "francis",
+  "bvm_rosary": "rosary",
+  "all_saints": "allsaints",
+  "francis_xavier": "xavier",
+  "bvm_immaculate": "immaculate",
+  "juan_diego": "guadalupe",
+  "bvm_guadalupe": "guadalupe"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
   "bvm_guadalupe": "guadalupe",
   "juan_diego": "guadalupe",
-  "assumption": "coronation",
-  "assumption_vigil": "coronation",
   "bvm_queenship": "coronation",
   "francis_assisi": "francis",
   "jerome": "jerome",
@@ -471,7 +736,7 @@
   "peter_paul_vigil": "peter",
   "chair_of_peter": "peter",
   "paul_conversion": "paul",
-  "matthew": "calling"
+  "mary_magdalene": "noli"
  },
  "devotions": {
   "rosary": "rosary",
