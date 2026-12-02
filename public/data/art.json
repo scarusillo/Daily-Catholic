@@ -50,6 +50,23 @@
     "es": "Gabriel y María se encuentran en una tranquila galería en lo alto de la escalera del convento de San Marcos de Florencia. Una inscripción pide a cada fraile que pasa que la salude con un Avemaría."
    }
   },
+  "angelico_dominic": {
+   "src": "art/angelico_dominic.webp",
+   "title": "Saint Dominic at the Foot of the Cross",
+   "title_es": "Santo Domingo al pie de la cruz",
+   "artist": "Fra Angelico",
+   "date": "c. 1442",
+   "era": "Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico_-Saint_Dominic_adoring_the_Crucifixion_-_San_Antonino_cloister_-_close_up_Saint_Dominic.jpeg",
+   "w": 701,
+   "h": 1000,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Saint Dominic (1170–1221), founder of the Order of Preachers, gazes up at the crucified Christ. This is a detail of the fresco Fra Angelico, himself a Dominican friar, painted in the cloister of San Marco, Florence.",
+    "es": "Santo Domingo (1170-1221), fundador de la Orden de Predicadores, eleva la mirada hacia Cristo crucificado. Es un detalle del fresco que Fra Angélico, él mismo fraile dominico, pintó en el claustro de San Marcos de Florencia."
+   }
+  },
   "angelico_lawrence": {
    "src": "art/angelico_lawrence.webp",
    "title": "Saint Lawrence Distributing Alms",
@@ -65,6 +82,23 @@
    "note": {
     "en": "The deacon Lawrence gives the Church's goods to the poor, the lame and widows with children; he called the poor the true treasure of the Church. It is in the Niccoline Chapel in the Vatican.",
     "es": "El diácono Lorenzo reparte los bienes de la Iglesia entre los pobres, los cojos y las viudas con niños; él llamaba a los pobres el verdadero tesoro de la Iglesia. Está en la capilla Nicolina del Vaticano."
+   }
+  },
+  "angelico_stephen": {
+   "src": "art/angelico_stephen.webp",
+   "title": "Saint Stephen Preaching and before the Council",
+   "title_es": "San Esteban predica y comparece ante el Sanedrín",
+   "artist": "Fra Angelico",
+   "date": "1447–1449",
+   "era": "Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFra_Angelico_091.jpg",
+   "w": 900,
+   "h": 448,
+   "pos": "50% 40%",
+   "note": {
+    "en": "On the left Saint Stephen, the first deacon, preaches to the people of Jerusalem; on the right he answers the elders of the council (Acts 6–7). Fra Angelico painted his story for the private chapel of Pope Nicholas V in the Vatican.",
+    "es": "A la izquierda, san Esteban, el primer diácono, predica al pueblo de Jerusalén; a la derecha responde a los ancianos del Sanedrín (Hechos 6-7). Fra Angélico pintó su historia en la capilla privada del papa Nicolás V en el Vaticano."
    }
   },
   "angelico_tomb": {
@@ -114,6 +148,23 @@
    "note": {
     "en": "The angel Gabriel greets Mary, who bows to accept God's will, while Adam and Eve are driven from Eden in the distance. Fra Angelico painted it for San Domenico in Cortona.",
     "es": "El ángel Gabriel saluda a María, que se inclina aceptando la voluntad de Dios, mientras a lo lejos Adán y Eva salen del Edén. Fra Angélico la pintó para Santo Domingo de Cortona."
+   }
+  },
+  "aquinas": {
+   "src": "art/aquinas.webp",
+   "title": "Saint Thomas Aquinas",
+   "title_es": "Santo Tomás de Aquino",
+   "artist": "Carlo Crivelli",
+   "date": "1476",
+   "era": "Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASaint_Thomas_Aquinas_%28Crivelli%2C_15th-century%29.jpg",
+   "w": 666,
+   "h": 1000,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Thomas Aquinas (1225–1274), Dominican friar and Doctor of the Church, holds a book and a model of a church, signs of his teaching which built up the Church's understanding of the faith. The panel comes from Crivelli's Demidoff Altarpiece, now in the National Gallery, London.",
+    "es": "Santo Tomás de Aquino (1225-1274), fraile dominico y doctor de la Iglesia, sostiene un libro y la maqueta de un templo, signos de su enseñanza, que edificó la comprensión de la fe en la Iglesia. La tabla procede del retablo Demidoff de Crivelli, hoy en la National Gallery de Londres."
    }
   },
   "artemisia": {
@@ -201,6 +252,57 @@
     "es": "Francisco sale descalzo de su ermita y abre los brazos a la luz de la mañana, rodeado de rocas, animales y plantas. Está en la Colección Frick de Nueva York."
    }
   },
+  "benedict": {
+   "src": "art/benedict.webp",
+   "title": "Saint Benedict",
+   "title_es": "San Benito",
+   "artist": "Pietro Perugino",
+   "date": "1495–1498",
+   "era": "Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APietro_Perugino_-_Saint_Benedict_-_WGA17310.jpg",
+   "w": 800,
+   "h": 1082,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Benedict (c. 480–547), father of Western monasticism, holds the book of his Rule, which teaches monks to “prefer nothing to the love of Christ.” The panel comes from Perugino's altarpiece for San Pietro in Perugia.",
+    "es": "San Benito (hacia 480-547), padre del monacato de Occidente, sostiene el libro de su Regla, que enseña a los monjes a «no anteponer nada al amor de Cristo». La tabla procede del retablo de Perugino para San Pedro de Perusa."
+   }
+  },
+  "bernard": {
+   "src": "art/bernard.webp",
+   "title": "The Virgin and Child with Saint Bernard",
+   "title_es": "La Virgen y el Niño con san Bernardo",
+   "artist": "Follower of the Master of the Magdalene Legend",
+   "date": "early 16th century",
+   "era": "Northern Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFollower_of_Master_of_Magdalene_Legend_-_Virgin_and_Child_with_Saint_Bernard_of_Clairvaux.jpg",
+   "w": 658,
+   "h": 416,
+   "pos": "50% 40%",
+   "note": {
+    "en": "Saint Bernard of Clairvaux (1090–1153), a Cistercian abbot and Doctor of the Church, kneels before the Virgin and Child. He was famous for his preaching and his love for Our Lady.",
+    "es": "San Bernardo de Claraval (1090-1153), abad cisterciense y doctor de la Iglesia, está arrodillado ante la Virgen y el Niño. Fue famoso por su predicación y por su amor a la Virgen."
+   }
+  },
+  "berrio_carmen": {
+   "src": "art/berrio_carmen.webp",
+   "title": "Our Lady of Mount Carmel",
+   "title_es": "Nuestra Señora del Carmen",
+   "artist": "Gaspar Miguel de Berrío",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMiguel_Gaspar_De_Berr%C3%ADo_-_Virgen_del_Carmen_-_Google_Art_Project.jpg",
+   "w": 926,
+   "h": 1200,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Our Lady of Mount Carmel, crowned and holding the Christ Child, offers the brown scapular, while angels below lift souls out of purgatory, a favourite theme in the Andes. Saint Joseph and Saint Anthony stand on the clouds at either side. An inscription records that it was painted in Potosí, the silver-mining city of present-day Bolivia.",
+    "es": "Nuestra Señora del Carmen, coronada y con el Niño Jesús, ofrece el escapulario, mientras abajo los ángeles sacan a las almas del purgatorio, un tema muy querido en los Andes. San José y san Antonio están sobre las nubes a ambos lados. Una inscripción indica que se pintó en Potosí, la ciudad minera de la plata en la actual Bolivia."
+   }
+  },
   "bloch_sermon": {
    "src": "art/bloch_sermon.webp",
    "title": "The Sermon on the Mount",
@@ -216,6 +318,23 @@
    "note": {
     "en": "Jesus teaches the Beatitudes to a crowd of all ages seated on the hillside. It is one of twenty-three paintings of the life of Christ that Bloch made for the chapel of Frederiksborg Palace in Denmark.",
     "es": "Jesús enseña las Bienaventuranzas a una multitud de todas las edades sentada en la ladera. Es una de las veintitrés pinturas de la vida de Cristo que Bloch hizo para la capilla del palacio de Frederiksborg, en Dinamarca."
+   }
+  },
+  "borromeo": {
+   "src": "art/borromeo.webp",
+   "title": "Saint Charles Borromeo",
+   "title_es": "San Carlos Borromeo",
+   "artist": "Giovanni Battista Tiepolo",
+   "date": "1767–1769",
+   "era": "Baroque",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASaint_Charles_Borromeo_by_Giovanni_Battista_Tiepolo%2C_1767-69.jpg",
+   "w": 1106,
+   "h": 1200,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Charles Borromeo (1538–1584), archbishop of Milan, renewed the life of his diocese after the Council of Trent, founded seminaries, and stayed in the city to care for the sick during the plague of 1576.",
+    "es": "San Carlos Borromeo (1538-1584), arzobispo de Milán, renovó la vida de su diócesis después del Concilio de Trento, fundó seminarios y permaneció en la ciudad para atender a los enfermos durante la peste de 1576."
    }
   },
   "botticelli_magi": {
@@ -301,6 +420,57 @@
    "note": {
     "en": "Mary rides a donkey led by Joseph into a snowy Flemish village where crowds wait at the inn to be registered. Bruegel set the Gospel in the everyday life of his own country.",
     "es": "María, a lomos de un asno guiado por José, entra en una aldea flamenca nevada donde la gente espera en la posada para empadronarse. Bruegel situó el Evangelio en la vida diaria de su propio país."
+   }
+  },
+  "cabrera_altar": {
+   "src": "art/cabrera_altar.webp",
+   "title": "Our Lady of Guadalupe with Saint John the Baptist, Bishop Zumárraga and Juan Diego",
+   "title_es": "La Virgen de Guadalupe con san Juan Bautista, fray Juan de Zumárraga y Juan Diego",
+   "artist": "Miguel Cabrera",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMiguel_Cabrera_-_Altarpiece_of_the_Virgin_of_Guadalupe_with_Saint_John_the_Baptist%2C_Fray_Juan_de_Zum%C3%A1rraga_and_Juan_Diego_-_Google_Art_Project.jpg",
+   "w": 763,
+   "h": 1000,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The image of Guadalupe is surrounded by those linked to it: Juan Diego, who received it, and Bishop Juan de Zumárraga, to whom he brought the miraculous cloak, with Saint John the Baptist. Miguel Cabrera studied the original tilma closely and wrote a treatise about it.",
+    "es": "La imagen de Guadalupe aparece rodeada de quienes están unidos a ella: Juan Diego, que la recibió, y el obispo fray Juan de Zumárraga, a quien le llevó la tilma milagrosa, junto con san Juan Bautista. Miguel Cabrera estudió de cerca la tilma original y escribió un tratado sobre ella."
+   }
+  },
+  "cabrera_shepherdess": {
+   "src": "art/cabrera_shepherdess.webp",
+   "title": "The Divine Shepherdess",
+   "title_es": "La Divina Pastora",
+   "artist": "Miguel Cabrera",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMiguel_Cabrera_-_The_Divine_Shepherdess_%28La_divina_pastora%29_-_Google_Art_Project.jpg",
+   "w": 750,
+   "h": 1000,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Mary is shown as a shepherdess caring for her flock, a devotion spread in the 18th century by the Capuchin friars of Seville. The lambs carry roses in their mouths, a sign of the prayers of the faithful.",
+    "es": "María aparece como una pastora que cuida de su rebaño, una devoción difundida en el siglo XVIII por los frailes capuchinos de Sevilla. Los corderos llevan rosas en la boca, signo de las oraciones de los fieles."
+   }
+  },
+  "calamarca": {
+   "src": "art/calamarca.webp",
+   "title": "The Angel Letiel",
+   "title_es": "El ángel Letiel",
+   "artist": "Master of Calamarca",
+   "date": "17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAngel_letiel.jpg",
+   "w": 713,
+   "h": 1000,
+   "pos": "50% 6%",
+   "note": {
+    "en": "An angel dressed in the fine clothes of a Spanish nobleman, one of a series painted for the church of Calamarca, high in the Bolivian Andes. Such series gave each angel a name and showed God's heavenly court in splendour.",
+    "es": "Un ángel vestido con las finas ropas de un noble español, parte de una serie pintada para la iglesia de Calamarca, en lo alto de los Andes bolivianos. Estas series daban un nombre a cada ángel y mostraban con esplendor la corte celestial de Dios."
    }
   },
   "calling": {
@@ -420,6 +590,23 @@
     "es": "Cristo como un joven pastor que lleva un cordero sobre los hombros, pintado en una catacumba romana donde los primeros cristianos enterraban a sus difuntos. El Buen Pastor es una de las formas más antiguas en que los cristianos representaron a Jesús."
    }
   },
+  "champaigne_scholastica": {
+   "src": "art/champaigne_scholastica.webp",
+   "title": "Saint Benedict and Saint Scholastica",
+   "title_es": "San Benito y santa Escolástica",
+   "artist": "Attributed to Jean-Baptiste de Champaigne",
+   "date": "17th century",
+   "era": "Baroque",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJean_Baptiste_de_Champaigne_%281631-1681%29_%28attributed_to%29_-_Saint_Benedict_and_Saint_Scholastica_and_Two_Companions_in_a_Landscape_-_290251_-_National_Trust.jpg",
+   "w": 1200,
+   "h": 871,
+   "pos": "50% 40%",
+   "note": {
+    "en": "Saint Scholastica and her twin brother Saint Benedict meet with two companions. According to Saint Gregory the Great, at their last yearly meeting her prayer brought a storm that kept Benedict talking with her about heaven through the night; she died three days later.",
+    "es": "Santa Escolástica y su hermano gemelo san Benito se encuentran con dos compañeros. Según san Gregorio Magno, en su último encuentro anual la oración de ella desató una tormenta que retuvo a Benito conversando sobre el cielo toda la noche; ella murió tres días después."
+   }
+  },
   "champaigne_supper": {
    "src": "art/champaigne_supper.webp",
    "title": "The Last Supper",
@@ -454,6 +641,57 @@
     "es": "María está entronizada con el Niño, rodeada de ángeles, mientras cuatro profetas miran desde los arcos inferiores. Cimabue la pintó para la iglesia de la Santa Trinidad de Florencia."
    }
   },
+  "clare": {
+   "src": "art/clare.webp",
+   "title": "Saint Clare",
+   "title_es": "Santa Clara",
+   "artist": "Simone Martini",
+   "date": "c. 1317",
+   "era": "Medieval",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASimone_Martini_047.jpg",
+   "w": 822,
+   "h": 1000,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Clare of Assisi (1194–1253) left her noble family to follow Saint Francis and founded the Poor Clares, nuns living in poverty and prayer. Simone Martini painted her in the Lower Basilica of Saint Francis at Assisi.",
+    "es": "Santa Clara de Asís (1194-1253) dejó a su noble familia para seguir a san Francisco y fundó las clarisas, monjas que viven en pobreza y oración. Simone Martini la pintó en la basílica inferior de San Francisco de Asís."
+   }
+  },
+  "claver": {
+   "src": "art/claver.webp",
+   "title": "Saint Peter Claver",
+   "title_es": "San Pedro Claver",
+   "artist": "Engraving from the Galerie illustrée de la Compagnie de Jésus",
+   "date": "19th century",
+   "era": "19th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APetrus_Claver%2C_8B6291045.jpg",
+   "w": 516,
+   "h": 734,
+   "pos": "55% 20%",
+   "note": {
+    "en": "Saint Peter Claver (1580–1654), a Spanish Jesuit, spent nearly forty years in Cartagena de Indias, in present-day Colombia, meeting the slave ships, nursing and baptizing the enslaved Africans; he called himself “the slave of the slaves forever.”",
+    "es": "San Pedro Claver (1580-1654), jesuita español, pasó casi cuarenta años en Cartagena de Indias, en la actual Colombia, recibiendo los barcos de esclavos y cuidando y bautizando a los africanos esclavizados; se llamaba a sí mismo «esclavo de los esclavos para siempre»."
+   }
+  },
+  "copacabana": {
+   "src": "art/copacabana.webp",
+   "title": "Our Lady of Copacabana",
+   "title_es": "Nuestra Señora de Copacabana",
+   "artist": "Unknown Bolivian painter",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AOur_Lady_of_Copacabana%2C_artist_unknown%2C_Bolivia%2C_18th_century%2C_oil_on_incised_copper_plate_-_Blanton_Museum_of_Art_-_Austin%2C_Texas_-_DSC08150.jpg",
+   "w": 799,
+   "h": 1000,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Our Lady of Copacabana is a statue carved in 1583 by Francisco Tito Yupanqui, an Andean sculptor, for the shrine of Copacabana on Lake Titicaca. Paintings like this one reproduced the image for devotion in homes; it is painted on copper.",
+    "es": "Nuestra Señora de Copacabana es una imagen tallada en 1583 por Francisco Tito Yupanqui, escultor andino, para el santuario de Copacabana, a orillas del lago Titicaca. Pinturas como esta reproducían la imagen para la devoción en los hogares; está pintada sobre cobre."
+   }
+  },
   "coronation": {
    "src": "art/coronation.webp",
    "title": "The Coronation of the Virgin",
@@ -469,6 +707,23 @@
    "note": {
     "en": "Christ crowns his mother Queen of Heaven while angels make music below. Gentile da Fabriano painted it in the richly gilded International Gothic style.",
     "es": "Cristo corona a su madre como Reina del Cielo mientras los ángeles tocan música. Gentile da Fabriano la pintó en el estilo gótico internacional, rico en oro."
+   }
+  },
+  "correa_musicians": {
+   "src": "art/correa_musicians.webp",
+   "title": "The Child Jesus with Angel Musicians",
+   "title_es": "El Niño Jesús con ángeles músicos",
+   "artist": "Juan Correa",
+   "date": "late 17th–early 18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJuan_Correa_-_The_Infant_Jes%C3%BAs_with_Angelic_Musicians_-_Google_Art_Project.jpg",
+   "w": 1200,
+   "h": 637,
+   "pos": "50% 40%",
+   "note": {
+    "en": "Angels play their instruments around the Child Jesus. Juan Correa was one of the most sought-after painters of Mexico City around 1700.",
+    "es": "Los ángeles tocan sus instrumentos alrededor del Niño Jesús. Juan Correa fue uno de los pintores más solicitados de la Ciudad de México hacia el año 1700."
    }
   },
   "correggio_night": {
@@ -488,6 +743,91 @@
     "es": "Toda la luz de la escena nocturna brota del Niño recién nacido, tan intensa que una pastora se protege los ojos. Está en Dresde."
    }
   },
+  "cuzco_aquinas": {
+   "src": "art/cuzco_aquinas.webp",
+   "title": "Saint Thomas Aquinas, Protector of the University of Cuzco",
+   "title_es": "Santo Tomás de Aquino, protector de la Universidad del Cuzco",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Saint_Thomas_Aquinas%2C_Protector_of_the_University_of_Cusco_-_Google_Art_Project.jpg",
+   "w": 722,
+   "h": 1000,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Thomas Aquinas, the great Dominican teacher, is shown as protector of the university of Cuzco, Peru. Golden rays from his pen, signs of his teaching, pierce a many-headed dragon that stands for error.",
+    "es": "Santo Tomás de Aquino, el gran maestro dominico, aparece como protector de la universidad del Cuzco, en el Perú. Los rayos dorados que salen de su pluma, signos de su enseñanza, atraviesan un dragón de muchas cabezas que representa el error."
+   }
+  },
+  "cuzco_bethlehem": {
+   "src": "art/cuzco_bethlehem.webp",
+   "title": "The Virgin of Bethlehem",
+   "title_es": "La Virgen de Belén",
+   "artist": "Cuzco School",
+   "date": "c. 1740–1770",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Virgin_of_Bethlehem_-_Google_Art_Project.jpg",
+   "w": 708,
+   "h": 1000,
+   "pos": "50% 8%",
+   "note": {
+    "en": "Mary, crowned and holding the Christ Child, wears a wide triangular robe covered in gold brocade. Painters in Cuzco, Peru, often portrayed the statues of Our Lady venerated in their churches dressed in this way, as they stood on the altar.",
+    "es": "María, coronada y con el Niño Jesús en brazos, lleva un amplio manto triangular cubierto de brocado de oro. Los pintores del Cuzco, en el Perú, solían retratar así las imágenes de la Virgen veneradas en sus iglesias, tal como se veían en el altar."
+   }
+  },
+  "cuzco_dormition": {
+   "src": "art/cuzco_dormition.webp",
+   "title": "The Dormition of the Virgin",
+   "title_es": "El tránsito de la Virgen",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Dormancy_of_the_Virgin_-_Google_Art_Project.jpg",
+   "w": 1000,
+   "h": 779,
+   "pos": "50% 35%",
+   "note": {
+    "en": "The apostles gather around the bed of the Virgin Mary at the end of her earthly life. The Church celebrates her Assumption, body and soul, into heaven on August 15.",
+    "es": "Los apóstoles se reúnen alrededor del lecho de la Virgen María al final de su vida terrena. La Iglesia celebra su Asunción en cuerpo y alma al cielo el 15 de agosto."
+   }
+  },
+  "cuzco_eliel": {
+   "src": "art/cuzco_eliel.webp",
+   "title": "The Archangel Eliel",
+   "title_es": "El arcángel Eliel",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Archangel_Eliel_with_Harquebus_-_Google_Art_Project.jpg",
+   "w": 640,
+   "h": 1000,
+   "pos": "50% 4%",
+   "note": {
+    "en": "An archangel in the dress of a Spanish nobleman carries an arquebus as a soldier of God's army. Series of such angels, each with a name, were painted for Andean churches in the 17th and 18th centuries.",
+    "es": "Un arcángel vestido como un noble español lleva un arcabuz como soldado del ejército de Dios. En los siglos XVII y XVIII se pintaron para las iglesias andinas series de estos ángeles, cada uno con su nombre."
+   }
+  },
+  "cuzco_goldfinch": {
+   "src": "art/cuzco_goldfinch.webp",
+   "title": "The Holy Family with Saint John and a Goldfinch",
+   "title_es": "La Sagrada Familia con san Juanito y un jilguero",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Holy_Family_with_Saint_John_and_a_Goldfinch_-_Google_Art_Project.jpg",
+   "w": 799,
+   "h": 1000,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The Holy Family with the little John the Baptist and a goldfinch. Because the goldfinch feeds among thistles and thorns, painters used it as a quiet sign of the Passion to come.",
+    "es": "La Sagrada Familia con el pequeño Juan el Bautista y un jilguero. Como el jilguero se alimenta entre cardos y espinas, los pintores lo usaban como un discreto signo de la Pasión que vendría."
+   }
+  },
   "cuzco_joseph": {
    "src": "art/cuzco_joseph.webp",
    "title": "Saint Joseph and the Christ Child",
@@ -503,6 +843,108 @@
    "note": {
     "en": "Joseph, holding his flowering staff, walks hand in hand with the Child Jesus. Painters in Cuzco, Peru, decorated such scenes with rich patterns of gold over the clothing.",
     "es": "José, con su vara florida, camina de la mano del Niño Jesús. Los pintores de Cuzco, en el Perú, adornaban estas escenas con ricos motivos de oro sobre las vestiduras."
+   }
+  },
+  "cuzco_magi": {
+   "src": "art/cuzco_magi.webp",
+   "title": "The Adoration of the Magi",
+   "title_es": "La adoración de los Reyes Magos",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+   "w": 734,
+   "h": 1000,
+   "pos": "50% 35%",
+   "note": {
+    "en": "The three kings bring their gifts to the Christ Child on Mary's lap. Cuzco painters decorated the robes with fine designs of gold.",
+    "es": "Los tres Reyes traen sus regalos al Niño Jesús en el regazo de María. Los pintores cuzqueños adornaban los mantos con finos dibujos de oro."
+   }
+  },
+  "cuzco_marriage": {
+   "src": "art/cuzco_marriage.webp",
+   "title": "The Marriage of the Virgin",
+   "title_es": "Los desposorios de la Virgen",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_The_Marriage_of_the_Virgin_-_Google_Art_Project.jpg",
+   "w": 1200,
+   "h": 687,
+   "pos": "50% 35%",
+   "note": {
+    "en": "Mary and Joseph join hands before the high priest, surrounded by angels and wedding guests. Cuzco painters loved to fill such scenes with richly patterned clothes.",
+    "es": "María y José se dan la mano ante el sumo sacerdote, rodeados de ángeles e invitados a la boda. A los pintores cuzqueños les gustaba llenar estas escenas de ropas ricamente estampadas."
+   }
+  },
+  "cuzco_pilgrims": {
+   "src": "art/cuzco_pilgrims.webp",
+   "title": "The Virgin of the Pilgrims",
+   "title_es": "La Virgen de los Peregrinos",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous%2C_Cuzco_School%2C_Peru_-_The_Virgin_of_the_Pilgrims_and_Child_-_Google_Art_Project.jpg",
+   "w": 736,
+   "h": 924,
+   "pos": "50% 10%",
+   "note": {
+    "en": "Mary and the Christ Child both wear broad pilgrim's hats, and Mary holds a lily. Their robes are covered in fine gold patterns, a technique the Cuzco workshops called brocateado.",
+    "es": "María y el Niño Jesús llevan anchos sombreros de peregrino, y María sostiene una azucena. Sus vestidos están cubiertos de finos dibujos de oro, una técnica que los talleres cuzqueños llamaban brocateado."
+   }
+  },
+  "cuzco_pomata": {
+   "src": "art/cuzco_pomata.webp",
+   "title": "Our Lady of Pomata",
+   "title_es": "Nuestra Señora de Pomata",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AThe_Virgin_of_Pomata_with_the_Christ_Child%2C_Cuzco_School%2C_Phoenix_Art_Museum.JPG",
+   "w": 920,
+   "h": 1200,
+   "pos": "50% 10%",
+   "note": {
+    "en": "Our Lady of the Rosary of Pomata was a statue venerated in the town of Pomata, on the shore of Lake Titicaca. She is painted as she stood on her altar, with a crown of feathers and a jewelled robe, holding the Christ Child.",
+    "es": "Nuestra Señora del Rosario de Pomata era una imagen venerada en el pueblo de Pomata, a orillas del lago Titicaca. Está pintada como se veía en su altar, con corona de plumas y manto enjoyado, sosteniendo al Niño Jesús."
+   }
+  },
+  "cuzco_rosary": {
+   "src": "art/cuzco_rosary.webp",
+   "title": "Our Lady of the Rosary with Saint Dominic and Saint Rose",
+   "title_es": "La Virgen del Rosario con santo Domingo y santa Rosa",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Our_Lady_of_the_Rosary_with_Saint_Dominic_and_Saint_Rose_-_Google_Art_Project.jpg",
+   "w": 713,
+   "h": 1000,
+   "pos": "50% 15%",
+   "note": {
+    "en": "Our Lady of the Rosary holds the Christ Child between two Dominican saints: Saint Dominic, to whom tradition credits the rosary, and Saint Rose of Lima.",
+    "es": "La Virgen del Rosario sostiene al Niño Jesús entre dos santos dominicos: santo Domingo, a quien la tradición atribuye el rosario, y santa Rosa de Lima."
+   }
+  },
+  "cuzco_rose": {
+   "src": "art/cuzco_rose.webp",
+   "title": "Saint Rose of Lima with the Child Jesus",
+   "title_es": "Santa Rosa de Lima con el Niño Jesús",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnonymous_Cusco_School_-_Saint_Rose_of_Lima_with_Child_Jesus_-_Google_Art_Project.jpg",
+   "w": 803,
+   "h": 1200,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Rose of Lima, the first canonized saint of the Americas, with the Child Jesus. She is crowned with roses, as she is usually shown.",
+    "es": "Santa Rosa de Lima, la primera santa canonizada de América, con el Niño Jesús. Lleva una corona de rosas, como suele representarse."
    }
   },
   "david_rest": {
@@ -673,6 +1115,57 @@
    "note": {
     "en": "The Father holds the crucified Son, with the Spirit above, while saints, popes, emperors and ordinary people adore them. Dürer painted himself standing alone in the landscape below.",
     "es": "El Padre sostiene al Hijo crucificado, con el Espíritu encima, mientras santos, papas, emperadores y gente sencilla los adoran. Durero se pintó a sí mismo solo en el paisaje de abajo."
+   }
+  },
+  "echave_garden": {
+   "src": "art/echave_garden.webp",
+   "title": "The Prayer in the Garden",
+   "title_es": "La oración en el huerto",
+   "artist": "Baltasar de Echave Orio",
+   "date": "early 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABaltasar_de_Echave_Orio_-_The_Prayer_in_the_Garden_-_Google_Art_Project.jpg",
+   "w": 757,
+   "h": 1200,
+   "pos": "50% 60%",
+   "note": {
+    "en": "On the night before he died, Jesus kneels in prayer in the garden of Gethsemane, and an angel appears holding a cup: “Father, if you are willing, take this cup from me; yet not my will, but yours be done” (Luke 22:42).",
+    "es": "La noche antes de morir, Jesús ora de rodillas en el huerto de Getsemaní y se le aparece un ángel con un cáliz: «Padre, si quieres, aparta de mí este cáliz; pero que no se haga mi voluntad, sino la tuya» (Lucas 22,42)."
+   }
+  },
+  "echave_magi": {
+   "src": "art/echave_magi.webp",
+   "title": "The Adoration of the Magi",
+   "title_es": "La adoración de los Reyes Magos",
+   "artist": "Baltasar de Echave Orio",
+   "date": "early 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABaltasar_de_Echave_Orio_-_The_Adoration_of_the_Kings_-_Google_Art_Project.jpg",
+   "w": 751,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The three kings kneel and offer their gifts to the Christ Child on his mother's lap. The panel is in the Museo Nacional de Arte in Mexico City.",
+    "es": "Los tres Reyes se arrodillan y ofrecen sus regalos al Niño Jesús en el regazo de su madre. La tabla está en el Museo Nacional de Arte de la Ciudad de México."
+   }
+  },
+  "echave_porciuncula": {
+   "src": "art/echave_porciuncula.webp",
+   "title": "The Vision of the Porziuncola",
+   "title_es": "La Porciúncula",
+   "artist": "Baltasar de Echave Orio",
+   "date": "early 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABaltasar_de_Echave_Orio_-_The_Porci%C3%BAncula_-_Google_Art_Project.jpg",
+   "w": 784,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Saint Francis kneels in the little chapel of the Porziuncola, near Assisi, as Christ and the Virgin appear to him. Echave Orio, born in the Basque Country, became one of the first great painters of New Spain.",
+    "es": "San Francisco está de rodillas en la pequeña capilla de la Porciúncula, cerca de Asís, mientras se le aparecen Cristo y la Virgen. Echave Orio, nacido en el País Vasco, fue uno de los primeros grandes pintores de la Nueva España."
    }
   },
   "elgreco_peter": {
@@ -962,6 +1455,23 @@
     "es": "Los apóstoles están reunidos en el cenáculo mientras los rayos del Espíritu Santo descienden sobre cada uno. Es la última de las escenas evangélicas de Giotto en la capilla de los Scrovegni."
    }
   },
+  "giotto_presmary": {
+   "src": "art/giotto_presmary.webp",
+   "title": "The Presentation of the Virgin in the Temple",
+   "title_es": "La Presentación de la Virgen en el Templo",
+   "artist": "Giotto",
+   "date": "c. 1305",
+   "era": "Medieval",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APresentation_of_the_Virgin_-_Capella_dei_Scrovegni.jpg",
+   "w": 1000,
+   "h": 928,
+   "pos": "50% 40%",
+   "note": {
+    "en": "The child Mary climbs the steps of the Temple in Jerusalem, where her parents Joachim and Anne present her to the priest. The scene comes from Giotto's frescoes in the Scrovegni Chapel, Padua.",
+    "es": "La niña María sube las gradas del Templo de Jerusalén, donde sus padres, Joaquín y Ana, la presentan al sacerdote. La escena forma parte de los frescos de Giotto en la capilla de los Scrovegni, en Padua."
+   }
+  },
   "guadalupe": {
    "src": "art/guadalupe.webp",
    "title": "Our Lady of Guadalupe",
@@ -994,6 +1504,23 @@
    "note": {
     "en": "Mary lies beside the Child in the manger while the ox and donkey keep watch and Joseph sits nearby. Guido da Siena was one of the first painters of the Sienese school.",
     "es": "María reposa junto al Niño en el pesebre mientras el buey y el asno vigilan y José está sentado cerca. Guido da Siena fue uno de los primeros pintores de la escuela sienesa."
+   }
+  },
+  "holguin_john": {
+   "src": "art/holguin_john.webp",
+   "title": "Saint John the Evangelist",
+   "title_es": "San Juan Evangelista",
+   "artist": "Melchor Pérez de Holguín",
+   "date": "early 18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASan_Juan_Evangelista_-_Melchor_P%C3%A9rez_Holgu%C3%ADn.jpg",
+   "w": 1000,
+   "h": 951,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint John, the beloved disciple, writes his Gospel with his eagle beside him. Melchor Pérez de Holguín, the great painter of Potosí in present-day Bolivia, painted the four evangelists as a series.",
+    "es": "San Juan, el discípulo amado, escribe su Evangelio con el águila a su lado. Melchor Pérez de Holguín, el gran pintor de Potosí, en la actual Bolivia, pintó a los cuatro evangelistas en una serie."
    }
   },
   "holyfamily": {
@@ -1063,6 +1590,23 @@
     "es": "Los pastores, sonrientes, se agolpan junto al pesebre con los rostros iluminados por el Niño. Honthorst era tan famoso por sus escenas nocturnas que los italianos lo llamaban «Gerardo de las Noches»."
    }
   },
+  "ignatius": {
+   "src": "art/ignatius.webp",
+   "title": "The Conversion of Saint Ignatius of Loyola",
+   "title_es": "La conversión de san Ignacio de Loyola",
+   "artist": "Miguel Cabrera",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMiguel_Cabrera_-_The_Conversion_of_Saint_Ignatius_Loyola_-_Google_Art_Project.jpg",
+   "w": 849,
+   "h": 1000,
+   "pos": "40% 45%",
+   "note": {
+    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier, lies wounded in bed as the Virgin and Child appear to him; during that long recovery he turned to God. He went on to write the Spiritual Exercises and found the Society of Jesus, the Jesuits. Miguel Cabrera, the leading painter of 18th-century Mexico, worked often for the Jesuits.",
+    "es": "San Ignacio de Loyola (1491-1556), soldado vasco, yace herido en su lecho mientras se le aparecen la Virgen y el Niño; durante aquella larga convalecencia se convirtió a Dios. Después escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Miguel Cabrera, el pintor más destacado del México del siglo XVIII, trabajó a menudo para los jesuitas."
+   }
+  },
   "immaculate": {
    "src": "art/immaculate.webp",
    "title": "The Immaculate Conception",
@@ -1097,6 +1641,23 @@
     "es": "El anciano Jerónimo, que tradujo la Biblia al latín, lee y escribe junto a una calavera, recuerdo de la muerte. Está en la Galería Borghese de Roma."
    }
   },
+  "joan_of_arc": {
+   "src": "art/joan_of_arc.webp",
+   "title": "Joan of Arc at the Coronation of Charles VII",
+   "title_es": "Juana de Arco en la coronación de Carlos VII",
+   "artist": "Jean-Auguste-Dominique Ingres",
+   "date": "1854",
+   "era": "19th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AIngres_coronation_charles_vii.jpg",
+   "w": 890,
+   "h": 1200,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Joan of Arc (1412–1431) stands in armour with her banner in Reims Cathedral, where the king she had helped to the throne was crowned in 1429. The painting is in the Louvre.",
+    "es": "Santa Juana de Arco (1412-1431) está de pie, con armadura y estandarte, en la catedral de Reims, donde fue coronado en 1429 el rey al que ella había ayudado a llegar al trono. La pintura está en el Louvre."
+   }
+  },
   "joseph": {
    "src": "art/joseph.webp",
    "title": "Saint Joseph the Carpenter",
@@ -1114,6 +1675,40 @@
     "es": "El Niño Jesús sostiene una vela mientras José taladra una viga. La luz de la vela sobre el rostro del Niño es típica de Georges de La Tour."
    }
   },
+  "jrj_carmen": {
+   "src": "art/jrj_carmen.webp",
+   "title": "Our Lady of Mount Carmel with Saint Teresa and Saint John of the Cross",
+   "title_es": "La Virgen del Carmen con santa Teresa y san Juan de la Cruz",
+   "artist": "Juan Rodríguez Juárez",
+   "date": "early 18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJuan_Rodr%C3%ADguez_Ju%C3%A1rez_-_The_Virgin_of_the_Carmen_with_Saint_Theresa_and_Saint_John_of_the_Cross_-_Google_Art_Project.jpg",
+   "w": 1023,
+   "h": 1200,
+   "pos": "50% 40%",
+   "note": {
+    "en": "Our Lady of Mount Carmel with the two great saints of the Carmelite reform, Teresa of Ávila and John of the Cross. Juan Rodríguez Juárez, brother of Nicolás, was one of the leading painters of Mexico City in the early 18th century.",
+    "es": "La Virgen del Carmen con los dos grandes santos de la reforma carmelita, Teresa de Jesús y Juan de la Cruz. Juan Rodríguez Juárez, hermano de Nicolás, fue uno de los pintores más destacados de la Ciudad de México a principios del siglo XVIII."
+   }
+  },
+  "kateri": {
+   "src": "art/kateri.webp",
+   "title": "Saint Kateri Tekakwitha",
+   "title_es": "Santa Kateri Tekakwitha",
+   "artist": "Joseph Légaré, after Claude Chauchetière",
+   "date": "1843",
+   "era": "19th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AKateri_Tekakwitha_-_Claude_Chauchetiere.jpg",
+   "w": 905,
+   "h": 1200,
+   "pos": "50% 5%",
+   "note": {
+    "en": "Saint Kateri Tekakwitha (1656–1680), a Mohawk woman baptized at twenty, lived her last years in prayer at the mission near Montreal. This portrait follows the one painted from life by the Jesuit Claude Chauchetière, who knew her.",
+    "es": "Santa Kateri Tekakwitha (1656-1680), mujer mohawk bautizada a los veinte años, pasó sus últimos años en oración en la misión cercana a Montreal. Este retrato sigue el que pintó del natural el jesuita Claude Chauchetière, que la conoció."
+   }
+  },
   "kells_chirho": {
    "src": "art/kells_chirho.webp",
    "title": "The Chi-Rho Page",
@@ -1129,6 +1724,23 @@
    "note": {
     "en": "The first two Greek letters of Christ's name, XP, fill the page where Matthew begins the story of his birth. Hidden in the spirals are angels, cats, mice and an otter with a fish.",
     "es": "Las dos primeras letras griegas del nombre de Cristo, XP, llenan la página donde Mateo empieza el relato de su nacimiento. Entre las espirales se esconden ángeles, gatos, ratones y una nutria con un pez."
+   }
+  },
+  "kramskoi": {
+   "src": "art/kramskoi.webp",
+   "title": "Christ in the Wilderness",
+   "title_es": "Cristo en el desierto",
+   "artist": "Ivan Kramskoi",
+   "date": "1872",
+   "era": "19th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AIvan_Kramskoy_-_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%81_%D0%B2_%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D0%B5_-_Google_Art_Project.jpg",
+   "w": 1200,
+   "h": 1052,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Jesus sits alone on a stone in the desert, his hands clasped, during his forty days of fasting and prayer (Matthew 4:1–2). The painting is in the Tretyakov Gallery, Moscow.",
+    "es": "Jesús está sentado solo sobre una piedra en el desierto, con las manos entrelazadas, durante sus cuarenta días de ayuno y oración (Mateo 4,1-2). La pintura está en la Galería Tretiakov de Moscú."
    }
   },
   "lamentation": {
@@ -1213,6 +1825,23 @@
    "note": {
     "en": "Mary sits on a throne with the Child on her lap while two angels stand at her side. Filippo Lippi was a Carmelite friar and the teacher of Botticelli.",
     "es": "María está sentada en un trono con el Niño en su regazo mientras dos ángeles la acompañan. Filippo Lippi fue fraile carmelita y maestro de Botticelli."
+   }
+  },
+  "lotto_lucy": {
+   "src": "art/lotto_lucy.webp",
+   "title": "Saint Lucy before the Judge",
+   "title_es": "Santa Lucía ante el juez",
+   "artist": "Lorenzo Lotto",
+   "date": "1532",
+   "era": "Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALorenzo_Lotto_-_Pala_di_Santa_Lucia_%28Pinacoteca_Civica%2C_Jesi%29.jpg",
+   "w": 1140,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Saint Lucy, a young Christian of Syracuse in Sicily, stands firm before the Roman judge who orders her to give up her faith. She was martyred in about 304, and her name, from the Latin for light, made her feast a festival of light in the dark of Advent.",
+    "es": "Santa Lucía, joven cristiana de Siracusa, en Sicilia, se mantiene firme ante el juez romano que le ordena renunciar a su fe. Murió mártir hacia el año 304, y su nombre, que viene de la palabra latina «luz», hizo de su fiesta una celebración de la luz en la oscuridad del Adviento."
    }
   },
   "magi": {
@@ -1333,6 +1962,40 @@
     "es": "El rey más anciano se arrodilla para besar la mano del Niño mientras los otros dos esperan con sus regalos en un establo en ruinas. Es el centro de un tríptico que hoy está en el Prado."
    }
   },
+  "merle_elizabeth": {
+   "src": "art/merle_elizabeth.webp",
+   "title": "Saint Elizabeth of Hungary",
+   "title_es": "Santa Isabel de Hungría",
+   "artist": "Hugues Merle",
+   "date": "19th century",
+   "era": "19th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AHugues_Merle_-_Saint_Elizabeth_of_Hungary_-_56.284_-_Detroit_Institute_of_Arts.jpg",
+   "w": 900,
+   "h": 1200,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Elizabeth of Hungary (1207–1231), a king's daughter, spent her fortune on the poor and built a hospital where she nursed the sick herself. She died at twenty-four. The painting is in the Detroit Institute of Arts.",
+    "es": "Santa Isabel de Hungría (1207-1231), hija de un rey, gastó su fortuna en los pobres y construyó un hospital donde ella misma cuidaba a los enfermos. Murió a los veinticuatro años. La pintura está en el Instituto de Arte de Detroit."
+   }
+  },
+  "michael_icon": {
+   "src": "art/michael_icon.webp",
+   "title": "The Archangel Michael",
+   "title_es": "El arcángel Miguel",
+   "artist": "Byzantine icon painter",
+   "date": "14th century",
+   "era": "Byzantine",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AIcon_of_Saint_Michael_%2814th_c.%2C_Byzantine_museum%29.jpg",
+   "w": 720,
+   "h": 985,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Michael, the archangel whose name means “Who is like God?”, holds a staff and an orb, as captain of the heavenly host. The icon is in the Byzantine and Christian Museum, Athens.",
+    "es": "San Miguel, el arcángel cuyo nombre significa «¿Quién como Dios?», sostiene un bastón y una esfera, como capitán del ejército celestial. El icono está en el Museo Bizantino y Cristiano de Atenas."
+   }
+  },
   "monaco_magi": {
    "src": "art/monaco_magi.webp",
    "title": "The Adoration of the Magi",
@@ -1451,6 +2114,23 @@
     "es": "María reposa junto a su hijo recién nacido mientras los ángeles cantan sobre el establo y los pastores reciben la noticia. Giotto la pintó en la capilla de los Scrovegni, en Padua."
    }
   },
+  "nicholas_icon": {
+   "src": "art/nicholas_icon.webp",
+   "title": "Saint Nicholas",
+   "title_es": "San Nicolás",
+   "artist": "Russian icon painter",
+   "date": "",
+   "era": "Russian icon",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AIc%C3%B4ne_de_Saint-Nicolas%2C_galerie_Tretiakov.-_Moscou%2C.jpg",
+   "w": 757,
+   "h": 1000,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Nicholas, bishop of Myra in present-day Turkey in the 4th century, is remembered for his secret gifts to the poor. In icons he is shown as a bishop holding the Gospel book and blessing. This icon is in the Tretyakov Gallery, Moscow.",
+    "es": "San Nicolás, obispo de Mira, en la actual Turquía, en el siglo IV, es recordado por sus regalos secretos a los pobres. En los iconos aparece como obispo, con el libro de los Evangelios, bendiciendo. Este icono está en la Galería Tretiakov de Moscú."
+   }
+  },
   "noli": {
    "src": "art/noli.webp",
    "title": "Noli me tangere",
@@ -1499,6 +2179,23 @@
    "note": {
     "en": "Jesus rides into Jerusalem on a donkey while the crowd spreads cloaks before him. Giotto painted it in the Scrovegni Chapel in Padua.",
     "es": "Jesús entra en Jerusalén montado en un asno mientras la gente extiende sus mantos ante él. Giotto la pintó en la capilla de los Scrovegni, en Padua."
+   }
+  },
+  "patrick": {
+   "src": "art/patrick.webp",
+   "title": "Saint Patrick",
+   "title_es": "San Patricio",
+   "artist": "Stained-glass window, Saint Joseph Church, Macon, Georgia",
+   "date": "early 20th century",
+   "era": "Early 20th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASaint_Joseph_Church_%28Macon%2C_GA%29_-_stained_glass%2C_Saint_Patrick_preaching_to_King_Laoghaire_-_detail%2C_St._Patrick.jpg",
+   "w": 798,
+   "h": 1000,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Patrick (5th century), carried off from Britain as a slave to Ireland, escaped, became a priest and returned as bishop to bring the Gospel to the Irish. Here he holds up a shamrock, which tradition says he used to explain the Holy Trinity.",
+    "es": "San Patricio (siglo V), llevado como esclavo de Britania a Irlanda, escapó, se hizo sacerdote y regresó como obispo para llevar el Evangelio a los irlandeses. Aquí sostiene un trébol, con el que, según la tradición, explicaba la Santísima Trinidad."
    }
   },
   "paul": {
@@ -1875,6 +2572,40 @@
     "es": "Jacob duerme en el suelo con la cabeza sobre una piedra mientras, en una tenue luz dorada, sueña con una escala por la que los ángeles suben y bajan entre la tierra y el cielo."
    }
   },
+  "rodriguez_dream": {
+   "src": "art/rodriguez_dream.webp",
+   "title": "The Dream of Saint Joseph",
+   "title_es": "El sueño de san José",
+   "artist": "Nicolás Rodríguez Juárez",
+   "date": "c. 1690–1700",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AEl_Sue%C3%B1o_de_San_Jos%C3%A9_-_c.1690-1700_-_Nicol%C3%A1s_Rodr%C3%ADguez_Ju%C3%A1rez_-_La_Profesa.jpg",
+   "w": 797,
+   "h": 1200,
+   "pos": "50% 25%",
+   "note": {
+    "en": "An angel speaks to Joseph in his sleep: “Do not be afraid to take Mary as your wife” (Matthew 1:20). The painting belongs to the church of La Profesa in Mexico City.",
+    "es": "Un ángel le habla a José mientras duerme: «No temas recibir a María, tu esposa» (Mateo 1,20). La pintura pertenece al templo de La Profesa, en la Ciudad de México."
+   }
+  },
+  "rodriguez_holyfamily": {
+   "src": "art/rodriguez_holyfamily.webp",
+   "title": "The Holy Family",
+   "title_es": "La Sagrada Familia",
+   "artist": "Nicolás Rodríguez Juárez",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AThe_Holy_Family_%28La_sagrada_familia%29_LACMA_M.2008.118.jpg",
+   "w": 1200,
+   "h": 878,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Mary, Joseph and the Child Jesus together, the family of Nazareth. Nicolás Rodríguez Juárez came from a family of Mexico City painters and later became a priest. The canvas is in the Los Angeles County Museum of Art.",
+    "es": "María, José y el Niño Jesús juntos, la familia de Nazaret. Nicolás Rodríguez Juárez provenía de una familia de pintores de la Ciudad de México y más tarde se hizo sacerdote. El lienzo está en el Museo de Arte del Condado de Los Ángeles."
+   }
+  },
   "rosary": {
    "src": "art/rosary.webp",
    "title": "Virgin and Child with a Rosary",
@@ -1890,6 +2621,23 @@
    "note": {
     "en": "Mary holds the Christ Child, who dangles a rosary from his hand. Murillo painted it in Seville; it is now in the Prado.",
     "es": "María sostiene al Niño Jesús, que deja colgar un rosario de su mano. Murillo la pintó en Sevilla; hoy está en el Prado."
+   }
+  },
+  "rose_lima": {
+   "src": "art/rose_lima.webp",
+   "title": "Saint Rose of Lima",
+   "title_es": "Santa Rosa de Lima",
+   "artist": "Gregorio Vásquez de Arce y Ceballos",
+   "date": "17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGregorio_V%C3%A1squez_de_Arce_y_Ceballos_-_Saint_Rose_of_Lima_-sXVII_-Museo_de_Arte_Colonial_Bogota.jpg",
+   "w": 871,
+   "h": 1200,
+   "pos": "50% 15%",
+   "note": {
+    "en": "Saint Rose of Lima (1586–1617), the first canonized saint of the Americas, in the habit of a Dominican tertiary. She lived a life of prayer and penance in her family's home in Lima and cared for the poor and sick.",
+    "es": "Santa Rosa de Lima (1586-1617), la primera santa canonizada de América, con el hábito de terciaria dominica. Vivió en oración y penitencia en la casa de su familia en Lima y atendió a los pobres y enfermos."
    }
   },
   "rossano_blind": {
@@ -2009,6 +2757,40 @@
    "note": {
     "en": "Jesus shows his heart, crowned with thorns and burning with love for all people. This stained-glass window is in Córdoba.",
     "es": "Jesús muestra su corazón, coronado de espinas y ardiendo de amor por todos. Esta vidriera está en Córdoba."
+   }
+  },
+  "santacruz_belen": {
+   "src": "art/santacruz_belen.webp",
+   "title": "The Virgin of Bethlehem with Bishop Mollinedo",
+   "title_es": "La Virgen de Belén con el obispo Mollinedo",
+   "artist": "Basilio de Santa Cruz Pumacallao",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALa_Virgen_de_Bel%C3%A9n_con_el_obispo_Gaspar_de_Mollinedo_como_donante.jpg",
+   "w": 1000,
+   "h": 579,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The bishop of Cuzco, who paid for the painting, kneels before the image of the Virgin of Bethlehem on her altar, while processions fill the streets around. Basilio de Santa Cruz, a native Andean painter, was one of the leading artists of Cuzco; the canvas hangs in the city's cathedral.",
+    "es": "El obispo del Cuzco, que costeó la pintura, ora de rodillas ante la imagen de la Virgen de Belén en su altar, mientras las procesiones llenan las calles alrededor. Basilio de Santa Cruz, pintor indígena andino, fue uno de los grandes artistas del Cuzco; el lienzo está en la catedral de la ciudad."
+   }
+  },
+  "santacruz_immaculate": {
+   "src": "art/santacruz_immaculate.webp",
+   "title": "The Immaculate Virgin Victorious over the Serpent",
+   "title_es": "La Inmaculada vencedora de la serpiente",
+   "artist": "Basilio de Santa Cruz Pumacallao",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABasilio_de_Santa_Cruz_Pumacallao_-_Immaculate_Virgin_Victorious_over_the_Serpent_of_Heresy_-_Google_Art_Project.jpg",
+   "w": 718,
+   "h": 1000,
+   "pos": "50% 20%",
+   "note": {
+    "en": "Mary, conceived without sin, stands over the serpent, recalling God's promise in Genesis 3:15 that the woman's offspring would crush its head. Basilio de Santa Cruz was a native Andean painter of Cuzco.",
+    "es": "María, concebida sin pecado, está de pie sobre la serpiente, recordando la promesa de Dios en Génesis 3,15 de que la descendencia de la mujer le aplastaría la cabeza. Basilio de Santa Cruz fue un pintor indígena andino del Cuzco."
    }
   },
   "sassoferrato": {
@@ -2145,6 +2927,23 @@
     "es": "Jesús eleva el pan eucarístico en la Última Cena, mientras Judas se sienta aparte con la bolsa del dinero. Juan de Juanes la pintó en Valencia; está en el Prado."
    }
   },
+  "teresa_portrait": {
+   "src": "art/teresa_portrait.webp",
+   "title": "Saint Teresa of Ávila",
+   "title_es": "Santa Teresa de Jesús",
+   "artist": "Fray Juan de la Miseria",
+   "date": "1576",
+   "era": "Renaissance",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATeresa_de_Jes%C3%BAs.jpg",
+   "w": 800,
+   "h": 970,
+   "pos": "50% 20%",
+   "note": {
+    "en": "The only portrait of Saint Teresa of Ávila (1515–1582) painted in her lifetime, when she was sixty-one. Teresa reformed the Carmelite order and wrote The Interior Castle; she is a Doctor of the Church. It is kept by the Carmelite nuns of Seville.",
+    "es": "El único retrato de santa Teresa de Jesús (1515-1582) pintado en vida, cuando tenía sesenta y un años. Teresa reformó la orden del Carmen y escribió Las moradas; es doctora de la Iglesia. Lo conservan las carmelitas de Sevilla."
+   }
+  },
   "theophanes_transfig": {
    "src": "art/theophanes_transfig.webp",
    "title": "The Transfiguration",
@@ -2160,6 +2959,23 @@
    "note": {
     "en": "Christ shines on the mountain between Moses and Elijah while Peter, James and John fall to the ground. Theophanes, a Byzantine master who worked in Russia, taught the young Andrei Rublev.",
     "es": "Cristo resplandece en el monte entre Moisés y Elías mientras Pedro, Santiago y Juan caen al suelo. Teófanes, un maestro bizantino que trabajó en Rusia, fue maestro del joven Andréi Rubliov."
+   }
+  },
+  "therese": {
+   "src": "art/therese.webp",
+   "title": "Saint Thérèse of Lisieux",
+   "title_es": "Santa Teresita del Niño Jesús",
+   "artist": "Céline Martin",
+   "date": "early 20th century",
+   "era": "Early 20th century",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATh%C3%A9r%C3%A8se_Martin-Histoire_d%27une_%C3%A2me-A22.jpg",
+   "w": 666,
+   "h": 896,
+   "pos": "50% 15%",
+   "note": {
+    "en": "Saint Thérèse of Lisieux (1873–1897), a Carmelite nun who died at twenty-four, taught the “little way” of trust and love in ordinary things. This picture, holding roses and a crucifix, follows a painting by her sister Céline, also a nun of the Lisieux Carmel.",
+    "es": "Santa Teresita del Niño Jesús (1873-1897), monja carmelita que murió a los veinticuatro años, enseñó el «caminito» de la confianza y el amor en las cosas de cada día. Esta imagen, con rosas y un crucifijo, reproduce una pintura de su hermana Celina, también monja del Carmelo de Lisieux."
    }
   },
   "tiepolo_abraham": {
@@ -2383,6 +3199,23 @@
     "es": "María sube hacia Dios Padre sobre una nube de ángeles mientras abajo los apóstoles alzan los brazos asombrados. Es el gran retablo del altar mayor de la iglesia de los Frari, en Venecia."
    }
   },
+  "toribio": {
+   "src": "art/toribio.webp",
+   "title": "Saint Turibius of Mogrovejo, Archbishop of Lima",
+   "title_es": "Santo Toribio de Mogrovejo, arzobispo de Lima",
+   "artist": "Unknown painter (Museo Nacional de Bellas Artes, Buenos Aires)",
+   "date": "colonial period",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASanto_Toribio_Alfonso_de_Mogrovejo%2C_Arzobispo_de_Lima.jpg",
+   "w": 790,
+   "h": 1000,
+   "pos": "40% 25%",
+   "note": {
+    "en": "Saint Turibius (1538–1606), archbishop of Lima, crossed his huge diocese on foot and by mule, learned Quechua to preach to the Andean peoples, and founded the first seminary in the Americas.",
+    "es": "Santo Toribio (1538-1606), arzobispo de Lima, recorrió a pie y en mula su enorme diócesis, aprendió el quechua para predicar a los pueblos andinos y fundó el primer seminario de América."
+   }
+  },
   "transfiguration": {
    "src": "art/transfiguration.webp",
    "title": "The Transfiguration",
@@ -2468,6 +3301,23 @@
     "es": "María sube las gradas del Templo para presentar a su Hijo al Señor, cuarenta días después de su nacimiento. La fiesta también se llama la Candelaria, cuando se bendicen las velas."
    }
   },
+  "uquia_josiel": {
+   "src": "art/uquia_josiel.webp",
+   "title": "The Archangel Josiel",
+   "title_es": "El arcángel Josiel",
+   "artist": "Unknown Andean painter",
+   "date": "17th–18th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AArc%C3%A1ngel_Josiel%2C_Uqu%C3%ADa.jpg",
+   "w": 629,
+   "h": 1000,
+   "pos": "50% 5%",
+   "note": {
+    "en": "An archangel in a plumed hat and rich clothes holds an arquebus, as a soldier of God's heavenly army. The series hangs in the church of San Francisco de Paula in Uquía, in the north of Argentina.",
+    "es": "Un arcángel con sombrero de plumas y ricas vestiduras sostiene un arcabuz, como soldado del ejército celestial de Dios. La serie se encuentra en la iglesia de San Francisco de Paula de Uquía, en el norte de la Argentina."
+   }
+  },
   "vaneyck_annunc": {
    "src": "art/vaneyck_annunc.webp",
    "title": "The Annunciation",
@@ -2517,6 +3367,74 @@
    "note": {
     "en": "Nicolas Rolin, chancellor of Burgundy, kneels in prayer before the Virgin and Child as an angel crowns her. Through the arches stretches a tiny, minutely painted city and river.",
     "es": "Nicolás Rolin, canciller de Borgoña, reza arrodillado ante la Virgen y el Niño mientras un ángel la corona. Tras los arcos se extiende una diminuta ciudad con su río, pintada con todo detalle."
+   }
+  },
+  "vanni_catherine": {
+   "src": "art/vanni_catherine.webp",
+   "title": "Saint Catherine of Siena",
+   "title_es": "Santa Catalina de Siena",
+   "artist": "Andrea Vanni",
+   "date": "late 14th century",
+   "era": "Medieval",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASaint_Catherine_by_Andrea_Vanni%2C_San_Domenico%2C_Siena.jpg",
+   "w": 527,
+   "h": 1200,
+   "pos": "50% 12%",
+   "note": {
+    "en": "Andrea Vanni knew Saint Catherine of Siena (1347–1380) personally, and this fresco in the church of San Domenico, Siena, is thought to be the earliest likeness of her. She holds a lily, and a kneeling follower kisses her hand.",
+    "es": "Andrea Vanni conoció personalmente a santa Catalina de Siena (1347-1380), y este fresco de la iglesia de Santo Domingo de Siena se considera su imagen más antigua. Sostiene una azucena, y una seguidora arrodillada le besa la mano."
+   }
+  },
+  "vasquez_annunc": {
+   "src": "art/vasquez_annunc.webp",
+   "title": "The Annunciation",
+   "title_es": "La Anunciación",
+   "artist": "Gregorio Vásquez de Arce y Ceballos",
+   "date": "17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGregorio_V%C3%A1squez_de_Arce_y_Ceballos_-_Annunciation_-sXVII_-Museo_de_Arte_Colonial_Bogota.jpg",
+   "w": 933,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The angel Gabriel brings Mary the news that she will be the mother of the Son of God, and the Holy Spirit comes upon her (Luke 1:26–38). The painting is in the Museo de Arte Colonial in Bogotá.",
+    "es": "El ángel Gabriel le anuncia a María que será la madre del Hijo de Dios, y el Espíritu Santo desciende sobre ella (Lucas 1,26-38). La pintura está en el Museo de Arte Colonial de Bogotá."
+   }
+  },
+  "vasquez_eucharist": {
+   "src": "art/vasquez_eucharist.webp",
+   "title": "Allegory of the Eucharist",
+   "title_es": "Alegoría de la Eucaristía",
+   "artist": "Gregorio Vásquez de Arce y Ceballos",
+   "date": "c. 1670s",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAllegory_of_the_Eucharist_with_the_Virgin_Mary_and_Saints_by_Gregorio_V%C3%A1squez_de_Arce_y_Ceballos.jpg",
+   "w": 926,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Christ, showing his wounds, and the Virgin Mary stand on either side of an altar with the chalice and the Host, as God the Father looks down from heaven. Apostles and saints gather around, and friars kneel in prayer below.",
+    "es": "Cristo, mostrando sus llagas, y la Virgen María están a ambos lados de un altar con el cáliz y la Hostia, mientras Dios Padre mira desde el cielo. Apóstoles y santos se reúnen alrededor, y abajo unos frailes oran de rodillas."
+   }
+  },
+  "vasquez_holyfamily": {
+   "src": "art/vasquez_holyfamily.webp",
+   "title": "The Holy Family and the Holy Trinity",
+   "title_es": "La Sagrada Familia y la Santísima Trinidad",
+   "artist": "Gregorio Vásquez de Arce y Ceballos",
+   "date": "17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGregorio_V%C3%A1squez_de_Arce_y_Ceballos_-_The_Holy_Family_and_The_Holy_Trinity_-_17th-century.jpg",
+   "w": 889,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The young Jesus sits between Mary and Joseph, with God the Father and the Holy Spirit above him: the “two Trinities”, of heaven and of earth. Vásquez de Arce worked in Santa Fe de Bogotá and is the best-known painter of colonial Colombia.",
+    "es": "Jesús, aún joven, está sentado entre María y José, con Dios Padre y el Espíritu Santo sobre él: las «dos Trinidades», la del cielo y la de la tierra. Vásquez de Arce trabajó en Santa Fe de Bogotá y es el pintor más conocido de la Colombia colonial."
    }
   },
   "velazquez_coronation": {
@@ -2602,6 +3520,57 @@
    "note": {
     "en": "Martha brings bread while Mary sits at Jesus' feet, listening; he points to her, who “has chosen the better part.” It is Vermeer's largest painting and one of very few religious scenes by him.",
     "es": "Marta trae pan mientras María, sentada a los pies de Jesús, escucha; él la señala, porque «ha escogido la mejor parte». Es el cuadro más grande de Vermeer y una de sus poquísimas escenas religiosas."
+   }
+  },
+  "villalpando_annunc": {
+   "src": "art/villalpando_annunc.webp",
+   "title": "The Annunciation",
+   "title_es": "La Anunciación",
+   "artist": "Cristóbal de Villalpando",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACrist%C3%B3bal_de_Villalpando_-_The_Annunciation_-_Google_Art_Project.jpg",
+   "w": 729,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "The angel Gabriel greets Mary, and the Holy Spirit comes upon her (Luke 1:26–38). Cristóbal de Villalpando was the great painter of late 17th-century Mexico, known for the vast canvases of the cathedrals of Mexico City and Puebla.",
+    "es": "El ángel Gabriel saluda a María, y el Espíritu Santo desciende sobre ella (Lucas 1,26-38). Cristóbal de Villalpando fue el gran pintor del México de finales del siglo XVII, conocido por los enormes lienzos de las catedrales de México y Puebla."
+   }
+  },
+  "villalpando_betrothal": {
+   "src": "art/villalpando_betrothal.webp",
+   "title": "The Betrothal of the Virgin and Saint Joseph",
+   "title_es": "Los desposorios de la Virgen y san José",
+   "artist": "Cristóbal de Villalpando",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACrist%C3%B3bal_de_Villalpando_-_The_Betrothal_of_the_Virgin_to_Saint_Joseph_-_Google_Art_Project.jpg",
+   "w": 750,
+   "h": 1200,
+   "pos": "50% 30%",
+   "note": {
+    "en": "Mary and Joseph are joined in marriage. Villalpando, a native of Mexico City, filled his scenes with bright colour and movement.",
+    "es": "María y José se unen en matrimonio. Villalpando, nacido en la Ciudad de México, llenaba sus escenas de color y movimiento."
+   }
+  },
+  "vincent_de_paul": {
+   "src": "art/vincent_de_paul.webp",
+   "title": "Saint Vincent de Paul",
+   "title_es": "San Vicente de Paúl",
+   "artist": "Simon François de Tours",
+   "date": "17th century",
+   "era": "Baroque",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASimon_Fran%C3%A7ois_de_Tours_-_Portrait_Vincent_de_Paul.jpeg",
+   "w": 1004,
+   "h": 1200,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Vincent de Paul (1581–1660), a French priest, gave his life to the poor. With Saint Louise de Marillac he founded the Daughters of Charity, and he also founded the Congregation of the Mission.",
+    "es": "San Vicente de Paúl (1581-1660), sacerdote francés, dedicó su vida a los pobres. Con santa Luisa de Marillac fundó las Hijas de la Caridad, y fundó también la Congregación de la Misión."
    }
   },
   "vladimir": {
@@ -2721,6 +3690,23 @@
     "es": "Francisco Javier, el misionero jesuita de la India y Japón, mira al cielo con su corazón ardiente. Este retrato se pintó en Japón y se conserva en el Museo de la Ciudad de Kobe."
    }
   },
+  "zapata_madonna": {
+   "src": "art/zapata_madonna.webp",
+   "title": "The Virgin Enthroned with the García Brothers",
+   "title_es": "La Virgen entronizada con los hermanos García",
+   "artist": "Marcos Zapata and workshop",
+   "date": "c. 1750–1760",
+   "era": "Colonial Americas",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMarcos_Zapata_y_taller_-_Seated_Madonna_with_Graduation_of_the_Garc%C3%ADa_Brothers_-_Google_Art_Project.jpg",
+   "w": 782,
+   "h": 1000,
+   "pos": "50% 25%",
+   "note": {
+    "en": "Mary sits enthroned with the Christ Child, while below her the García brothers give thanks for completing their studies. Marcos Zapata ran one of the busiest workshops of 18th-century Cuzco.",
+    "es": "María está sentada en un trono con el Niño Jesús, y abajo los hermanos García dan gracias por haber terminado sus estudios. Marcos Zapata dirigió uno de los talleres más activos del Cuzco del siglo XVIII."
+   }
+  },
   "zurbaran_agnus": {
    "src": "art/zurbaran_agnus.webp",
    "title": "Agnus Dei (The Lamb of God)",
@@ -2800,7 +3786,13 @@
    "trh_annunc",
    "vaneyck_annunc",
    "vaneyck_rolin",
-   "vladimir"
+   "vladimir",
+   "cuzco_bethlehem",
+   "rodriguez_dream",
+   "vasquez_annunc",
+   "santacruz_immaculate",
+   "cuzco_marriage",
+   "villalpando_annunc"
   ],
   "christmas": [
    "barocci_rest",
@@ -2831,7 +3823,15 @@
    "tissot_shepherds",
    "trh_nativity",
    "trh_purif",
-   "velazquez_magi"
+   "velazquez_magi",
+   "cuzco_bethlehem",
+   "santacruz_belen",
+   "correa_musicians",
+   "echave_magi",
+   "rodriguez_holyfamily",
+   "vasquez_holyfamily",
+   "cuzco_magi",
+   "cuzco_goldfinch"
   ],
   "lent": [
    "bellini_agony",
@@ -2863,7 +3863,8 @@
    "wilderness",
    "zurbaran_agnus",
    "zurbaran_cruc",
-   "zurbaran_nazareth"
+   "zurbaran_nazareth",
+   "echave_garden"
   ],
   "triduum": [
    "caravaggio_entomb",
@@ -2900,7 +3901,11 @@
    "tissot_ascension",
    "titian_assumption",
    "vaneyck_lamb",
-   "velazquez_coronation"
+   "velazquez_coronation",
+   "vasquez_eucharist",
+   "calamarca",
+   "michael_icon",
+   "cuzco_eliel"
   ],
   "ordinary": [
    "angelus",
@@ -2935,7 +3940,6 @@
    "poussin_ruth",
    "prodigal",
    "pudenziana",
-   "raphael_cecilia",
    "raphael_sistine",
    "rav_shepherd",
    "rav_supper",
@@ -2964,12 +3968,33 @@
    "vladimir",
    "wedding",
    "wilton",
-   "zurbaran_nazareth"
+   "zurbaran_nazareth",
+   "cuzco_pilgrims",
+   "cuzco_pomata",
+   "santacruz_belen",
+   "zapata_madonna",
+   "echave_porciuncula",
+   "rodriguez_holyfamily",
+   "vasquez_holyfamily",
+   "vasquez_eucharist",
+   "uquia_josiel",
+   "cuzco_eliel",
+   "cuzco_goldfinch",
+   "cuzco_marriage",
+   "cuzco_rosary",
+   "cuzco_rose",
+   "cuzco_aquinas",
+   "villalpando_betrothal",
+   "copacabana",
+   "cabrera_shepherdess",
+   "jrj_carmen"
   ]
  },
  "feasts": {
   "nativity_vigil": "trh_nativity",
   "nativity": "nativity",
+  "stephen": "angelico_stephen",
+  "john_evangelist": "holguin_john",
   "innocents": "giotto_flight",
   "holy_family": "holyfamily",
   "christmas_octave_5": "geertgen",
@@ -2984,6 +4009,7 @@
   "chair_of_peter": "perugino_keys",
   "joseph": "joseph",
   "annunciation": "annunciation",
+  "ash_wednesday": "kramskoi",
   "palm_sunday": "palm",
   "holy_thursday": "supper",
   "holy_thursday_evening": "supper",
@@ -2994,6 +4020,7 @@
   "divine_mercy": "caravaggio_thomas",
   "thomas_apostle": "caravaggio_thomas",
   "george": "novgorod_george",
+  "catherine_of_siena": "vanni_catherine",
   "joseph_worker": "joseph",
   "ascension_vigil": "rublev_ascension",
   "ascension": "giotto_ascension",
@@ -3008,34 +4035,60 @@
   "baptist_birth": "artemisia",
   "peter_paul_vigil": "raphael_charge",
   "peter_paul": "peter",
+  "benedict": "benedict",
   "mary_magdalene": "noli",
   "martha": "velazquez_martha",
   "joachim_anne": "giotto_golden",
+  "ignatius_of_loyola": "ignatius",
   "transfiguration": "transfiguration",
+  "dominic": "angelico_dominic",
   "lawrence": "angelico_lawrence",
+  "clare": "clare",
+  "assumption_vigil": "cuzco_dormition",
   "assumption": "titian_assumption",
   "bvm_queenship": "coronation",
+  "rose_lima": "rose_lima",
   "monica": "scheffer_monica",
   "bvm_birth": "giotto_birthmary",
   "cross": "velazquez_cruc",
   "bvm_sorrows": "weyden_descent",
   "matthew": "calling",
+  "archangels": "michael_icon",
+  "guardian_angels": "calamarca",
   "jerome": "jerome",
   "francis_assisi": "francis",
   "bvm_rosary": "rosary",
+  "teresa_avila": "teresa_portrait",
   "luke": "weyden_luke",
   "all_saints": "allsaints",
+  "cecilia": "raphael_cecilia",
   "christ_king": "sinai_christ",
   "andrew": "duccio_calling",
   "francis_xavier": "xavier",
+  "nicholas": "nicholas_icon",
   "bvm_immaculate": "immaculate",
-  "juan_diego": "guadalupe",
-  "bvm_guadalupe": "guadalupe"
+  "juan_diego": "cabrera_altar",
+  "bvm_guadalupe": "guadalupe",
+  "aquinas": "aquinas",
+  "bvm_presentation": "giotto_presmary",
+  "turibius": "toribio",
+  "kateri": "kateri",
+  "bvm_mount_carmel": "berrio_carmen",
+  "borromeo": "borromeo",
+  "vincent_de_paul": "vincent_de_paul",
+  "lucy": "lotto_lucy",
+  "bernard": "bernard",
+  "patrick": "patrick",
+  "scholastica": "champaigne_scholastica",
+  "elizabeth_of_hungary": "merle_elizabeth",
+  "therese_lisieux": "therese",
+  "john_of_cross": "jrj_carmen",
+  "claver": "claver"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
   "bvm_guadalupe": "guadalupe",
-  "juan_diego": "guadalupe",
+  "juan_diego": "cabrera_altar",
   "assumption": "titian_assumption",
   "assumption_vigil": "titian_assumption",
   "bvm_queenship": "coronation",
@@ -3054,14 +4107,42 @@
   "luke": "weyden_luke",
   "monica": "scheffer_monica",
   "augustine": "scheffer_monica",
+  "teresa_avila": "teresa_portrait",
+  "ignatius_of_loyola": "ignatius",
+  "catherine_of_siena": "vanni_catherine",
+  "aquinas": "aquinas",
+  "rose_lima": "rose_lima",
+  "cecilia": "raphael_cecilia",
+  "nicholas": "nicholas_icon",
+  "benedict": "benedict",
+  "clare": "clare",
+  "dominic": "angelico_dominic",
   "anthony_of_padua": "murillo_anthony",
+  "john_evangelist": "holguin_john",
+  "stephen": "angelico_stephen",
+  "archangels": "michael_icon",
+  "guardian_angels": "calamarca",
   "joachim_anne": "giotto_golden",
   "martha": "velazquez_martha",
   "mary_magdalene": "noli",
   "andrew": "duccio_calling",
   "baptist_birth": "artemisia",
   "bvm_birth": "giotto_birthmary",
-  "mother_of_god": "vladimir"
+  "mother_of_god": "vladimir",
+  "turibius": "toribio",
+  "kateri": "kateri",
+  "bvm_mount_carmel": "berrio_carmen",
+  "borromeo": "borromeo",
+  "vincent_de_paul": "vincent_de_paul",
+  "lucy": "lotto_lucy",
+  "joan_of_arc": "joan_of_arc",
+  "bernard": "bernard",
+  "patrick": "patrick",
+  "scholastica": "champaigne_scholastica",
+  "elizabeth_of_hungary": "merle_elizabeth",
+  "therese_lisieux": "therese",
+  "john_of_cross": "jrj_carmen",
+  "claver": "claver"
  },
  "devotions": {
   "rosary": "rosary",

@@ -2862,7 +2862,7 @@
     "advent",
     "christmas"
    ],
-   "pos": "50% 20%",
+   "pos": "50% 8%",
    "note": {
     "en": "Mary, crowned and holding the Christ Child, wears a wide triangular robe covered in gold brocade. Painters in Cuzco, Peru, often portrayed the statues of Our Lady venerated in their churches dressed in this way, as they stood on the altar.",
     "es": "María, coronada y con el Niño Jesús en brazos, lleva un amplio manto triangular cubierto de brocado de oro. Los pintores del Cuzco, en el Perú, solían retratar así las imágenes de la Virgen veneradas en sus iglesias, tal como se veían en el altar."
@@ -2879,7 +2879,7 @@
    "pools": [
     "ordinary"
    ],
-   "pos": "50% 20%",
+   "pos": "50% 10%",
    "note": {
     "en": "Mary and the Christ Child both wear broad pilgrim's hats, and Mary holds a lily. Their robes are covered in fine gold patterns, a technique the Cuzco workshops called brocateado.",
     "es": "María y el Niño Jesús llevan anchos sombreros de peregrino, y María sostiene una azucena. Sus vestidos están cubiertos de finos dibujos de oro, una técnica que los talleres cuzqueños llamaban brocateado."
@@ -2896,7 +2896,7 @@
    "pools": [
     "ordinary"
    ],
-   "pos": "50% 20%",
+   "pos": "50% 10%",
    "note": {
     "en": "Our Lady of the Rosary of Pomata was a statue venerated in the town of Pomata, on the shore of Lake Titicaca. She is painted as she stood on her altar, with a crown of feathers and a jewelled robe, holding the Christ Child.",
     "es": "Nuestra Señora del Rosario de Pomata era una imagen venerada en el pueblo de Pomata, a orillas del lago Titicaca. Está pintada como se veía en su altar, con corona de plumas y manto enjoyado, sosteniendo al Niño Jesús."
@@ -3016,7 +3016,7 @@
    "pools": [
     "lent"
    ],
-   "pos": "50% 35%",
+   "pos": "50% 60%",
    "note": {
     "en": "On the night before he died, Jesus kneels in prayer in the garden of Gethsemane, and an angel appears holding a cup: “Father, if you are willing, take this cup from me; yet not my will, but yours be done” (Luke 22:42).",
     "es": "La noche antes de morir, Jesús ora de rodillas en el huerto de Getsemaní y se le aparece un ángel con un cáliz: «Padre, si quieres, aparta de mí este cáliz; pero que no se haga mi voluntad, sino la tuya» (Lucas 22,42)."
@@ -3171,7 +3171,7 @@
     "easter",
     "ordinary"
    ],
-   "pos": "50% 15%",
+   "pos": "50% 6%",
    "note": {
     "en": "An angel dressed in the fine clothes of a Spanish nobleman, one of a series painted for the church of Calamarca, high in the Bolivian Andes. Such series gave each angel a name and showed God's heavenly court in splendour.",
     "es": "Un ángel vestido con las finas ropas de un noble español, parte de una serie pintada para la iglesia de Calamarca, en lo alto de los Andes bolivianos. Estas series daban un nombre a cada ángel y mostraban con esplendor la corte celestial de Dios."
@@ -3188,7 +3188,7 @@
    "pools": [
     "ordinary"
    ],
-   "pos": "50% 20%",
+   "pos": "50% 5%",
    "note": {
     "en": "An archangel in a plumed hat and rich clothes holds an arquebus, as a soldier of God's heavenly army. The series hangs in the church of San Francisco de Paula in Uquía, in the north of Argentina.",
     "es": "Un arcángel con sombrero de plumas y ricas vestiduras sostiene un arcabuz, como soldado del ejército celestial de Dios. La serie se encuentra en la iglesia de San Francisco de Paula de Uquía, en el norte de la Argentina."
@@ -3218,7 +3218,7 @@
    "date": "1843",
    "era": "19th century",
    "pools": [],
-   "pos": "50% 15%",
+   "pos": "50% 5%",
    "note": {
     "en": "Saint Kateri Tekakwitha (1656–1680), a Mohawk woman baptized at twenty, lived her last years in prayer at the mission near Montreal. This portrait follows the one painted from life by the Jesuit Claude Chauchetière, who knew her.",
     "es": "Santa Kateri Tekakwitha (1656-1680), mujer mohawk bautizada a los veinte años, pasó sus últimos años en oración en la misión cercana a Montreal. Este retrato sigue el que pintó del natural el jesuita Claude Chauchetière, que la conoció."
@@ -3498,7 +3498,7 @@
     "easter",
     "ordinary"
    ],
-   "pos": "50% 15%",
+   "pos": "50% 4%",
    "note": {
     "en": "An archangel in the dress of a Spanish nobleman carries an arquebus as a soldier of God's army. Series of such angels, each with a name, were painted for Andean churches in the 17th and 18th centuries.",
     "es": "Un arcángel vestido como un noble español lleva un arcabuz como soldado del ejército de Dios. En los siglos XVII y XVIII se pintaron para las iglesias andinas series de estos ángeles, cada uno con su nombre."
@@ -3568,7 +3568,7 @@
    "pools": [
     "ordinary"
    ],
-   "pos": "50% 25%",
+   "pos": "50% 15%",
    "note": {
     "en": "Our Lady of the Rosary holds the Christ Child between two Dominican saints: Saint Dominic, to whom tradition credits the rosary, and Saint Rose of Lima.",
     "es": "La Virgen del Rosario sostiene al Niño Jesús entre dos santos dominicos: santo Domingo, a quien la tradición atribuye el rosario, y santa Rosa de Lima."
@@ -3768,21 +3768,6 @@
     "es": "San Ignacio de Loyola (1491-1556), soldado vasco, yace herido en su lecho mientras se le aparecen la Virgen y el Niño; durante aquella larga convalecencia se convirtió a Dios. Después escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Miguel Cabrera, el pintor más destacado del México del siglo XVIII, trabajó a menudo para los jesuitas."
    }
   },
-  "john_of_cross": {
-   "file": "File:Diego de Sanabria - Saint John of the Cross - Google Art Project.jpg",
-   "width": 1958,
-   "title": "Saint John of the Cross",
-   "title_es": "San Juan de la Cruz",
-   "artist": "Diego de Sanabria",
-   "date": "18th century",
-   "era": "Colonial Americas",
-   "pools": [],
-   "pos": "50% 25%",
-   "note": {
-    "en": "Saint John of the Cross (1542–1591), a Carmelite friar and poet, worked with Saint Teresa of Ávila to reform the Carmelites and wrote The Dark Night of the Soul. He is a Doctor of the Church.",
-    "es": "San Juan de la Cruz (1542-1591), fraile carmelita y poeta, trabajó con santa Teresa de Jesús en la reforma del Carmen y escribió la Noche oscura del alma. Es doctor de la Iglesia."
-   }
-  },
   "jrj_carmen": {
    "file": "File:Juan Rodríguez Juárez - The Virgin of the Carmen with Saint Theresa and Saint John of the Cross - Google Art Project.jpg",
    "width": 2052,
@@ -3794,7 +3779,7 @@
    "pools": [
     "ordinary"
    ],
-   "pos": "50% 25%",
+   "pos": "50% 40%",
    "note": {
     "en": "Our Lady of Mount Carmel with the two great saints of the Carmelite reform, Teresa of Ávila and John of the Cross. Juan Rodríguez Juárez, brother of Nicolás, was one of the leading painters of Mexico City in the early 18th century.",
     "es": "La Virgen del Carmen con los dos grandes santos de la reforma carmelita, Teresa de Jesús y Juan de la Cruz. Juan Rodríguez Juárez, hermano de Nicolás, fue uno de los pintores más destacados de la Ciudad de México a principios del siglo XVIII."
@@ -3809,7 +3794,7 @@
    "date": "19th century",
    "era": "19th century",
    "pools": [],
-   "pos": "50% 30%",
+   "pos": "55% 20%",
    "note": {
     "en": "Saint Peter Claver (1580–1654), a Spanish Jesuit, spent nearly forty years in Cartagena de Indias, in present-day Colombia, meeting the slave ships, nursing and baptizing the enslaved Africans; he called himself “the slave of the slaves forever.”",
     "es": "San Pedro Claver (1580-1654), jesuita español, pasó casi cuarenta años en Cartagena de Indias, en la actual Colombia, recibiendo los barcos de esclavos y cuidando y bautizando a los africanos esclavizados; se llamaba a sí mismo «esclavo de los esclavos para siempre»."
@@ -3909,7 +3894,7 @@
   "scholastica": "champaigne_scholastica",
   "elizabeth_of_hungary": "merle_elizabeth",
   "therese_lisieux": "therese",
-  "john_of_cross": "john_of_cross",
+  "john_of_cross": "jrj_carmen",
   "claver": "claver"
  },
  "portraits": {
@@ -3969,7 +3954,7 @@
   "scholastica": "champaigne_scholastica",
   "elizabeth_of_hungary": "merle_elizabeth",
   "therese_lisieux": "therese",
-  "john_of_cross": "john_of_cross",
+  "john_of_cross": "jrj_carmen",
   "claver": "claver"
  },
  "devotions": {
