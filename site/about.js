@@ -60,9 +60,16 @@
     // the paintings: each one's title, artist, date and Commons page
     window.BPM_ART?.ready().then((d) => {
       const el = $("#artcredits", root); if (!el || !d?.items) return;
-      const items = Object.values(d.items).sort((a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title));
-      el.innerHTML = `<p>${X("The paintings are public-domain works from Wikimedia Commons. Each file's Commons page states its public-domain status.", "Las pinturas son obras de dominio público de Wikimedia Commons. La página de cada archivo en Commons indica que es de dominio público.")}</p>
-        <ul class="know credits">${items.map((a) => `<li><b>${esc(a.title)}</b>, ${esc(a.artist)}${a.date ? ` (${esc(a.date)})` : ""}. ${esc(a.license)}. <a href="${esc(a.source)}" target="_blank" rel="noopener">${X("Source", "Fuente")}</a></li>`).join("")}</ul>`;
+      // grouped by era, oldest first; within an era by artist
+      const ERAS = ["Early Christian", "Byzantine", "Russian icon", "Illuminated manuscript", "Medieval", "Renaissance", "Northern Renaissance", "Baroque", "Colonial Americas", "19th century", "Early 20th century"];
+      const A = window.BPM_ART, rank = (e) => (ERAS.indexOf(e) + 1 || 99), groups = new Map();
+      const items = Object.entries(d.items).map(([key, a]) => ({ key, ...a }))
+        .sort((a, b) => rank(a.era) - rank(b.era) || a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title));
+      for (const a of items) { const g = a.era || ""; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(a); }
+      const eraName = (e) => (e ? X(e, A?.eraEs?.[e] || e) : X("Other", "Otras"));
+      el.innerHTML = `<p>${X(`The ${items.length} paintings, icons, mosaics and manuscripts are public-domain works from Wikimedia Commons. Each file's Commons page states its public-domain status.`, `Las ${items.length} pinturas, iconos, mosaicos y manuscritos son obras de dominio público de Wikimedia Commons. La página de cada archivo en Commons indica que es de dominio público.`)}</p>
+        ${[...groups].map(([era, list]) => `<h4 class="eracred">${esc(eraName(era))} <span class="qmeta">${list.length}</span></h4>
+        <ul class="know credits">${list.map((a) => `<li><b>${esc(A?.title ? A.title(a) : a.title)}</b>, ${esc(a.artist)}${a.date ? ` (${esc(a.date)})` : ""}. ${esc(a.license)}. <a href="${esc(a.source)}" target="_blank" rel="noopener">${X("Source", "Fuente")}</a></li>`).join("")}</ul>`).join("")}`;
     });
   }
 

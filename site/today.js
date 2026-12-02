@@ -117,7 +117,7 @@
     const bsaints = saints.filter((id) => !sotd.some(({ s }) => (s.people || []).includes(id)));
     root.innerHTML = `<div class="today"><div class="tcol">
       <section class="hero" style="--lit:${colour}">
-        ${art ? A().figure(art, { eager: true }) : ""}
+        ${art ? A().figure(art, { eager: true, about: true }) : ""}
         <div class="band"></div>
         <div class="htext">
           <span class="eyebrow">${esc(dateStr)}</span>

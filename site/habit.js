@@ -303,7 +303,58 @@
   let ART = null, artP = null;
   const artReady = () => (artP ??= fetch("data/art.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { ART = d && d.items ? d : { items: {} }; return ART; }));
   const item = (k) => (k && ART?.items?.[k] ? { key: k, ...ART.items[k] } : null);
-  const doy = (dk) => Math.floor(Date.parse(dk + "T12:00") / 864e5);
+  /* The season's paintings come in a fixed order for each season of each year, the same for everyone on a given date:
+     a shuffle seeded by the season and year, rearranged so that neighbouring days come from different eras, then walked
+     one painting a day from the season's first day. Nothing repeats until the whole pool has been shown; then a fresh
+     shuffle begins (never opening with the painting that closed the last round). */
+  const dnum = (dk) => Date.UTC(+dk.slice(0, 4), +dk.slice(5, 7) - 1, +dk.slice(8, 10)) / 864e5;
+  const ymd = (y, m, d) => Date.UTC(y, m - 1, d) / 864e5;
+  function easter(y) { // Gregorian computus (Meeus/Jones/Butcher)
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+    return ymd(y, mo, da);
+  }
+  // which run of the season this date belongs to (seed) and how many days into it it falls (idx)
+  function seasonDay(dk, season) {
+    const y = +dk.slice(0, 4), n = dnum(dk), E = easter(y), jan6 = ymd(y, 1, 6);
+    let s = ymd(y, 11, 27); s += (7 - ((s + 4) % 7)) % 7; // first Sunday of Advent: the Sunday on or after 27 November
+    const runs = {
+      advent: [y, s],
+      christmas: dk.slice(5, 7) === "12" ? [y, ymd(y, 12, 25)] : [y - 1, ymd(y - 1, 12, 25)],
+      lent: [y, E - 46], triduum: [y, E - 3], easter: [y, E],
+    };
+    if (runs[season]) return { seed: runs[season][0], idx: Math.max(0, n - runs[season][1]) };
+    // Ordinary Time: one count across both of its stretches in the year, so the summer picks up where winter left off
+    return { seed: y, idx: Math.max(0, n < E ? n - jan6 : E - 46 - jan6 + (n - (E + 50))) };
+  }
+  const rng = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return () => { h += 0x6d2b79f5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const eraOf = (k) => ART?.items?.[k]?.era || "";
+  const runCache = new Map();
+  function round(pool, key, r) {
+    const ck = `${key}:${r}`;
+    if (runCache.has(ck)) return runCache.get(ck);
+    const rand = rng(ck), left = [...pool];
+    for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
+    const prev = r > 0 ? round(pool, key, r - 1) : [], out = [];
+    const last = (n) => out[out.length - n] ?? prev[prev.length - n + out.length];
+    while (left.length) { // the first painting from an era unlike the last two days' (or at least yesterday's); else the next in the shuffle
+      let j = left.findIndex((k) => k !== last(1) && eraOf(k) !== eraOf(last(1)) && eraOf(k) !== eraOf(last(2)));
+      if (j < 0) j = left.findIndex((k) => k !== last(1) && eraOf(k) !== eraOf(last(1)));
+      if (j < 0) j = left.findIndex((k) => k !== last(1));
+      out.push(left.splice(Math.max(0, j), 1)[0]);
+    }
+    if (runCache.size > 40) runCache.clear();
+    runCache.set(ck, out);
+    return out;
+  }
+  function seasonPick(dk, season) {
+    const pool = ART.seasons?.[season] || ART.seasons?.ordinary || [];
+    if (!pool.length) return null;
+    const { seed, idx } = seasonDay(dk, ART.seasons?.[season] ? season : "ordinary");
+    return round(pool, `${season}|${seed}|${pool.join(",")}`, Math.floor(idx / pool.length))[idx % pool.length];
+  }
   const BPM_ART = {
     ready: artReady,
     item,
@@ -311,18 +362,38 @@
       if (!ART) return null;
       for (const c of day?.[4] || []) if (ART.feasts?.[c[3]]) return item(ART.feasts[c[3]]);
       if (ART.dates?.[dk.slice(5)]) return item(ART.dates[dk.slice(5)]);
-      const pool = ART.seasons?.[day?.[0]] || ART.seasons?.ordinary || [];
-      return pool.length ? item(pool[doy(dk) % pool.length]) : null;
+      return item(seasonPick(dk, day?.[0]));
     },
+    _seasonDay: seasonDay,
     portrait: (id) => item(ART?.portraits?.[id]),
     step: (k) => item(ART?.steps?.[k]),
     devotion: (k) => item(ART?.devotions?.[k]),
     mystery: (set) => item(ART?.mysteries?.[set]),
-    caption: (a) => `${a.artist}${a.title ? `, ${a.title}` : ""}`,
-    credit: (a) => `${X("Art", "Arte")}: ${a.title}, ${a.artist}${a.date ? ` (${a.date})` : ""}. ${X("Public domain, via Wikimedia Commons.", "Dominio público, vía Wikimedia Commons.")}`,
+    title: (a) => (window.I18N?.lang === "es" && a.title_es) || a.title,
+    caption: (a) => `${a.artist}${a.title ? `, ${BPM_ART.title(a)}` : ""}`,
+    // "About this painting": the picture whole, what it shows and when it was made
+    about(a) {
+      if (typeof a === "string") a = item(a);
+      if (!a || !C()?.sheet) return;
+      const note = a.note && (window.I18N?.lang === "es" ? a.note.es : a.note.en);
+      const era = a.era ? X(a.era, ERA_ES[a.era] || a.era) : "";
+      C().sheet(`<div class="sheet aboutart"><figure class="artwhole">${BPM_ART.img(a)}</figure>
+        <span class="eyebrow">${esc(X("About this painting", "Sobre esta obra"))}${era ? ` · ${esc(era)}` : ""}</span>
+        <h2>${esc(BPM_ART.title(a))}</h2>
+        <p class="byline">${esc(a.artist)}${a.date ? ` · ${esc(a.date)}` : ""}</p>
+        ${note ? `<p>${esc(note)}</p>` : ""}
+        <p class="gfoot">${esc(BPM_ART.credit(a))} <a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(X("Source", "Fuente"))}</a></p></div>`);
+    },
+    credit: (a) => `${X("Art", "Arte")}: ${BPM_ART.title(a)}, ${a.artist}${a.date ? ` (${a.date})` : ""}. ${X("Public domain, via Wikimedia Commons.", "Dominio público, vía Wikimedia Commons.")}`,
     img: (a, o = {}) => `<img src="${esc(a.src)}" alt="${esc(`${a.title}, ${a.artist}`)}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${a.pos ? ` style="object-position:${esc(a.pos)}"` : ""} onload="this.classList.add('in')" onerror="this.parentNode.classList.add('noart')">`,
-    figure: (a, o = {}) => `<figure class="art ${o.cls || ""}" style="margin:0">${BPM_ART.img(a, o)}${o.nocap ? "" : `<figcaption>${esc(BPM_ART.caption(a))}</figcaption>`}</figure>`,
+    figure: (a, o = {}) => `<figure class="art ${o.cls || ""}" style="margin:0">${BPM_ART.img(a, o)}${o.nocap ? "" : o.about && a.key
+      ? `<figcaption><button class="artabout" data-artabout="${esc(a.key)}" aria-label="${esc(X(`About this painting: ${BPM_ART.caption(a)}`, `Sobre esta obra: ${BPM_ART.caption(a)}`))}"><span>${esc(BPM_ART.caption(a))}</span><i aria-hidden="true">i</i></button></figcaption>`
+      : `<figcaption>${esc(BPM_ART.caption(a))}</figcaption>`}</figure>`,
   };
+  const ERA_ES = { "Early Christian": "Paleocristiano", Byzantine: "Bizantino", "Russian icon": "Icono ruso", Medieval: "Medieval", "Illuminated manuscript": "Manuscrito iluminado",
+    Renaissance: "Renacimiento", "Northern Renaissance": "Renacimiento nórdico", Baroque: "Barroco", "Colonial Americas": "América colonial", "19th century": "Siglo XIX", "Early 20th century": "Principios del siglo XX" };
+  BPM_ART.eraEs = ERA_ES;
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-artabout]"); if (b) { e.preventDefault(); BPM_ART.about(b.dataset.artabout); } });
   window.BPM_ART = BPM_ART;
   artReady();
 
