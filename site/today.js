@@ -105,6 +105,7 @@
     const colour = COLOURS[main?.[1]] || "var(--gold)";
     const art = A()?.forDay(dk, day) || null;
     RIT = { dk, gospel: rd?.gospel || null, gospelDay: rdate, game: feat, potd, colour, also: alsoReady, art,
+      title: main ? celTitle(main, day) : T("today"), dateStr, season: day ? T("season." + day[0]) : "", litKey: main?.[1] || "green",
       saint: () => (sotd.find(({ s }) => isSaint(s)) || sotd[0] || (also ? { id: also.id, s: also, also: true } : null)),
       teaser: `${X("Tomorrow", "Mañana")}: ${[tc && celTitle(tc, trow), G.featured(tk)?.name].filter(Boolean).join(" · ")}` };
     const colName = main?.[1] ? (T("colours." + main[1]) !== "colours." + main[1] ? T("colours." + main[1]) : main[1]) : "";
@@ -125,6 +126,7 @@
           ${cel.slice(1).length ? `<p class="also">${esc(T("alsoToday"))} ${cel.slice(1).map((c) => esc(celTitle(c))).join("; ")}</p>` : ""}
         </div>
         <div class="hflame">${H()?.flame() || ""}</div>
+        ${window.BPM_SHARE ? `<button class="hshare" id="hshare" aria-label="${esc(X("Share today as a picture", "Compartir el día como imagen"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>${X("Share", "Compartir")}</span></button>` : ""}
       </section>
 
       <section class="start" id="start"></section>
@@ -166,6 +168,7 @@
       <section class="tsec" id="inbox" hidden></section>
     </div></div>`;
     drawStart($("#start", root));
+    $("#hshare", root)?.addEventListener("click", () => shareDay());
     if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
     root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));
     // a reading that is opened lights its book in Me; today's Gospel left open for ten seconds is a day with God
@@ -258,8 +261,32 @@
     const sh = $("#startshare", el);
     if (sh) sh.onclick = (e) => shareDay(e.currentTarget);
   }
-  // the finished day as a picture: the four steps and the streak, nothing of the game inside
+  // today as a picture for Stories or the feed: the painting, the day's colour, the feast, a line of the Gospel
+  async function storyData() {
+    const r = RIT, ctx = C(), L = (o) => window.I18N.L(o);
+    if (!r) return null;
+    let gospel = null;
+    if (r.gospel && r.gospelDay === r.dk) {
+      let text = "";
+      // the Bible text is English only for now: in Spanish the reference is given, never a machine translation
+      if (window.I18N.lang !== "es") { try { await ctx.loadBible(); const p = ctx.parseRef(r.gospel); text = p ? window.BPM_SHARE.gospelLine(ctx.verses(p)) : ""; } catch { /* the reference alone */ } }
+      gospel = { ref: ctx.refLabel(r.gospel), text };
+    }
+    await Promise.race([r.also, new Promise((res) => setTimeout(res, 1500))]);
+    const sa = r.saint(), name = sa && isSaint(sa.s) ? L(sa.s).title || sa.s.name : "";
+    const same = (a, b) => String(a).toLowerCase().replace(/[^\p{L}]/gu, "") === String(b).toLowerCase().replace(/[^\p{L}]/gu, "");
+    return { dk: r.dk, dateLine: r.dateStr, season: r.season, title: r.title, litKey: r.litKey, art: r.art, gospel, saint: name && !same(name, r.title) ? name : "", saintLabel: sa?.also ? X("Also remembered today", "También recordamos hoy") : X("Saint of the day", "Santo del día") };
+  }
   function shareDay(btn) {
+    const S = window.BPM_SHARE;
+    if (S && RIT) {
+      const data = storyData();
+      return S.preview(async (fmt) => S.storyCard(await data, fmt), { title: X("Share today", "Compartir el día"), name: `daily-catholic-${RIT.dk}`, label: X(`Today: ${RIT.title}`, `Hoy: ${RIT.title}`) });
+    }
+    return shareDayCard(btn);
+  }
+  // the older picture (the four steps and the streak), where the story card cannot be drawn
+  function shareDayCard(btn) {
     const r = RIT, h = H(), s = h.summary(), st = h.ritual(r.dk);
     const date = new Date(r.dk + "T12:00").toLocaleDateString(window.I18N.locale(), { weekday: "long", month: "long", day: "numeric" });
     return h.share(`The Daily Catholic · ${date}\n${X("Today's Gospel, saint, game and prayer: done.", "Evangelio, santo, juego y oración de hoy: hecho.")}${s.current ? `\n${h.flameText(s)}` : ""}\n${SITE()}`, btn,
@@ -614,5 +641,5 @@
     } catch { /* not readable */ }
   }
 
-  window.BPM_TODAY = { renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
+  window.BPM_TODAY = { storyData, shareDay, renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
 })();

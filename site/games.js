@@ -108,8 +108,15 @@
     return { played: keys.length, wins: rs.filter(T.win).length, cur: streak(game), best: Math.max(best, streak(game)), bars, rs, today: days[dayKey()] ? T.at(days[dayKey()]) : -1 };
   }
 
-  // a picture card through the phone's share sheet where it can take one; otherwise the text, copied as before
+  // the result as text (the phone's share sheet, else copied); the picture has its own button
   const share = (text, btn, card) => window.BPM_HABIT.share(text, btn, card);
+  // the result drawn over the day's painting, as a Story or a square post
+  function shareImage(o) {
+    const S = window.BPM_SHARE; if (!S || !o.card) return;
+    S.preview(async (fmt) => S.gameCard({ ...o.card, mine: o.chal, ...(await S.dayLook(o.dk)) }, fmt), { title: X("Share image", "Compartir imagen"), name: `daily-catholic-${o.id}`, label: `${o.card.title}: ${o.card.big || ""}` });
+  }
+  const IMG_ICON = '<rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="M4 17.500l5-4.500 4 3.500 3-2.500 4.500 3.500"/>';
+  const VS_ICON = '<path d="M5 4l9 9M4 9l5 5M14 13l-2 2M19 4l-9 9M20 9l-5 5M10 13l2 2"/>';
   const cardSub = (dk) => `#${dayIndex(dk) + 1} · ${new Date(dk + "T12:00").toLocaleDateString(window.I18N?.locale(), { month: "long", day: "numeric", year: "numeric" })}`;
 
   /* ---------- data ---------- */
@@ -306,23 +313,30 @@
   /* The result sheet every game ends on. o: { id, dk, tone: win|lose, eyebrow, title, sub, grid (html), body (html),
      text (share text), card (share picture spec) } */
   function showResult(o) {
+    const canImg = !!(window.BPM_SHARE && o.card), canCh = !!(window.BPM_SHARE?.CODEC[o.id] && o.chal);
     const el = openSheet(`<div class="rhead ${o.tone}"><span class="eyebrow">${esc(o.eyebrow)}</span><h2>${esc(o.title)}</h2>${o.sub ? `<p class="rsub">${esc(o.sub)}</p>` : ""}${o.grid ? `<div class="rgrid" aria-hidden="true">${o.grid}</div>` : ""}</div>
-      <button class="qnext big gshare" data-share>${svg(ICON.share)}${X("Share", "Compartir")}</button>
+      <div class="gshares${canImg ? "" : " one"}"><button class="qnext big gshare" data-share>${svg(ICON.share)}${X("Share", "Compartir")}</button>${canImg ? `<button class="ghost big" data-shareimg>${svg(IMG_ICON)}${X("Share image", "Compartir imagen")}</button>` : ""}
+        ${canCh ? `<button class="ghost gchal" data-challenge aria-expanded="false">${svg(VS_ICON)}${X("Challenge a friend", "Reta a un amigo")}</button><div class="chpanel" hidden></div>` : ""}</div>
+      ${canCh ? window.BPM_SHARE.vsHtml(o.id, o.chal) : ""}
       ${o.body ? `<div class="rbody">${o.body}</div>` : ""}${statsHtml(o.id)}${nextHtml(o.id)}`, `result ${o.tone}`);
-    el.querySelector("[data-share]").onclick = (e) => share(o.text, e.currentTarget, o.card);
+    el.querySelector("[data-share]").onclick = (e) => share(o.text, e.currentTarget);
+    el.querySelector("[data-shareimg]")?.addEventListener("click", () => shareImage(o));
+    el.querySelector("[data-challenge]")?.addEventListener("click", (e) => window.BPM_SHARE.challengePanel(e.currentTarget, o.id, o.chal));
     tick();
   }
   // the card left on the page once a game is over, so coming back later still shows the answer and the way on
   function doneCard(o) {
     return `<div class="qcard gdone ${o.tone}"><span class="eyebrow">${esc(o.eyebrow)}</span><h2>${esc(o.title)}</h2>${o.body || ""}
-      <div class="gbtns"><button class="qnext" data-act="results">${svg(ICON.stats)}${X("See results", "Ver resultados")}</button><button class="ghost" data-share2>${svg(ICON.share)}${X("Share", "Compartir")}</button></div>
+      ${window.BPM_SHARE && o.chal ? window.BPM_SHARE.vsHtml(o.id, o.chal) : ""}
+      <div class="gbtns"><button class="qnext" data-act="results">${svg(ICON.stats)}${X("See results", "Ver resultados")}</button><button class="ghost" data-share2>${svg(ICON.share)}${X("Share", "Compartir")}</button>${window.BPM_SHARE && o.card ? `<button class="ghost" data-shareimg2>${svg(IMG_ICON)}${X("Share image", "Compartir imagen")}</button>` : ""}</div>
       <p class="gcount">${X("Next puzzle in", "Próximo juego en")} <b data-countdown>${countdown()}</b></p></div>`;
   }
   // a game has just ended (fresh) or was already over when opened: leave the card; after a fresh finish, celebrate and raise the sheet
   async function conclude(root, slot, o, fresh, delay = 900) {
     const mine = mountId;
     slot.innerHTML = doneCard(o);
-    slot.querySelector("[data-share2]").onclick = (e) => share(o.text, e.currentTarget, o.card);
+    slot.querySelector("[data-share2]").onclick = (e) => share(o.text, e.currentTarget);
+    slot.querySelector("[data-shareimg2]")?.addEventListener("click", () => shareImage(o));
     tick();
     if (!fresh) return;
     if (o.tone === "win") celebrate(root); else buzz("bad");
@@ -613,8 +627,10 @@
       const hints = st.hints ? X(`${st.hints} ${st.hints > 1 ? "hints" : "hint"}`, `${st.hints} ${st.hints > 1 ? "pistas" : "pista"}`) : X("No hints", "Sin pistas");
       const body = `<p>${esc(tx(t, "explain"))} ${t.ref ? `<button class="ref" data-ref="${esc(t.ref)}">${esc(C().refLabel(t.ref))}</button>` : ""}</p>${people ? `<div class="chips">${people}</div>` : ""}`;
       return { id: "threads", dk, tone: "win", eyebrow: `${X("Every thread found", "Todos los hilos encontrados")} · ${hints}`, title: tx(t, "title"), grid: `<span class="emo">${emoji}</span>`, body,
-        text: `The Daily Catholic · ${NAMES.threads()} #${n}\n“${tx(t, "title")}”\n${emoji}\n${SITE}`,
-        card: { title: NAMES.threads(), sub: cardSub(dk), rows: [emoji.length > 16 ? emoji.replace(/🧵/gu, "").concat(` 🧵×${st.log.filter((x) => x === "W").length}`) : emoji], big: hints } };
+        // the clue the board opens with, never the theme's name (the golden thread spells that)
+        text: `The Daily Catholic · ${NAMES.threads()} #${n}\n“${tx(t, "clue") || tx(t, "title")}”\n${emoji}\n${SITE}#threads`,
+        chal: { log: st.log.map((x) => (x === "S" ? "s" : x === "H" ? "h" : "w")).join("") },
+        card: { id: "threads", title: NAMES.threads(), sub: cardSub(dk), big: hints } };
     };
     function finish() {
       if ($("#tdone", root).childElementCount) return;
@@ -777,8 +793,9 @@
         title: won ? (st.mistakes ? X("Solved!", "¡Resuelto!") : X("Perfect!", "¡Perfecto!")) : X("So close", "Casi"),
         sub: won ? (st.mistakes ? X(`${st.mistakes} ${st.mistakes > 1 ? "mistakes" : "mistake"}`, `${st.mistakes} ${st.mistakes > 1 ? "errores" : "error"}`) : X("No mistakes", "Sin errores")) : X("Here is how they belong together. A new board tomorrow.", "Así es como van juntos. Mañana hay tablero nuevo."),
         grid: st.guesses.map((gs) => `<div class="sqrow">${gs.map((g) => `<i class="c${groups[g].c}"></i>`).join("")}</div>`).join(""), body,
-        text: `The Daily Catholic · ${NAMES.links()} #${n}\n${grid}\n${SITE}`,
-        card: { title: NAMES.links(), sub: cardSub(dk), cells: st.guesses.map((gs) => gs.map((g) => groups[g].c)), big: won ? (st.mistakes ? X("Solved", "Resuelto") : X("Perfect", "Perfecto")) : "" } };
+        text: `The Daily Catholic · ${NAMES.links()} #${n}\n${grid}\n${SITE}#links`,
+        chal: { rows: st.guesses.map((gs) => gs.map((g) => groups[g].c - 1)) },
+        card: { id: "links", title: NAMES.links(), sub: cardSub(dk), big: won ? (st.mistakes ? X(`Solved · ${st.mistakes} ${st.mistakes > 1 ? "mistakes" : "mistake"}`, `Resuelto · ${st.mistakes} ${st.mistakes > 1 ? "errores" : "error"}`) : X("Perfect", "Perfecto")) : X(`${st.solved.length} of 4 groups`, `${st.solved.length} de 4 grupos`) } };
     };
     async function end(fresh) {
       const won = st.solved.length === 4;
@@ -913,7 +930,7 @@
       $("#adone", root).innerHTML = `<div class="qcard"><span class="eyebrow">${lost ? X("The hidden name was", "El nombre oculto era") : X("The hidden name", "El nombre oculto")}</span><h2>${esc(h.name)}</h2><p>${esc(h.summary)}</p>
         <div class="chips">${C().chip(h.id)}${pz.clues.map((p) => C().chip(p.id)).join("")}</div>
         <p class="qmeta">${hints ? `${hints} ${X(hints > 1 ? "hints used" : "hint used", hints > 1 ? "pistas usadas" : "pista usada")} · ` : `${X("No hints!", "¡Sin pistas!")} · `}${streakText("acrostic")}</p><button class="qnext" id="ashare">${X("Share result", "Compartir resultado")}</button></div>`;
-      $("#ashare", root).onclick = (e) => share(`The Daily Catholic · ${NAMES.acrostic()} #${dayIndex(dk) + 1}\n${pz.clues.map((_, i) => (!st.solved.includes(i) ? "▫️" : st.reveals[i] ? "🕯️" : "✝️")).join("")}${lost ? " ✖️" : ""} ${h.name.length} ${X("letters", "letras")}\n${SITE}`, e.currentTarget,
+      $("#ashare", root).onclick = (e) => share(`The Daily Catholic · ${NAMES.acrostic()} #${dayIndex(dk) + 1}\n${pz.clues.map((_, i) => (!st.solved.includes(i) ? "▫️" : st.reveals[i] ? "🕯️" : "✝️")).join("")}${lost ? " ✖️" : ""} ${h.name.length} ${X("letters", "letras")}\n${SITE}#acrostic`, e.currentTarget,
         { title: NAMES.acrostic(), sub: cardSub(dk), cells: [pz.clues.map((_, i) => (!st.solved.includes(i) ? "off" : st.reveals[i] ? "present" : "on"))], big: lost ? X("Not today", "Hoy no") : hints ? X(`${hints} ${hints > 1 ? "hints" : "hint"}`, `${hints} ${hints > 1 ? "pistas" : "pista"}`) : X("No hints", "Sin pistas") });
     }
     wireHead(root, "acrostic", null);
@@ -1148,8 +1165,9 @@
       const body = rounds.map((r, i) => `<p class="taprow ${band(st.guesses[i].s)}"><i></i><span><b>${esc(r.place.name)}</b> <span class="qmeta">${Math.round(st.guesses[i].d)} km · ${st.guesses[i].s} ${X("pts", "puntos")}</span><br>${esc(r.event.q)}</span></p>`).join("");
       return { id: "tap", dk, tone: good ? "win" : "lose", eyebrow: sum >= MAX * 0.8 ? X("A true pilgrim", "Todo un peregrino") : good ? X("Well travelled", "Buen viajero") : X("The map grows familiar with time", "El mapa se vuelve familiar con el tiempo"),
         title: `${num(sum)} / ${num(MAX)}`, grid: `<span class="emo">${marks}</span>`, body,
-        text: `The Daily Catholic · ${NAMES.tap()} #${n}\n${marks} ${sum}/${MAX}\n${SITE}`,
-        card: { title: NAMES.tap(), sub: cardSub(dk), rows: [marks], big: `${num(sum)} / ${num(MAX)}` } };
+        text: `The Daily Catholic · ${NAMES.tap()} #${n}\n${marks} ${sum}/${MAX}\n${SITE}#tap`,
+        chal: { s: st.guesses.map((x) => Math.max(0, Math.min(1000, Math.round(x.s) || 0))) },
+        card: { id: "tap", title: NAMES.tap(), sub: cardSub(dk), big: `${num(sum)} / ${num(MAX)}` } };
     };
     // the day on one map: every pin, every answer and the line between them
     function summaryMaps(slot) {
@@ -1316,8 +1334,9 @@
       const body = `<p>${esc(ans.explain)}</p><div class="chips">${ans.person ? C().chip(ans.person) : ""}${ans.ref ? `<button class="ref" data-ref="${esc(ans.ref)}">${esc(C().refLabel(ans.ref))}</button>` : ""}</div>`;
       return { id: "loaves", dk, tone: w ? "win" : "lose", eyebrow: w ? X(`Solved in ${tries}`, `Resuelto en ${tries}`) : X("Today's word was", "La palabra de hoy era"), title: ans.shown || ans.w,
         grid: st.guesses.map((g) => `<div class="sqrow">${scoreGuess(g, ans.w).map((v) => `<i class="${v}"></i>`).join("")}</div>`).join(""), body,
-        text: `The Daily Catholic · ${NAMES.loaves()} #${n} ${w ? tries : "X"}/6\n${grid}\n${SITE}`,
-        card: { title: NAMES.loaves(), sub: cardSub(dk), cells: st.guesses.map((g) => scoreGuess(g, ans.w)), big: `${w ? tries : "X"}/6` } };
+        text: `The Daily Catholic · ${NAMES.loaves()} #${n} ${w ? tries : "X"}/6\n${grid}\n${SITE}#loaves`,
+        chal: { rows: st.guesses.map((g) => scoreGuess(g, ans.w).map((v) => (v === "correct" ? 2 : v === "present" ? 1 : 0))) },
+        card: { id: "loaves", title: NAMES.loaves(), sub: cardSub(dk), big: `${w ? tries : "X"}/6` } };
     };
     function finish(fresh) {
       if ($("#wdone", root).childElementCount) return;
@@ -1608,8 +1627,9 @@
       return { id: "pilgrim", dk, tone: st.won ? "win" : "lose", eyebrow: st.won ? X("You found today's pilgrim", "Encontraste al peregrino de hoy") : X("Today's pilgrim was", "El peregrino de hoy era"), title: short(g.p.name),
         sub: `${c} / ${maxC} ${X("candles", "velas")}${st.won && st.wonEarly ? ` · ${X("named early", "antes de terminar")}` : ""}`,
         grid: `<span class="candles mini">${Array.from({ length: maxC }, (_, i) => candle(i < c)).join("")}</span>`, body,
-        text: `The Daily Catholic · ${NAMES.pilgrim()} #${n}\n${STATIONS.map((x) => (st.good[x.id] ? "🕯️" : "▫️")).join("")}${st.won ? (st.wonEarly ? " ✨" : " ✝️") : " ✖️"}  ${c}/${maxC}\n${SITE}`,
-        card: { title: NAMES.pilgrim(), sub: cardSub(dk), cells: [Array.from({ length: maxC }, (_, i) => (i < c ? "on" : "off"))], big: `${c} / ${maxC} ${X("candles", "velas")}` } };
+        text: `The Daily Catholic · ${NAMES.pilgrim()} #${n}\n${STATIONS.map((x) => (st.good[x.id] ? "🕯️" : "▫️")).join("")}${st.won ? (st.wonEarly ? " ✨" : " ✝️") : " ✖️"}  ${c}/${maxC}\n${SITE}#pilgrim`,
+        chal: { c, m: maxC, w: st.won ? (st.wonEarly ? 2 : 1) : 0, s: STATIONS.map((x) => (st.good[x.id] ? 1 : 0)) },
+        card: { id: "pilgrim", title: NAMES.pilgrim(), sub: cardSub(dk), big: `${c} / ${maxC} ${X("candles", "velas")}`, note: st.won ? (st.wonEarly ? X("Named early", "Acertado antes de tiempo") : X("Pilgrim found", "Peregrino encontrado")) : "" } };
     };
     function finish(fresh) {
       if (!over()) { $("#pdone", root).innerHTML = ""; return; }
@@ -1690,7 +1710,10 @@
       await ready();
       if (view === "pilgrim") await C().loadBible();
       if (mine !== mountId) return; // another view was opened while the data loaded
-      return await render(root);
+      await render(root);
+      // a friend's challenge from a link: what they did, over the board (nothing of the answer)
+      if (mine === mountId) window.BPM_SHARE?.banner(view, root, playedToday(view));
+      return;
     } catch (e) {
       if (mine === mountId) root.innerHTML = `<p class="loading">${X("This game could not load", "Este juego no se pudo cargar")} (${esc(e.message)}). ${X("Reload to try again.", "Recarga la página para intentarlo de nuevo.")}</p>`;
     }

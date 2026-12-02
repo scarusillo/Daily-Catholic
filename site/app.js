@@ -83,7 +83,16 @@
   let routedDay = null, lastSection = null;
   function route() {
     routedDay = todayKey();
-    let h = decodeURIComponent(location.hash.slice(1));
+    // "#play/loaves?c=…&d=…" is a friend's challenge: the game opens, the challenge is kept, the address is tidied
+    let raw = location.hash.slice(1), query = "";
+    const qi = raw.indexOf("?");
+    if (qi >= 0) { query = raw.slice(qi + 1); raw = raw.slice(0, qi); }
+    let h = raw;
+    try { h = decodeURIComponent(raw); } catch { /* a malformed address opens Today */ }
+    const pm = /^play\/([a-z]+)$/.exec(h);
+    if (pm) h = GAME_VIEWS.includes(pm[1]) ? pm[1] : "play";
+    if (query && GAME_VIEWS.includes(h)) { try { window.BPM_SHARE?.takeChallenge(h, query); } catch { /* ignored */ } }
+    if (query || pm) history.replaceState(null, "", "#" + h);
     if (h === "collection") h = "me"; // the old name of the Me page
     let anchor = null, readPath = null;
     if (h === "privacy" || h === "credits" || h === "backup") { anchor = h; }
