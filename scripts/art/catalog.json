@@ -3250,23 +3250,8 @@
    "pools": [],
    "pos": "50% 25%",
    "note": {
-    "en": "Saint Vincent de Paul (1581–1660), a French priest, gave his life to the poor. With Saint Louise de Marillac he founded the Daughters of Charity, and he also founded the Congregation of the Mission. This portrait was painted in his lifetime.",
-    "es": "San Vicente de Paúl (1581-1660), sacerdote francés, dedicó su vida a los pobres. Con santa Luisa de Marillac fundó las Hijas de la Caridad, y fundó también la Congregación de la Misión. Este retrato se pintó en vida del santo."
-   }
-  },
-  "lorenzetti_elizabeth": {
-   "file": "File:Ambrogio Lorenzetti - Saint Elizabeth of Hungary - P15n10 - Isabella Stewart Gardner Museum.jpg",
-   "width": 2000,
-   "title": "Saint Elizabeth of Hungary",
-   "title_es": "Santa Isabel de Hungría",
-   "artist": "Ambrogio Lorenzetti",
-   "date": "14th century",
-   "era": "Medieval",
-   "pools": [],
-   "pos": "50% 20%",
-   "note": {
-    "en": "Saint Elizabeth of Hungary (1207–1231), a king's daughter, spent her fortune on the poor and built a hospital where she nursed the sick herself. She died at twenty-four. The panel is in the Isabella Stewart Gardner Museum, Boston.",
-    "es": "Santa Isabel de Hungría (1207-1231), hija de un rey, gastó su fortuna en los pobres y construyó un hospital donde ella misma cuidaba a los enfermos. Murió a los veinticuatro años. La tabla está en el Museo Isabella Stewart Gardner de Boston."
+    "en": "Saint Vincent de Paul (1581–1660), a French priest, gave his life to the poor. With Saint Louise de Marillac he founded the Daughters of Charity, and he also founded the Congregation of the Mission.",
+    "es": "San Vicente de Paúl (1581-1660), sacerdote francés, dedicó su vida a los pobres. Con santa Luisa de Marillac fundó las Hijas de la Caridad, y fundó también la Congregación de la Misión."
    }
   },
   "lotto_lucy": {
@@ -3312,38 +3297,6 @@
    "note": {
     "en": "The only portrait of Saint Teresa of Ávila (1515–1582) painted in her lifetime, when she was sixty-one. Teresa reformed the Carmelite order and wrote The Interior Castle; she is a Doctor of the Church. It is kept by the Carmelite nuns of Seville.",
     "es": "El único retrato de santa Teresa de Jesús (1515-1582) pintado en vida, cuando tenía sesenta y un años. Teresa reformó la orden del Carmen y escribió Las moradas; es doctora de la Iglesia. Lo conservan las carmelitas de Sevilla."
-   }
-  },
-  "ignatius": {
-   "file": "File:Peter Paul Rubens. Heilige Ignatius van Loyola, GD019452.jpg",
-   "width": 4727,
-   "title": "Saint Ignatius of Loyola",
-   "title_es": "San Ignacio de Loyola",
-   "artist": "Peter Paul Rubens",
-   "date": "17th century",
-   "era": "Baroque",
-   "pools": [],
-   "pos": "50% 25%",
-   "note": {
-    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier who turned to God while recovering from a wound, wrote the Spiritual Exercises and founded the Society of Jesus, the Jesuits.",
-    "es": "San Ignacio de Loyola (1491-1556), soldado vasco que se convirtió a Dios mientras se recuperaba de una herida, escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas."
-   }
-  },
-  "domenichino_john": {
-   "file": "File:Zampieri St John Evangelist.jpg",
-   "width": 4569,
-   "title": "Saint John the Evangelist",
-   "title_es": "San Juan Evangelista",
-   "artist": "Domenichino",
-   "date": "c. 1621–1629",
-   "era": "Baroque",
-   "pools": [
-    "christmas"
-   ],
-   "pos": "50% 20%",
-   "note": {
-    "en": "Saint John looks up for inspiration as he writes his Gospel, with his eagle at his side; an angel holds the book. The painting is in the National Gallery, London.",
-    "es": "San Juan mira hacia lo alto buscando inspiración mientras escribe su Evangelio, con su águila al lado; un ángel sostiene el libro. La pintura está en la National Gallery de Londres."
    }
   },
   "kramskoi": {
@@ -3420,7 +3373,7 @@
    "date": "late 14th century",
    "era": "Medieval",
    "pools": [],
-   "pos": "50% 15%",
+   "pos": "50% 12%",
    "note": {
     "en": "Andrea Vanni knew Saint Catherine of Siena (1347–1380) personally, and this fresco in the church of San Domenico, Siena, is thought to be the earliest likeness of her. She holds a lily, and a kneeling follower kisses her hand.",
     "es": "Andrea Vanni conoció personalmente a santa Catalina de Siena (1347-1380), y este fresco de la iglesia de Santo Domingo de Siena se considera su imagen más antigua. Sostiene una azucena, y una seguidora arrodillada le besa la mano."
@@ -3437,8 +3390,8 @@
    "pools": [],
    "pos": "50% 30%",
    "note": {
-    "en": "Saint Dominic (1170–1221), founder of the Order of Preachers, embraces the foot of the cross. Fra Angelico, himself a Dominican friar, painted this fresco in the cloister of San Marco, Florence.",
-    "es": "Santo Domingo (1170-1221), fundador de la Orden de Predicadores, abraza el pie de la cruz. Fra Angélico, él mismo fraile dominico, pintó este fresco en el claustro de San Marcos de Florencia."
+    "en": "Saint Dominic (1170–1221), founder of the Order of Preachers, gazes up at the crucified Christ. This is a detail of the fresco Fra Angelico, himself a Dominican friar, painted in the cloister of San Marco, Florence.",
+    "es": "Santo Domingo (1170-1221), fundador de la Orden de Predicadores, eleva la mirada hacia Cristo crucificado. Es un detalle del fresco que Fra Angélico, él mismo fraile dominico, pintó en el claustro de San Marcos de Florencia."
    }
   },
   "aquinas": {
@@ -3480,7 +3433,7 @@
    "date": "early 16th century",
    "era": "Northern Renaissance",
    "pools": [],
-   "pos": "50% 30%",
+   "pos": "50% 40%",
    "note": {
     "en": "Saint Bernard of Clairvaux (1090–1153), a Cistercian abbot and Doctor of the Church, kneels before the Virgin and Child. He was famous for his preaching and his love for Our Lady.",
     "es": "San Bernardo de Claraval (1090-1153), abad cisterciense y doctor de la Iglesia, está arrodillado ante la Virgen y el Niño. Fue famoso por su predicación y por su amor a la Virgen."
@@ -3497,8 +3450,8 @@
    "pools": [],
    "pos": "50% 20%",
    "note": {
-    "en": "Saint Patrick (5th century), carried off from Britain as a slave to Ireland, escaped, became a priest and returned as bishop to bring the Gospel to the Irish. This window shows him preaching before the High King Laoghaire.",
-    "es": "San Patricio (siglo V), llevado como esclavo de Britania a Irlanda, escapó, se hizo sacerdote y regresó como obispo para llevar el Evangelio a los irlandeses. Esta vidriera lo muestra predicando ante el gran rey Laoghaire."
+    "en": "Saint Patrick (5th century), carried off from Britain as a slave to Ireland, escaped, became a priest and returned as bishop to bring the Gospel to the Irish. Here he holds up a shamrock, which tradition says he used to explain the Holy Trinity.",
+    "es": "San Patricio (siglo V), llevado como esclavo de Britania a Irlanda, escapó, se hizo sacerdote y regresó como obispo para llevar el Evangelio a los irlandeses. Aquí sostiene un trébol, con el que, según la tradición, explicaba la Santísima Trinidad."
    }
   },
   "champaigne_scholastica": {
@@ -3514,6 +3467,194 @@
    "note": {
     "en": "Saint Scholastica and her twin brother Saint Benedict meet with two companions. According to Saint Gregory the Great, at their last yearly meeting her prayer brought a storm that kept Benedict talking with her about heaven through the night; she died three days later.",
     "es": "Santa Escolástica y su hermano gemelo san Benito se encuentran con dos compañeros. Según san Gregorio Magno, en su último encuentro anual la oración de ella desató una tormenta que retuvo a Benito conversando sobre el cielo toda la noche; ella murió tres días después."
+   }
+  },
+  "cuzco_dormition": {
+   "file": "File:Anonymous Cusco School - Dormancy of the Virgin - Google Art Project.jpg",
+   "width": 4001,
+   "title": "The Dormition of the Virgin",
+   "title_es": "El tránsito de la Virgen",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 35%",
+   "note": {
+    "en": "The apostles gather around the bed of the Virgin Mary at the end of her earthly life. The Church celebrates her Assumption, body and soul, into heaven on August 15.",
+    "es": "Los apóstoles se reúnen alrededor del lecho de la Virgen María al final de su vida terrena. La Iglesia celebra su Asunción en cuerpo y alma al cielo el 15 de agosto."
+   }
+  },
+  "cuzco_eliel": {
+   "file": "File:Anonymous Cusco School - Archangel Eliel with Harquebus - Google Art Project.jpg",
+   "width": 2561,
+   "title": "The Archangel Eliel",
+   "title_es": "El arcángel Eliel",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "easter",
+    "ordinary"
+   ],
+   "pos": "50% 15%",
+   "note": {
+    "en": "An archangel in the dress of a Spanish nobleman carries an arquebus as a soldier of God's army. Series of such angels, each with a name, were painted for Andean churches in the 17th and 18th centuries.",
+    "es": "Un arcángel vestido como un noble español lleva un arcabuz como soldado del ejército de Dios. En los siglos XVII y XVIII se pintaron para las iglesias andinas series de estos ángeles, cada uno con su nombre."
+   }
+  },
+  "cuzco_magi": {
+   "file": "File:Anonymous Cusco School - Adoration of the Magi - Google Art Project.jpg",
+   "width": 2936,
+   "title": "The Adoration of the Magi",
+   "title_es": "La adoración de los Reyes Magos",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "christmas"
+   ],
+   "pos": "50% 35%",
+   "note": {
+    "en": "The three kings bring their gifts to the Christ Child on Mary's lap. Cuzco painters decorated the robes with fine designs of gold.",
+    "es": "Los tres Reyes traen sus regalos al Niño Jesús en el regazo de María. Los pintores cuzqueños adornaban los mantos con finos dibujos de oro."
+   }
+  },
+  "cuzco_goldfinch": {
+   "file": "File:Anonymous Cusco School - Holy Family with Saint John and a Goldfinch - Google Art Project.jpg",
+   "width": 3199,
+   "title": "The Holy Family with Saint John and a Goldfinch",
+   "title_es": "La Sagrada Familia con san Juanito y un jilguero",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "christmas",
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "The Holy Family with the little John the Baptist and a goldfinch. Because the goldfinch feeds among thistles and thorns, painters used it as a quiet sign of the Passion to come.",
+    "es": "La Sagrada Familia con el pequeño Juan el Bautista y un jilguero. Como el jilguero se alimenta entre cardos y espinas, los pintores lo usaban como un discreto signo de la Pasión que vendría."
+   }
+  },
+  "cuzco_marriage": {
+   "file": "File:Anonymous Cusco School - The Marriage of the Virgin - Google Art Project.jpg",
+   "width": 5503,
+   "title": "The Marriage of the Virgin",
+   "title_es": "Los desposorios de la Virgen",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "advent",
+    "ordinary"
+   ],
+   "pos": "50% 35%",
+   "note": {
+    "en": "Mary and Joseph are joined in marriage by the high priest. Joseph holds the staff that, according to an old tradition, flowered to show he was God's choice.",
+    "es": "María y José se unen en matrimonio ante el sumo sacerdote. José lleva la vara que, según una antigua tradición, floreció para mostrar que él era el elegido de Dios."
+   }
+  },
+  "cuzco_rosary": {
+   "file": "File:Anonymous Cusco School - Our Lady of the Rosary with Saint Dominic and Saint Rose - Google Art Project.jpg",
+   "width": 3681,
+   "title": "Our Lady of the Rosary with Saint Dominic and Saint Rose",
+   "title_es": "La Virgen del Rosario con santo Domingo y santa Rosa",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Our Lady of the Rosary holds the Christ Child between two Dominican saints: Saint Dominic, to whom tradition credits the rosary, and Saint Rose of Lima.",
+    "es": "La Virgen del Rosario sostiene al Niño Jesús entre dos santos dominicos: santo Domingo, a quien la tradición atribuye el rosario, y santa Rosa de Lima."
+   }
+  },
+  "cuzco_rose": {
+   "file": "File:Anonymous Cusco School - Saint Rose of Lima with Child Jesus - Google Art Project.jpg",
+   "width": 2678,
+   "title": "Saint Rose of Lima with the Child Jesus",
+   "title_es": "Santa Rosa de Lima con el Niño Jesús",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Rose of Lima, the first canonized saint of the Americas, with the Child Jesus. She is crowned with roses, as she is usually shown.",
+    "es": "Santa Rosa de Lima, la primera santa canonizada de América, con el Niño Jesús. Lleva una corona de rosas, como suele representarse."
+   }
+  },
+  "cuzco_aquinas": {
+   "file": "File:Anonymous Cusco School - Saint Thomas Aquinas, Protector of the University of Cusco - Google Art Project.jpg",
+   "width": 2887,
+   "title": "Saint Thomas Aquinas, Protector of the University of Cuzco",
+   "title_es": "Santo Tomás de Aquino, protector de la Universidad del Cuzco",
+   "artist": "Cuzco School",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Thomas Aquinas, the great Dominican teacher, is shown as patron and protector of the university of Cuzco, Peru.",
+    "es": "Santo Tomás de Aquino, el gran maestro dominico, aparece como patrono y protector de la universidad del Cuzco, en el Perú."
+   }
+  },
+  "villalpando_annunc": {
+   "file": "File:Cristóbal de Villalpando - The Annunciation - Google Art Project.jpg",
+   "width": 1829,
+   "title": "The Annunciation",
+   "title_es": "La Anunciación",
+   "artist": "Cristóbal de Villalpando",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "advent"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "The angel Gabriel greets Mary, and the Holy Spirit comes upon her (Luke 1:26–38). Cristóbal de Villalpando was the great painter of late 17th-century Mexico, known for the vast canvases of the cathedrals of Mexico City and Puebla.",
+    "es": "El ángel Gabriel saluda a María, y el Espíritu Santo desciende sobre ella (Lucas 1,26-38). Cristóbal de Villalpando fue el gran pintor del México de finales del siglo XVII, conocido por los enormes lienzos de las catedrales de México y Puebla."
+   }
+  },
+  "villalpando_betrothal": {
+   "file": "File:Cristóbal de Villalpando - The Betrothal of the Virgin to Saint Joseph - Google Art Project.jpg",
+   "width": 1499,
+   "title": "The Betrothal of the Virgin and Saint Joseph",
+   "title_es": "Los desposorios de la Virgen y san José",
+   "artist": "Cristóbal de Villalpando",
+   "date": "late 17th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Mary and Joseph are joined in marriage. Villalpando, a native of Mexico City, filled his scenes with bright colour and movement.",
+    "es": "María y José se unen en matrimonio. Villalpando, nacido en la Ciudad de México, llenaba sus escenas de color y movimiento."
+   }
+  },
+  "merle_elizabeth": {
+   "file": "File:Hugues Merle - Saint Elizabeth of Hungary - 56.284 - Detroit Institute of Arts.jpg",
+   "width": 1500,
+   "title": "Saint Elizabeth of Hungary",
+   "title_es": "Santa Isabel de Hungría",
+   "artist": "Hugues Merle",
+   "date": "19th century",
+   "era": "19th century",
+   "pools": [],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Elizabeth of Hungary (1207–1231), a king's daughter, spent her fortune on the poor and built a hospital where she nursed the sick herself. She died at twenty-four. The painting is in the Detroit Institute of Arts.",
+    "es": "Santa Isabel de Hungría (1207-1231), hija de un rey, gastó su fortuna en los pobres y construyó un hospital donde ella misma cuidaba a los enfermos. Murió a los veinticuatro años. La pintura está en el Instituto de Arte de Detroit."
    }
   }
  },
@@ -3571,7 +3712,7 @@
   "dominic": "angelico_dominic",
   "lawrence": "angelico_lawrence",
   "clare": "clare",
-  "assumption_vigil": "rublev_dormition",
+  "assumption_vigil": "cuzco_dormition",
   "assumption": "titian_assumption",
   "bvm_queenship": "coronation",
   "rose_lima": "rose_lima",
@@ -3604,11 +3745,11 @@
   "bvm_mount_carmel": "berrio_carmen",
   "borromeo": "borromeo",
   "vincent_de_paul": "vincent_de_paul",
-  "elizabeth_of_hungary": "lorenzetti_elizabeth",
   "lucy": "lotto_lucy",
   "bernard": "bernard",
   "patrick": "patrick",
-  "scholastica": "champaigne_scholastica"
+  "scholastica": "champaigne_scholastica",
+  "elizabeth_of_hungary": "merle_elizabeth"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
@@ -3660,12 +3801,12 @@
   "bvm_mount_carmel": "berrio_carmen",
   "borromeo": "borromeo",
   "vincent_de_paul": "vincent_de_paul",
-  "elizabeth_of_hungary": "lorenzetti_elizabeth",
   "lucy": "lotto_lucy",
   "joan_of_arc": "joan_of_arc",
   "bernard": "bernard",
   "patrick": "patrick",
-  "scholastica": "champaigne_scholastica"
+  "scholastica": "champaigne_scholastica",
+  "elizabeth_of_hungary": "merle_elizabeth"
  },
  "devotions": {
   "rosary": "rosary",
