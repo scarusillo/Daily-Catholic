@@ -37,16 +37,21 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "data").mkdir(parents=True)
-    for f in ("favicon.svg", "og.png", "app.js", "app.css", "games.css", "share.css", "config.js", "count.js", "i18n.js", "habit.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js"):
+    for f in ("favicon.svg", "og.png", "app.js", "app.css", "games.css", "share.css", "account.css", "config.js", "count.js", "i18n.js", "habit.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js"):
         shutil.copy(SITE / f, DIST / f)
     shutil.copytree(DATA, DIST / "data", dirs_exist_ok=True)
+    # Optional accounts: until infra/accounts.tf is applied, "api/config" is this placeholder, so the app quietly
+    # keeps every account feature hidden (and no request fails). Once CloudFront sends /api/* to the account
+    # service, the service answers this address instead and the placeholder is never reached.
+    (DIST / "api").mkdir()
+    (DIST / "api/config").write_text('{"accounts": false}\n', encoding="utf-8")
     shutil.copytree(SITE / "vendor", DIST / "vendor", dirs_exist_ok=True)
     # sacred art: copied as is, never precached (the service worker keeps each painting once it has been shown)
     if (SITE / "art").exists():
         shutil.copytree(SITE / "art", DIST / "art", dirs_exist_ok=True)
     body = (SITE / "index.html").read_text(encoding="utf-8")
     url = re.search(r'siteUrl:\s*"([^"]+)"', (SITE / "config.js").read_text(encoding="utf-8")).group(1)
-    desc = "Daily Mass readings, the saint of the day, prayers and a guided Rosary, short daily Bible games, and every person in the Catholic Bible and how they connect. Free, no ads, no account."
+    desc = "Daily Mass readings, the saint of the day, prayers and a guided Rosary, short daily Bible games, and every person in the Catholic Bible and how they connect. Free, no ads, no account needed."
     head = """<!doctype html>
 <html lang="en">
 <head>
@@ -95,7 +100,7 @@ def main():
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
     }, indent=1), encoding="utf-8")
-    files = ["./", "index.html", "app.js", "app.css", "games.css", "share.css", "config.js", "count.js", "i18n.js", "habit.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "manifest.webmanifest", "icon-192.png", "favicon.svg"] + \
+    files = ["./", "index.html", "app.js", "app.css", "games.css", "share.css", "account.css", "config.js", "count.js", "i18n.js", "habit.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js", "manifest.webmanifest", "icon-192.png", "favicon.svg"] + \
             [f"data/{f.relative_to(DATA).as_posix()}" for f in DATA.rglob("*.json")] + ["vendor/d3.min.js"] + [f"vendor/fonts/{f.name}" for f in sorted((SITE / "vendor/fonts").iterdir())]
     version = str(int(max(p.stat().st_mtime for p in DIST.rglob("*") if p.is_file())))
     (DIST / "sw.js").write_text(f"""// Offline support: cache the app shell and data; refresh in the background.
@@ -111,6 +116,8 @@ self.addEventListener("fetch", (e) => {{
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  // the account service (sign-in config, saved progress) is always asked fresh, never cached
+  if (/[/]api[/]/.test(url.pathname)) return;
   const keep = (r) => {{ if (r.ok) {{ const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }} return r; }};
   // paintings: kept in their own cache across versions, fetched only when first shown
   if (/[/]art[/]/.test(url.pathname)) {{

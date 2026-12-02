@@ -1,0 +1,51 @@
+/* Optional accounts (account.js): the sign-in sheet, the Me page's invitation and settings row, and the small
+   "save your progress?" note after a game. Same tokens as app.css, so both themes follow. */
+.acsheet { display: grid; gap: var(--s3); padding-top: var(--s2); }
+.acsheet h2 { font-size: 1.6rem; margin: 2px 0 0; }
+.acsheet h2:focus { outline: none; }
+.acsheet .lede { margin: 0; }
+.acsheet p { margin: 0; }
+.acform { display: grid; gap: 6px; max-width: 420px; font-family: var(--font-ui); }
+.acform label { font-weight: 700; font-size: .95rem; margin-top: 6px; }
+.acform input[type=email], .acform input[type=password], .acform input[type=text] { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); font: inherit; font-family: var(--font-ui); font-size: 1.05rem; }
+.acform input:focus-visible { border-color: var(--lapis); }
+.acform input.accode { font-size: 1.5rem; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; max-width: 260px; }
+.acform .qnext { justify-self: stretch; justify-content: center; min-height: 50px; margin-top: var(--s2); font-size: 1.05rem; }
+.acform .qnext:disabled { opacity: .6; }
+.achint { color: var(--muted); font-size: .85rem; }
+.acform label.acshow { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--muted); margin: 2px 0 0; cursor: pointer; min-height: 32px; }
+.acshow input { width: 18px; height: 18px; accent-color: var(--lapis); margin: 0; }
+.acerr { color: var(--rubric); font-weight: 700; font-size: .95rem; margin: 4px 0 0; }
+.acerr:empty { display: none; }
+.acerr .aclink { color: inherit; }
+.acok { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--good) 12%, var(--bg)); color: var(--fg); font-family: var(--font-ui); font-size: .95rem; }
+.acalt { font-family: var(--font-ui); color: var(--muted); }
+.aclink { border: 0; background: none; padding: 4px 0; min-height: 32px; color: var(--lapis); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; font-family: var(--font-ui); font-weight: 700; }
+.acmail { overflow-wrap: anywhere; }
+.qnext.acdanger { background: var(--rubric); color: #fff; }
+.ghost.acdanger { color: var(--rubric); }
+:root[data-theme="dark"] .qnext.acdanger { color: #1b1c23; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qnext.acdanger { color: #1b1c23; } }
+
+/* Me */
+.acctrow .qmeta { margin: 0; }
+.acctrow .acstate:empty, .acctrow .acnote:empty { display: none; }
+.acctrow .acnote { color: var(--fg); }
+.acinvite { position: relative; grid-template-columns: auto 1fr; align-items: start; gap: var(--s3); border-color: color-mix(in srgb, var(--lapis) 30%, var(--line));
+  background: color-mix(in srgb, var(--lapis) 5%, var(--surface)); }
+.acinvite h2 { font-size: 1.2rem; }
+.acinvite p { margin: 4px 0 10px; color: var(--muted); font-family: var(--font-ui); font-size: .95rem; }
+.acico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--lapis); background: color-mix(in srgb, var(--lapis) 12%, var(--surface)); }
+.acinvite h2 { padding-right: 40px; }
+.acx { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+
+/* the note after a game: above the dock on phones, never over the whole screen */
+.acnudge { position: fixed; z-index: 35; left: 50%; transform: translateX(-50%); bottom: calc(var(--dock-h) + 12px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 24px));
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; padding: 14px 16px; border-radius: 16px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: var(--shadow-2); font-family: var(--font-ui); animation: acup .28s var(--ease); }
+.acnudge p { margin: 0; font-size: .95rem; color: var(--muted); }
+.acnudge p b { color: var(--fg); display: block; font-size: 1.02rem; }
+.acnudge .gbtns { grid-column: 1 / -1; }
+@keyframes acup { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) { .acnudge { animation: none; } }

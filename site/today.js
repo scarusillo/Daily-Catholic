@@ -436,7 +436,7 @@
       () => `<span class="brandmark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5v19M6 8.5h12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>The Daily Catholic</span>
         <h1>${X("A few quiet minutes with God, every day.", "Unos minutos tranquilos con Dios, cada día.")}</h1>
         <p>${X("Today's Gospel, the saint of the day, a short game and a prayer. Then you're done.", "El Evangelio de hoy, el santo del día, un juego breve y una oración. Y ya está.")}</p>
-        <ul class="wlist"><li>${X("Free", "Gratis")}</li><li>${X("No ads", "Sin anuncios")}</li><li>${X("No account", "Sin cuenta")}</li></ul>
+        <ul class="wlist"><li>${X("Free", "Gratis")}</li><li>${X("No ads", "Sin anuncios")}</li><li>${X("No account needed", "Sin cuenta obligatoria")}</li></ul>
         <div class="langpick" role="group" aria-label="Language / Idioma"><button data-wlang="en" lang="en" class="${window.I18N.lang === "en" ? "on" : ""}">English</button><button data-wlang="es" lang="es" class="${window.I18N.lang === "es" ? "on" : ""}">Español</button></div>
         <div class="wnav"><button class="qnext" id="wnext">${X("Continue", "Continuar")}</button></div>`,
       () => `<h1>${X("When would you like to pray?", "¿A qué hora quieres orar?")}</h1>

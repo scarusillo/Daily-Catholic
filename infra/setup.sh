@@ -51,7 +51,12 @@ terraform init -input=false -backend-config="bucket=$STATE_BUCKET" -backend-conf
 OIDC=true
 if aws iam list-open-id-connect-providers --query "OpenIDConnectProviderList[].Arn" --output text | grep -q "token.actions.githubusercontent.com" \
   && ! terraform state list 2>/dev/null | grep -q '^aws_iam_openid_connect_provider.github'; then OIDC=false; fi
-printf 'domain                      = "%s"\nbudget_email                = "%s"\ncreate_github_oidc_provider = %s\ndns_provider                = "%s"\n' "$DOMAIN" "$EMAIL" "$OIDC" "$DNS" > terraform.tfvars
+# Accounts: cap the sign-in API's Lambda at 10 at a time, unless the AWS account is new and only allows 10 in all
+# (that limit cannot be reserved; the API's own rate limit still applies).
+LAMBDA_CAP=-1
+UNRESERVED="$(aws lambda get-account-settings --region "$REGION" --query AccountLimit.UnreservedConcurrentExecutions --output text 2>/dev/null || echo 0)"
+if [ "${UNRESERVED:-0}" -ge 30 ] 2>/dev/null; then LAMBDA_CAP=10; fi
+printf 'domain                      = "%s"\nbudget_email                = "%s"\ncreate_github_oidc_provider = %s\ndns_provider                = "%s"\naccounts_lambda_concurrency = %s\n' "$DOMAIN" "$EMAIL" "$OIDC" "$DNS" "$LAMBDA_CAP" > terraform.tfvars
 
 if [ "$DNS" = external ]; then
   # 1. the certificate first, so its proof-of-ownership records can be added at the DNS host
@@ -93,3 +98,6 @@ echo "  AWS_ROLE_ARN       = $(terraform output -raw deploy_role_arn)"
 echo "  S3_BUCKET          = $(terraform output -raw s3_bucket)"
 echo "  CF_DISTRIBUTION_ID = $(terraform output -raw cloudfront_distribution_id)"
 echo "Then: GitHub > Actions > Deploy to AWS > Run workflow. Your site: $(terraform output -raw site_url)"
+echo
+echo "Optional accounts are on: people can save their progress from Me > Settings once the site is deployed."
+echo "  Count them: AWS console > Cognito > User pools > $(terraform output -raw accounts_user_pool_id) > Users"

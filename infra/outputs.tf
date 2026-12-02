@@ -7,3 +7,6 @@ output "cert_validation_records" {
   value = [for o in aws_acm_certificate.site.domain_validation_options : { type = o.resource_record_type, name = o.resource_record_name, target = o.resource_record_value }]
 }
 output "certificate_arn" { value = aws_acm_certificate.site.arn }
+output "accounts_user_pool_id" { value = aws_cognito_user_pool.accounts.id }
+output "accounts_client_id" { value = aws_cognito_user_pool_client.web.id }
+output "accounts_api_endpoint" { value = aws_apigatewayv2_api.accounts.api_endpoint }

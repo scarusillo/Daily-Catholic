@@ -1,6 +1,7 @@
 /* The daily habit: one app-wide streak ("days with God") with grace days, what has been collected
    (saints met, places visited, books heard), the My pilgrimage page, picture share cards, and
-   the backup of everything saved on this device. Nothing here leaves the device. */
+   the backup of everything saved on this device. Nothing here leaves the device; the optional account
+   (account.js) keeps a cloud copy of this same backup for people who choose to sign in. */
 (() => {
   "use strict";
   const C = () => window.BPM;
@@ -143,9 +144,11 @@
 
   /* ---------- backup: a file the person keeps ---------- */
   const mine = (k) => k.startsWith("bpm.");
+  // the account's sign-in tokens (bpm.acct) never go into a backup, a file or the phone app's mirror
+  const backedUp = (k) => mine(k) && !k.startsWith("bpm.acct");
   function exportData() {
     const keys = {};
-    try { for (const k of Object.keys(localStorage)) if (mine(k)) keys[k] = localStorage.getItem(k); } catch { /* storage unavailable */ }
+    try { for (const k of Object.keys(localStorage)) if (backedUp(k)) keys[k] = localStorage.getItem(k); } catch { /* storage unavailable */ }
     return { app: "the-daily-catholic", v: V, exported: new Date().toISOString(), keys };
   }
   function download() {
@@ -155,14 +158,17 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  // Restores a backup. Days, collections and game results are merged with what is here, so nothing earned is lost.
-  function importData(data) {
-    const keys = obj(obj(data).keys);
-    if (obj(data).app !== "the-daily-catholic" || !Object.keys(keys).some(mine)) return false;
+  // Restores a backup. Days, collections, game results, reading plans and checklists are merged with what is here,
+  // so nothing earned is lost. { prefer: "local" } (the account's sync) also keeps everything else already on this
+  // device as it is, and only adds what is missing here; a restored file replaces it.
+  const union = (a, b) => [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
+  function importData(data, opts = {}) {
+    const keys = obj(obj(data).keys), local = opts.prefer === "local";
+    if (obj(data).app !== "the-daily-catholic" || !Object.keys(keys).some(backedUp)) return false;
     const parse = (v) => { try { return JSON.parse(v); } catch { return null; } };
     const before = state();
     for (const [k, v] of Object.entries(keys)) {
-      if (!mine(k) || typeof v !== "string" || parse(v) === null) continue;
+      if (!backedUp(k) || typeof v !== "string" || parse(v) === null) continue;
       let val = parse(v);
       if (k === KEY) {
         const inc = obj(val), cur = before;
@@ -171,7 +177,16 @@
         val = { ...inc, v: Math.max(V, +inc.v || 0), grace0: Math.max(cur.grace0, legacyGrace(inc)), days, ritual: { ...obj(inc.ritual), ...cur.ritual }, saints: { ...cur.saints, ...obj(inc.saints) }, places: { ...obj(inc.places), ...cur.places }, books: { ...obj(inc.books), ...cur.books } };
       } else if (/^bpm\.g\.\w+$/.test(k) || k === "bpm.seen" || k === "bpm.prayed" || k === "bpm.quizHist") {
         const cur = obj(ls.get(k, null)), inc = obj(val);
-        val = k.startsWith("bpm.g.") ? { ...inc, days: { ...obj(inc.days), ...obj(cur.days) } } : { ...inc, ...cur };
+        val = k.startsWith("bpm.g.") ? { ...inc, ...(local ? cur : {}), days: { ...obj(inc.days), ...obj(cur.days) } } : { ...inc, ...cur };
+        if (k === "bpm.prayed") for (const dk of Object.keys(val)) val[dk] = union(inc[dk], cur[dk]);
+      } else if (k === "bpm.journeys") { // { plan: [steps done] }
+        const cur = obj(ls.get(k, null)), inc = obj(val);
+        val = { ...inc, ...cur };
+        for (const j of Object.keys(val)) val[j] = union(inc[j], cur[j]).sort((a, b) => a - b);
+      } else if (/^bpm\.sac\.\w+$/.test(k)) { // a sacrament's checklist: { item: true }
+        val = { ...obj(val), ...obj(ls.get(k, null)) };
+      } else if (local) {
+        try { if (localStorage.getItem(k) !== null) continue; } catch { continue; }
       }
       ls.set(k, val);
     }
@@ -183,6 +198,8 @@
   const prefs = () => window.Capacitor?.Plugins?.Preferences;
   let mirrorT = 0;
   function mirror() {
+    // the optional account (account.js) saves its cloud copy from this same signal
+    try { window.dispatchEvent(new Event("bpm:saved")); } catch { /* very old browsers */ }
     const P = prefs(); if (!P) return;
     clearTimeout(mirrorT);
     mirrorT = setTimeout(() => { try { P.set({ key: "bpm.backup", value: JSON.stringify(exportData()) })?.catch?.(() => {}); } catch { /* not available */ } }, 500);
@@ -443,6 +460,8 @@
           <details class="gfoot"><summary>${X("How days are counted", "Cómo se cuentan los días")}</summary><p>${esc(restText(s))}</p></details>
         </section>
 
+        <div id="acctinvite" hidden></div>
+
         <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div>
           <p class="callegend"><span><i class="k" aria-hidden="true"></i>${X("Day kept", "Día cumplido")}</span><span><i class="gr" aria-hidden="true"></i>${X("Covered by grace", "Cubierto por la gracia")}</span></p></section>
 
@@ -467,11 +486,12 @@
         <section class="tcard settings" id="settings"><h2>${X("Settings", "Ajustes")}</h2>
           <div class="setrow"><div class="sl"><b>${X("Language", "Idioma")}</b><div class="seg" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en" class="${lang === "en" ? "on" : ""}" aria-pressed="${lang === "en"}">English</button><button data-lang="es" lang="es" class="${lang === "es" ? "on" : ""}" aria-pressed="${lang === "es"}">Español</button></div></div></div>
           <div class="setrow" id="meremind"></div>
+          <div class="setrow acctrow" id="account" hidden></div>
           <div class="setrow" id="backup"><b>${X("Back up my progress", "Copia de mi progreso")}</b>
-            <p class="qmeta" style="margin:0">${X("Everything here lives only on this device. Save it to a file you keep, and bring it back here or on a new phone.", "Todo esto vive solo en este dispositivo. Guárdalo en un archivo tuyo y recupéralo aquí o en un teléfono nuevo.")}</p>
+            <p class="qmeta" id="bnote" style="margin:0">${X("Everything here lives only on this device. Save it to a file you keep, and bring it back here or on a new phone.", "Todo esto vive solo en este dispositivo. Guárdalo en un archivo tuyo y recupéralo aquí o en un teléfono nuevo.")}</p>
             <div class="gbtns"><button class="ghost" id="bexport">${X("Export", "Exportar")}</button><button class="ghost" id="bimport">${X("Import a backup", "Importar una copia")}</button><input type="file" id="bfile" accept="application/json,.json" hidden aria-label="${X("Backup file", "Archivo de copia")}"></div>
             <p class="qmeta" id="bmsg" aria-live="polite" style="margin:0"></p></div>
-          <a class="rowlink" href="#about"><span><b>${X("Our promise", "Nuestra promesa")}</b><span class="s">${X("Free, no ads, no account, no tracking", "Gratis, sin anuncios, sin cuenta, sin rastreo")}</span></span><span></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="rowlink" href="#about"><span><b>${X("Our promise", "Nuestra promesa")}</b><span class="s">${X("Free, no ads, no account needed, no tracking", "Gratis, sin anuncios, sin cuenta obligatoria, sin rastreo")}</span></span><span></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="rowlink" href="#privacy"><span><b>${X("Privacy", "Privacidad")}</b></span><span></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="rowlink" href="#credits"><span><b>${X("Credits and licenses", "Créditos y licencias")}</b><span class="s">${X("Scripture, sacred art, maps and fonts", "Escritura, arte sacro, mapas y fuentes")}</span></span><span></span><span class="chev" aria-hidden="true">›</span></a>
         </section>
@@ -479,6 +499,7 @@
       $("#cshare", root)?.addEventListener("click", (e) => shareStreak(e.currentTarget));
       const rem = $("#meremind", root);
       if (window.BPM_TODAY?.renderReminder) window.BPM_TODAY.renderReminder(rem); else rem.remove();
+      window.BPM_ACCOUNT?.paint(root); // the optional account: shown only once the sign-in service answers
       const say = (t) => { $("#bmsg", root).textContent = t; };
       $("#bexport", root).onclick = () => { download(); say(X("A file with your progress was saved to your downloads.", "Se guardó un archivo con tu progreso en tus descargas.")); };
       $("#bimport", root).onclick = () => $("#bfile", root).click();
@@ -498,5 +519,5 @@
     if (root.isConnected && !root.hidden && $(".me", root)) draw();
   }
 
-  window.BPM_HABIT = { summary, graceNote, graceLine, graceIcon: GRACE_ICON, flame, redrawFlame: redraw, flameText, flameIcon: FLAME, mark, collect, has, count, ritual, setRitual, share, shareStreak, renderCollection, exportData, download, importData, dayKey, nDays, _card: card, _state: state };
+  window.BPM_HABIT = { saved: mirror, summary, graceNote, graceLine, graceIcon: GRACE_ICON, flame, redrawFlame: redraw, flameText, flameIcon: FLAME, mark, collect, has, count, ritual, setRitual, share, shareStreak, renderCollection, exportData, download, importData, dayKey, nDays, _card: card, _state: state };
 })();

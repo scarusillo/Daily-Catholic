@@ -50,3 +50,31 @@ Optional in the same file: `donateUrl` (Stripe Payment Link, Givebutter…), `co
 ## 5. Optional
 - Keep GitHub Pages as a backup, or turn it off in Settings → Pages.
 - Add `https://yourdomain.com` to Google Search Console so people can find it.
+
+## 6. Turn on accounts (optional sign-in to save progress)
+Accounts are optional for everyone: the app works the same without one. Until this step is done the site hides
+every account feature by itself, so it is safe to deploy the site first.
+
+1. In CloudShell, run the same one command from step 2 again (with `cloudflare` at the end if you used it).
+   It adds: an Amazon Cognito user pool (email + password sign-in), a small DynamoDB table holding one progress
+   copy per person, a Lambda function behind an API, and an `/api/*` path on your CloudFront address so the site
+   reaches it at its own domain. Nothing else changes, and there is nothing to copy into GitHub or `config.js`:
+   the site reads the sign-in ids from `https://yourdomain.com/api/config`.
+2. Wait for CloudFront to finish updating (the command waits; a few minutes). Open the site, go to **Me**:
+   a "Save your progress" row appears in Settings.
+
+Cost stays at about $0: Cognito's free tier covers 10,000 monthly active users, and DynamoDB, Lambda and the API
+stay inside their free tiers at this size. The API is rate-limited (10 requests a second across everyone) so
+nobody can run up a bill.
+
+**Email limit:** verification and password-reset codes are sent by Cognito's built-in sender, which allows about
+**50 emails a day**. That is plenty to start. If sign-ups ever outgrow it, Amazon SES can be connected to the user
+pool later (verify the domain in SES, then set `email_configuration` in `infra/accounts.tf` to use it).
+
+**How many people have accounts:** AWS console → Cognito → User pools → `yourdomain-com-accounts` → Users
+(the list shows the total; setup.sh also prints the pool id). In GoatCounter, the events `account/created`,
+`account/signin` and `account/deleted` count them over time (no emails or names are ever sent to GoatCounter).
+
+**Deleting someone's account by request:** people can do it themselves (Me → Settings → Delete my account).
+To do it for them: Cognito → Users → select the email → Delete, and in DynamoDB → Tables →
+`yourdomain-com-accounts-progress`, delete the item whose `sub` matches the user's "sub" attribute.

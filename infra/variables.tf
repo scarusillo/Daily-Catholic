@@ -48,3 +48,9 @@ variable "dns_provider" {
     error_message = "dns_provider must be \"route53\" or \"external\"."
   }
 }
+
+variable "accounts_lambda_concurrency" {
+  description = "Reserved concurrency for the accounts Lambda (-1 = none). setup.sh sets 10 when the account's Lambda limit allows it."
+  type        = number
+  default     = -1
+}

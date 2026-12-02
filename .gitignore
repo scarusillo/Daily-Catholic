@@ -5,3 +5,4 @@ node_modules/
 *.tfstate.*
 terraform.tfvars
 .terraform.lock.hcl
+infra/.build/
