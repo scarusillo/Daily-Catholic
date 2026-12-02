@@ -3553,8 +3553,8 @@
    ],
    "pos": "50% 35%",
    "note": {
-    "en": "Mary and Joseph are joined in marriage by the high priest. Joseph holds the staff that, according to an old tradition, flowered to show he was God's choice.",
-    "es": "María y José se unen en matrimonio ante el sumo sacerdote. José lleva la vara que, según una antigua tradición, floreció para mostrar que él era el elegido de Dios."
+    "en": "Mary and Joseph join hands before the high priest, surrounded by angels and wedding guests. Cuzco painters loved to fill such scenes with richly patterned clothes.",
+    "es": "María y José se dan la mano ante el sumo sacerdote, rodeados de ángeles e invitados a la boda. A los pintores cuzqueños les gustaba llenar estas escenas de ropas ricamente estampadas."
    }
   },
   "cuzco_rosary": {
@@ -3604,8 +3604,8 @@
    ],
    "pos": "50% 25%",
    "note": {
-    "en": "Saint Thomas Aquinas, the great Dominican teacher, is shown as patron and protector of the university of Cuzco, Peru.",
-    "es": "Santo Tomás de Aquino, el gran maestro dominico, aparece como patrono y protector de la universidad del Cuzco, en el Perú."
+    "en": "Saint Thomas Aquinas, the great Dominican teacher, is shown as protector of the university of Cuzco, Peru. Golden rays from his pen, signs of his teaching, pierce a many-headed dragon that stands for error.",
+    "es": "Santo Tomás de Aquino, el gran maestro dominico, aparece como protector de la universidad del Cuzco, en el Perú. Los rayos dorados que salen de su pluma, signos de su enseñanza, atraviesan un dragón de muchas cabezas que representa el error."
    }
   },
   "villalpando_annunc": {
@@ -3656,13 +3656,77 @@
     "en": "Saint Elizabeth of Hungary (1207–1231), a king's daughter, spent her fortune on the poor and built a hospital where she nursed the sick herself. She died at twenty-four. The painting is in the Detroit Institute of Arts.",
     "es": "Santa Isabel de Hungría (1207-1231), hija de un rey, gastó su fortuna en los pobres y construyó un hospital donde ella misma cuidaba a los enfermos. Murió a los veinticuatro años. La pintura está en el Instituto de Arte de Detroit."
    }
+  },
+  "ignatius": {
+   "file": "File:Miguel Cabrera - Saint Ignatius Loyola - Google Art Project.jpg",
+   "width": 1801,
+   "title": "Saint Ignatius of Loyola",
+   "title_es": "San Ignacio de Loyola",
+   "artist": "Miguel Cabrera",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [],
+   "pos": "50% 20%",
+   "note": {
+    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier who turned to God while recovering from a wound, wrote the Spiritual Exercises and founded the Society of Jesus, the Jesuits. Miguel Cabrera, the leading painter of 18th-century Mexico, worked often for the Jesuits.",
+    "es": "San Ignacio de Loyola (1491-1556), soldado vasco que se convirtió a Dios mientras se recuperaba de una herida, escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Miguel Cabrera, el pintor más destacado del México del siglo XVIII, trabajó a menudo para los jesuitas."
+   }
+  },
+  "holguin_john": {
+   "file": "File:San Juan Evangelista - Melchor Pérez Holguín.jpg",
+   "width": 3413,
+   "title": "Saint John the Evangelist",
+   "title_es": "San Juan Evangelista",
+   "artist": "Melchor Pérez de Holguín",
+   "date": "c. 1724",
+   "era": "Colonial Americas",
+   "pools": [],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint John, the beloved disciple, writes his Gospel with his eagle beside him. Melchor Pérez de Holguín, the great painter of Potosí in present-day Bolivia, painted the four evangelists as a series.",
+    "es": "San Juan, el discípulo amado, escribe su Evangelio con el águila a su lado. Melchor Pérez de Holguín, el gran pintor de Potosí, en la actual Bolivia, pintó a los cuatro evangelistas en una serie."
+   }
+  },
+  "copacabana": {
+   "file": "File:Our Lady of Copacabana, artist unknown, Bolivia, 18th century, oil on incised copper plate - Blanton Museum of Art - Austin, Texas - DSC08150.jpg",
+   "width": 3384,
+   "title": "Our Lady of Copacabana",
+   "title_es": "Nuestra Señora de Copacabana",
+   "artist": "Unknown Bolivian painter",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 20%",
+   "note": {
+    "en": "Our Lady of Copacabana is a statue carved in 1583 by Francisco Tito Yupanqui, an Andean sculptor, for the shrine of Copacabana on Lake Titicaca. Paintings like this one reproduced the image for devotion in homes; it is painted on copper.",
+    "es": "Nuestra Señora de Copacabana es una imagen tallada en 1583 por Francisco Tito Yupanqui, escultor andino, para el santuario de Copacabana, a orillas del lago Titicaca. Pinturas como esta reproducían la imagen para la devoción en los hogares; está pintada sobre cobre."
+   }
+  },
+  "cabrera_shepherdess": {
+   "file": "File:Miguel Cabrera - The Divine Shepherdess (La divina pastora) - Google Art Project.jpg",
+   "width": 3713,
+   "title": "The Divine Shepherdess",
+   "title_es": "La Divina Pastora",
+   "artist": "Miguel Cabrera",
+   "date": "18th century",
+   "era": "Colonial Americas",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Mary is shown as a shepherdess caring for her flock, a devotion spread in the 18th century by the Capuchin friars of Seville. The lambs carry roses in their mouths, a sign of the prayers of the faithful.",
+    "es": "María aparece como una pastora que cuida de su rebaño, una devoción difundida en el siglo XVIII por los frailes capuchinos de Sevilla. Los corderos llevan rosas en la boca, signo de las oraciones de los fieles."
+   }
   }
  },
  "feasts": {
   "nativity_vigil": "trh_nativity",
   "nativity": "nativity",
   "stephen": "angelico_stephen",
-  "john_evangelist": "domenichino_john",
+  "john_evangelist": "holguin_john",
   "innocents": "giotto_flight",
   "holy_family": "holyfamily",
   "christmas_octave_5": "geertgen",
@@ -3785,7 +3849,7 @@
   "clare": "clare",
   "dominic": "angelico_dominic",
   "anthony_of_padua": "murillo_anthony",
-  "john_evangelist": "domenichino_john",
+  "john_evangelist": "holguin_john",
   "stephen": "angelico_stephen",
   "archangels": "michael_icon",
   "guardian_angels": "calamarca",
