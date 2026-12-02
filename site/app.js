@@ -566,7 +566,7 @@
       if (sg) { subReq = sg.dataset.song || null; if (location.hash !== "#music") location.hash = "music"; else route(); return; }
       const sc = e.target.closest("[data-sac]");
       if (sc) { subReq = sc.dataset.sac || null; if (location.hash !== "#sacraments") location.hash = "sacraments"; else route(); return; }
-      const c = e.target.closest(".chip[data-id], .potd[data-id]");
+      const c = e.target.closest(".chip[data-id], .potd[data-id], .rowlink[data-id]");
       if (c && !c.classList.contains("self")) return openPerson(c.dataset.id);
       const lg = e.target.closest("[data-lang]");
       if (lg) { window.I18N.set(lg.dataset.lang); return; }
