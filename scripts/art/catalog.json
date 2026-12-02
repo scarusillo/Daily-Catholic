@@ -3657,28 +3657,13 @@
     "es": "Santa Isabel de Hungría (1207-1231), hija de un rey, gastó su fortuna en los pobres y construyó un hospital donde ella misma cuidaba a los enfermos. Murió a los veinticuatro años. La pintura está en el Instituto de Arte de Detroit."
    }
   },
-  "ignatius": {
-   "file": "File:Miguel Cabrera - Saint Ignatius Loyola - Google Art Project.jpg",
-   "width": 1801,
-   "title": "Saint Ignatius of Loyola",
-   "title_es": "San Ignacio de Loyola",
-   "artist": "Miguel Cabrera",
-   "date": "18th century",
-   "era": "Colonial Americas",
-   "pools": [],
-   "pos": "50% 20%",
-   "note": {
-    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier who turned to God while recovering from a wound, wrote the Spiritual Exercises and founded the Society of Jesus, the Jesuits. Miguel Cabrera, the leading painter of 18th-century Mexico, worked often for the Jesuits.",
-    "es": "San Ignacio de Loyola (1491-1556), soldado vasco que se convirtió a Dios mientras se recuperaba de una herida, escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Miguel Cabrera, el pintor más destacado del México del siglo XVIII, trabajó a menudo para los jesuitas."
-   }
-  },
   "holguin_john": {
    "file": "File:San Juan Evangelista - Melchor Pérez Holguín.jpg",
    "width": 3413,
    "title": "Saint John the Evangelist",
    "title_es": "San Juan Evangelista",
    "artist": "Melchor Pérez de Holguín",
-   "date": "c. 1724",
+   "date": "early 18th century",
    "era": "Colonial Americas",
    "pools": [],
    "pos": "50% 25%",
@@ -3719,6 +3704,98 @@
    "note": {
     "en": "Mary is shown as a shepherdess caring for her flock, a devotion spread in the 18th century by the Capuchin friars of Seville. The lambs carry roses in their mouths, a sign of the prayers of the faithful.",
     "es": "María aparece como una pastora que cuida de su rebaño, una devoción difundida en el siglo XVIII por los frailes capuchinos de Sevilla. Los corderos llevan rosas en la boca, signo de las oraciones de los fieles."
+   }
+  },
+  "ignatius": {
+   "file": "File:St. Ignatius by del Conte.jpg",
+   "width": 1385,
+   "title": "Saint Ignatius of Loyola",
+   "title_es": "San Ignacio de Loyola",
+   "artist": "Jacopino del Conte",
+   "date": "1556",
+   "era": "Renaissance",
+   "pools": [],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier who turned to God while recovering from a wound, wrote the Spiritual Exercises and founded the Society of Jesus, the Jesuits. This portrait was painted in Rome in the year of his death and is kept by the Jesuits there.",
+    "es": "San Ignacio de Loyola (1491-1556), soldado vasco que se convirtió a Dios mientras se recuperaba de una herida, escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Este retrato se pintó en Roma el año de su muerte y lo conservan allí los jesuitas."
+   }
+  },
+  "vianney": {
+   "file": "File:Portrait authentique du Saint Curé d'Ars, exécute d'après nature - btv1b10571201r.jpg",
+   "width": 1401,
+   "title": "Saint John Vianney, the Curé of Ars",
+   "title_es": "San Juan María Vianney, el cura de Ars",
+   "artist": "French artist, drawn from life",
+   "date": "19th century",
+   "era": "19th century",
+   "pools": [],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint John Vianney (1786–1859), parish priest of the small village of Ars in France, spent up to sixteen hours a day hearing confessions for the crowds who came to him. He is the patron saint of parish priests.",
+    "es": "San Juan María Vianney (1786-1859), párroco del pequeño pueblo de Ars, en Francia, pasaba hasta dieciséis horas al día confesando a las multitudes que acudían a él. Es el patrono de los párrocos."
+   }
+  },
+  "therese_a22": {
+   "file": "File:Thérèse Martin-Histoire d'une âme-A22.jpg",
+   "width": 1304,
+   "title": "Saint Thérèse of Lisieux",
+   "title_es": "Santa Teresita del Niño Jesús",
+   "artist": "Céline Martin",
+   "date": "",
+   "era": "Early 20th century",
+   "pools": [],
+   "pos": "50% 20%",
+   "note": {
+    "en": "",
+    "es": ""
+   }
+  },
+  "therese_a28": {
+   "file": "File:Thérèse Martin-Histoire d'une âme-A28.jpg",
+   "width": 1244,
+   "title": "Saint Thérèse of Lisieux",
+   "title_es": "Santa Teresita del Niño Jesús",
+   "artist": "Céline Martin",
+   "date": "",
+   "era": "Early 20th century",
+   "pools": [],
+   "pos": "50% 20%",
+   "note": {
+    "en": "",
+    "es": ""
+   }
+  },
+  "giotto_presmary": {
+   "file": "File:Presentation of the Virgin - Capella dei Scrovegni.jpg",
+   "width": 3730,
+   "title": "The Presentation of the Virgin in the Temple",
+   "title_es": "La Presentación de la Virgen en el Templo",
+   "artist": "Giotto",
+   "date": "c. 1305",
+   "era": "Medieval",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "The child Mary climbs the steps of the Temple in Jerusalem, where her parents Joachim and Anne present her to the priest. The scene comes from Giotto's frescoes in the Scrovegni Chapel, Padua.",
+    "es": "La niña María sube las gradas del Templo de Jerusalén, donde sus padres, Joaquín y Ana, la presentan al sacerdote. La escena forma parte de los frescos de Giotto en la capilla de los Scrovegni, en Padua."
+   }
+  },
+  "angelico_stephen": {
+   "file": "File:Fra Angelico 091.jpg",
+   "width": 2024,
+   "title": "Saint Stephen Preaching",
+   "title_es": "La predicación de san Esteban",
+   "artist": "Fra Angelico",
+   "date": "1447–1449",
+   "era": "Renaissance",
+   "pools": [],
+   "pos": "50% 35%",
+   "note": {
+    "en": "Saint Stephen, the first deacon and the first martyr, preaches to the people of Jerusalem (Acts 6–7). Fra Angelico painted the story of his life for the private chapel of Pope Nicholas V in the Vatican.",
+    "es": "San Esteban, el primer diácono y el primer mártir, predica al pueblo de Jerusalén (Hechos 6-7). Fra Angélico pintó la historia de su vida en la capilla privada del papa Nicolás V en el Vaticano."
    }
   }
  },
@@ -3813,7 +3890,8 @@
   "bernard": "bernard",
   "patrick": "patrick",
   "scholastica": "champaigne_scholastica",
-  "elizabeth_of_hungary": "merle_elizabeth"
+  "elizabeth_of_hungary": "merle_elizabeth",
+  "vianney": "vianney"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
@@ -3870,7 +3948,8 @@
   "bernard": "bernard",
   "patrick": "patrick",
   "scholastica": "champaigne_scholastica",
-  "elizabeth_of_hungary": "merle_elizabeth"
+  "elizabeth_of_hungary": "merle_elizabeth",
+  "vianney": "vianney"
  },
  "devotions": {
   "rosary": "rosary",
