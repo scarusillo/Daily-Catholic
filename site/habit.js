@@ -1,4 +1,4 @@
-/* The daily habit: one app-wide streak ("days with God") with rest days, what has been collected
+/* The daily habit: one app-wide streak ("days with God") with grace days, what has been collected
    (saints met, places visited, books heard), the My pilgrimage page, picture share cards, and
    the backup of everything saved on this device. Nothing here leaves the device. */
 (() => {
@@ -23,14 +23,18 @@
   /* ---------- state: one versioned key ----------
      "bpm.habit" = { v, days: { "YYYY-MM-DD": ["flow" | "game" | "pray" | "gospel", ...] },
        ritual: { day: { pos, steps: { word | witness | play | amen: "done" | "skip" }, done } },
-       saints: { id: first day met }, places: { id: 1 }, books: { id: 1 } }
+       saints: { id: first day met }, places: { id: 1 }, books: { id: 1 }, grace0: 0 | 1 }
+     v2 (grace days): grace0 is the grace day a save from before v2 began with (the old "rest day" every streak
+     started with). It is kept for those saves, so nobody's streak changes on the upgrade; new saves start at 0.
      Game results (bpm.g.<game>), prayers (bpm.prayed) and people opened (bpm.seen) keep their own keys;
      their days are folded in here every time, so a returning player starts with the streak already earned. */
-  const KEY = "bpm.habit", V = 1;
+  const KEY = "bpm.habit", V = 2;
+  // a v1 save with any history keeps the grace day it began with
+  const legacyGrace = (s) => ((+s.v || 0) < 2 ? (s.days && typeof s.days === "object" && Object.keys(s.days).length ? 1 : 0) : +s.grace0 === 1 ? 1 : 0);
   function load() {
     const raw = ls.get(KEY, null), s = obj(raw);
     // a save from a newer version of the app is read as far as it is understood, never thrown away
-    const st = { ...s, v: Math.max(V, +s.v || 0), days: obj(s.days), ritual: obj(s.ritual), saints: obj(s.saints), places: obj(s.places), books: obj(s.books) };
+    const st = { ...s, v: Math.max(V, +s.v || 0), days: obj(s.days), ritual: obj(s.ritual), saints: obj(s.saints), places: obj(s.places), books: obj(s.books), grace0: legacyGrace(s) };
     for (const k of Object.keys(st.days)) if (!DAY.test(k) || !Array.isArray(st.days[k])) delete st.days[k];
     return st;
   }
@@ -44,28 +48,44 @@
     for (const [dk, kinds] of Object.entries(obj(ls.get("bpm.prayed", null)))) if (Array.isArray(kinds) && kinds.length) add(dk, "pray");
     return changed;
   }
-  function state() { const st = load(); if (fold(st) || !ls.get(KEY, null)) save(st); return st; }
+  function state() {
+    const raw = ls.get(KEY, null), st = load(), folded = fold(st);
+    // first read on a device that already has game or prayer days from before grace days: that history is v1 too
+    if (!raw && Object.keys(st.days).some((k) => k < dayKey())) st.grace0 = 1;
+    if (folded || !raw || +raw.v !== st.v || raw.grace0 !== st.grace0) save(st);
+    return st;
+  }
 
   /* ---------- the streak ----------
      A day counts when anything was done: the Start today steps, a game, a guided prayer, or the Gospel read.
-     Rest days keep it gentle: you begin with one, every seven days in a row earn another (two at most), and a
-     missed day uses one by itself. Today never counts against you until it is over. */
-  const REST_START = 1, REST_MAX = 2, REST_EVERY = 7;
+     Grace days keep it gentle: every seven days kept earn one (two held at most), and each missed day uses one
+     by itself, so the streak goes on; a gap longer than the grace held starts a new streak. A covered day is
+     shown as grace, never as done. Today never counts against you until it is over. */
+  const GRACE_MAX = 2, GRACE_EVERY = 7;
+  const addDays = (dk, n) => { const d = noon(dk); d.setDate(d.getDate() + n); return dayKey(d); };
   function summary(today = dayKey()) {
     const st = state(), ds = Object.keys(st.days).filter((k) => st.days[k].length && k <= today).sort();
-    let run = 0, best = 0, rest = REST_START, since = 0, prev = null, rested = 0;
+    let run = 0, best = 0, grace = st.grace0, since = 0, prev = null, rested = 0;
+    const graced = [];
+    const cover = (from, gap) => { for (let i = 1; i <= gap; i++) graced.push(addDays(from, i)); };
     for (const dk of ds) {
       const gap = prev ? between(prev, dk) - 1 : 0;
-      if (gap > 0) { if (run && gap <= rest) { rest -= gap; rested += gap; } else { run = 0; since = 0; } }
+      if (gap > 0) { if (run && gap <= grace) { grace -= gap; rested += gap; cover(prev, gap); } else { run = 0; since = 0; } }
       run++; since++;
-      if (since >= REST_EVERY) { since = 0; rest = Math.min(REST_MAX, rest + 1); }
+      if (since >= GRACE_EVERY) { since = 0; grace = Math.min(GRACE_MAX, grace + 1); }
       best = Math.max(best, run); prev = dk;
     }
     const doneToday = prev === today;
     let resting = 0;
-    if (prev && !doneToday) { const gap = between(prev, today) - 1; if (gap > 0) { if (gap <= rest) { rest -= gap; resting = gap; } else run = 0; } }
-    return { current: run, best, total: ds.length, rest, doneToday, resting, rested: rested + resting, toNext: REST_EVERY - since };
+    if (prev && !doneToday) { const gap = between(prev, today) - 1; if (gap > 0) { if (run && gap <= grace) { grace -= gap; resting = gap; cover(prev, gap); } else run = 0; } }
+    // grace/graced/graceNow are the names to use; rest/resting/rested stay for the older callers
+    return { current: run, best, total: ds.length, grace, graced, graceNow: resting, rest: grace, doneToday, resting, rested: rested + resting, toNext: run ? GRACE_EVERY - since : GRACE_EVERY };
   }
+  const nGrace = (n) => X(n === 1 ? "1 grace day" : `${n} grace days`, n === 1 ? "1 día de gracia" : `${n} días de gracia`);
+  // after a covered day: gentle, never guilt
+  const graceNote = (s = summary()) => (s.graceNow && s.current ? (s.graceNow === 1 ? X("Grace covered yesterday. Welcome back.", "La gracia cubrió el día de ayer. Qué bueno verte de nuevo.")
+    : X(`Grace covered the last ${s.graceNow} days. Welcome back.`, `La gracia cubrió los últimos ${s.graceNow} días. Qué bueno verte de nuevo.`)) : "");
+  const graceLine = (s = summary()) => X(`${nGrace(s.grace)} saved`, `${nGrace(s.grace)} guardado${s.grace === 1 ? "" : "s"}`);
   const nDays = (n) => X(n === 1 ? "1 day" : `${n} days`, n === 1 ? "1 día" : `${n} días`);
   // never a bare zero: in the morning the streak still stands, and after a break it is simply a new start
   function flameText(s = summary()) {
@@ -73,13 +93,15 @@
     if (s.current) return X(`${nDays(s.current)} with God · keep it going today`, `${nDays(s.current)} con Dios · sigue hoy`);
     return s.total ? X("A fresh start today", "Hoy, un nuevo comienzo") : X("Begin your first day with God", "Empieza tu primer día con Dios");
   }
+  // grace: a dashed ring (as on the calendar) around a small cross
+  const GRACE_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.4"/><path d="M12 7.5v9M8.5 11h7"/></svg>`;
   const FLAME = `<svg class="flico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.200 4.500 5.300 4.500 9.700A4.500 4.500 0 0 1 12 16.500a4.500 4.500 0 0 1-4.500-4.800c0-1.500.6-2.700 1.500-3.700.2 1.300.8 2.200 1.700 2.700C10.200 8 10.700 4.500 12 2z"/><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="M7 20.500h10"/></svg>`;
   // the streak as a button to My pilgrimage; redrawn wherever it stands when the day is earned
   // the streak as a small chip to Me, shown once there is a streak to show (a bare zero is never shown)
   const flame = () => {
     const s = summary();
     if (!s.current) return `<span data-flame hidden></span>`;
-    return `<a class="flame${s.doneToday ? " lit" : ""}" href="#me" data-flame aria-label="${esc(flameText(s))}">${FLAME}<b>${s.current}</b><span class="fltxt">${esc(X("with God", "con Dios"))}</span></a>`;
+    return `<a class="flame${s.doneToday ? " lit" : ""}" href="#me" data-flame aria-label="${esc(`${flameText(s)}. ${graceLine(s)}`)}">${FLAME}<b>${s.current}</b><span class="fltxt">${esc(X("with God", "con Dios"))}</span></a>`;
   };
   function redraw() { document.querySelectorAll("[data-flame]").forEach((el) => { const t = document.createElement("template"); t.innerHTML = flame(); el.replaceWith(t.content.firstElementChild); }); }
 
@@ -146,7 +168,7 @@
         const inc = obj(val), cur = before;
         const days = { ...obj(inc.days) };
         for (const [dk, a] of Object.entries(cur.days)) days[dk] = [...new Set([...(Array.isArray(days[dk]) ? days[dk] : []), ...a])];
-        val = { ...inc, v: Math.max(V, +inc.v || 0), days, ritual: { ...obj(inc.ritual), ...cur.ritual }, saints: { ...cur.saints, ...obj(inc.saints) }, places: { ...obj(inc.places), ...cur.places }, books: { ...obj(inc.books), ...cur.books } };
+        val = { ...inc, v: Math.max(V, +inc.v || 0), grace0: Math.max(cur.grace0, legacyGrace(inc)), days, ritual: { ...obj(inc.ritual), ...cur.ritual }, saints: { ...cur.saints, ...obj(inc.saints) }, places: { ...obj(inc.places), ...cur.places }, books: { ...obj(inc.books), ...cur.books } };
       } else if (/^bpm\.g\.\w+$/.test(k) || k === "bpm.seen" || k === "bpm.prayed" || k === "bpm.quizHist") {
         const cur = obj(ls.get(k, null)), inc = obj(val);
         val = k.startsWith("bpm.g.") ? { ...inc, days: { ...obj(inc.days), ...obj(cur.days) } } : { ...inc, ...cur };
@@ -309,14 +331,13 @@
     stations: ["Stations of the Cross", "Vía Crucis"], angelus: ["Angelus", "Ángelus"], examen: ["Daily Examen", "Examen diario"] };
   let SAINTS = null, BYDATE = null, PLACES = null, PLACES_ES = null;
   function restText(s) {
-    return X(`A day counts when you finish Start today, read the Gospel, pray a guided prayer or play a game. You begin with one rest day and earn another for every seven days in a row (two at most). If you miss a day, a rest day is used by itself and your days continue. Today only counts against you once it is over.`,
-      `Un día cuenta cuando terminas «Empezar hoy», lees el Evangelio, rezas una oración guiada o juegas un juego. Empiezas con un día de descanso y ganas otro por cada siete días seguidos (dos como máximo). Si faltas un día, se usa un día de descanso automáticamente y tus días continúan. El día de hoy solo cuenta en tu contra cuando ha terminado.`)
-      + (s.resting ? " " + X(s.resting === 1 ? "A rest day covered yesterday." : `Rest days covered the last ${s.resting} days.`, s.resting === 1 ? "Un día de descanso cubrió el día de ayer." : `Los días de descanso cubrieron los últimos ${s.resting} días.`) : "");
+    return X(`A day counts when you finish Start today, read the Gospel, pray a guided prayer or play a game. Every seven days in a row earn a grace day (you can hold two). If you miss a day, a grace day covers it by itself and your days continue; the calendar marks it with a ring. Today only counts against you once it is over.`,
+      `Un día cuenta cuando terminas «Empezar hoy», lees el Evangelio, rezas una oración guiada o juegas un juego. Cada siete días seguidos ganas un día de gracia (puedes guardar dos). Si faltas un día, un día de gracia lo cubre automáticamente y tus días continúan; el calendario lo marca con un anillo. El día de hoy solo cuenta en tu contra cuando ha terminado.`);
   }
   async function renderCollection(root) {
     const ctx = C(), es = window.I18N?.lang === "es", L = (o) => window.I18N.L(o);
     const draw = () => {
-      const st = state(), s = summary();
+      const st = state(), s = summary(), graced = new Set(s.graced);
       const all = Object.fromEntries(Object.entries(SAINTS || {}).filter(([, e]) => !e.kind || e.kind === "saint" || e.kind === "mary"));
       for (const e of Object.values(BYDATE || {})) if (e?.id && !all[e.id]) all[e.id] = e;
       const met = Object.keys(st.saints).filter((id) => all[id]).sort((a, b) => String(st.saints[b]).localeCompare(String(st.saints[a])));
@@ -333,8 +354,8 @@
       const now = new Date(), y = now.getFullYear(), m = now.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), today = dayKey();
       const wd = Array.from({ length: 7 }, (_, i) => new Date(2026, 10, 1 + i).toLocaleDateString(window.I18N.locale(), { weekday: "narrow" }));
       const cal = `${wd.map((d) => `<span class="h">${esc(d)}</span>`).join("")}${"<span></span>".repeat(first)}${Array.from({ length: dim }, (_, i) => {
-        const dk = `${y}-${String(m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`, kept = (st.days[dk] || []).length;
-        return `<span class="${kept ? "k" : ""}${dk === today ? " t" : ""}"${kept ? ` aria-label="${i + 1}: ${X("kept", "cumplido")}"` : ""}>${i + 1}</span>`; }).join("")}`;
+        const dk = `${y}-${String(m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`, kept = (st.days[dk] || []).length, gr = !kept && graced.has(dk);
+        return `<span class="${kept ? "k" : gr ? "gr" : ""}${dk === today ? " t" : ""}"${kept ? ` aria-label="${i + 1}: ${X("kept", "cumplido")}"` : gr ? ` aria-label="${i + 1}: ${X("covered by grace", "cubierto por la gracia")}"` : ""}>${i + 1}</span>`; }).join("")}`;
       const badges = [{ name: X("First day", "Primer día"), desc: X("Your first day with God", "Tu primer día con Dios"), got: s.total >= 1, ico: "✦" },
         { name: X("A week", "Una semana"), desc: X("7 days with God", "7 días con Dios"), got: s.best >= 7, ico: "7" },
         ...ctx.badges().map((b, i) => ({ ...b, ico: ["☩", "✠", "✎", "✶", "XII", "✧", "♥", "⛰"][i] || "✦" }))];
@@ -343,13 +364,15 @@
         <section class="profile${s.doneToday ? " lit" : ""}">
           <div class="bigflame">${FLAME}${s.current || s.total ? `<b>${s.current || s.total}</b>` : ""}</div>
           <div><h1>${esc(s.total ? flameText(s) : X("Your days with God", "Tus días con Dios"))}</h1>
-            <p class="ptag">${s.total ? `${X(`Best ${nDays(s.best)}`, `Mejor racha: ${nDays(s.best)}`)} · ${X(`${s.rest} rest day${s.rest === 1 ? "" : "s"} saved`, `${s.rest} día${s.rest === 1 ? "" : "s"} de descanso`)}` : X("Finish Start today and your first day appears here.", "Termina «Empezar hoy» y tu primer día aparecerá aquí.")}</p></div>
+            <p class="ptag">${s.total ? esc(X(`Best ${nDays(s.best)}`, `Mejor racha: ${nDays(s.best)}`)) : X("Finish Start today and your first day appears here.", "Termina «Empezar hoy» y tu primer día aparecerá aquí.")}</p></div>
+          ${s.total ? `<div class="gracebox"><span class="grico" aria-hidden="true">${GRACE_ICON}</span><span><b>${esc(graceLine(s))}</b><span>${graceNote(s) ? esc(graceNote(s)) : s.grace ? esc(X("If you miss a day, one covers it and your days go on.", "Si faltas un día, uno lo cubre y tus días continúan.")) : esc(X(`Keep ${nDays(s.toNext)} more in a row to earn one; it covers a missed day.`, `Cumple ${nDays(s.toNext)} más seguidos para ganar uno; cubre un día perdido.`))}</span></span></div>` : ""}
           ${s.total || met.length || heard.length ? `<div class="counters"><div><b>${s.total}</b><span>${X("days in all", "días en total")}</span></div><div><b>${met.length}</b><span>${X("saints met", "santos conocidos")}</span></div><div><b>${heard.length}</b><span>${X("books heard", "libros escuchados")}</span></div></div>` : ""}
           <div class="gbtns">${s.total ? `<button class="qnext" id="cshare">${X("Share my days", "Compartir mis días")}</button>` : `<a class="qnext" href="#today">${X("Start today", "Empezar hoy")}</a>`}</div>
           <details class="gfoot"><summary>${X("How days are counted", "Cómo se cuentan los días")}</summary><p>${esc(restText(s))}</p></details>
         </section>
 
-        <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div></section>
+        <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div>
+          <p class="callegend"><span><i class="k" aria-hidden="true"></i>${X("Day kept", "Día cumplido")}</span><span><i class="gr" aria-hidden="true"></i>${X("Covered by grace", "Cubierto por la gracia")}</span></p></section>
 
         <section class="tcard"><h2>${X("Saints met", "Santos conocidos")}</h2>
           ${met.length ? `<div class="saintgrid">${met.slice(0, 24).map((id) => { const a = window.BPM_ART?.portrait(id); return `<button class="sg chip" style="border:0;background:none;padding:0" data-saintsheet="${esc(id)}"><span class="portrait">${a ? `<img src="${esc(a.src)}" alt="" loading="lazy">` : esc(ini(sname(id)))}</span>${esc(sname(id))}</button>`; }).join("")}</div>${met.length > 24 ? `<p class="qmeta">${X(`and ${met.length - 24} more`, `y ${met.length - 24} más`)}</p>` : ""}`
@@ -403,5 +426,5 @@
     if (root.isConnected && !root.hidden && $(".me", root)) draw();
   }
 
-  window.BPM_HABIT = { summary, flame, redrawFlame: redraw, flameText, flameIcon: FLAME, mark, collect, has, count, ritual, setRitual, share, shareStreak, renderCollection, exportData, download, importData, dayKey, nDays, _card: card, _state: state };
+  window.BPM_HABIT = { summary, graceNote, graceLine, graceIcon: GRACE_ICON, flame, redrawFlame: redraw, flameText, flameIcon: FLAME, mark, collect, has, count, ritual, setRitual, share, shareStreak, renderCollection, exportData, download, importData, dayKey, nDays, _card: card, _state: state };
 })();

@@ -247,12 +247,12 @@
     const dots = `<ol class="steps4" aria-label="${X("Today's four steps", "Los cuatro pasos de hoy")}">${STEPS.map((k, i) => `<li class="${st.done || st.steps[k] === "done" ? "done" : !st.done && i === st.pos ? "next" : ""}"><span class="sic">${svg(k)}</span>${NAME[k]}</li>`).join("")}</ol>`;
     if (st.done) {
       const s = h.summary();
-      el.innerHTML = `<div class="startcard done"><div class="dtop"><span class="dflame">${h.flameIcon}</span><span><span class="eyebrow">${X("Done for today", "Hecho por hoy")} ✓</span><b class="big">${X("Go in peace.", "Ve en paz.")}</b><span class="qmeta">${esc(h.flameText(s))}</span></span></div>
+      el.innerHTML = `<div class="startcard done"><div class="dtop"><span class="dflame">${h.flameIcon}</span><span><span class="eyebrow">${X("Done for today", "Hecho por hoy")} ✓</span><b class="big">${X("Go in peace.", "Ve en paz.")}</b><span class="qmeta">${esc(h.flameText(s))}${h.graceLine && s.current ? ` · ${esc(h.graceLine(s))}` : ""}</span></span></div>
           <p class="teaser">${esc(r.teaser)}</p>
           <div class="gbtns"><button class="qnext" id="startshare">${X("Share today", "Compartir el día")}</button><button class="ghost" id="startbtn">${X("See today's steps again", "Ver de nuevo los pasos")}</button></div></div>`;
     } else {
       el.innerHTML = `<div class="startcard">${dots}<button class="qnext big" id="startbtn">${began ? X(`Continue · step ${at} of ${STEPS.length}`, `Continuar · paso ${at} de ${STEPS.length}`) : X("Start today", "Empezar hoy")}</button>
-          <p class="sub">${X("About 3 minutes, then you're done for the day.", "Unos 3 minutos, y has terminado por hoy.")}</p></div>`;
+          <p class="sub">${X("About 3 minutes, then you're done for the day.", "Unos 3 minutos, y has terminado por hoy.")}</p>${h.graceNote?.() ? `<p class="grace-note">${h.graceIcon}${esc(h.graceNote())}</p>` : ""}</div>`;
     }
     $("#startbtn", el).onclick = () => openRitual();
     const sh = $("#startshare", el);
@@ -301,7 +301,7 @@
       : `<p class="rnew">✦ ${X("New book heard", "Nuevo libro escuchado")}: <b>${esc(ctx.refLabel(`${id} 1`).replace(/ 1$/, ""))}</b> · ${X(`${h.count("books")} of ${ctx.BOOKS.length} books`, `${h.count("books")} de ${ctx.BOOKS.length} libros`)}</p>`)).join("");
     const doneHtml = () => { const s = h.summary(); return `<div class="rdone"><div class="rflame">${h.flameIcon}</div>
       <h2>${X("Done for today", "Hecho por hoy")}</h2><p class="rlead">${X("Go in peace.", "Ve en paz.")}</p>
-      <div class="rnum" data-to="${s.current || s.total || 1}">${s.current || s.total || 1}</div><p><b>${esc(h.flameText(s))}</b></p><p class="qmeta">${X(`Best: ${h.nDays(s.best)} · In all: ${h.nDays(s.total)}`, `Mejor racha: ${h.nDays(s.best)} · En total: ${h.nDays(s.total)}`)}</p>
+      <div class="rnum" data-to="${s.current || s.total || 1}">${s.current || s.total || 1}</div><p><b>${esc(h.flameText(s))}</b></p><p class="qmeta">${X(`Best: ${h.nDays(s.best)} · In all: ${h.nDays(s.total)}`, `Mejor racha: ${h.nDays(s.best)} · En total: ${h.nDays(s.total)}`)}${h.graceLine ? ` · ${esc(h.graceLine(s))}` : ""}</p>
       ${news()}<p class="rteaser">${esc(r.teaser)}</p>
       <div class="gbtns"><button class="qnext" id="rshare">${X("Share today", "Compartir el día")}</button><button class="ghost" id="rdone">${X("Close", "Cerrar")}</button></div>
       <p class="gfoot">${X("That is everything for today. The rest of the app is here whenever you want more.", "Eso es todo por hoy. El resto de la app está aquí cuando quieras más.")}</p></div>`; };
@@ -418,7 +418,7 @@
         <p class="qmeta" id="wmsg" aria-live="polite"></p>
         <div class="wnav"><button class="qnext" id="wnext">${X("Continue", "Continuar")}</button></div>`,
       () => `<h1>${X("Ready for today?", "¿Listo para hoy?")}</h1>
-        <p>${X("Four short steps, about three minutes. Miss a day and a rest day covers it: no guilt, ever.", "Cuatro pasos breves, unos tres minutos. Si faltas un día, un día de descanso lo cubre: sin culpas.")}</p>
+        <p>${X("Four short steps, about three minutes. Every seven days you keep earn a grace day, and a missed day uses one by itself: no guilt, ever.", "Cuatro pasos breves, unos tres minutos. Cada siete días cumplidos ganas un día de gracia, y un día perdido usa uno solo: sin culpas.")}</p>
         ${installed ? "" : `<p class="qmeta">${X("Tip: add this page to your home screen to open it like an app, even offline.", "Consejo: añade esta página a tu pantalla de inicio para abrirla como una app, incluso sin conexión.")}</p>`}
         <div class="wnav"><button class="qnext" id="wstart">${X("Begin", "Comenzar")}</button><button class="ghost" id="wlater">${X("Look around first", "Explorar primero")}</button></div>`,
     ];

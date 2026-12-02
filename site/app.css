@@ -967,6 +967,19 @@ html.welcome-on { overflow: hidden; }
 .monthcal .h { aspect-ratio: auto; font-weight: 700; font-size: .7rem; color: var(--faint); }
 .monthcal .k { background: var(--gold-bright); color: #1f1b16; font-weight: 700; }
 .monthcal .t { box-shadow: 0 0 0 2px var(--lapis) inset; color: var(--fg); }
+.monthcal .gr { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-bright) 75%, transparent) inset; background: color-mix(in srgb, var(--gold-bright) 10%, transparent); color: var(--fg); outline: 1.5px dashed color-mix(in srgb, var(--gold-bright) 70%, transparent); outline-offset: -6px; }
+.monthcal .gr.t { box-shadow: 0 0 0 2px var(--lapis) inset; }
+.callegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--s3) 0 0; font-family: var(--font-ui); font-size: .82rem; color: var(--muted); }
+.callegend span { display: inline-flex; align-items: center; gap: 6px; }
+.callegend i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.callegend i.k { background: var(--gold-bright); }
+.callegend i.gr { border: 1.5px dashed var(--gold-bright); background: color-mix(in srgb, var(--gold-bright) 10%, transparent); }
+.profile .gracebox { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; margin-top: var(--s3); padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--gold-bright) 8%, var(--bg)); border: 1px dashed color-mix(in srgb, var(--gold-bright) 45%, transparent); font-family: var(--font-ui); }
+.profile .gracebox .grico { color: var(--gold-bright); flex: none; margin-top: 1px; }
+.profile .gracebox b { display: block; font-size: .98rem; }
+.profile .gracebox span span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.grace-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; font-family: var(--font-ui); font-size: .92rem; color: var(--muted); }
+.grace-note svg { color: var(--gold-bright); flex: none; }
 .saintgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 8px; }
 .saintgrid .sg { display: grid; justify-items: center; gap: 6px; text-align: center; font-family: var(--font-ui); font-size: .8rem; line-height: 1.2; color: var(--fg); }
 .saintgrid .portrait { width: 60px; height: 60px; font-size: 1.4rem; }
