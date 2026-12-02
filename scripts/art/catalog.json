@@ -175,6 +175,24 @@
     "es": "Jesús es bautizado por Juan en el Jordán mientras el Espíritu desciende como paloma. Tissot pintó cientos de escenas del Evangelio tras viajar a Tierra Santa para estudiar sus gentes y lugares."
    }
   },
+  "barocci_rest": {
+   "file": "File:Federico Fiori, detto il Barocci (Urbino 1528-1612), Rest on the Flight to Egypt -museivaticani.jpg",
+   "width": 944,
+   "title": "The Rest on the Flight into Egypt",
+   "title_es": "El descanso en la huida a Egipto",
+   "artist": "Federico Barocci",
+   "date": "c. 1570–1573",
+   "era": "Renaissance",
+   "pools": [
+    "christmas",
+    "ordinary"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "Resting on the way to Egypt, Mary scoops water from a stream with a bowl while Joseph pulls down a branch of cherries for the Child. It is in the Vatican Museums.",
+    "es": "Descansando camino de Egipto, María toma agua de un arroyo con un cuenco mientras José baja una rama de cerezas para el Niño. Está en los Museos Vaticanos."
+   }
+  },
   "bellini_agony": {
    "file": "File:Bellini,Giovanni - Agony in the Garden - National Gallery.jpg",
    "width": 6000,
@@ -209,6 +227,23 @@
     "es": "Francisco sale descalzo de su ermita y abre los brazos a la luz de la mañana, rodeado de rocas, animales y plantas. Está en la Colección Frick de Nueva York."
    }
   },
+  "bloch_sermon": {
+   "file": "File:Carl Bloch - The Sermon on the Mount.jpg",
+   "width": 6599,
+   "title": "The Sermon on the Mount",
+   "title_es": "El sermón de la montaña",
+   "artist": "Carl Bloch",
+   "date": "1877",
+   "era": "19th century",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Jesus teaches the Beatitudes to a crowd of all ages seated on the hillside. It is one of twenty-three paintings of the life of Christ that Bloch made for the chapel of Frederiksborg Palace in Denmark.",
+    "es": "Jesús enseña las Bienaventuranzas a una multitud de todas las edades sentada en la ladera. Es una de las veintitrés pinturas de la vida de Cristo que Bloch hizo para la capilla del palacio de Frederiksborg, en Dinamarca."
+   }
+  },
   "botticelli_magi": {
    "file": "File:Sandro Botticelli - Adoration of the Magi - WGA2702.jpg",
    "width": 1200,
@@ -241,6 +276,42 @@
    "note": {
     "en": "Angels dance in a ring above the stable and embrace the shepherds below, as peace comes to earth. It is the only painting Botticelli signed and dated.",
     "es": "Los ángeles danzan en corro sobre el establo y abrazan abajo a los pastores, mientras la paz llega a la tierra. Es el único cuadro que Botticelli firmó y fechó."
+   }
+  },
+  "bouguereau_angels": {
+   "file": "File:William-Adolphe Bouguereau (1825-1905) - Song of the Angels (1881).jpg",
+   "width": 3508,
+   "title": "Song of the Angels",
+   "title_es": "El canto de los ángeles",
+   "artist": "William-Adolphe Bouguereau",
+   "date": "1881",
+   "era": "19th century",
+   "pools": [
+    "advent",
+    "christmas"
+   ],
+   "pos": "50% 35%",
+   "note": {
+    "en": "Mary has fallen asleep with the Child in her arms while three angels play violins for them in a garden.",
+    "es": "María se ha quedado dormida con el Niño en brazos mientras tres ángeles tocan el violín para ellos en un jardín."
+   }
+  },
+  "bouts_elijah": {
+   "file": "File:Dieric Bouts - Prophet Elijah in the Desert - WGA03015.jpg",
+   "width": 900,
+   "title": "The Prophet Elijah in the Desert",
+   "title_es": "El profeta Elías en el desierto",
+   "artist": "Dieric Bouts",
+   "date": "1464–1467",
+   "era": "Northern Renaissance",
+   "pools": [
+    "lent",
+    "ordinary"
+   ],
+   "pos": "50% 50%",
+   "note": {
+    "en": "An angel wakes the exhausted Elijah and gives him bread and water for his journey to the mountain of God. It is a wing of Bouts's Altarpiece of the Holy Sacrament in Leuven, where it foreshadows the Eucharist.",
+    "es": "Un ángel despierta al agotado Elías y le da pan y agua para su camino hacia el monte de Dios. Es una tabla del retablo del Santísimo Sacramento de Bouts en Lovaina, donde anuncia la Eucaristía."
    }
   },
   "bruegel_census": {
@@ -398,6 +469,24 @@
    "note": {
     "en": "Christ as a young shepherd carrying a lamb on his shoulders, painted in a Roman catacomb where early Christians buried their dead. The Good Shepherd is one of the oldest ways Christians pictured Jesus.",
     "es": "Cristo como un joven pastor que lleva un cordero sobre los hombros, pintado en una catacumba romana donde los primeros cristianos enterraban a sus difuntos. El Buen Pastor es una de las formas más antiguas en que los cristianos representaron a Jesús."
+   }
+  },
+  "champaigne_supper": {
+   "file": "File:Philippe de Champaigne - The Last Supper - WGA4710.jpg",
+   "width": 1369,
+   "title": "The Last Supper",
+   "title_es": "La Última Cena",
+   "artist": "Philippe de Champaigne",
+   "date": "c. 1652",
+   "era": "Baroque",
+   "pools": [
+    "lent",
+    "triduum"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "Jesus raises his eyes to heaven as he blesses the bread, with the Twelve around a white-clothed table. Champaigne painted it for the altar of the convent of Port-Royal; it is now in the Louvre.",
+    "es": "Jesús alza los ojos al cielo al bendecir el pan, con los Doce alrededor de una mesa de mantel blanco. Champaigne la pintó para el altar del convento de Port-Royal; hoy está en el Louvre."
    }
   },
   "cimabue_trinita": {
@@ -1006,6 +1095,23 @@
     "es": "María, José y dos ángeles contemplan al Niño, cuyo resplandor ilumina sus rostros. El cuadro de los Uffizi fue dañado por una bomba en 1993 y restaurado después."
    }
   },
+  "honthorst_david": {
+   "file": "File:Gerard van Honthorst - King David Playing the Harp - Google Art Project.jpg",
+   "width": 3054,
+   "title": "King David Playing the Harp",
+   "title_es": "El rey David tocando el arpa",
+   "artist": "Gerard van Honthorst",
+   "date": "1622",
+   "era": "Baroque",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "King David, the shepherd boy who became king and the singer of the Psalms, plays his harp and looks up to heaven. Honthorst painted him with a crown and a fur-lined robe.",
+    "es": "El rey David, el pastorcillo que llegó a rey y cantor de los Salmos, toca el arpa mirando al cielo. Honthorst lo pintó con corona y un manto forrado de piel."
+   }
+  },
   "honthorst_shepherds": {
    "file": "File:Gerard van Honthorst - Adoration of the Shepherds (1622).jpg",
    "width": 2057,
@@ -1195,6 +1301,40 @@
    "note": {
     "en": "The Magi and a great procession come to worship the Child in Bethlehem. This round panel, the Cook Tondo, was begun by Fra Angelico and finished by Filippo Lippi.",
     "es": "Los Magos y un gran cortejo llegan a adorar al Niño en Belén. Esta tabla redonda, el tondo Cook, la empezó Fra Angélico y la terminó Filippo Lippi."
+   }
+  },
+  "maino_pentecost": {
+   "file": "File:Maino Pentecostés, 1620-1625. Museo del Prado.jpg",
+   "width": 2244,
+   "title": "Pentecost",
+   "title_es": "Pentecostés",
+   "artist": "Juan Bautista Maíno",
+   "date": "c. 1612–1614",
+   "era": "Baroque",
+   "pools": [
+    "easter"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Mary and the apostles look up as the Holy Spirit comes down as a dove with tongues of fire. Maíno, a Dominican friar, also taught drawing to the young King Philip IV.",
+    "es": "María y los apóstoles alzan la vista mientras el Espíritu Santo desciende como paloma con lenguas de fuego. Maíno, fraile dominico, enseñó también dibujo al joven rey Felipe IV."
+   }
+  },
+  "maino_shepherds": {
+   "file": "File:Adoración de los pastores (Maíno).jpg",
+   "width": 1688,
+   "title": "The Adoration of the Shepherds",
+   "title_es": "La adoración de los pastores",
+   "artist": "Juan Bautista Maíno",
+   "date": "c. 1612–1614",
+   "era": "Baroque",
+   "pools": [
+    "christmas"
+   ],
+   "pos": "50% 45%",
+   "note": {
+    "en": "Shepherds bring a lamb and kneel before the Child while angels sing above. Maíno painted it for the high altar of the Dominican church of San Pedro Mártir in Toledo.",
+    "es": "Los pastores traen un cordero y se arrodillan ante el Niño mientras los ángeles cantan arriba. Maíno lo pintó para el retablo mayor de la iglesia dominica de San Pedro Mártir, en Toledo."
    }
   },
   "mantegna_agony": {
@@ -1539,6 +1679,23 @@
    "note": {
     "en": "Christ steps out of the tomb holding the banner of victory while the soldiers sleep; the trees behind him turn from bare to green. One sleeping soldier is said to be Piero himself.",
     "es": "Cristo sale del sepulcro con el estandarte de la victoria mientras los soldados duermen; los árboles detrás de él pasan de desnudos a verdes. Se dice que uno de los soldados dormidos es el propio Piero."
+   }
+  },
+  "poussin_ruth": {
+   "file": "File:Nicolas Poussin - L'Été ou Ruth et Booz.jpg",
+   "width": 3176,
+   "title": "Summer (Ruth and Boaz)",
+   "title_es": "El verano (Rut y Booz)",
+   "artist": "Nicolas Poussin",
+   "date": "1660–1664",
+   "era": "Baroque",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 50%",
+   "note": {
+    "en": "In a golden wheat field at harvest, Ruth kneels before Boaz, who lets her glean among his reapers. Ruth became the great-grandmother of King David.",
+    "es": "En un dorado campo de trigo durante la siega, Rut se arrodilla ante Booz, que le permite espigar entre sus segadores. Rut llegó a ser bisabuela del rey David."
    }
   },
   "presentation": {
@@ -1998,6 +2155,23 @@
     "es": "María inclina la cabeza en oración, con las manos juntas, envuelta en un manto de azul intenso hecho de lapislázuli molido. Sassoferrato pintó muchas veces esta serena imagen."
    }
   },
+  "scheffer_monica": {
+   "file": "File:Saint Augustine and Saint Monica.jpg",
+   "width": 1242,
+   "title": "Saints Augustine and Monica",
+   "title_es": "San Agustín y santa Mónica",
+   "artist": "Ary Scheffer",
+   "date": "1854",
+   "era": "19th century",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Saint Monica and her son Augustine sit at a window at Ostia and speak of heaven, a few days before she died, as he tells in his Confessions. Her prayers for his conversion had been answered.",
+    "es": "Santa Mónica y su hijo Agustín, sentados junto a una ventana en Ostia, hablan del cielo pocos días antes de la muerte de ella, como él cuenta en sus Confesiones. Sus oraciones por la conversión de su hijo habían sido escuchadas."
+   }
+  },
   "sermon": {
    "file": "File:Brooklyn Museum - The Sermon of the Beatitudes (La sermon des béatitudes) - James Tissot.jpg",
    "width": null,
@@ -2123,6 +2297,23 @@
     "es": "Cristo resplandece en el monte entre Moisés y Elías mientras Pedro, Santiago y Juan caen al suelo. Teófanes, un maestro bizantino que trabajó en Rusia, fue maestro del joven Andréi Rubliov."
    }
   },
+  "tiepolo_abraham": {
+   "file": "File:Giovanni Battista Tiepolo - The Three Angels Appearing to Abraham - WGA22244.jpg",
+   "width": 801,
+   "title": "The Three Angels Appearing to Abraham",
+   "title_es": "Los tres ángeles se aparecen a Abraham",
+   "artist": "Giovanni Battista Tiepolo",
+   "date": "1726–1729",
+   "era": "Baroque",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 35%",
+   "note": {
+    "en": "Abraham kneels before the three mysterious visitors at Mamre, who will promise that Sarah will bear a son. Tiepolo painted the fresco in the archbishop's palace in Udine.",
+    "es": "Abraham se arrodilla ante los tres misteriosos visitantes de Mambré, que le prometerán que Sara tendrá un hijo. Tiepolo pintó el fresco en el palacio arzobispal de Údine."
+   }
+  },
   "tintoretto_supper": {
    "file": "File:Jacopo Tintoretto - The Last Supper - WGA22649.jpg",
    "width": 1337,
@@ -2139,6 +2330,162 @@
    "note": {
     "en": "A long table runs diagonally into the dark as Jesus gives the bread to his disciples, servants bustle about, and angels appear in the smoky light of a lamp. Tintoretto painted it in the last years of his life for San Giorgio Maggiore in Venice.",
     "es": "Una larga mesa se adentra en diagonal en la oscuridad mientras Jesús da el pan a sus discípulos, los criados se afanan y los ángeles aparecen en la luz humeante de una lámpara. Tintoretto la pintó en sus últimos años para San Giorgio Maggiore, en Venecia."
+   }
+  },
+  "tissot_annunc": {
+   "file": "File:TissotAnnunciation.JPG",
+   "width": 1529,
+   "title": "The Annunciation",
+   "title_es": "La Anunciación",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "advent"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "Tissot imagined the Annunciation in a simple house of Nazareth, where Mary kneels as the angel Gabriel appears in light.",
+    "es": "Tissot imaginó la Anunciación en una sencilla casa de Nazaret, donde María se arrodilla mientras el ángel Gabriel aparece en la luz."
+   }
+  },
+  "tissot_ascension": {
+   "file": "File:Brooklyn Museum - The Ascension - James Tissot.jpg",
+   "width": 632,
+   "title": "The Ascension",
+   "title_es": "La Ascensión",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "easter"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Jesus rises above the Mount of Olives with his hands raised in blessing as the disciples watch from below.",
+    "es": "Jesús se eleva sobre el monte de los Olivos con las manos alzadas para bendecir mientras los discípulos miran desde abajo."
+   }
+  },
+  "tissot_lordsprayer": {
+   "file": "File:Brooklyn Museum - The Lord's Prayer (Le Pater Noster) - James Tissot.jpg",
+   "width": 1179,
+   "title": "The Lord's Prayer",
+   "title_es": "El Padrenuestro",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "lent",
+    "ordinary"
+   ],
+   "pos": "50% 35%",
+   "note": {
+    "en": "Jesus, with his hands raised, teaches the disciples gathered around him to pray: “Our Father, who art in heaven…”",
+    "es": "Jesús, con las manos alzadas, enseña a orar a los discípulos reunidos a su alrededor: «Padre nuestro, que estás en el cielo…»."
+   }
+  },
+  "tissot_magi": {
+   "file": "File:Brooklyn Museum - The Magi Journeying (Les rois mages en voyage) - James Tissot - overall.jpg",
+   "width": 1481,
+   "title": "The Magi Journeying",
+   "title_es": "Los Magos en camino",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "christmas"
+   ],
+   "pos": "50% 45%",
+   "note": {
+    "en": "The Magi ride their camels across the desert in a long caravan, following the star toward Bethlehem.",
+    "es": "Los Magos cruzan el desierto en sus camellos en una larga caravana, siguiendo la estrella hacia Belén."
+   }
+  },
+  "tissot_magnificat": {
+   "file": "File:Brooklyn Museum - The Magnificat (Le magnificat) - James Tissot - overall .jpg",
+   "width": 600,
+   "title": "The Magnificat",
+   "title_es": "El Magníficat",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "advent"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Mary, visiting her cousin Elizabeth, lifts her hands and sings, “My soul magnifies the Lord.” The Church prays her song every evening at Vespers.",
+    "es": "María, de visita en casa de su prima Isabel, alza las manos y canta: «Proclama mi alma la grandeza del Señor». La Iglesia reza su cántico cada tarde en Vísperas."
+   }
+  },
+  "tissot_martha": {
+   "file": "File:Brooklyn Museum - Jesus Mary Magdalene and Martha at Bethany (Jésus à Bethanie Marie Madeleine et Marthe) - James Tissot.jpg",
+   "width": 768,
+   "title": "Jesus with Mary Magdalene and Martha at Bethany",
+   "title_es": "Jesús con María Magdalena y Marta en Betania",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "Jesus rests at the home of his friends in Bethany, where Mary listens at his feet while Martha busies herself with serving.",
+    "es": "Jesús descansa en casa de sus amigos de Betania, donde María escucha a sus pies mientras Marta se afana en servir."
+   }
+  },
+  "tissot_moses": {
+   "file": "File:Tissot Moses and Joshua in the Tabernacle.jpg",
+   "width": 3000,
+   "title": "Moses and Joshua in the Tabernacle",
+   "title_es": "Moisés y Josué en el Tabernáculo",
+   "artist": "James Tissot",
+   "date": "c. 1896–1902",
+   "era": "19th century",
+   "pools": [
+    "lent",
+    "ordinary"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "Moses speaks with God in the tent of meeting, filled with glory, while young Joshua kneels nearby. After his Life of Christ, Tissot spent his last years illustrating the Old Testament.",
+    "es": "Moisés habla con Dios en la tienda del encuentro, llena de gloria, mientras el joven Josué está arrodillado cerca. Tras su Vida de Cristo, Tissot dedicó sus últimos años a ilustrar el Antiguo Testamento."
+   }
+  },
+  "tissot_shepherds": {
+   "file": "File:Brooklyn Museum - The Angel and the Shepherds (L'ange et les bergers) - James Tissot.jpg",
+   "width": 768,
+   "title": "The Angel and the Shepherds",
+   "title_es": "El ángel y los pastores",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "christmas",
+    "advent"
+   ],
+   "pos": "50% 40%",
+   "note": {
+    "en": "An angel appears in a blaze of light to the shepherds keeping watch over their flock by night: “To you is born this day a Saviour.”",
+    "es": "Un ángel se aparece en un resplandor de luz a los pastores que velan su rebaño de noche: «Hoy os ha nacido un Salvador»."
+   }
+  },
+  "tissot_water": {
+   "file": "File:Brooklyn Museum - Jesus Walks on the Sea (Jésus marche sur la mer) - James Tissot - overall.jpg",
+   "width": 683,
+   "title": "Jesus Walks on the Sea",
+   "title_es": "Jesús camina sobre el mar",
+   "artist": "James Tissot",
+   "date": "1886–1894",
+   "era": "19th century",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "In the night storm Jesus comes to the disciples walking on the water: “Take heart, it is I; do not be afraid.”",
+    "es": "En la tormenta nocturna, Jesús va hacia los discípulos caminando sobre el agua: «¡Ánimo, soy yo, no tengáis miedo!»."
    }
   },
   "tissot_wept": {
@@ -2384,6 +2731,23 @@
     "es": "Una joven cocinera machaca ajos junto a unos peces y huevos mientras una mujer mayor señala la escena de la habitación contigua, donde María está sentada a los pies de Jesús. Velázquez lo pintó en Sevilla hacia los diecinueve años."
    }
   },
+  "vermeer_martha": {
+   "file": "File:Johannes (Jan) Vermeer - Christ in the House of Martha and Mary - Google Art Project.jpg",
+   "width": 3459,
+   "title": "Christ in the House of Martha and Mary",
+   "title_es": "Cristo en casa de Marta y María",
+   "artist": "Johannes Vermeer",
+   "date": "c. 1654–1655",
+   "era": "Baroque",
+   "pools": [
+    "ordinary"
+   ],
+   "pos": "50% 30%",
+   "note": {
+    "en": "Martha brings bread while Mary sits at Jesus' feet, listening; he points to her, who “has chosen the better part.” It is Vermeer's largest painting and one of very few religious scenes by him.",
+    "es": "Marta trae pan mientras María, sentada a los pies de Jesús, escucha; él la señala, porque «ha escogido la mejor parte». Es el cuadro más grande de Vermeer y una de sus poquísimas escenas religiosas."
+   }
+  },
   "vladimir": {
    "file": "File:Vladimirskaja ikona Božiej Materi.jpg",
    "width": 1941,
@@ -2598,7 +2962,7 @@
   "holy_trinity": "rublev_trinity",
   "visitation": "albertinelli",
   "corpus_christi": "vaneyck_lamb",
-  "sacred_heart": "batoni_heart",
+  "sacred_heart": "sacredheart",
   "immaculate_heart": "sassoferrato",
   "anthony_of_padua": "murillo_anthony",
   "baptist_birth_vigil": "artemisia",
