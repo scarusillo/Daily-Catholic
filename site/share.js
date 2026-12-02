@@ -182,7 +182,7 @@
     const height = (parts) => parts.reduce((a, p, i) => a + p.h + (i ? p.gap || 0 : 0), 0);
     const T0 = sq ? 64 : 88;
     const tries = sq ? [{ title: T0, gospel: 3, saint: 1 }, { title: T0, gospel: 3 }, { title: 56, gospel: 2 }, { title: 52, gospel: 0 }, { title: 44, gospel: 0 }]
-      : [{ title: T0, gospel: 5, saint: 1 }, { title: 80, gospel: 4, saint: 1 }, { title: 72, gospel: 3, saint: 1 }, { title: 80, gospel: 4 }, { title: 72, gospel: 3 }, { title: 64, gospel: 0 }];
+      : [{ title: T0, gospel: 5, saint: 1 }, { title: 80, gospel: 4, saint: 1 }, { title: 72, gospel: 3, saint: 1 }, { title: 66, gospel: 3, saint: 1 }, { title: 80, gospel: 4 }, { title: 72, gospel: 3 }, { title: 64, gospel: 0 }];
     let parts = null;
     for (const cfg of tries) { parts = build(cfg); if (height(parts) <= room) break; }
     let y = top + Math.max(sq ? 18 : 30, (bottom - top - height(parts)) / 2);
