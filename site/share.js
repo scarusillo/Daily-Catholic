@@ -455,9 +455,9 @@
       enc: (r) => r.s.map((v) => b36(v)).join(""),
       dec(c) { if (!/^[0-9a-z]{6}$/.test(c)) return null; const s = pairs(c); return s.every((v) => v <= 1000) ? { s } : null; },
       score: (r) => r.s.reduce((a, b) => a + b, 0),
-      line: (r, who) => { const t = r.s.reduce((a, b) => a + b, 0).toLocaleString(window.I18N?.locale?.()); return X(`${who} scored ${t} of 3,000`, `${who} hizo ${t} de 3.000 puntos`); },
+      line: (r, who) => { const t = r.s.reduce((a, b) => a + b, 0).toLocaleString(window.I18N?.locale?.()); const m = (3000).toLocaleString(window.I18N?.locale?.()); return X(`${who} scored ${t} of ${m}`, `${who} hizo ${t} de ${m} puntos`); },
       short: (r) => X(`${r.s.reduce((a, b) => a + b, 0).toLocaleString("en-US")} pts`, `${r.s.reduce((a, b) => a + b, 0).toLocaleString("es-US")} puntos`),
-      me: (r) => { const t = r.s.reduce((a, b) => a + b, 0).toLocaleString(window.I18N?.locale?.()); return X(`I scored ${t} of 3,000`, `Hice ${t} de 3.000 puntos`); },
+      me: (r) => { const t = r.s.reduce((a, b) => a + b, 0).toLocaleString(window.I18N?.locale?.()); const m = (3000).toLocaleString(window.I18N?.locale?.()); return X(`I scored ${t} of ${m}`, `Hice ${t} de ${m} puntos`); },
     },
   };
   const NAMES = () => ({ loaves: X("Five Loaves", "Cinco Panes"), links: X("Lineage Links", "Linajes"), pilgrim: X("Pilgrimage", "Peregrinación"), threads: X("Threads", "Hilos"), tap: X("Holy Land Tap", "Toca Tierra Santa") });
@@ -507,7 +507,7 @@
     } else {
       const ch = active(id); if (!ch || played) return;
       html = `${CODEC[id].line(ch.r, who(ch.n))} — ${X("can you beat it?", "¿puedes superarlo?")}`;
-      head.insertAdjacentHTML("afterend", `<div class="chbanner" role="status"><span class="chico" aria-hidden="true">⚔</span><span>${esc(html)}</span><button class="chx" aria-label="${esc(X("Dismiss", "Cerrar"))}">×</button></div>`);
+      head.insertAdjacentHTML("afterend", `<div class="chbanner" role="status"><span class="chico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.500a2.500 2.500 0 0 0 2.700 4.500M17 6h2.500a2.500 2.500 0 0 1-2.700 4.500"/></svg></span><span>${esc(html)}</span><button class="chx" aria-label="${esc(X("Dismiss", "Cerrar"))}">×</button></div>`);
     }
     root.querySelector(".chbanner .chx").onclick = (e) => e.currentTarget.closest(".chbanner").remove();
   }

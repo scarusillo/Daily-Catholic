@@ -116,7 +116,7 @@
     S.preview(async (fmt) => S.gameCard({ ...o.card, mine: o.chal, ...(await S.dayLook(o.dk)) }, fmt), { title: X("Share image", "Compartir imagen"), name: `daily-catholic-${o.id}`, label: `${o.card.title}: ${o.card.big || ""}` });
   }
   const IMG_ICON = '<rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="M4 17.500l5-4.500 4 3.500 3-2.500 4.500 3.500"/>';
-  const VS_ICON = '<path d="M5 4l9 9M4 9l5 5M14 13l-2 2M19 4l-9 9M20 9l-5 5M10 13l2 2"/>';
+  const VS_ICON = '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.500a2.500 2.500 0 0 0 2.700 4.500M17 6h2.500a2.500 2.500 0 0 1-2.700 4.500"/>';
   const cardSub = (dk) => `#${dayIndex(dk) + 1} · ${new Date(dk + "T12:00").toLocaleDateString(window.I18N?.locale(), { month: "long", day: "numeric", year: "numeric" })}`;
 
   /* ---------- data ---------- */
