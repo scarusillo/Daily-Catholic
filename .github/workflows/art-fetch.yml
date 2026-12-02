@@ -4,7 +4,7 @@ name: Fetch sacred art
 on:
   push:
     branches: [art/rotation]
-    paths: [".github/workflows/art-fetch.yml"]
+    paths: [".github/workflows/art-fetch.yml", "scripts/art/catalog.json"]
   workflow_dispatch:
 permissions:
   contents: write
