@@ -37,24 +37,6 @@
     "es": "Cristo en la gloria rodeado de profetas, apóstoles, mártires y vírgenes de la Iglesia. Era la tabla central del retablo de Fiesole de Fra Angélico, hoy en la National Gallery de Londres."
    }
   },
-  "angelico_coronation": {
-   "file": "File:Coronation of the Virgin - Fra Angelico - Louvre.jpg",
-   "width": 3249,
-   "title": "The Coronation of the Virgin",
-   "title_es": "La coronación de la Virgen",
-   "artist": "Fra Angelico",
-   "date": "c. 1430–1435",
-   "era": "Renaissance",
-   "pools": [
-    "easter",
-    "ordinary"
-   ],
-   "pos": "50% 30%",
-   "note": {
-    "en": "Christ crowns his mother on a heavenly throne above a crowd of saints and angels. Painted for San Domenico in Fiesole, it was taken to Paris in 1812 and is now in the Louvre.",
-    "es": "Cristo corona a su madre en un trono celestial sobre una multitud de santos y ángeles. Pintada para Santo Domingo de Fiesole, fue llevada a París en 1812 y hoy está en el Louvre."
-   }
-  },
   "angelico_corridor": {
    "file": "File:Fra Angelico - The Annunciation - WGA00555.jpg",
    "width": 1275,
@@ -432,25 +414,6 @@
    "note": {
     "en": "The risen Jesus guides Thomas's hand to the wound in his side as two apostles lean in to look. Thomas then makes his profession of faith: “My Lord and my God!”",
     "es": "Jesús resucitado guía la mano de Tomás hacia la herida de su costado mientras dos apóstoles se inclinan para mirar. Tomás hace entonces su profesión de fe: «¡Señor mío y Dios mío!»."
-   }
-  },
-  "cat_priscilla": {
-   "file": "File:Madonna catacomb.jpg",
-   "width": 796,
-   "title": "Virgin and Child with a Prophet",
-   "title_es": "La Virgen con el Niño y un profeta",
-   "artist": "Fresco, Catacomb of Priscilla, Rome",
-   "date": "late 2nd–3rd century",
-   "era": "Early Christian",
-   "pools": [
-    "advent",
-    "christmas",
-    "ordinary"
-   ],
-   "pos": "50% 15%",
-   "note": {
-    "en": "Mary holds the Child while a prophet beside her points to a star. Painted on a catacomb ceiling, it is often called the oldest surviving image of the Virgin Mary.",
-    "es": "María sostiene al Niño mientras un profeta a su lado señala una estrella. Pintada en el techo de una catacumba, a menudo se considera la imagen más antigua que se conserva de la Virgen María."
    }
   },
   "cat_shepherd": {
@@ -1405,23 +1368,6 @@
     "es": "El rey más anciano se arrodilla para besar la mano del Niño mientras los otros dos esperan con sus regalos en un establo en ruinas. Es el centro de un tríptico que hoy está en el Prado."
    }
   },
-  "merode": {
-   "file": "File:Annunciation Triptych (Merode Altarpiece) MET DT7259.jpg",
-   "width": 2779,
-   "title": "The Annunciation (Mérode Altarpiece)",
-   "title_es": "La Anunciación (Tríptico de Mérode)",
-   "artist": "Workshop of Robert Campin",
-   "date": "c. 1427–1432",
-   "era": "Northern Renaissance",
-   "pools": [
-    "advent"
-   ],
-   "pos": "50% 40%",
-   "note": {
-    "en": "Gabriel comes to Mary in a comfortable Flemish home, and a tiny figure of the Christ Child glides in on rays of light carrying a cross. In the right wing Joseph makes mousetraps in his workshop.",
-    "es": "Gabriel llega a María en una acogedora casa flamenca, y una diminuta figura del Niño, con una cruz, entra deslizándose por los rayos de luz. En el ala derecha, José fabrica ratoneras en su taller."
-   }
-  },
   "monaco_magi": {
    "file": "File:Lorenzo Monaco Adoratione dei Magi.jpg",
    "width": 3410,
@@ -2032,24 +1978,6 @@
    "note": {
     "en": "Jesus calls Lazarus from the tomb as Martha and Mary kneel at his feet; below, prophets hold scrolls foretelling the miracle. The Rossano Gospels are written in silver on purple-dyed parchment.",
     "es": "Jesús llama a Lázaro fuera del sepulcro mientras Marta y María se arrodillan a sus pies; abajo, los profetas sostienen rollos que anuncian el milagro. Los Evangelios de Rossano están escritos en plata sobre pergamino teñido de púrpura."
-   }
-  },
-  "rubens_descent": {
-   "file": "File:Peter Paul Rubens - Descent from the Cross - WGA20212.jpg",
-   "width": 7484,
-   "title": "The Descent from the Cross",
-   "title_es": "El Descendimiento",
-   "artist": "Peter Paul Rubens",
-   "date": "1612–1614",
-   "era": "Baroque",
-   "pools": [
-    "lent",
-    "triduum"
-   ],
-   "pos": "50% 35%",
-   "note": {
-    "en": "Friends of Jesus lower his body from the cross on a white linen sheet while his mother reaches toward him. It is the centre of a great triptych in Antwerp Cathedral.",
-    "es": "Los amigos de Jesús bajan su cuerpo de la cruz sobre una sábana blanca mientras su madre extiende los brazos hacia él. Es el centro de un gran tríptico de la catedral de Amberes."
    }
   },
   "rublev_ascension": {
@@ -2965,7 +2893,6 @@
   "sacred_heart": "sacredheart",
   "immaculate_heart": "sassoferrato",
   "anthony_of_padua": "murillo_anthony",
-  "baptist_birth_vigil": "artemisia",
   "baptist_birth": "artemisia",
   "peter_paul_vigil": "raphael_charge",
   "peter_paul": "peter",
@@ -2983,7 +2910,6 @@
   "bvm_queenship": "coronation",
   "rose_lima": "rose_lima",
   "monica": "scheffer_monica",
-  "augustine": "scheffer_monica",
   "bvm_birth": "giotto_birthmary",
   "cross": "velazquez_cruc",
   "bvm_sorrows": "weyden_descent",
