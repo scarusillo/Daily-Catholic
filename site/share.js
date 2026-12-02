@@ -362,8 +362,10 @@
       if (e.target === el || on("[data-x]")) return closePreview();
       const f = on("[data-fmt]");
       if (f) { st.fmt = f.dataset.fmt; el.querySelectorAll("[data-fmt]").forEach((b) => { const sel = b === f; b.classList.toggle("on", sel); b.setAttribute("aria-pressed", String(sel)); }); say(""); return show(); }
-      if (on("[data-save]")) { const b = await get(st.fmt); if (b) save(b); return; }
+      const what = () => { const k = String(o.name || "").replace(/^daily-catholic-/, ""); return /^\d/.test(k) ? "today" : k || "image"; };
+      if (on("[data-save]")) { const b = await get(st.fmt); if (b) { save(b); window.BPM_COUNT?.event(`share/picture/${what()}`); } return; }
       if (on("[data-send]")) {
+        window.BPM_COUNT?.event(`share/picture/${what()}`);
         const b = await get(st.fmt); if (!b) return;
         const file = new File([b], fileName(), { type: "image/png" });
         try {

@@ -271,6 +271,7 @@
   const streakLine = () => { const s = summary(); return s.current ? X(`${nDays(s.current)} with God`, `${nDays(s.current)} con Dios`) : ""; };
   // Share through the phone's own share sheet as a picture; where that is not possible, as text; else copy the text.
   async function share(text, btn, spec) {
+    window.BPM_COUNT?.event("share/text");
     const label = (btn.dataset.label ??= btn.textContent);
     if (spec && navigator.share && navigator.canShare) {
       try {

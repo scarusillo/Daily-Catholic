@@ -8,4 +8,6 @@ window.BPM_CONFIG = {
   contactEmail: "",
   // Content reviewer shown on the About page once a priest or catechist has reviewed the content, e.g. "Fr. John Smith, St. Mary Parish".
   reviewedBy: "",
+  // GoatCounter site code for visit counts (the "xyz" in xyz.goatcounter.com). Leave "" to count nothing.
+  goatcounter: "",
 };

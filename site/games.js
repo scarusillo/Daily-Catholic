@@ -339,6 +339,7 @@
     slot.querySelector("[data-shareimg2]")?.addEventListener("click", () => shareImage(o));
     tick();
     if (!fresh) return;
+    window.BPM_COUNT?.event(`game/${o.id}/${o.tone === "win" ? "won" : "finished"}`);
     if (o.tone === "win") celebrate(root); else buzz("bad");
     await wait(delay);
     if (mine === mountId && slot.isConnected) showResult(o);

@@ -91,7 +91,7 @@
     try { h = decodeURIComponent(raw); } catch { /* a malformed address opens Today */ }
     const pm = /^play\/([a-z]+)$/.exec(h);
     if (pm) h = GAME_VIEWS.includes(pm[1]) ? pm[1] : "play";
-    if (query && GAME_VIEWS.includes(h)) { try { window.BPM_SHARE?.takeChallenge(h, query); } catch { /* ignored */ } }
+    if (query && GAME_VIEWS.includes(h)) { try { if (window.BPM_SHARE?.takeChallenge(h, query)) window.BPM_COUNT?.event(`challenge/${h}/opened`); } catch { /* ignored */ } }
     if (query || pm) history.replaceState(null, "", "#" + h);
     if (h === "collection") h = "me"; // the old name of the Me page
     let anchor = null, readPath = null;
@@ -137,6 +137,7 @@
     }
     else if (section === "play") window.BPM_GAMES.mount(view, el);
     else if (!rendered[view]) { rendered[view] = true; ({ map: renderMap, canon: renderCanon, people: renderPeople })[view](); }
+    window.BPM_COUNT?.page(view === "read" && readPath ? "read/" + String(readPath).split("/")[0] : view);
     journeyReq = undefined; subReq = undefined;
     if (view === "map") resizeMap();
     if (section !== "map" && !anchor) window.scrollTo(0, 0);

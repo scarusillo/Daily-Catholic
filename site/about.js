@@ -33,7 +33,7 @@
         <a class="chip" href="#myparish">${X("See the parish page", "Ver la página parroquial")}</a></section>
 
       <section class="tsec" id="privacy"><h2>${X("Privacy policy", "Política de privacidad")}</h2>
-        <p>${X("Last updated: November 2026.", "Última actualización: noviembre de 2026.")}</p>
+        <p>${X("Last updated: December 2026.", "Última actualización: diciembre de 2026.")}</p>
         <ul class="know">
           <li>${X("We do not ask for your name, email or any account.", "No pedimos tu nombre, correo ni ninguna cuenta.")}</li>
           <li>${X("Your settings, game results, streaks, journey progress and checklists are stored only in your browser's local storage on your device. They are never sent to us. Clearing your browser data deletes them.", "Tu configuración, resultados de juegos, rachas, progreso en los caminos y listas se guardan solo en el almacenamiento local de tu navegador, en tu dispositivo. Nunca nos llegan. Si borras los datos del navegador, se eliminan.")}</li>
@@ -41,7 +41,8 @@
           <li>${X("Find a Church: your ZIP code is looked up on your device. To list churches, your device sends an approximate location (the ZIP code's center, or your location if you choose \"Use my location\") to the OpenStreetMap Overpass service. We do not receive or store it.", "Buscar Iglesia: tu código postal se busca en tu dispositivo. Para listar iglesias, tu dispositivo envía una ubicación aproximada (el centro del código postal, o tu ubicación si eliges \"Usar mi ubicación\") al servicio Overpass de OpenStreetMap. Nosotros no la recibimos ni la guardamos.")}</li>
           <li>${X("Links to other sites (parish websites, maps, Hymnary.org, search) are governed by those sites' own policies.", "Los enlaces a otros sitios (sitios parroquiales, mapas, Hymnary.org, buscadores) se rigen por las políticas de esos sitios.")}</li>
           <li>${X("Fonts, scripts and all content are served from this site itself; nothing is loaded from advertising or tracking services.", "Las fuentes, los programas y todo el contenido se sirven desde este mismo sitio; no se carga nada de servicios de publicidad o rastreo.")}</li>
-          <li>${X("No ads, no analytics trackers, no selling or sharing of data.", "Sin anuncios, sin rastreadores de analítica, sin venta ni intercambio de datos.")}</li>
+          ${window.BPM_COUNT?.on ? `<li>${X("Visit counts: to know how many people use the site, we count page visits with GoatCounter, a privacy-friendly service. It uses no cookies, stores nothing on your device and cannot identify you. It receives only the page name (for example \"Rosary\"), the site that linked you here, your screen size and an approximate country; we also count when a game is finished or something is shared. Your prayers, intentions, game answers and progress are never sent.", "Conteo de visitas: para saber cuántas personas usan el sitio, contamos las visitas con GoatCounter, un servicio respetuoso de la privacidad. No usa cookies, no guarda nada en tu dispositivo y no puede identificarte. Solo recibe el nombre de la página (por ejemplo \"Rosario\"), el sitio que te enlazó, el tamaño de tu pantalla y un país aproximado; también contamos cuándo se termina un juego o se comparte algo. Tus oraciones, intenciones, respuestas de juegos y progreso nunca se envían.")}</li>` : ""}
+          <li>${X("No ads, no tracking of individuals, no selling or sharing of data.", "Sin anuncios, sin rastreo de personas, sin venta ni intercambio de datos.")}</li>
         </ul></section>
 
       <section class="tsec" id="credits"><h2>${X("Credits and licenses", "Créditos y licencias")}</h2>
