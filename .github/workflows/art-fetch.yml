@@ -1,0 +1,27 @@
+name: Fetch sacred art
+# Downloads the public-domain paintings listed in scripts/art/catalog.json from Wikimedia Commons
+# and hands them back as a build artifact for review. Never deploys anything.
+on:
+  push:
+    branches: [art/rotation]
+    paths: [".github/workflows/art-fetch.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - run: python3 scripts/art/fetch_art.py
+        env:
+          ART_CONTACT: https://thedailycatholicapp.com
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: art
+          path: site/art/
