@@ -3706,66 +3706,6 @@
     "es": "María aparece como una pastora que cuida de su rebaño, una devoción difundida en el siglo XVIII por los frailes capuchinos de Sevilla. Los corderos llevan rosas en la boca, signo de las oraciones de los fieles."
    }
   },
-  "ignatius": {
-   "file": "File:St. Ignatius by del Conte.jpg",
-   "width": 1385,
-   "title": "Saint Ignatius of Loyola",
-   "title_es": "San Ignacio de Loyola",
-   "artist": "Jacopino del Conte",
-   "date": "1556",
-   "era": "Renaissance",
-   "pools": [],
-   "pos": "50% 25%",
-   "note": {
-    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier who turned to God while recovering from a wound, wrote the Spiritual Exercises and founded the Society of Jesus, the Jesuits. This portrait was painted in Rome in the year of his death and is kept by the Jesuits there.",
-    "es": "San Ignacio de Loyola (1491-1556), soldado vasco que se convirtió a Dios mientras se recuperaba de una herida, escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Este retrato se pintó en Roma el año de su muerte y lo conservan allí los jesuitas."
-   }
-  },
-  "vianney": {
-   "file": "File:Portrait authentique du Saint Curé d'Ars, exécute d'après nature - btv1b10571201r.jpg",
-   "width": 1401,
-   "title": "Saint John Vianney, the Curé of Ars",
-   "title_es": "San Juan María Vianney, el cura de Ars",
-   "artist": "French artist, drawn from life",
-   "date": "19th century",
-   "era": "19th century",
-   "pools": [],
-   "pos": "50% 25%",
-   "note": {
-    "en": "Saint John Vianney (1786–1859), parish priest of the small village of Ars in France, spent up to sixteen hours a day hearing confessions for the crowds who came to him. He is the patron saint of parish priests.",
-    "es": "San Juan María Vianney (1786-1859), párroco del pequeño pueblo de Ars, en Francia, pasaba hasta dieciséis horas al día confesando a las multitudes que acudían a él. Es el patrono de los párrocos."
-   }
-  },
-  "therese_a22": {
-   "file": "File:Thérèse Martin-Histoire d'une âme-A22.jpg",
-   "width": 1304,
-   "title": "Saint Thérèse of Lisieux",
-   "title_es": "Santa Teresita del Niño Jesús",
-   "artist": "Céline Martin",
-   "date": "",
-   "era": "Early 20th century",
-   "pools": [],
-   "pos": "50% 20%",
-   "note": {
-    "en": "",
-    "es": ""
-   }
-  },
-  "therese_a28": {
-   "file": "File:Thérèse Martin-Histoire d'une âme-A28.jpg",
-   "width": 1244,
-   "title": "Saint Thérèse of Lisieux",
-   "title_es": "Santa Teresita del Niño Jesús",
-   "artist": "Céline Martin",
-   "date": "",
-   "era": "Early 20th century",
-   "pools": [],
-   "pos": "50% 20%",
-   "note": {
-    "en": "",
-    "es": ""
-   }
-  },
   "giotto_presmary": {
    "file": "File:Presentation of the Virgin - Capella dei Scrovegni.jpg",
    "width": 3730,
@@ -3786,16 +3726,46 @@
   "angelico_stephen": {
    "file": "File:Fra Angelico 091.jpg",
    "width": 2024,
-   "title": "Saint Stephen Preaching",
-   "title_es": "La predicación de san Esteban",
+   "title": "Saint Stephen Preaching and before the Council",
+   "title_es": "San Esteban predica y comparece ante el Sanedrín",
    "artist": "Fra Angelico",
    "date": "1447–1449",
    "era": "Renaissance",
    "pools": [],
-   "pos": "50% 35%",
+   "pos": "50% 40%",
    "note": {
-    "en": "Saint Stephen, the first deacon and the first martyr, preaches to the people of Jerusalem (Acts 6–7). Fra Angelico painted the story of his life for the private chapel of Pope Nicholas V in the Vatican.",
-    "es": "San Esteban, el primer diácono y el primer mártir, predica al pueblo de Jerusalén (Hechos 6-7). Fra Angélico pintó la historia de su vida en la capilla privada del papa Nicolás V en el Vaticano."
+    "en": "On the left Saint Stephen, the first deacon, preaches to the people of Jerusalem; on the right he answers the elders of the council (Acts 6–7). Fra Angelico painted his story for the private chapel of Pope Nicholas V in the Vatican.",
+    "es": "A la izquierda, san Esteban, el primer diácono, predica al pueblo de Jerusalén; a la derecha responde a los ancianos del Sanedrín (Hechos 6-7). Fra Angélico pintó su historia en la capilla privada del papa Nicolás V en el Vaticano."
+   }
+  },
+  "therese": {
+   "file": "File:Thérèse Martin-Histoire d'une âme-A22.jpg",
+   "width": 1304,
+   "title": "Saint Thérèse of Lisieux",
+   "title_es": "Santa Teresita del Niño Jesús",
+   "artist": "Céline Martin",
+   "date": "early 20th century",
+   "era": "Early 20th century",
+   "pools": [],
+   "pos": "50% 15%",
+   "note": {
+    "en": "Saint Thérèse of Lisieux (1873–1897), a Carmelite nun who died at twenty-four, taught the “little way” of trust and love in ordinary things. This picture, holding roses and a crucifix, follows a painting by her sister Céline, also a nun of the Lisieux Carmel.",
+    "es": "Santa Teresita del Niño Jesús (1873-1897), monja carmelita que murió a los veinticuatro años, enseñó el «caminito» de la confianza y el amor en las cosas de cada día. Esta imagen, con rosas y un crucifijo, reproduce una pintura de su hermana Celina, también monja del Carmelo de Lisieux."
+   }
+  },
+  "ignatius": {
+   "file": "File:Jacopo del Conte 003.jpg",
+   "width": 2024,
+   "title": "Saint Ignatius of Loyola",
+   "title_es": "San Ignacio de Loyola",
+   "artist": "Jacopino del Conte",
+   "date": "1556",
+   "era": "Renaissance",
+   "pools": [],
+   "pos": "50% 25%",
+   "note": {
+    "en": "Saint Ignatius of Loyola (1491–1556), a Basque soldier who turned to God while recovering from a wound, wrote the Spiritual Exercises and founded the Society of Jesus, the Jesuits. This portrait is traditionally held to have been painted in Rome in the year of his death.",
+    "es": "San Ignacio de Loyola (1491-1556), soldado vasco que se convirtió a Dios mientras se recuperaba de una herida, escribió los Ejercicios espirituales y fundó la Compañía de Jesús, los jesuitas. Según la tradición, este retrato se pintó en Roma el año de su muerte."
    }
   }
  },
@@ -3891,7 +3861,7 @@
   "patrick": "patrick",
   "scholastica": "champaigne_scholastica",
   "elizabeth_of_hungary": "merle_elizabeth",
-  "vianney": "vianney"
+  "therese_lisieux": "therese"
  },
  "portraits": {
   "bvm_immaculate": "immaculate",
@@ -3949,7 +3919,7 @@
   "patrick": "patrick",
   "scholastica": "champaigne_scholastica",
   "elizabeth_of_hungary": "merle_elizabeth",
-  "vianney": "vianney"
+  "therese_lisieux": "therese"
  },
  "devotions": {
   "rosary": "rosary",
