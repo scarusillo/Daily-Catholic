@@ -3,7 +3,9 @@
 :root {
   --gk-ok: var(--lapis); --gk-ok-fg: var(--surface);
   --gk-near: #e0ae36; --gk-near-fg: #251b04;
-  --gk-no: color-mix(in srgb, var(--fg) 9%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--muted) 80%, var(--surface));
+  /* letters ruled out: a solid slate with light text, clearly darker than untried keys (NYT-style) */
+  --gk-no: color-mix(in srgb, var(--fg) 62%, var(--surface)); --gk-no-fg: var(--surface);
+  --gk-key: color-mix(in srgb, var(--fg) 13%, var(--surface));
   --gc1: #f2d466; --gc2: #a6cc80; --gc3: #a9c5f1; --gc4: #c9a6e2; --gc-fg: #1d1a12;
   --g-good: #2f7d4a; --g-mid: #b9770e; --g-low: #b3312f;
   --g-land: #f1e8d3; --g-land-line: #b9a77c; --g-sea: #cfdff0; --g-water: #9dbbe0; --g-off: color-mix(in srgb, var(--fg) 6%, var(--surface));
@@ -12,13 +14,15 @@
   --g-shadow: 0 1px 2px rgb(40 30 10 / .08), 0 6px 18px rgb(40 30 10 / .06);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --gk-near: #e6c065; --gk-no: color-mix(in srgb, var(--fg) 7%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--muted) 70%, var(--surface));
+  --gk-near: #e6c065; --gk-no: color-mix(in srgb, var(--fg) 24%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--fg) 72%, var(--surface));
+  --gk-key: color-mix(in srgb, var(--fg) 46%, var(--surface));
   --g-good: #5fbf7f; --g-mid: #e2a542; --g-low: #f0857f;
   --g-land: #3a3626; --g-land-line: #7d7150; --g-sea: #17233d; --g-water: #2c4a7c;
   --g-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 22px rgb(0 0 0 / .28);
 } }
 :root[data-theme="dark"] {
-  --gk-near: #e6c065; --gk-no: color-mix(in srgb, var(--fg) 7%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--muted) 70%, var(--surface));
+  --gk-near: #e6c065; --gk-no: color-mix(in srgb, var(--fg) 24%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--fg) 72%, var(--surface));
+  --gk-key: color-mix(in srgb, var(--fg) 46%, var(--surface));
   --g-good: #5fbf7f; --g-mid: #e2a542; --g-low: #f0857f;
   --g-land: #3a3626; --g-land-line: #7d7150; --g-sea: #17233d; --g-water: #2c4a7c;
   --g-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 22px rgb(0 0 0 / .28);
@@ -201,7 +205,7 @@
 @keyframes gbounce { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-16px); } 60% { transform: translateY(3px); } }
 .game .kb { display: grid; gap: 6px; width: min(100%, 500px); margin: 4px auto 0; user-select: none; }
 .game .kbrow { display: flex; gap: 5px; justify-content: center; }
-.game .kb button { flex: 1 1 0; min-width: 0; max-width: 44px; height: 54px; padding: 0; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--fg) 15%, var(--surface)); color: var(--fg); font: 700 1.02rem var(--font-ui); cursor: pointer; transition: background-color .2s, transform .08s; }
+.game .kb button { flex: 1 1 0; min-width: 0; max-width: 44px; height: 54px; padding: 0; border: 0; border-radius: 8px; background: var(--gk-key); color: var(--fg); font: 700 1.02rem var(--font-ui); cursor: pointer; transition: background-color .2s, transform .08s; }
 .game .kb button.wide { flex: 1.6 1 0; max-width: 70px; font-size: .78rem; }
 @media (max-height: 720px) { .game .kb button { height: 46px; } }
 
@@ -327,7 +331,7 @@
 .game .pname i.rev { border-color: var(--gk-near); background: color-mix(in srgb, var(--gk-near) 26%, var(--surface)); }
 .game .pname i.typed { border-color: var(--lapis); }
 .game .pname i.won { border-color: var(--gk-near); background: var(--gk-near); color: var(--gk-near-fg); animation: gpop .4s backwards; }
-.game .pname i.told { border-color: transparent; background: var(--gk-no); }
+.game .pname i.told { border-color: transparent; background: var(--gk-no); color: var(--gk-no-fg); }
 .game .pguess { display: grid; gap: 6px; width: 100%; }
 .game .pguess:empty { display: none; }
 .game .pgform { display: flex; gap: 8px; }
