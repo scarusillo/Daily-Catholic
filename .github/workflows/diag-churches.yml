@@ -11,13 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e; mkdir -p diag
-          Q='[out:json][timeout:60];nwr["amenity"="place_of_worship"](around:6000,41.076,-73.48);out center tags;'
-          for u in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter; do
+          set +e; mkdir -p diag2
+          D='catholic|roman_catholic|byzantine_catholic|ukrainian_greek_catholic|greek_catholic|maronite|melkite|chaldean_catholic|syro-malabar|armenian_catholic|ruthenian'
+          N='^(St\.?|Ste\.?|Saint|Saints|Sts\.?|San|Santa|Santo|Santissima|Our Lady|Our Mother|Nuestra|Holy|Sacred|Immaculate|Blessed|Christ the King|Corpus Christi|Most |Assumption|Resurrection|Transfiguration|Annunciation|Visitation|Nativity|Precious|Divine|Infant|Queen of|Mary|Mother of|Cathedral of|Basilica|Shrine|Notre|Sagrado|Inmaculada|Sagrada)'
+          Q="[out:json][timeout:60];(nwr[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"][\"denomination\"~\"^($D)\$\"](around:16000,41.076,-73.48);nwr[\"amenity\"=\"place_of_worship\"][\"religion\"=\"christian\"][!\"denomination\"][\"name\"~\"$N\",i](around:16000,41.076,-73.48););out center tags;"
+          echo "$Q" > diag2/query.txt
+          for u in https://overpass-api.de/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass.osm.jp/api/interpreter; do
             n=$(echo $u | cut -d/ -f3)
-            curl -s -m 90 -A "DailyCatholicApp-diagnostic" -w "\nHTTP %{http_code}\n" --data-urlencode "data=$Q" "$u" > "diag/$n.txt"
+            curl -s -m 90 -A "DailyCatholicApp-diagnostic" -w "\nHTTP %{http_code} %{time_total}s\n" --data-urlencode "data=$Q" "$u" > "diag2/$n.txt"
           done
-          N='[out:json][timeout:60];nwr["name"~"John",i](around:8000,41.076,-73.48);out center tags;'
-          curl -s -m 90 -A "DailyCatholicApp-diagnostic" --data-urlencode "data=$N" https://overpass-api.de/api/interpreter > diag/john.txt
-          git config user.name github-actions[bot]; git config user.email 41898309+github-actions[bot]@users.noreply.github.com
-          git add diag && git commit -m "diag results" && git push origin HEAD:diag/churches
+          git config user.name "github-actions[bot]"; git config user.email "41898309+github-actions[bot]@users.noreply.github.com"
+          git add diag2 && git commit -m "diag2 results" && git push origin HEAD:diag/churches
