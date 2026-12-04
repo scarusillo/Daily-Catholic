@@ -60,9 +60,11 @@ jobs:
           if [ -n "${{ github.event.inputs.only }}" ]; then args="$args --only ${{ github.event.inputs.only }}"; fi
           python3 scripts/churches_data.py fetch $args 2>&1 | tee data/churches/last_run.log
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Check name-only matches against Wikidata
+        run: python3 scripts/churches_data.py wikidata 2>&1 | tee -a data/churches/last_run.log || echo "::warning::Wikidata check failed; previous answers kept"
       - name: Build tiles
         run: |
-          python3 scripts/churches_data.py build
+          python3 scripts/churches_data.py build | tee -a data/churches/last_run.log
           python3 scripts/churches_data.py report | tee -a data/churches/last_run.log
       - name: Commit
         id: commit

@@ -30,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data/churches/states"
 META = ROOT / "data/churches/meta.json"
+WIKI = ROOT / "data/churches/wikidata.json"
 OUT = ROOT / "public/data/churches"
 
 UA = "TheDailyCatholicApp-churches/1.0 (weekly parish-finder refresh; +https://thedailycatholicapp.com)"
@@ -143,7 +144,7 @@ def compact(el):
            t.get("website") or t.get("contact:website") or "", t.get("phone") or t.get("contact:phone") or "",
            t.get("service_times") or t.get("service_times:mass") or t.get("opening_hours:mass") or "",
            t.get("service_times:confession") or t.get("opening_hours:confession") or t.get("confession_times") or t.get("service_times:reconciliation") or "",
-           rite, 1 if t.get("building") == "cathedral" else 0, f"{el['type'][0]}{el['id']}"]
+           rite, 1 if t.get("building") == "cathedral" else 0, f"{el['type'][0]}{el['id']}", t.get("wikidata", "")]
     return row
 
 
@@ -229,11 +230,69 @@ def fetch(budget_min=300, only=None):
     return 1 if rejected else 0
 
 
+def wiki_verdict(labels):
+    """Wikidata labels for religion / diocese / kind of building -> "c" Catholic, "x" another church, "" unknown"""
+    text = " | ".join(labels)
+    if re.search(r"catholic", text, re.I) and not BAD_CATH.search(text):
+        return "c"
+    if NON_CATH.search(text) or re.search(r"\bchurch of england\b|protestant|\bunited church\b|\bLDS\b", text, re.I):
+        return "x"
+    return ""
+
+
+def wikidata():
+    """For churches confirmed only by name, ask Wikidata (when the map links one) what church they belong to:
+    religion (P140), diocese (P5607), kind of building (P31). Catholic -> confirmed; another church -> dropped."""
+    qids = sorted({r[13] for f in SRC.glob("US-*.json") for r in json.loads(f.read_text())["c"]
+                   if len(r) > 13 and not r[3] and re.fullmatch(r"Q\d+", r[13] or "")})
+    out, failed = {}, 0
+    for i in range(0, len(qids), 250):
+        batch = qids[i:i + 250]
+        q = ("SELECT ?item ?l WHERE { VALUES ?item { " + " ".join("wd:" + x for x in batch) + " } "
+             "{ ?item wdt:P140 ?v } UNION { ?item wdt:P5607 ?v } UNION { ?item wdt:P31 ?v } "
+             '?v rdfs:label ?l FILTER(lang(?l) = "en") }')
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
+                                             headers={"User-Agent": UA, "Accept": "application/sparql-results+json"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    res = json.loads(r.read())["results"]["bindings"]
+                labels = {}
+                for b in res:
+                    labels.setdefault(b["item"]["value"].rsplit("/", 1)[1], []).append(b["l"]["value"])
+                for x, ls in labels.items():
+                    v = wiki_verdict(ls)
+                    if v:
+                        out[x] = v
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  wikidata batch {i // 250}: {str(e)[:120]}", flush=True)
+                time.sleep(30 * (attempt + 1))
+        else:
+            failed += 1
+        time.sleep(2)
+    if failed > len(qids) / 250 / 4:
+        print(f"wikidata: {failed} batches failed; keeping the previous answers")
+        return 1
+    WIKI.write_text(json.dumps(out, indent=0, sort_keys=True) + "\n")
+    print(f"wikidata: {len(qids)} linked items checked, {sum(v == 'c' for v in out.values())} Catholic, {sum(v == 'x' for v in out.values())} another church")
+    return 0
+
+
 def build():
     meta = load_meta()
-    rows = []
+    wiki = json.loads(WIKI.read_text()) if WIKI.exists() else {}
+    rows, up, drop = [], 0, 0
     for f in sorted(SRC.glob("US-*.json")):
-        rows += json.loads(f.read_text())["c"]
+        for r in json.loads(f.read_text())["c"]:
+            v = wiki.get(r[13]) if len(r) > 13 and not r[3] else None
+            if v == "x":
+                drop += 1
+                continue
+            if v == "c":
+                r[3], up = 1, up + 1
+            rows.append(r)
+    print(f"wikidata: {up} confirmed, {drop} left out")
     rows = dedupe(rows)  # churches on a state line come back in both states
     tiles = {}
     for r in rows:
@@ -273,6 +332,8 @@ if __name__ == "__main__":
         budget = float(args[args.index("--budget-min") + 1]) if "--budget-min" in args else 300
         only = args[args.index("--only") + 1].split(",") if "--only" in args else None
         sys.exit(fetch(budget, only))
+    elif cmd == "wikidata":
+        sys.exit(wikidata())
     elif cmd == "build":
         build()
     else:
