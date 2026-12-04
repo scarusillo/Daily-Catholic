@@ -1,0 +1,40 @@
+CT:
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+  CT: FAILED (all mirrors failed: Expecting value: line 1 column 1 (char 0)); keeping the previous data
+NY:
+    overpass-api.de: 4443 elements in 93s
+  NY: 1679 churches (1254 confirmed) from 4443 elements
+IL:
+    overpass-api.de: 4962 elements in 110s
+  IL: 1119 churches (873 confirmed) from 4962 elements
+KS:
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 43s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 1353 elements in 74s
+  KS: 243 churches (177 confirmed) from 1353 elements
+PR:
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 0 elements in 23s
+  PR: REJECTED, 0 churches vs at least 20 expected (previously None); keeping the previous data
+CA:
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 27s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: 6391 elements in 116s
+  CA: 1279 churches (1063 confirmed) from 6391 elements
+refreshed 4: NY IL KS CA
+REJECTED / FAILED 2: CT PR
+NY    1679 total   1254 confirmed  2026-12-04T15:09:00Z  via overpass-api.de
+CA    1279 total   1063 confirmed  2026-12-04T15:20:53Z  via overpass.private.coffee
+IL    1119 total    873 confirmed  2026-12-04T15:11:10Z  via overpass-api.de
+KS     243 total    177 confirmed  2026-12-04T15:15:13Z  via overpass-api.de
+missing: AL AK AZ AR CO CT DE DC FL GA HI ID IN IA KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP
+tiles: 122, churches 4320 (3367 confirmed, 953 unconfirmed), 0.50 MB total, largest tile 40_-74.json 65 KB

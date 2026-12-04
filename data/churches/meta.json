@@ -1,0 +1,32 @@
+{
+ "states": {
+  "CA": {
+   "confirmed": 1063,
+   "count": 1279,
+   "fetched": "2026-12-04T15:20:53Z",
+   "mirror": "overpass.private.coffee",
+   "raw": 6391
+  },
+  "IL": {
+   "confirmed": 873,
+   "count": 1119,
+   "fetched": "2026-12-04T15:11:10Z",
+   "mirror": "overpass-api.de",
+   "raw": 4962
+  },
+  "KS": {
+   "confirmed": 177,
+   "count": 243,
+   "fetched": "2026-12-04T15:15:13Z",
+   "mirror": "overpass-api.de",
+   "raw": 1353
+  },
+  "NY": {
+   "confirmed": 1254,
+   "count": 1679,
+   "fetched": "2026-12-04T15:09:00Z",
+   "mirror": "overpass-api.de",
+   "raw": 4443
+  }
+ }
+}
