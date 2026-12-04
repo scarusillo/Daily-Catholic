@@ -225,6 +225,7 @@ def fetch(budget_min=300, only=None):
         done.append(a)
         time.sleep(20)  # be polite to a shared public service
     log(f"refreshed {len(done)}: {' '.join(done)}")
+    (ROOT / "data/churches/.refreshed").write_text(" ".join(done))
     if rejected:
         log(f"REJECTED / FAILED {len(rejected)}: {' '.join(rejected)}")
     return 1 if rejected else 0
@@ -277,6 +278,22 @@ def wikidata():
     WIKI.write_text(json.dumps(out, indent=0, sort_keys=True) + "\n")
     print(f"wikidata: {len(qids)} linked items checked, {sum(v == 'c' for v in out.values())} Catholic, {sum(v == 'x' for v in out.values())} another church")
     return 0
+
+
+def adopt(src):
+    """Put this run's refreshed states on top of the branch as it is now (another run may have committed
+    meanwhile): copy only the states we refreshed, with their meta entries, plus the run's logs."""
+    src = Path(src)
+    done = (src / ".refreshed").read_text().split() if (src / ".refreshed").exists() else []
+    ours, meta = json.loads((src / "meta.json").read_text()), load_meta()
+    for a in done:
+        (SRC / f"US-{a}.json").write_bytes((src / "states" / f"US-{a}.json").read_bytes())
+        meta["states"][a] = ours["states"][a]
+    META.write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")
+    for f in ("last_run.log", "mirrors.txt", "wikidata.json"):
+        if (src / f).exists():
+            (ROOT / "data/churches" / f).write_bytes((src / f).read_bytes())
+    print(f"adopted {len(done)} refreshed areas: {' '.join(done)}")
 
 
 def build():
@@ -334,6 +351,8 @@ if __name__ == "__main__":
         sys.exit(fetch(budget, only))
     elif cmd == "wikidata":
         sys.exit(wikidata())
+    elif cmd == "adopt":
+        adopt(sys.argv[2])
     elif cmd == "build":
         build()
     else:

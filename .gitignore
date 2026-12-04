@@ -6,3 +6,4 @@ node_modules/
 terraform.tfvars
 .terraform.lock.hcl
 infra/.build/
+data/churches/.refreshed

@@ -71,11 +71,22 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898309+github-actions[bot]@users.noreply.github.com"
-          git add data/churches public/data/churches
-          if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -q -m "Church data refresh $(date -u +%F)"
-          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 10; done
-          echo "changed=1" >> "$GITHUB_OUTPUT"
+          rm -rf /tmp/ours && cp -r data/churches /tmp/ours
+          # the branch may have moved while we fetched (another run, a code push): start from its current
+          # state, lay only our refreshed states on top, rebuild the tiles, and retry if the push races
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git checkout -q -f -B work "origin/${GITHUB_REF_NAME}"
+            mkdir -p data/churches/states
+            python3 scripts/churches_data.py adopt /tmp/ours
+            python3 scripts/churches_data.py build
+            git add data/churches public/data/churches
+            if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git commit -q -m "Church data refresh $(date -u +%F)"
+            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 20
+          done
+          echo "::error::Could not push the refreshed data"; exit 1
       - name: Publish (main only)
         if: steps.commit.outputs.changed == '1' && github.ref_name == 'main'
         env:
