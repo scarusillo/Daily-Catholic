@@ -93,16 +93,17 @@ def norm_denom(d):
 
 
 def query(area):
-    a = f'area["ISO3166-2"="US-{area}"]["admin_level"="4"]' if area in STATES else f'area["ISO3166-1"="{area}"]["admin_level"="2"]'
+    a = f'area["ISO3166-2"="US-{area}"]["admin_level"="4"]' if area in STATES else f'(area["ISO3166-1"="{area}"];area["ISO3166-2"="US-{area}"];)'
     return (f'[out:json][timeout:600];{a}->.a;('
             f'nwr["amenity"="place_of_worship"]["religion"="christian"]["denomination"~"catholic|maronite|melkite|ruthenian|syro|chaldean|latin",i](area.a);'
             f'nwr["amenity"="place_of_worship"]["religion"="christian"][!"denomination"]["name"](area.a););out center tags qt;')
 
 
 def overpass(q, log):
-    """try each mirror (two attempts each, backing off); a 200 that isn't Overpass JSON counts as a failure"""
+    """try each mirror, up to four rounds with growing pauses (the public servers are often briefly "at
+    capacity"); a 200 that isn't Overpass JSON counts as a failure"""
     last = None
-    for attempt in range(2):
+    for attempt in range(4):
         for url in MIRRORS:
             t0 = time.time()
             try:
@@ -119,8 +120,9 @@ def overpass(q, log):
             except Exception as e:  # noqa: BLE001 — any failure moves on to the next mirror
                 last = e
                 log(f"    {url.split('/')[2]}: failed after {time.time() - t0:.0f}s ({str(e)[:160]})")
-                time.sleep(15)
-        time.sleep(60 * (attempt + 1))
+                time.sleep(10)
+        if attempt < 3:
+            time.sleep(60 * 2 ** attempt)
     raise RuntimeError(f"all mirrors failed: {last}")
 
 
