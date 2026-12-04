@@ -111,7 +111,7 @@
 ["Saint Vincent de Paul Chapel",38.93791,-76.9975,1,"","","","","","","",0],
 ["Saint James Catholic Church",38.93817,-76.95834,1,"3700 Rhode Island Avenue, Mount Rainier, MD","Mount Rainier","","","","","",0],
 ["Convent Carmelite Sisters",38.94371,-76.99521,1,"DC","","","","","","",0],
-["Saint Anselms Abbey",38.9459,-76.98489,0,"","","","","","","",0],
+["Saint Anselms Abbey",38.9459,-76.98489,1,"","","","","","","",0],
 ["Saint Mary's Catholic Church",38.94651,-76.8901,1,"7301 Annapolis Road, Landover Hills, MD","Landover Hills","http://church.stmaryslh.org/","+1-301-577-8844","","","",0],
 ["Saint Jerome Catholic Church",38.95324,-76.94257,1,"5205 43rd Avenue, Hyattsville, MD","Hyattsville","https://www.stjeromes.org/","+1-301-927-6684","","","",0],
 ["Saint Bernard Catholic Church",38.95742,-76.91566,1,"","","","","","","",0],
@@ -128,7 +128,7 @@
 ["Catholic Student Center",38.98059,-76.94511,1,"","","","","","","",0],
 ["Saint Pauls Church",38.9818,-76.84052,0,"","","","","","","",0],
 ["Saint Mark's Church",38.98216,-76.95435,1,"7501 Adelphi Road, Adelphi, MD","Adelphi","https://stmarkhyattsville.org/","+1-301-422-8300","","","",0],
-["Sacred Heart Church",38.98387,-76.72164,0,"","","","","","","",0],
+["Sacred Heart Church",38.98387,-76.72164,1,"","","","","","","",0],
 ["Saint Pauls Church",38.99289,-76.67413,0,"","","","","","","",0],
 ["Holy Redeemer Catholic Church",38.99539,-76.92775,1,"","","","","","","",0],
 ["Saint John Neumann Catholic Church",38.99855,-76.52145,1,"620 North Bestgate Road, Annapolis, MD","Annapolis","","+1 410-266-2498","","","",0]
