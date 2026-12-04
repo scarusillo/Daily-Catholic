@@ -1,5 +1,12 @@
 {
  "states": {
+  "AK": {
+   "confirmed": 49,
+   "count": 54,
+   "fetched": "2026-12-04T17:52:36Z",
+   "mirror": "maps.mail.ru",
+   "raw": 133
+  },
   "AL": {
    "confirmed": 167,
    "count": 373,
