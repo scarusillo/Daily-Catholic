@@ -1,0 +1,1070 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T14:43:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 359262882,
+  "lat": 41.0923188,
+  "lon": -73.5176226,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "25",
+    "gnis:feature_id": "206958",
+    "name": "Emmanuel Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359263377,
+  "lat": 41.1156557,
+  "lon": -73.5176190,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "ele": "81",
+    "gnis:feature_id": "207191",
+    "name": "Franciscan Monastery",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359268673,
+  "lat": 41.0902369,
+  "lon": -73.5348145,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "62",
+    "gnis:feature_id": "210456",
+    "name": "Saint John's Lutheran Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359268942,
+  "lat": 41.1106691,
+  "lon": -73.4483733,
+  "tags": {
+    "addr:city": "Norwalk",
+    "addr:housenumber": "216",
+    "addr:postcode": "06854",
+    "addr:state": "CT",
+    "addr:street": "Scribner Avenue",
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "gnis:feature_id": "210540",
+    "name": "Saint Matthew Church",
+    "phone": "+1-203-838-3788",
+    "religion": "christian",
+    "website": "http://www.stmatthewnorwalk.com/",
+    "wikidata": "Q7590611"
+  }
+},
+{
+  "type": "node",
+  "id": 359270230,
+  "lat": 41.1142632,
+  "lon": -73.4928996,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "78",
+    "gnis:feature_id": "211345",
+    "name": "Talmadge Hill Chapel",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285189,
+  "lat": 41.1019792,
+  "lon": -73.5310132,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "1230",
+    "addr:state": "CT",
+    "addr:street": "Newfield Avenue",
+    "amenity": "place_of_worship",
+    "denomination": "greek_orthodox",
+    "ele": "74",
+    "gnis:feature_id": "1941637",
+    "name": "Annunciation Greek Orthodox Church",
+    "phone": "+1-203-322-2093",
+    "religion": "christian",
+    "website": "https://www.annunciationofstamford.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 359285294,
+  "lat": 41.1006523,
+  "lon": -73.4292862,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "36",
+    "gnis:feature_id": "1941715",
+    "name": "Bible Way Temple",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285393,
+  "lat": 41.0933062,
+  "lon": -73.4181476,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "ele": "5",
+    "gnis:feature_id": "1941805",
+    "name": "Calvary Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285397,
+  "lat": 41.0767635,
+  "lon": -73.4592870,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "ele": "10",
+    "gnis:feature_id": "1941806",
+    "name": "Calvary Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285412,
+  "lat": 41.0931524,
+  "lon": -73.4198414,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "ele": "1",
+    "gnis:feature_id": "1941814",
+    "name": "Canaan Institution Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285465,
+  "lat": 41.0900968,
+  "lon": -73.4234526,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "16",
+    "gnis:feature_id": "1941855",
+    "name": "Christ Temple House of Prayer"
+  }
+},
+{
+  "type": "node",
+  "id": 359285468,
+  "lat": 41.0881524,
+  "lon": -73.4151190,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "pentecostal",
+    "ele": "2",
+    "gnis:feature_id": "1941856",
+    "name": "Christ Temple Pentecostal Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285489,
+  "lat": 41.0909301,
+  "lon": -73.4198414,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "3",
+    "gnis:feature_id": "1941864",
+    "name": "Church of God",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285529,
+  "lat": 41.0692635,
+  "lon": -73.5492902,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "16",
+    "gnis:feature_id": "1941876",
+    "name": "Church of Patmos",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285532,
+  "lat": 41.0648951,
+  "lon": -73.5410264,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "12",
+    "gnis:feature_id": "1941877",
+    "name": "Church of the Archangels",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285585,
+  "lat": 41.0704822,
+  "lon": -73.5338107,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "54",
+    "gnis:feature_id": "1941909",
+    "name": "Congregation Agudath Sholom",
+    "religion": "jewish"
+  }
+},
+{
+  "type": "node",
+  "id": 359285766,
+  "lat": 41.0989775,
+  "lon": -73.5305203,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "73",
+    "gnis:feature_id": "1942032",
+    "name": "Evangelical Community Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285797,
+  "lat": 41.0959301,
+  "lon": -73.4190080,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "3",
+    "gnis:feature_id": "1942067",
+    "name": "First Apostolic Church of Norwalk",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285836,
+  "lat": 41.0581458,
+  "lon": -73.5373952,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "united_church_of_christ",
+    "ele": "8",
+    "gnis:feature_id": "1942081",
+    "name": "First Congregational Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359285843,
+  "lat": 41.0814166,
+  "lon": -73.4648986,
+  "tags": {
+    "addr:city": "Darien",
+    "addr:housenumber": "14",
+    "addr:postcode": "06820",
+    "addr:state": "CT",
+    "addr:street": "Brookside Road",
+    "amenity": "place_of_worship",
+    "denomination": "united_church_of_christ",
+    "ele": "16",
+    "gnis:feature_id": "1942085",
+    "name": "First Congregational Church",
+    "religion": "christian",
+    "website": "https://uccdarien.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 359285874,
+  "lat": 41.0631540,
+  "lon": -73.5384579,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "presbyterian",
+    "ele": "17",
+    "gnis:feature_id": "1942094",
+    "name": "First Presbyterian Church",
+    "religion": "christian",
+    "wikidata": "Q5454489"
+  }
+},
+{
+  "type": "node",
+  "id": 359286124,
+  "lat": 41.0920412,
+  "lon": -73.4234526,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "6",
+    "gnis:feature_id": "1942255",
+    "name": "Hungarian Reformed Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286133,
+  "lat": 41.0948190,
+  "lon": -73.4256750,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "29",
+    "gnis:feature_id": "1942266",
+    "name": "Iglesia Betania Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286258,
+  "lat": 41.0581525,
+  "lon": -73.5103996,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "ele": "22",
+    "gnis:feature_id": "1942402",
+    "name": "Lighthouse Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286328,
+  "lat": 41.0964857,
+  "lon": -73.4167858,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "6",
+    "gnis:feature_id": "1942441",
+    "name": "Macedonia Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286410,
+  "lat": 41.1009300,
+  "lon": -73.4226194,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "15",
+    "gnis:feature_id": "1942494",
+    "name": "Miracle Temple Church of God",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286456,
+  "lat": 41.0945412,
+  "lon": -73.4187303,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2026-11-21",
+    "denomination": "baptist",
+    "ele": "0",
+    "gnis:feature_id": "1942519",
+    "name": "Mount Zion Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286507,
+  "lat": 41.0759301,
+  "lon": -73.4667872,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "11",
+    "gnis:feature_id": "1942549",
+    "name": "New Life Christian Fellowship",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286557,
+  "lat": 41.0605187,
+  "lon": -73.4880052,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "presbyterian",
+    "ele": "17",
+    "gnis:feature_id": "1942580",
+    "name": "Noroton Presbyterian Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286657,
+  "lat": 41.0364279,
+  "lon": -73.5250768,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "11",
+    "gnis:feature_id": "1942653",
+    "name": "Our Lady Star of the Sea Church",
+    "religion": "christian",
+    "wikidata": "Q7110739"
+  }
+},
+{
+  "type": "node",
+  "id": 359286819,
+  "lat": 41.0698191,
+  "lon": -73.4426197,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "methodist",
+    "ele": "5",
+    "gnis:feature_id": "1942789",
+    "name": "Rowayton United Methodist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286847,
+  "lat": 41.0570446,
+  "lon": -73.5421465,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "episcopal",
+    "ele": "7",
+    "gnis:feature_id": "1942801",
+    "name": "Saint Andrew Episcopal Church",
+    "religion": "christian",
+    "wikidata": "Q7586867"
+  }
+},
+{
+  "type": "node",
+  "id": 359286871,
+  "lat": 41.0487151,
+  "lon": -73.5206660,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "6",
+    "gnis:feature_id": "1942809",
+    "name": "Saint Benedicts Church",
+    "religion": "christian",
+    "wikidata": "Q7587259"
+  }
+},
+{
+  "type": "node",
+  "id": 359286875,
+  "lat": 41.0703842,
+  "lon": -73.5347975,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "48",
+    "gnis:feature_id": "1942810",
+    "name": "Saint Bridget Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286884,
+  "lat": 41.1005118,
+  "lon": -73.5315826,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "70",
+    "gnis:feature_id": "1942813",
+    "name": "Saint Cecilias Church",
+    "religion": "christian",
+    "wikidata": "Q7587473"
+  }
+},
+{
+  "type": "node",
+  "id": 359286896,
+  "lat": 41.0931852,
+  "lon": -73.5359283,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "61",
+    "gnis:feature_id": "1942817",
+    "name": "Saint Gabriel Church",
+    "religion": "christian",
+    "wikidata": "Q14715107"
+  }
+},
+{
+  "type": "node",
+  "id": 359286925,
+  "lat": 41.0809301,
+  "lon": -73.4295638,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "ele": "4",
+    "gnis:feature_id": "1942827",
+    "name": "Saint James Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286933,
+  "lat": 41.1062077,
+  "lon": -73.4884550,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "47",
+    "gnis:feature_id": "1942830",
+    "name": "Saint Jeromes Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286950,
+  "lat": 41.0610644,
+  "lon": -73.4842327,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "17",
+    "gnis:feature_id": "1942835",
+    "name": "Saint Johns Church of Darien",
+    "religion": "christian",
+    "wikidata": "Q7588897"
+  }
+},
+{
+  "type": "node",
+  "id": 359286968,
+  "lat": 41.0953746,
+  "lon": -73.4187303,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "2",
+    "gnis:feature_id": "1942841",
+    "name": "Saint Josephs Church",
+    "religion": "christian",
+    "wikidata": "Q7401548"
+  }
+},
+{
+  "type": "node",
+  "id": 359287017,
+  "lat": 41.0495414,
+  "lon": -73.5245668,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "7",
+    "gnis:feature_id": "1942858",
+    "name": "Saint Marys Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287092,
+  "lat": 41.0860500,
+  "lon": -73.4845072,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "34",
+    "gnis:feature_id": "1942883",
+    "name": "Saint Thomas More Church",
+    "religion": "christian",
+    "wikidata": "Q7591975"
+  }
+},
+{
+  "type": "node",
+  "id": 359287329,
+  "lat": 41.1120410,
+  "lon": -73.4517871,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "40",
+    "gnis:feature_id": "1943046",
+    "name": "Temple Shalom"
+  }
+},
+{
+  "type": "node",
+  "id": 359287400,
+  "lat": 41.0875483,
+  "lon": -73.5336921,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "ele": "56",
+    "gnis:feature_id": "1943103",
+    "name": "Union Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287405,
+  "lat": 41.0572433,
+  "lon": -73.5373188,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "4",
+    "gnis:feature_id": "1943106",
+    "name": "Unitarian Universalist Church",
+    "religion": "unitarian_universalist",
+    "wikidata": "Q7887179"
+  }
+},
+{
+  "type": "node",
+  "id": 359287412,
+  "lat": 41.0717636,
+  "lon": -73.4448420,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "10",
+    "gnis:feature_id": "1943109",
+    "name": "United Church of Rowayton",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287417,
+  "lat": 41.1129386,
+  "lon": -73.4542935,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "united_church_of_christ",
+    "ele": "43",
+    "gnis:feature_id": "1943111",
+    "name": "United Congregational Church",
+    "religion": "christian",
+    "website": "https://uccnorwalk.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 359287522,
+  "lat": 41.1088899,
+  "lon": -73.4627548,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2024-12-13",
+    "ele": "35",
+    "gnis:feature_id": "1943164",
+    "name": "West Norwalk Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287574,
+  "lat": 41.0789233,
+  "lon": -73.5357851,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "69",
+    "addr:postcode": "06905",
+    "addr:state": "CT",
+    "addr:street": "Oaklawn Avenue",
+    "amenity": "place_of_worship",
+    "denomination": "orthodox",
+    "gnis:feature_id": "1943220",
+    "name": "Young Israel of Stamford",
+    "religion": "jewish",
+    "website": "http://www.yistamford.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 359287652,
+  "lat": 41.1087284,
+  "lon": -73.4860545,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "episcopal",
+    "ele": "73",
+    "gnis:feature_id": "1943266",
+    "name": "Saint Pauls Episcopal Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 457274762,
+  "lat": 41.1245527,
+  "lon": -73.4837759,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "latter-day_saints",
+    "name": "The Church of Jesus Christ of Latter-day Saints",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 606422481,
+  "lat": 41.0662644,
+  "lon": -73.5225999,
+  "tags": {
+    "amenity": "place_of_worship"
+  }
+},
+{
+  "type": "node",
+  "id": 3129890282,
+  "lat": 41.0843788,
+  "lon": -73.4865900,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "christian",
+    "source": "bing_imagery"
+  }
+},
+{
+  "type": "node",
+  "id": 7681220791,
+  "lat": 41.0932435,
+  "lon": -73.5167134,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "20",
+    "addr:postcode": "06907",
+    "addr:state": "CT",
+    "addr:street": "Cushing Street",
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Alhedayah Masjid & Islamic Center",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 7681234791,
+  "lat": 41.0967508,
+  "lon": -73.5202799,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "1116",
+    "addr:postcode": "06907",
+    "addr:state": "CT",
+    "addr:street": "Hope Street",
+    "amenity": "place_of_worship",
+    "denomination": "methodist",
+    "name": "United Methodist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 8014465190,
+  "lat": 41.0549555,
+  "lon": -73.5331990,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "29",
+    "addr:postcode": "06901",
+    "addr:state": "CT",
+    "addr:street": "Grove Street",
+    "amenity": "place_of_worship",
+    "name": "The Acts Church",
+    "pastor": "Michael Thomas",
+    "phone": "+1-860-483-8552",
+    "website": "https://www.actsfire.org"
+  }
+},
+{
+  "type": "node",
+  "id": 8014918900,
+  "lat": 41.0519380,
+  "lon": -73.5389611,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "252",
+    "addr:postcode": "06901",
+    "addr:state": "CT",
+    "addr:street": "Atlantic Street",
+    "amenity": "place_of_worship",
+    "name": "Stanwich Church Stamford",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 12259301850,
+  "lat": 41.1017875,
+  "lon": -73.4204868,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Little Zion Church Of Christ Of The Apostolic Faith",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 12640967808,
+  "lat": 41.0647237,
+  "lon": -73.5403289,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "1527",
+    "addr:state": "CT",
+    "addr:street": "Bedford Street",
+    "amenity": "place_of_worship",
+    "denomination": "greek_orthodox",
+    "name": "Archangels Greek Orthodox Church",
+    "phone": "+1-203-595-5902",
+    "religion": "christian",
+    "website": "https://archangelsgoc.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 14232313789,
+  "lat": 41.0706024,
+  "lon": -73.5171517,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Landmark Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 164875013,
+  "center": {
+    "lat": 41.0496943,
+    "lon": -73.5246283
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "Saint Mary's Church",
+    "religion": "christian",
+    "wikidata": "Q7590213"
+  }
+},
+{
+  "type": "way",
+  "id": 365225721,
+  "center": {
+    "lat": 41.0629476,
+    "lon": -73.5390448
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building:part": "yes",
+    "ele": "16.89",
+    "height": "17.05",
+    "name": "Fish Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 393002850,
+  "center": {
+    "lat": 41.0517595,
+    "lon": -73.5400097
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "basilica": "minor",
+    "building": "church",
+    "denomination": "catholic",
+    "ele": "7",
+    "gnis:feature_id": "1942834",
+    "name": "Saint Johns Catholic Church",
+    "religion": "christian",
+    "wikidata": "Q4867371"
+  }
+},
+{
+  "type": "way",
+  "id": 404830512,
+  "center": {
+    "lat": 41.0571982,
+    "lon": -73.5371215
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "ele": "6.94",
+    "height": "17.08",
+    "name": "Unitarian Universalist Congregation"
+  }
+},
+{
+  "type": "way",
+  "id": 546659978,
+  "center": {
+    "lat": 41.0606605,
+    "lon": -73.5443125
+  },
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "1558",
+    "addr:postcode": "06902",
+    "addr:state": "CT",
+    "addr:street": "Washington Boulevard",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "ICCNY Islamic Center Masjid",
+    "phone": "+1 203 921 1431",
+    "religion": "muslim",
+    "website": "https://www.iccnystamford.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 610221034,
+  "center": {
+    "lat": 41.1033457,
+    "lon": -73.4193858
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "united_methodist",
+    "name": "First United Methodist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 610221035,
+  "center": {
+    "lat": 41.1025341,
+    "lon": -73.4194404
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "baptist",
+    "ele": "7.62",
+    "height": "10.61",
+    "name": "Grace Baptist Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 701962159,
+  "center": {
+    "lat": 41.0594244,
+    "lon": -73.5276714
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "lutheran",
+    "ele": "15",
+    "gnis:feature_id": "1943275",
+    "name": "Zion Lutheran Church",
+    "ref:nrhp": "87002127",
+    "religion": "christian",
+    "wikidata": "Q8072541"
+  }
+},
+{
+  "type": "way",
+  "id": 701962160,
+  "center": {
+    "lat": 41.0616437,
+    "lon": -73.5277473
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "ukrainian_greek_catholic",
+    "ele": "17",
+    "gnis:feature_id": "1942886",
+    "name": "Saint Vladimirs Cathedral",
+    "religion": "christian",
+    "wikidata": "Q16932840"
+  }
+},
+{
+  "type": "way",
+  "id": 872869330,
+  "center": {
+    "lat": 41.0902388,
+    "lon": -73.5333698
+  },
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "891",
+    "addr:postcode": "06905",
+    "addr:state": "CT",
+    "addr:street": "Newfield Avenue",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "jehovahs_witness",
+    "ele": "64.94",
+    "height": "6.82",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 878813650,
+  "center": {
+    "lat": 41.0714878,
+    "lon": -73.5214164
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "ele": "14.24",
+    "height": "9.28",
+    "name": "Union Memorial Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 884599511,
+  "center": {
+    "lat": 41.0928876,
+    "lon": -73.4278245
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "ele": "28",
+    "gnis:feature_id": "1942845",
+    "name": "Saint Ladislaus Church",
+    "religion": "christian",
+    "wikidata": "Q7589447"
+  }
+}
+
+  ]
+}
+
+HTTP 200
