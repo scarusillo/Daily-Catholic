@@ -45,7 +45,7 @@ DENOMS = {"catholic", "roman_catholic", "byzantine_catholic", "ukrainian_greek_c
           "melkite", "chaldean_catholic", "syro-malabar", "syro_malabar", "syro-malankara", "armenian_catholic",
           "ruthenian", "coptic_catholic", "syriac_catholic", "romanian_greek_catholic", "slovak_greek_catholic", "latin"}
 NAME_PAT = re.compile(
-    r"^(?:(?:the\s+)?(?:church|parish|chapel|basilica|shrine|cathedral|iglesia|parroquia|capilla|mission|misi[oó]n)\s+(?:of\s+(?:the\s+)?|de\s+(?:la\s+|los\s+)?)?)?"
+    r"^(?:(?:the\s+)?(?:church|parish|chapel|basilica|shrine|cathedral|iglesia|parroquia|capilla|catedral|santuario|ermita|mission|misi[oó]n)\s+(?:of\s+(?:the\s+)?|de\s+(?:la\s+|los\s+)?)?)?"
     r"(?:St\.?\s|Ste\.?\s|Saint\s|Saints\s|Sts\.?\s|San\s|Santa\s|Santo\s|Sant[ií]sim|Santisim|Our\s+Lady|Our\s+Mother|Nuestra\s+Se|Holy\s|Sacred\s+Heart|Immaculate|Blessed\s+Sacrament|"
     r"Blessed\s+(?:Virgin|Mother|Trinity)|Christ\s+the\s+King|Corpus\s+Christi|Most\s+(?:Holy|Blessed|Precious|Sacred|Pure)|Assumption|Resurrection|Transfiguration|"
     r"Annunciation|Visitation|Nativity|Presentation|Epiphany|Precious\s+Blood|Divine\s+(?:Mercy|Savior|Saviour|Child|Infant)|Infant\s+(?:Jesus|of\s+Prague)|Queen\s+of|Mother\s+of|"
