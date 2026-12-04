@@ -89,6 +89,8 @@ Run workflow) runs `scripts/churches_data.py`, which:
   second mirror), keeping churches tagged Catholic (Latin or Eastern) plus untagged Christian churches whose
   names look Catholic ("St. …", "Our Lady …", "… RC Church"), minus names with Lutheran, Episcopal, Orthodox,
   Baptist and similar words;
+- checks the name-only matches that the map links to Wikidata: if Wikidata says the church is Catholic it is
+  shown as confirmed, if it says another church it is left out (`data/churches/wikidata.json`);
 - saves each state to `data/churches/states/US-XX.json` and the 1°×1° tiles the app loads to
   `public/data/churches/` (`index.json` + `t/<lat>_<lon>.json`). The service worker keeps tiles once used, so a
   repeat search works offline;
