@@ -1,0 +1,101 @@
+# Weekly refresh of the "Find a Church" dataset (Catholic churches from OpenStreetMap, US states + territories).
+# Pulls the stalest states first within a time budget, so a full refresh can span several runs; a state that
+# comes back empty or much smaller than before is rejected and keeps its previous data (the run then shows as
+# failed). Good refreshes are committed to the branch the run started on. On main it then starts the two
+# publish workflows, because a commit pushed by this workflow does not trigger them by itself.
+name: Church data
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these areas, comma separated (e.g. CT,NY). Empty = all, stalest first."
+        required: false
+        default: ""
+      budget:
+        description: "Minutes to keep starting new states"
+        required: false
+        default: "240"
+  push:
+    branches: [churches]
+    paths: [.github/workflows/churches-data.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: churches-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check which Overpass mirrors answer (and allow browsers to call them)
+        run: |
+          mkdir -p data/churches
+          Q='[out:json][timeout:25];node["amenity"="place_of_worship"]["denomination"="catholic"](41.0,-73.6,41.1,-73.4);out 3;'
+          {
+            echo "probed $(date -u +%FT%TZ)"
+            for u in https://overpass-api.de/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter \
+                     https://overpass.private.coffee/api/interpreter https://overpass.kumi.systems/api/interpreter \
+                     https://overpass.osm.jp/api/interpreter https://overpass.openstreetmap.fr/api/interpreter \
+                     https://overpass.openstreetmap.ru/api/interpreter; do
+              h=$(curl -s -m 60 -A "TheDailyCatholicApp-churches/1.0 (+https://thedailycatholicapp.com)" -H "Origin: https://thedailycatholicapp.com" \
+                  -D /tmp/h -o /tmp/b -w "%{http_code} %{time_total}s" --data-urlencode "data=$Q" "$u")
+              cors=$(grep -i '^access-control-allow-origin' /tmp/h | tr -d '\r' | cut -c1-60)
+              json=$(python3 -c "import json;d=json.load(open('/tmp/b'));print('json',len(d['elements']),'elements')" 2>/dev/null || echo "NOT JSON: $(head -c 80 /tmp/b | tr '\n' ' ')")
+              echo "$u  HTTP $h  $json  [$cors]"
+            done
+          } | tee data/churches/mirrors.txt
+      - name: Fetch states
+        id: fetch
+        run: |
+          set +e
+          args="--budget-min ${{ github.event.inputs.budget || '240' }}"
+          if [ -n "${{ github.event.inputs.only }}" ]; then args="$args --only ${{ github.event.inputs.only }}"; fi
+          python3 scripts/churches_data.py fetch $args 2>&1 | tee data/churches/last_run.log
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Check name-only matches against Wikidata
+        run: python3 scripts/churches_data.py wikidata 2>&1 | tee -a data/churches/last_run.log || echo "::warning::Wikidata check failed; previous answers kept"
+      - name: Build tiles
+        run: |
+          python3 scripts/churches_data.py build | tee -a data/churches/last_run.log
+          python3 scripts/churches_data.py report | tee -a data/churches/last_run.log
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898309+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/ours && cp -r data/churches /tmp/ours
+          # the branch may have moved while we fetched (another run, a code push): start from its current
+          # state, lay only our refreshed states on top, rebuild the tiles, and retry if the push races
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git checkout -q -f -B work "origin/${GITHUB_REF_NAME}"
+            mkdir -p data/churches/states
+            python3 scripts/churches_data.py adopt /tmp/ours
+            python3 scripts/churches_data.py build
+            git add data/churches public/data/churches
+            if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git commit -q -m "Church data refresh $(date -u +%F)"
+            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 20
+          done
+          echo "::error::Could not push the refreshed data"; exit 1
+      - name: Publish (main only)
+        if: steps.commit.outputs.changed == '1' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref main || true
+          gh workflow run aws.yml --ref main || true
+      - name: Fail if any state was rejected
+        if: steps.fetch.outputs.status != '0'
+        run: |
+          echo "::error::Some states failed or came back implausibly small; their previous data was kept. See data/churches/last_run.log"
+          exit 1

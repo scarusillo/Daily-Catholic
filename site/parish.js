@@ -149,21 +149,74 @@
   }
 
   /* =====================================================================
-     FIND A MASS — Catholic churches near a ZIP code or your location
-     (OpenStreetMap via the Overpass API; distances computed here)
+     FIND A MASS — Catholic churches near a ZIP code or your location.
+     The list is OpenStreetMap data, prebuilt weekly into 1°×1° tiles (data/churches, see
+     scripts/churches_data.py) and searched here; the live Overpass API is only a fallback.
      ===================================================================== */
-  const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
-  const DENOMS = "catholic|roman_catholic|byzantine_catholic|ukrainian_greek_catholic|greek_catholic|maronite|melkite|chaldean_catholic|syro-malabar|armenian_catholic|ruthenian";
-  let ZIPS = null;
+  const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
+  // keep these in sync with scripts/churches_data.py
+  const DENOMS = "catholic|roman_catholic|byzantine_catholic|ukrainian_greek_catholic|greek_catholic|maronite|melkite|chaldean_catholic|syro-malabar|syro_malabar|syro-malankara|armenian_catholic|ruthenian|coptic_catholic|syriac_catholic|romanian_greek_catholic|slovak_greek_catholic|latin";
+  const NAME_PAT = new RegExp("^(?:(?:the\\s+)?(?:church|parish|chapel|basilica|shrine|cathedral|iglesia|parroquia|capilla|catedral|santuario|ermita|mission|misi[oó]n)\\s+(?:of\\s+(?:the\\s+)?|de\\s+(?:la\\s+|los\\s+)?)?)?"
+    + "(?:St\\.?\\s|Ste\\.?\\s|Saint\\s|Saints\\s|Sts\\.?\\s|San\\s|Santa\\s|Santo\\s|Sant[ií]sim|Santisim|Our\\s+Lady|Our\\s+Mother|Nuestra\\s+Se|Holy\\s|Sacred\\s+Heart|Immaculate|Blessed\\s+Sacrament|"
+    + "Blessed\\s+(?:Virgin|Mother|Trinity)|Christ\\s+the\\s+King|Corpus\\s+Christi|Most\\s+(?:Holy|Blessed|Precious|Sacred|Pure)|Assumption|Resurrection|Transfiguration|"
+    + "Annunciation|Visitation|Nativity|Presentation|Epiphany|Precious\\s+Blood|Divine\\s+(?:Mercy|Savior|Saviour|Child|Infant)|Infant\\s+(?:Jesus|of\\s+Prague)|Queen\\s+of|Mother\\s+of|"
+    + "Mary\\s+(?:Immaculate|Queen|Mother|Help|Star|Our|Gate)|Cathedral\\s+of|Basilica|Shrine\\s+of|National\\s+Shrine|Notre\\s+Dame|Sagrad[oa]|Inmaculad[oa]|Madre\\s+de|Cristo\\s+Rey|"
+    + "Sant[ií]simo|Guadalupe|Good\\s+Shepherd|Little\\s+Flower|Mater\\s|Regina\\s|Stella\\s+Maris|Ave\\s+Maria)", "i");
+  const CATH_NAME = /\bcatholic\b|\bcat[oó]lic[ao]\b|\bR\.\s?C\.(?=\s|$)|\bRC\s+(?:church|chapel|parish)\b|\bRC$/i;
+  const BAD_CATH = /old\s+catholic|old\s+roman|polish\s+national|national\s+catholic|independent\s+catholic|ecumenical\s+catholic|liberal\s+catholic|anglican\s+catholic|catholic\s+apostolic|american\s+catholic|reformed\s+catholic|evangelical\s+catholic|charismatic\s+episcopal/i;
+  const NON_CATH = new RegExp("episcopal|lutheran|baptist|orthodox|coptic|methodist|presbyterian|anglican|congregational|reformed|pentecostal|apostolic|evangelical|"
+    + "\\bA\\.\\s?M\\.\\s?E\\.|\\bAME\\b|\\bA\\.?M\\.?E\\.?\\s?Zion|adventist|church\\s+of\\s+god|church\\s+of\\s+christ|\\bbible\\b|unitarian|christian\\s+science|"
+    + "nazarene|assembl(?:y|ies)\\s+of\\s+god|latter[\\s-]day|kingdom\\s+hall|jehovah|mennonite|moravian|\\bU\\.?C\\.?C\\.?\\b|united\\s+church|"
+    + "\\btemple\\b|wesleyan|brethren|quaker|friends\\s+meeting|covenant|vineyard|salvation\\s+army|spiritualist|swedenborg|new\\s+jerusalem|"
+    + "full\\s+gospel|foursquare|disciples\\s+of\\s+christ|church\\s+of\\s+jesus\\s+christ|seventh[\\s-]day|mormon|non[\\s-]?denominational|"
+    + "calvary\\s+chapel|iglesia\\s+de\\s+dios|iglesia\\s+evang|iglesia\\s+bautista|metodista|adventista|"
+    + "testigos\\s+de|asamblea|templo|\\bmisi[oó]n\\s+cristiana|ministr(?:y|ies)|tabernacle|fellowship|worship\\s+center", "i");
+  const DENOM_RE = new RegExp(`^(${DENOMS})$`);
+  // → 0 leave out, 1 likely Catholic by name only, 2 confirmed (denomination tag, or the name says Catholic)
+  function classify(t) {
+    const name = (t.name || "").trim(), d = (t.denomination || "").trim().toLowerCase().replace(/\s+/g, "_");
+    if (!name || BAD_CATH.test(name)) return 0;
+    const says = CATH_NAME.test(name);
+    if (NON_CATH.test(name) && !says) return 0;
+    if (d) return DENOM_RE.test(d) ? 2 : 0;
+    return says ? 2 : NAME_PAT.test(name) ? 1 : 0;
+  }
+  let ZIPS = null, TILE_INDEX = null;
+  const TILES = new Map();
   const miles = (a, b) => {
     const R = 3958.8, t = Math.PI / 180;
     const h = Math.sin((b[0] - a[0]) * t / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin((b[1] - a[1]) * t / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   };
+  const isMajor = (name, cathedral) => !!cathedral || /cathedral|basilica|shrine|oratory|friary|monastery|abbey|franciscan|dominican|capuchin|carmel|national shrine|chapel of|adoration/i.test(name || "");
+  // the prebuilt list: load the index once, then only the tiles the search circle touches
+  async function tileChurches(origin, radiusMi) {
+    const ctx = C();
+    if (!TILE_INDEX) {
+      const idx = await ctx.getJSON("data/churches/index.json");
+      if (idx?.v !== 1 || !idx.tiles) throw new Error("no church index");
+      TILE_INDEX = idx;
+    }
+    const [lat, lon] = origin, dLat = radiusMi / 69, dLon = radiusMi / (69 * Math.max(0.1, Math.cos(lat * Math.PI / 180)));
+    const keys = [];
+    for (let y = Math.floor(lat - dLat); y <= Math.floor(lat + dLat); y++)
+      for (let x = Math.floor(lon - dLon); x <= Math.floor(lon + dLon); x++) if (TILE_INDEX.tiles[`${y}_${x}`]) keys.push(`${y}_${x}`);
+    const tiles = await Promise.all(keys.map((k) => {
+      if (!TILES.has(k)) TILES.set(k, ctx.getJSON(`data/churches/t/${k}.json`).then((d) => { if (!Array.isArray(d?.c)) throw new Error("bad tile"); return d.c; })
+        .catch((e) => { TILES.delete(k); throw e; }));
+      return TILES.get(k);
+    }));
+    // [name, lat, lon, confirmed, address, city, website, phone, mass, confession, rite, cathedral]
+    return tiles.flat().map(([name, la, lo, c, addr = "", city = "", web = "", phone = "", times = "", cf = "", rite = "", cat = 0]) =>
+      ({ name, lat: la, lon: lo, d: miles(origin, [la, lo]), addr, city, web, phone, times, conf: cf, rite: rite || undefined, confirmed: !!c, major: isMajor(name, cat) }));
+  }
+  // fallback when the prebuilt list can't load: ask a public Overpass server directly (same rules as the weekly build)
   async function queryChurches(lat, lon, radiusMi) {
-    const q = `[out:json][timeout:40];nwr["amenity"="place_of_worship"]["religion"="christian"]["denomination"~"^(${DENOMS})$"](around:${Math.round(radiusMi * 1609.34)},${lat},${lon});out center tags;`;
+    const around = `(around:${Math.round(radiusMi * 1609.34)},${lat},${lon})`;
+    const names = "^(the |church of |parish of |iglesia |parroquia |mission |basilica |shrine |cathedral )?(st|saint|sts|san |sant|our |nuestra|holy|sacred|immaculate|blessed|christ the king|corpus|most |assumption|resurrection|transfiguration|annunciation|visitation|nativity|presentation|epiphany|precious|divine|infant|queen of|mother of|mary |cathedral|basilica|shrine|national shrine|notre|sagrad|inmaculad|madre|cristo|guadalupe|good shepherd|little flower|mater |regina|stella|ave maria)|catholic|cat[oó]lic|r[.] ?c[.]|rc church";
+    const q = `[out:json][timeout:40];(nwr["amenity"="place_of_worship"]["religion"="christian"]["denomination"~"^(${DENOMS})$",i]${around};nwr["amenity"="place_of_worship"]["religion"="christian"][!"denomination"]["name"~"${names}",i]${around};);out center tags;`;
     // repeat searches (switching Mass/Confession, coming back to the page) reuse the answer for the rest of the visit
-    const ck = `bpm.churches.${(+lat).toFixed(2)},${(+lon).toFixed(2)},${radiusMi}`;
+    const ck = `bpm.churches2.${(+lat).toFixed(2)},${(+lon).toFixed(2)},${radiusMi}`;
     try { const hit = JSON.parse(sessionStorage.getItem(ck) || "null"); if (hit) return hit; } catch { /* no session storage */ }
     let lastErr;
     for (const url of OVERPASS) {
@@ -172,12 +225,19 @@
       try {
         const r = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ac.signal });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        const els = (await r.json()).elements || [];
+        // some servers answer a busy page or an error with status 200: only real Overpass JSON counts
+        const js = JSON.parse(await r.text());
+        if (!Array.isArray(js?.elements) || /error/i.test(js.remark || "")) throw new Error("not an Overpass answer");
+        const els = js.elements.filter((e) => classify(e.tags || {}));
         try { sessionStorage.setItem(ck, JSON.stringify(els)); } catch { /* too large or unavailable */ }
         return els;
       } catch (e) { lastErr = e; } finally { clearTimeout(timer); }
     }
     throw lastErr;
+  }
+  async function findChurches(origin, radiusMi) {
+    try { return await tileChurches(origin, radiusMi); }
+    catch { return (await queryChurches(origin[0], origin[1], radiusMi)).map((e) => churchRow(e, origin)); }
   }
   // "Su 07:00,08:00; Mo-Fr 12:10" → "Sunday 7:00 am, 8:00 am · Mon–Fri 12:10 pm"
   const DAYS_EN = { Mo: "Mon", Tu: "Tue", We: "Wed", Th: "Thu", Fr: "Fri", Sa: "Sat", Su: "Sun", PH: "Holidays" };
@@ -199,8 +259,9 @@
     return { name: t.name, lat, lon, d: miles(origin, [lat, lon]), addr, city: t["addr:city"] || "", web: t.website || t["contact:website"] || "", phone: t.phone || t["contact:phone"] || "",
       times: t.service_times || t["service_times:mass"] || t["opening_hours:mass"] || "", rite: t.denomination,
       conf: t["service_times:confession"] || t["opening_hours:confession"] || t.confession_times || t["service_times:reconciliation"] || "",
+      confirmed: classify(t) === 2,
       // cathedrals, shrines, friaries and the like usually hear confessions on weekdays
-      major: t.building === "cathedral" || /cathedral|basilica|shrine|oratory|friary|monastery|abbey|franciscan|dominican|capuchin|carmel|national shrine|chapel of|adoration/i.test(t.name || "") };
+      major: isMajor(t.name, t.building === "cathedral") };
   }
   // does an opening-hours style string ("Mo-Fr 12:00-12:30; Sa 15:00") include this weekday?
   const DCODES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -245,15 +306,16 @@
         <li>${X("Any priest will hear your confession by appointment. Call the parish office and ask.", "Cualquier sacerdote te confiesa con cita previa. Llama al despacho parroquial y pídela.")}</li>
         <li>${X("In Lent and Advent many parishes add extra times and penance services.", "En Cuaresma y Adviento muchas parroquias añaden horarios y celebraciones penitenciales.")}</li>
       </ul><a class="chip" href="#confession">${X("How to go to Confession", "Cómo confesarse")}</a></div>` : ""}
-      <p class="gfoot">${X("Church locations come from OpenStreetMap, a map built by volunteers, so a parish can occasionally be missing or out of date. Mass times change with seasons and holy days: always confirm on the parish's website or by phone. You can also search", "Las ubicaciones vienen de OpenStreetMap, un mapa hecho por voluntarios, así que a veces puede faltar una parroquia o estar desactualizada. Los horarios cambian según el tiempo litúrgico y los días de precepto: confírmalos siempre en el sitio web de la parroquia o por teléfono. También puedes buscar en")} <a href="https://masstimes.org/" target="_blank" rel="noopener">MassTimes.org</a>.</p>
+      <p class="gfoot fmissing">${X("Missing a church? This list comes from OpenStreetMap; anyone can add or fix a church at", "¿Falta una iglesia? La lista viene de OpenStreetMap; cualquiera puede agregar o corregir una iglesia en")} <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">openstreetmap.org</a>.</p>
+      <p class="gfoot">${X("Church locations come from OpenStreetMap (data refreshed weekly), a map built by volunteers, so a parish can occasionally be missing or out of date. Mass times change with seasons and holy days: always confirm on the parish's website or by phone. You can also search", "Las ubicaciones vienen de OpenStreetMap (datos actualizados cada semana), un mapa hecho por voluntarios, así que a veces puede faltar una parroquia o estar desactualizada. Los horarios cambian según el tiempo litúrgico y los días de precepto: confírmalos siempre en el sitio web de la parroquia o por teléfono. También puedes buscar en")} <a href="https://masstimes.org/" target="_blank" rel="noopener">MassTimes.org</a>.</p>
     </div>`;
     const msg = $("#fmsg", root);
     async function run(origin, label) {
       const radius = +$("#frad", root).value;
       msg.textContent = X(`Searching for Catholic churches within ${radius} miles of ${label}…`, `Buscando iglesias católicas a menos de ${radius} millas de ${label}…`);
       $("#flist", root).innerHTML = "";
-      let els;
-      try { els = await queryChurches(origin[0], origin[1], radius); }
+      let found;
+      try { found = await findChurches(origin, radius); }
       catch {
         msg.innerHTML = inClaude()
           ? `${X("Church search needs the open internet, which this preview can't reach. Use it on the public site:", "La búsqueda necesita internet abierto, que esta vista previa no tiene. Úsala en el sitio público:")} <a href="${PUBLIC_SITE}#mass" target="_blank" rel="noopener">${PUBLIC_SITE}</a>`
@@ -263,7 +325,7 @@
       const seen = new Set();
       const today = new Date().getDay();
       const rank = (r) => (!conf ? 0 : r.conf ? (onDay(r.conf, today) ? 0 : 1) : r.major ? 2 : 3);
-      const rows = els.map((e) => churchRow(e, origin)).filter((r) => r.name && r.lat != null)
+      const rows = found.filter((r) => r.name && r.lat != null)
         .filter((r) => { const k = r.name + "|" + r.lat.toFixed(3) + r.lon.toFixed(3); if (seen.has(k)) return false; seen.add(k); return true; })
         .filter((r) => r.d <= radius)
         // in Confession mode, nearby churches with listed or likely weekday times rise above distant ones
@@ -280,6 +342,7 @@
         return `<li class="church"><div class="ctop"><b>${esc(r.name)}</b><span class="dist">${r.d < 10 ? r.d.toFixed(1) : Math.round(r.d)} mi</span></div>
           ${confToday ? `<span class="badge-today">${X("Confession listed today", "Confesiones hoy")}</span>` : conf && !r.conf && r.major ? `<span class="badge-likely">${X("Often has weekday confession", "Suele confesar entre semana")}</span>` : ""}
           ${r.addr ? `<div class="qmeta">${esc(r.addr)}</div>` : ""}
+          ${r.confirmed ? "" : `<div class="qmeta cnote">${X("Not marked Catholic on the map — check the parish website", "No figura como católica en el mapa — revisa el sitio de la parroquia")}</div>`}
           ${r.rite && !/^(catholic|roman_catholic)$/.test(r.rite) ? `<div class="qmeta">${X("", "rito ")}${esc(r.rite.replace(/_/g, " "))}${X(" rite", "")}</div>` : ""}
           ${conf && r.conf ? `<div class="mtimes"><span class="eyebrow">${X("Confession times (as listed)", "Horario de confesiones (según el mapa)")}</span>${esc(prettyTimes(r.conf))}</div>` : ""}
           ${r.times ? `<div class="mtimes"><span class="eyebrow">${X("Mass times (as listed)", "Horario de Misas (según el mapa)")}</span>${esc(prettyTimes(r.times))}</div>` : ""}

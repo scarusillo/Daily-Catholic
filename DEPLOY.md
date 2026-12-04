@@ -78,3 +78,30 @@ pool later (verify the domain in SES, then set `email_configuration` in `infra/a
 **Deleting someone's account by request:** people can do it themselves (Me → Settings → Delete my account).
 To do it for them: Cognito → Users → select the email → Delete, and in DynamoDB → Tables →
 `yourdomain-com-accounts-progress`, delete the item whose `sub` matches the user's "sub" attribute.
+
+## 7. Church data for "Find a Church" (weekly, automatic)
+
+The church finder searches a prebuilt list instead of asking a busy public map server at search time.
+The workflow **Church data** (`.github/workflows/churches-data.yml`, Mondays 06:17 UTC, or Actions → Church data →
+Run workflow) runs `scripts/churches_data.py`, which:
+
+- pulls every US state and territory from OpenStreetMap's Overpass API (stalest first, paced, with retries and a
+  second mirror), keeping churches tagged Catholic (Latin or Eastern) plus untagged Christian churches whose
+  names look Catholic ("St. …", "Our Lady …", "… RC Church"), minus names with Lutheran, Episcopal, Orthodox,
+  Baptist and similar words;
+- checks the name-only matches that the map links to Wikidata: if Wikidata says the church is Catholic it is
+  shown as confirmed, if it says another church it is left out (`data/churches/wikidata.json`);
+- saves each state to `data/churches/states/US-XX.json` and the 1°×1° tiles the app loads to
+  `public/data/churches/` (`index.json` + `t/<lat>_<lon>.json`). The service worker keeps tiles once used, so a
+  repeat search works offline;
+- **never replaces good data with a bad pull**: a state that comes back empty or with fewer than 85% of its
+  previous churches keeps its old file, and the run is marked failed (red) so you notice. Details are in
+  `data/churches/last_run.log`; `data/churches/mirrors.txt` shows which Overpass servers answered.
+- has a time budget (4 h): if a run can't finish every state, the next run continues with the rest. To refresh
+  one area by hand, run the workflow with "only" set, e.g. `CT,NY`.
+
+On `main` the workflow commits the new data and then starts the two publish workflows (a commit made by a
+workflow doesn't trigger them on its own). If Overpass is down, nothing changes: the app keeps the last good list.
+Churches marked only by name show "Not marked Catholic on the map — check the parish website"; anyone can fix a
+church at openstreetmap.org (add `denomination=catholic`) and it appears confirmed after the next weekly run.
+Data © OpenStreetMap contributors, ODbL (credited on the About page).

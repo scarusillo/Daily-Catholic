@@ -101,13 +101,13 @@ def main():
                   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
     }, indent=1), encoding="utf-8")
     files = ["./", "index.html", "app.js", "app.css", "games.css", "share.css", "account.css", "config.js", "count.js", "i18n.js", "habit.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js", "manifest.webmanifest", "icon-192.png", "favicon.svg"] + \
-            [f"data/{f.relative_to(DATA).as_posix()}" for f in DATA.rglob("*.json")] + ["vendor/d3.min.js"] + [f"vendor/fonts/{f.name}" for f in sorted((SITE / "vendor/fonts").iterdir())]
+            [f"data/{f.relative_to(DATA).as_posix()}" for f in DATA.rglob("*.json") if f.relative_to(DATA).parts[0] != "churches"] + ["vendor/d3.min.js"] + [f"vendor/fonts/{f.name}" for f in sorted((SITE / "vendor/fonts").iterdir())]
     version = str(int(max(p.stat().st_mtime for p in DIST.rglob("*") if p.is_file())))
     (DIST / "sw.js").write_text(f"""// Offline support: cache the app shell and data; refresh in the background.
 const CACHE = "bpm-{version}";
 const FILES = {json.dumps(files)};
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FILES.map((f) => c.add(f)))).then(() => self.skipWaiting())));
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== "bpm-art").map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== "bpm-art" && k !== "bpm-churches").map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 // The app itself (page, scripts, styles) comes from the network when online, so a new version shows on the
 // first visit after it ships; the saved copy is the fallback offline or on a slow connection (3 s).
 // Data and fonts are served from the saved copy at once and refreshed in the background.
@@ -122,6 +122,15 @@ self.addEventListener("fetch", (e) => {{
   // paintings: kept in their own cache across versions, fetched only when first shown
   if (/[/]art[/]/.test(url.pathname)) {{
     e.respondWith(caches.open("bpm-art").then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {{ if (r.ok) c.put(e.request, r.clone()); return r; }}))));
+    return;
+  }}
+  // church list tiles (thousands of small files, refreshed weekly): not part of the install, kept in their own
+  // cache across versions once a search has used them; answered from that copy and refreshed in the background
+  if (/[/]data[/]churches[/]/.test(url.pathname)) {{
+    e.respondWith(caches.open("bpm-churches").then((c) => c.match(e.request).then((hit) => {{
+      const net = fetch(e.request).then((r) => {{ if (r.ok && /json/.test(r.headers.get("content-type") || "")) c.put(e.request, r.clone()); return r; }}).catch(() => hit);
+      return hit || net;
+    }})));
     return;
   }}
   if (SHELL.test(url.pathname)) {{

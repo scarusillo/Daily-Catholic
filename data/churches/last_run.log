@@ -1,0 +1,65 @@
+MS:
+    overpass-api.de: 5727 elements in 76s
+  MS: 408 churches (140 confirmed) from 5727 elements
+refreshed 1: MS
+wikidata: 254 linked items checked, 101 Catholic, 16 another church
+wikidata: 101 confirmed, 16 left out
+21829 churches (15085 confirmed) in 893 tiles
+NY    1680 total   1255 confirmed  2026-12-04T22:36:43Z  via overpass-api.de
+TX    1364 total   1077 confirmed  2026-12-04T22:07:59Z  via overpass-api.de
+PA    1344 total    848 confirmed  2026-12-04T21:55:17Z  via overpass-api.de
+CA    1322 total   1113 confirmed  2026-12-04T22:45:13Z  via overpass-api.de
+IL    1119 total    873 confirmed  2026-12-04T22:39:59Z  via maps.mail.ru
+OH     948 total    745 confirmed  2026-12-04T21:48:49Z  via maps.mail.ru
+LA     802 total    521 confirmed  2026-12-04T21:06:41Z  via maps.mail.ru
+MI     738 total    477 confirmed  2026-12-04T21:14:18Z  via overpass-api.de
+NJ     703 total    425 confirmed  2026-12-04T21:36:05Z  via maps.mail.ru
+FL     619 total    432 confirmed  2026-12-04T20:53:03Z  via overpass-api.de
+IA     583 total    387 confirmed  2026-12-04T21:03:42Z  via maps.mail.ru
+WI     579 total    549 confirmed  2026-12-04T22:24:53Z  via maps.mail.ru
+MA     492 total    255 confirmed  2026-12-04T21:12:31Z  via overpass-api.de
+NC     476 total    117 confirmed  2026-12-04T21:43:26Z  via overpass-api.de
+MD     441 total    279 confirmed  2026-12-04T21:09:33Z  via overpass-api.de
+NE     438 total    291 confirmed  2026-12-04T21:30:37Z  via overpass-api.de
+MO     435 total    298 confirmed  2026-12-04T21:27:54Z  via overpass-api.de
+VA     429 total    193 confirmed  2026-12-04T22:18:41Z  via overpass-api.de
+SC     424 total     83 confirmed  2026-12-04T21:58:06Z  via maps.mail.ru
+IN     416 total    252 confirmed  2026-12-04T21:00:01Z  via maps.mail.ru
+MS     408 total    140 confirmed  2026-12-04T22:51:28Z  via overpass-api.de
+NM     401 total    279 confirmed  2026-12-04T21:39:21Z  via overpass-api.de
+CT     383 total    257 confirmed  2026-12-04T20:49:03Z  via maps.mail.ru
+AL     372 total    167 confirmed  2026-12-04T20:33:01Z  via overpass-api.de
+GA     366 total    165 confirmed  2026-12-04T20:54:54Z  via maps.mail.ru
+MN     364 total    316 confirmed  2026-12-04T21:15:48Z  via maps.mail.ru
+KY     353 total    309 confirmed  2026-12-04T21:05:26Z  via maps.mail.ru
+CO     305 total    285 confirmed  2026-12-04T20:46:11Z  via maps.mail.ru
+AR     254 total    131 confirmed  2026-12-04T20:40:38Z  via overpass-api.de
+WA     254 total    206 confirmed  2026-12-04T22:20:28Z  via maps.mail.ru
+KS     243 total    177 confirmed  2026-12-04T22:43:15Z  via overpass-api.de
+TN     230 total    123 confirmed  2026-12-04T22:01:21Z  via maps.mail.ru
+MT     221 total    187 confirmed  2026-12-04T21:29:07Z  via maps.mail.ru
+AZ     220 total    191 confirmed  2026-12-04T20:34:34Z  via overpass-api.de
+PR     220 total    136 confirmed  2026-12-04T22:29:30Z  via overpass-api.de
+OR     214 total    204 confirmed  2026-12-04T21:52:05Z  via overpass-api.de
+SD     208 total    106 confirmed  2026-12-04T21:59:50Z  via overpass-api.de
+OK     170 total    134 confirmed  2026-12-04T21:50:29Z  via overpass-api.de
+WV     166 total    127 confirmed  2026-12-04T22:23:23Z  via overpass.private.coffee
+ME     159 total    124 confirmed  2026-12-04T21:07:49Z  via maps.mail.ru
+RI     156 total    116 confirmed  2026-12-04T21:56:51Z  via overpass-api.de
+ND     127 total     48 confirmed  2026-12-04T21:44:56Z  via overpass-api.de
+NH     126 total     92 confirmed  2026-12-04T21:34:51Z  via overpass-api.de
+VT      96 total     67 confirmed  2026-12-04T22:15:01Z  via overpass.private.coffee
+ID      71 total     67 confirmed  2026-12-04T20:58:04Z  via overpass-api.de
+UT      71 total     69 confirmed  2026-12-04T22:11:08Z  via overpass-api.de
+WY      71 total     64 confirmed  2026-12-04T22:26:32Z  via overpass-api.de
+AK      54 total     49 confirmed  2026-12-04T22:48:54Z  via overpass-api.de
+DC      53 total     46 confirmed  2026-12-04T20:51:24Z  via overpass-api.de
+NV      53 total     52 confirmed  2026-12-04T21:33:24Z  via maps.mail.ru
+HI      46 total     36 confirmed  2026-12-04T20:56:27Z  via overpass-api.de
+DE      26 total     23 confirmed  2026-12-04T20:50:31Z  via overpass-api.de
+GU      18 total     12 confirmed  2026-12-04T22:31:02Z  via overpass-api.de
+VI      10 total      5 confirmed  2026-12-04T22:32:05Z  via maps.mail.ru
+MP       3 total      3 confirmed  2026-12-04T22:35:00Z  via overpass-api.de
+AS       1 total      1 confirmed  2026-12-04T22:33:35Z  via overpass-api.de
+missing: none
+tiles: 893, churches 21829 (15085 confirmed, 6744 unconfirmed), 2.45 MB total, largest tile 40_-74.json 68 KB
