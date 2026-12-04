@@ -1,9 +1,669 @@
-<html>
-<head><title>504 Gateway Time-out</title></head>
-<body>
-<center><h1>504 Gateway Time-out</h1></center>
-<hr><center>nginx</center>
-</body>
-</html>
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T14:52:03Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
 
-HTTP 504 0.947605s
+{
+  "type": "node",
+  "id": 359263377,
+  "lat": 41.1156557,
+  "lon": -73.5176190,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "ele": "81",
+    "gnis:feature_id": "207191",
+    "name": "Franciscan Monastery",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359267140,
+  "lat": 41.1883604,
+  "lon": -73.4266644,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "ele": "54",
+    "gnis:feature_id": "209552",
+    "name": "Our Lady of Fatima Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359268508,
+  "lat": 41.1112074,
+  "lon": -73.6565172,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "130",
+    "gnis:feature_id": "210406",
+    "name": "Saint Barnabas Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359268580,
+  "lat": 41.1995405,
+  "lon": -73.3817859,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "88",
+    "gnis:feature_id": "210430",
+    "name": "Saint Francis of Assisi Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359268673,
+  "lat": 41.0902369,
+  "lon": -73.5348145,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "62",
+    "gnis:feature_id": "210456",
+    "name": "Saint John's Lutheran Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359268942,
+  "lat": 41.1106691,
+  "lon": -73.4483733,
+  "tags": {
+    "addr:city": "Norwalk",
+    "addr:housenumber": "216",
+    "addr:postcode": "06854",
+    "addr:state": "CT",
+    "addr:street": "Scribner Avenue",
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "gnis:feature_id": "210540",
+    "name": "Saint Matthew Church",
+    "phone": "+1-203-838-3788",
+    "religion": "christian",
+    "website": "http://www.stmatthewnorwalk.com/",
+    "wikidata": "Q7590611"
+  }
+},
+{
+  "type": "node",
+  "id": 359269032,
+  "lat": 41.1381521,
+  "lon": -73.3981746,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "31",
+    "gnis:feature_id": "210567",
+    "name": "Saint Peters Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286657,
+  "lat": 41.0364279,
+  "lon": -73.5250768,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "11",
+    "gnis:feature_id": "1942653",
+    "name": "Our Lady Star of the Sea Church",
+    "religion": "christian",
+    "wikidata": "Q7110739"
+  }
+},
+{
+  "type": "node",
+  "id": 359286834,
+  "lat": 41.0540931,
+  "lon": -73.5472385,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "8",
+    "gnis:feature_id": "1942796",
+    "name": "Sacred Heart Church",
+    "religion": "christian",
+    "wikidata": "Q7397165"
+  }
+},
+{
+  "type": "node",
+  "id": 359286871,
+  "lat": 41.0487151,
+  "lon": -73.5206660,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "6",
+    "gnis:feature_id": "1942809",
+    "name": "Saint Benedicts Church",
+    "religion": "christian",
+    "wikidata": "Q7587259"
+  }
+},
+{
+  "type": "node",
+  "id": 359286875,
+  "lat": 41.0703842,
+  "lon": -73.5347975,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "48",
+    "gnis:feature_id": "1942810",
+    "name": "Saint Bridget Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286884,
+  "lat": 41.1005118,
+  "lon": -73.5315826,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "70",
+    "gnis:feature_id": "1942813",
+    "name": "Saint Cecilias Church",
+    "religion": "christian",
+    "wikidata": "Q7587473"
+  }
+},
+{
+  "type": "node",
+  "id": 359286886,
+  "lat": 41.0342638,
+  "lon": -73.5529011,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "21",
+    "gnis:feature_id": "1942814",
+    "name": "Saint Clements Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286896,
+  "lat": 41.0931852,
+  "lon": -73.5359283,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "61",
+    "gnis:feature_id": "1942817",
+    "name": "Saint Gabriel Church",
+    "religion": "christian",
+    "wikidata": "Q14715107"
+  }
+},
+{
+  "type": "node",
+  "id": 359286933,
+  "lat": 41.1062077,
+  "lon": -73.4884550,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "47",
+    "gnis:feature_id": "1942830",
+    "name": "Saint Jeromes Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286950,
+  "lat": 41.0610644,
+  "lon": -73.4842327,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "17",
+    "gnis:feature_id": "1942835",
+    "name": "Saint Johns Church of Darien",
+    "religion": "christian",
+    "wikidata": "Q7588897"
+  }
+},
+{
+  "type": "node",
+  "id": 359286968,
+  "lat": 41.0953746,
+  "lon": -73.4187303,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "2",
+    "gnis:feature_id": "1942841",
+    "name": "Saint Josephs Church",
+    "religion": "christian",
+    "wikidata": "Q7401548"
+  }
+},
+{
+  "type": "node",
+  "id": 359286981,
+  "lat": 41.0889855,
+  "lon": -73.5615131,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "ele": "33",
+    "gnis:feature_id": "1942846",
+    "name": "Saint Leos Catholic Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359286985,
+  "lat": 41.0428748,
+  "lon": -73.5376229,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "1",
+    "gnis:feature_id": "1942847",
+    "name": "Saint Lukes Chapel",
+    "religion": "christian",
+    "wikidata": "Q7589752"
+  }
+},
+{
+  "type": "node",
+  "id": 359286987,
+  "lat": 41.1439855,
+  "lon": -73.3237278,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "26",
+    "gnis:feature_id": "1942848",
+    "name": "Saint Luke Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287008,
+  "lat": 41.0278750,
+  "lon": -73.6267930,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "ele": "31",
+    "gnis:feature_id": "1942855",
+    "name": "Saint Mary Catholic Church",
+    "religion": "christian",
+    "wikidata": "Q7590206"
+  }
+},
+{
+  "type": "node",
+  "id": 359287017,
+  "lat": 41.0495414,
+  "lon": -73.5245668,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "7",
+    "gnis:feature_id": "1942858",
+    "name": "Saint Marys Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287092,
+  "lat": 41.0860500,
+  "lon": -73.4845072,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "34",
+    "gnis:feature_id": "1942883",
+    "name": "Saint Thomas More Church",
+    "religion": "christian",
+    "wikidata": "Q7591975"
+  }
+},
+{
+  "type": "node",
+  "id": 359287253,
+  "lat": 41.0412082,
+  "lon": -73.5556791,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "26",
+    "gnis:feature_id": "1942996",
+    "name": "Stamford United Christian Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 359287607,
+  "lat": 41.1367633,
+  "lon": -73.3648402,
+  "tags": {
+    "amenity": "place_of_worship",
+    "ele": "8",
+    "gnis:feature_id": "1943240",
+    "name": "Assumption Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 566258954,
+  "lat": 41.0409512,
+  "lon": -73.5870499,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "St. Catherine of Siena RC Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 8014918900,
+  "lat": 41.0519380,
+  "lon": -73.5389611,
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "252",
+    "addr:postcode": "06901",
+    "addr:state": "CT",
+    "addr:street": "Atlantic Street",
+    "amenity": "place_of_worship",
+    "name": "Stanwich Church Stamford",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 8200599519,
+  "lat": 41.1531262,
+  "lon": -73.4119589,
+  "tags": {
+    "addr:city": "Norwalk",
+    "addr:housenumber": "23",
+    "addr:postcode": "06851",
+    "addr:state": "CT",
+    "addr:street": "Half Mile Road",
+    "amenity": "place_of_worship",
+    "name": "St. Jerome Roman Catholic Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 164875013,
+  "center": {
+    "lat": 41.0496943,
+    "lon": -73.5246283
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "Saint Mary's Church",
+    "religion": "christian",
+    "wikidata": "Q7590213"
+  }
+},
+{
+  "type": "way",
+  "id": 220377709,
+  "center": {
+    "lat": 41.1452684,
+    "lon": -73.4941169
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "ele": "93",
+    "gnis:feature_id": "1942798",
+    "name": "Saint Aloysius Roman Catholic Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 228160506,
+  "center": {
+    "lat": 41.0173365,
+    "lon": -73.6406689
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "ele": "34",
+    "gnis:feature_id": "1942877",
+    "name": "Saint Roch Catholic Church",
+    "religion": "christian",
+    "wikidata": "Q14715121"
+  }
+},
+{
+  "type": "way",
+  "id": 393002850,
+  "center": {
+    "lat": 41.0517595,
+    "lon": -73.5400097
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "basilica": "minor",
+    "building": "church",
+    "denomination": "catholic",
+    "ele": "7",
+    "gnis:feature_id": "1942834",
+    "name": "Saint Johns Catholic Church",
+    "religion": "christian",
+    "wikidata": "Q4867371"
+  }
+},
+{
+  "type": "way",
+  "id": 397732678,
+  "center": {
+    "lat": 41.1223652,
+    "lon": -73.4102735
+  },
+  "tags": {
+    "addr:city": "Norwalk",
+    "addr:housenumber": "1",
+    "addr:postcode": "06851",
+    "addr:state": "CT",
+    "addr:street": "Father Conlon Place",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "Saint Philip Roman Catholic Church",
+    "phone": "+1-203-847-4549",
+    "religion": "christian",
+    "website": "https://www.stphilipnorwalk.org/",
+    "wikidata": "Q7591531",
+    "wikipedia": "en:St. Philip Church (Norwalk, Connecticut)"
+  }
+},
+{
+  "type": "way",
+  "id": 473368777,
+  "center": {
+    "lat": 41.0699313,
+    "lon": -73.6028671
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "St Agnes",
+    "religion": "christian",
+    "wikidata": "Q7586713"
+  }
+},
+{
+  "type": "way",
+  "id": 592854676,
+  "center": {
+    "lat": 41.1146286,
+    "lon": -73.4146749
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-11-14",
+    "denomination": "roman_catholic",
+    "name": "Saint Mary Church",
+    "ref:isil": "US-ctnowas",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 597071181,
+  "center": {
+    "lat": 41.1104833,
+    "lon": -73.4146120
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Holy Temple Church of God in Christ",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 627876092,
+  "center": {
+    "lat": 41.1054916,
+    "lon": -73.4043914
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "St Thomas the Apostle",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 701962160,
+  "center": {
+    "lat": 41.0616437,
+    "lon": -73.5277473
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "ukrainian_greek_catholic",
+    "ele": "17",
+    "gnis:feature_id": "1942886",
+    "name": "Saint Vladimirs Cathedral",
+    "religion": "christian",
+    "wikidata": "Q16932840"
+  }
+},
+{
+  "type": "way",
+  "id": 860546196,
+  "center": {
+    "lat": 41.0443212,
+    "lon": -73.5423705
+  },
+  "tags": {
+    "alt_name": "Holy Name Church;Holy Name of Jesus Church",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "ele": "8",
+    "gnis:feature_id": "1942230;1942231",
+    "name": "Holy Name of Jesus Roman Catholic Church",
+    "religion": "christian",
+    "wikidata": "Q5117918;Q11804531"
+  }
+},
+{
+  "type": "way",
+  "id": 860881126,
+  "center": {
+    "lat": 41.1328325,
+    "lon": -73.5464180
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "ele": "70.15",
+    "height": "14.27",
+    "name": "St. Peter & St. Andrew Coptic Orthodox Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 861243464,
+  "center": {
+    "lat": 41.1069539,
+    "lon": -73.6194689
+  },
+  "tags": {
+    "addr:city": "Greenwich",
+    "addr:housenumber": "202",
+    "addr:postcode": "06831",
+    "addr:state": "CT",
+    "addr:street": "Taconic Road",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Stanwich Church",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 874508755,
+  "center": {
+    "lat": 41.1146513,
+    "lon": -73.5466996
+  },
+  "tags": {
+    "addr:city": "Stamford",
+    "addr:housenumber": "1264",
+    "addr:postcode": "06903",
+    "addr:state": "CT",
+    "addr:street": "High Ridge Road",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "ele": "44.2",
+    "gnis:feature_id": "1941862",
+    "height": "8.07",
+    "name": "Stamford Church of Christ",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 884599511,
+  "center": {
+    "lat": 41.0928876,
+    "lon": -73.4278245
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "ele": "28",
+    "gnis:feature_id": "1942845",
+    "name": "Saint Ladislaus Church",
+    "religion": "christian",
+    "wikidata": "Q7589447"
+  }
+}
+
+  ]
+}
+
+HTTP 200 67.295408s
