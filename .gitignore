@@ -7,3 +7,5 @@ terraform.tfvars
 .terraform.lock.hcl
 infra/.build/
 data/churches/.refreshed
+__pycache__/
+*.pyc
