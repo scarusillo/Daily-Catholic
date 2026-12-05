@@ -49,6 +49,8 @@ def main():
     # sacred art: copied as is, never precached (the service worker keeps each painting once it has been shown)
     if (SITE / "art").exists():
         shutil.copytree(SITE / "art", DIST / "art", dirs_exist_ok=True)
+    # the parish kit (flyer, bulletin notices, QR codes): a plain public page at /kit/, outside the app and never precached
+    shutil.copytree(SITE / "kit", DIST / "kit", dirs_exist_ok=True)
     body = (SITE / "index.html").read_text(encoding="utf-8")
     url = re.search(r'siteUrl:\s*"([^"]+)"', (SITE / "config.js").read_text(encoding="utf-8")).group(1)
     desc = "Daily Mass readings, the saint of the day, prayers and a guided Rosary, short daily Bible games, and every person in the Catholic Bible and how they connect. Free, no ads, no account needed."
@@ -76,6 +78,7 @@ def main():
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<script>if (/^[/]kit[/]?$/.test(location.pathname)) location.replace("/kit/index.html" + location.search + location.hash);</script>
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -116,8 +119,9 @@ self.addEventListener("fetch", (e) => {{
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  // the account service (sign-in config, saved progress) is always asked fresh, never cached
-  if (/[/]api[/]/.test(url.pathname)) return;
+  // the account service (sign-in config, saved progress) is always asked fresh, never cached;
+  // the parish kit (/kit/: flyer, bulletin files) is a plain web page, not part of the app, so it is never kept offline
+  if (/[/](api|kit)[/]/.test(url.pathname)) return;
   const keep = (r) => {{ if (r.ok) {{ const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }} return r; }};
   // paintings: kept in their own cache across versions, fetched only when first shown
   if (/[/]art[/]/.test(url.pathname)) {{

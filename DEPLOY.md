@@ -105,3 +105,17 @@ workflow doesn't trigger them on its own). If Overpass is down, nothing changes:
 Churches marked only by name show "Not marked Catholic on the map — check the parish website"; anyone can fix a
 church at openstreetmap.org (add `denomination=catholic`) and it appears confirmed after the next weekly run.
 Data © OpenStreetMap contributors, ODbL (credited on the About page).
+
+## 8. Parish kit and tagged links
+The parish kit is a plain page at `https://yourdomain.com/kit/` (source: `site/kit/`): a printable flyer (PDF),
+bulletin notices, a bulletin ad box, a pulpit announcement, email and social posts, QR codes and a note for the
+pastor, in English and Spanish. Its links carry `?from=<tag>` so GoatCounter shows which channel brought each visit;
+the tag list and where to look in GoatCounter are in [docs/LINKS.md](docs/LINKS.md).
+
+- `/kit/` needs the CloudFront function in `infra/main.tf` (it serves a folder's `index.html`); run
+  `terraform -chdir=infra apply` once after this change. Until then `/kit/` still works: the app page that answers
+  sends the visitor on to `/kit/index.html`.
+- The kit's files are committed. After changing its copy or tags, rebuild them with
+  `pip install qrcode pillow && python3 scripts/kit/build_kit.py` (needs Node with Playwright for the PDFs) and commit
+  the result. The deploy build itself needs nothing new.
+- The kit is not part of the offline app: the service worker leaves `/kit/` alone.

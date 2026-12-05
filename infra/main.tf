@@ -130,17 +130,23 @@ resource "aws_cloudfront_response_headers_policy" "security" {
   }
 }
 
-# Send www.example.com to example.com.
+# Send www.example.com to example.com. Folder addresses (the parish kit at /kit/) serve that folder's index.html,
+# since a private S3 origin has no index documents of its own; "/kit" without the slash goes to "/kit/".
 resource "aws_cloudfront_function" "www_redirect" {
   name    = "${replace(var.domain, ".", "-")}-www-redirect"
   runtime = "cloudfront-js-2.0"
   code    = <<-JS
     function handler(event) {
-      var host = event.request.headers.host && event.request.headers.host.value;
+      var req = event.request, uri = req.uri;
+      var host = req.headers.host && req.headers.host.value;
       if (host && host.indexOf("www.") === 0) {
-        return { statusCode: 301, statusDescription: "Moved", headers: { location: { value: "https://${var.domain}" + event.request.uri } } };
+        return { statusCode: 301, statusDescription: "Moved", headers: { location: { value: "https://${var.domain}" + uri } } };
       }
-      return event.request;
+      if (uri === "/kit") {
+        return { statusCode: 301, statusDescription: "Moved", headers: { location: { value: "/kit/" } } };
+      }
+      if (uri.length > 1 && uri.charAt(uri.length - 1) === "/") req.uri = uri + "index.html";
+      return req;
     }
   JS
 }

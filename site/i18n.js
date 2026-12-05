@@ -71,7 +71,11 @@
     },
   };
   let lang = "en";
-  try { lang = localStorage.getItem("bpm.lang") || (navigator.language || "").toLowerCase().startsWith("es") && "es" || "en"; } catch { /* default */ }
+  try {
+    lang = localStorage.getItem("bpm.lang") || (navigator.language || "").toLowerCase().startsWith("es") && "es" || "en";
+    // a link from a Spanish bulletin or flyer ("?from=bulletin-es") opens the app in Spanish, unless a language was already chosen
+    if (!localStorage.getItem("bpm.lang") && /-es$/.test(window.BPM_COUNT?.from || "")) { lang = "es"; localStorage.setItem("bpm.lang", "es"); }
+  } catch { /* default */ }
   if (!STR[lang]) lang = "en";
   const listeners = [];
   const I18N = {

@@ -30,7 +30,8 @@
       <section class="tsec"><h2>${X("For parishes and schools", "Para parroquias y escuelas")}</h2>
         <p>${X("Parishes can have their own page here with Mass and confession times, announcements and events. Catholic schools and religious-education programs can use the journeys and games in class.", "Las parroquias pueden tener aquí su propia página con horarios de Misa y confesión, avisos y eventos. Las escuelas católicas y los programas de catequesis pueden usar los caminos y juegos en clase.")}
         ${cfg.contactEmail ? `${X("Write to", "Escribe a")} <span class="sel">${esc(cfg.contactEmail)}</span>.` : ""}</p>
-        <a class="chip" href="#myparish">${X("See the parish page", "Ver la página parroquial")}</a></section>
+        <a class="chip" href="#myparish">${X("See the parish page", "Ver la página parroquial")}</a>
+        <p class="qmeta kitlink"><a href="${window.Capacitor ? esc((cfg.siteUrl || "https://thedailycatholicapp.com/") + "kit/index.html") : "kit/index.html"}${X("", "#es")}" target="_blank" rel="noopener">${X("For parishes: free flyer and bulletin kit", "Para parroquias: volante y avisos para el boletín, gratis")}</a></p></section>
 
       <section class="tsec" id="privacy"><h2>${X("Privacy policy", "Política de privacidad")}</h2>
         <p>${X("Last updated: December 2, 2026.", "Última actualización: 2 de diciembre de 2026.")}</p>
