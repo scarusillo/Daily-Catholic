@@ -13,7 +13,7 @@
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const noon = (dk) => new Date(dk + "T12:00");
   const between = (a, b) => Math.round((noon(b) - noon(a)) / 864e5);
-  const GAMES = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz"];
+  const GAMES = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz", "picture"];
   // this file loads before app.js, so it reads storage itself (same rules as the app's store)
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return (v ? JSON.parse(v) : d) ?? d; } catch { return d; } },
