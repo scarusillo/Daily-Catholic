@@ -9,6 +9,7 @@
   const ERA_SHORT_ES = ["Orígenes", "Patriarcas", "Éxodo", "Jueces", "Monarquía", "División", "Destierro", "Regreso", "Macabeos", "Cristo", "Iglesia"];
   // an era's name in the reader's language (the data keeps the English name)
   const eraName = (e, short) => { const i = ERAS.indexOf(e), es = window.I18N?.lang === "es"; if (i < 0) return e || ""; return (short ? (es ? ERA_SHORT_ES : ERA_SHORT) : es ? ERAS_ES : ERAS)[i]; };
+  const QES = () => window.I18N?.lang === "es"; // is the app in Spanish right now
   const nVerses = (n) => (QES() ? `${n} versículo${n === 1 ? "" : "s"}` : `${n} verse${n === 1 ? "" : "s"}`);
   const DEUTERO = new Set(["tob", "jdt", "1ma", "2ma", "wis", "sir", "bar"]);
   const $ = (s, el = document) => el.querySelector(s);
