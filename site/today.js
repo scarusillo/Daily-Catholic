@@ -37,8 +37,7 @@
       const s = books[r.b]; if (!s) continue;
       for (const cv of s.split(" ")) {
         const [c, v] = cv.split(":").map(Number);
-        const after = c > r.c1 || (c === r.c1 && v >= r.v1), before = c < r.c2 || (c === r.c2 && v <= r.v2);
-        if (after && before) { out.set(id, (out.get(id) || 0) + 1); }
+        if (C().inRef(r, c, v)) out.set(id, (out.get(id) || 0) + 1);
       }
     }
     return [...out.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
@@ -46,6 +45,11 @@
 
   const H = () => window.BPM_HABIT;
   const SITE = () => window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/";
+  // Scripture here is in English until a Spanish Catholic Bible can be used: in Spanish the official readings on the
+  // US bishops' site are the main thing to read, and the English text waits behind "Ver en inglés"
+  const esES = () => window.I18N?.lang === "es";
+  const ES_NOTE = "El texto bíblico aquí está en inglés por ahora; lee las lecturas oficiales en español en el sitio de los obispos de EE. UU.";
+  const enOnly = (html) => (esES() ? `<details class="enpass"><summary>Ver en inglés</summary>${html}</details>` : html);
   // the official text of a day's readings on the US bishops' site (the reading date as MMDDYY); the only outside link here
   const usccb = (dk) => `https://bible.usccb.org/${X("bible/readings", "es/bible/lecturas")}/${dk.slice(5, 7)}${dk.slice(8)}${dk.slice(2, 4)}.cfm`;
   const patronOf = (s) => window.I18N.L(s).patron || s.patron;
@@ -76,9 +80,11 @@
       [CAL, READ, SAINTS] = await Promise.all([CAL || ctx.getJSON("data/calendar.json"), READ || ctx.getJSON("data/readings.json").catch(() => ({})),
         SAINTS || ctx.getJSON("data/saints.json").catch(() => ({})), A()?.ready()]);
     } catch { CAL = CAL || {}; READ = READ || {}; SAINTS = SAINTS || {}; }
-    // Don't hold the page for the Bible text (the largest download): draw now, fill passages in when it arrives.
-    const ready = ctx.bibleReady();
-    if (!ready) Promise.all([ctx.loadBible(), ctx.loadMentions()]).then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); else root.querySelectorAll(".passage p[data-ref]").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); }); }).catch(() => {});
+    // The Bible text is the largest download (about 4.7 MB): Today never waits for it, and only fetches it when a reading
+    // is opened (or the Gospel step needs it). Who is named in the readings needs only the small index of names.
+    const ready = !!ctx.MENTIONS(), textReady = ctx.textReady();
+    const fillPassages = () => root.querySelectorAll(".passage p[data-ref]").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); });
+    if (!ready) ctx.loadMentions().then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); }).catch(() => {});
     const now = new Date(), dk = dayKey(now), day = CAL[dk];
     const fi = feastIndex();
     const saints = fi[dk.slice(5)] || [];
@@ -113,7 +119,7 @@
     const lead = leadGames(G), others = lead.filter((g) => g !== feat).slice(0, 2);
     const fplayed = feat && G.playedToday(feat.id);
     const readList = rd ? [["firstReading", rd.first], ["psalm", rd.psalm], ["secondReading", rd.second], ["gospel", rd.gospel], ...(rd.extra || []).map((x) => [x.label, x.ref])].filter(([, r]) => r) : [];
-    const shortRef = (ref) => ctx.refLabel(ref).replace(/:.*$/, "");
+    const shortRef = (ref) => ctx.refLabel(ref).replace(esES() ? /, .*$/ : /:.*$/, "");
     const bsaints = saints.filter((id) => !sotd.some(({ s }) => (s.people || []).includes(id)));
     root.innerHTML = `<div class="today"><div class="tcol">
       <section class="hero" style="--lit:${colour}">
@@ -147,14 +153,14 @@
         <div class="rbody">
           <p class="qmeta">${esc(rd.title ? L(rd.title) : celTitle(rday[4][0], rday))}${rd.confidence && rd.confidence !== "high" ? ` · ${esc(T("unverified"))}` : ""}</p>
           ${rd.note ? `<p>${esc(L(rd.note))}</p>` : ""}
-          ${T("scriptureEnglish") ? `<p class="qmeta">${esc(T("scriptureEnglish"))}</p>` : ""}
+          ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(rdate)}" target="_blank" rel="noopener">${rdate === dk ? "Lecturas de hoy en español" : "Lecturas del domingo en español"} ↗</a></div>` : ""}
           <div class="readings">${readList.map(([lbl, ref]) => {
             const r = ctx.parseRef(ref), who = ready ? peopleInRange(r).slice(0, 10) : [];
             return `<details class="reading" data-book="${esc(r?.b || "")}"${lbl === "gospel" && rdate === dk ? " data-gospel" : ""}><summary><span class="eyebrow">${esc(typeof lbl === "string" ? T(lbl) : L(lbl))}</span> <b>${esc(ctx.refLabel(ref))}</b>${who.length ? `<span class="who">${who.slice(0, 4).map((id) => esc(P[id].name)).join(", ")}${who.length > 4 ? "…" : ""}</span>` : ""}</summary>
-              <div class="passage"><p data-ref="${esc(ref)}">${!ready ? "…" : r ? ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : ""}</p><button class="ghost small" data-speak-ref="${esc(ref)}">${esc(T("listen"))}</button></div>
+              ${enOnly(`<div class="passage"><p data-ref="${esc(ref)}">${!textReady ? "…" : r ? ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : ""}</p><button class="ghost small" data-speak-ref="${esc(ref)}">${esc(T("listen"))}</button></div>`)}
               ${who.length ? `<div class="chips"><span class="qmeta">${esc(T("peopleInReading"))}</span>${who.map((id) => ctx.chip(id)).join("")}</div>` : ""}</details>`;
           }).join("")}</div>
-          <a class="ghost usccb" href="${usccb(rdate)}" target="_blank" rel="noopener">${X("Official readings (USCCB)", rdate === dk ? "Lecturas de hoy en español (USCCB)" : "Lecturas del domingo en español (USCCB)")} ↗</a>
+          ${esES() ? "" : `<a class="ghost usccb" href="${usccb(rdate)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a>`}
           <p class="gfoot">${esc(T("readingsNote"))}</p>
         </div></details>` : ""}
 
@@ -174,9 +180,12 @@
     // a reading that is opened lights its book in Me; today's Gospel left open for ten seconds is a day with God
     root.querySelectorAll("details.reading").forEach((d) => d.addEventListener("toggle", () => {
       if (!d.open) return;
+      if (!ctx.textReady()) ctx.loadBible().then(() => { if (root.isConnected) fillPassages(); }).catch(() => {});
       H()?.collect("books", d.dataset.book);
       if ("gospel" in d.dataset) setTimeout(() => { if (d.open && d.isConnected && !root.hidden && dayKey(new Date()) === dk) H()?.mark("gospel", dk); }, 10000);
     }));
+    // in Spanish the official readings are the text to read: opening them counts as today's Gospel
+    $("[data-esread]", root)?.addEventListener("click", () => { if (rdate === dk) H()?.mark("gospel", dk); });
     alsoReady.then(() => {
       const el = $("#tsaint", root);
       if (!el || !also || sotd.length) return;
@@ -306,15 +315,15 @@
     ritualOpen = el;
     const save = () => h.setRitual({ pos, steps: st.steps, done: st.done, news: st.news }, r.dk);
     const NAME = { word: X("The Word", "La Palabra"), witness: X("A witness", "Un testigo"), play: X("Play", "Jugar"), amen: X("Amen", "Amén") };
-    const vhtml = (ref) => { const p = ctx.parseRef(ref); return p && ctx.bibleReady() ? ctx.verses(p).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : "…"; };
+    const vhtml = (ref) => { const p = ctx.parseRef(ref); return p && ctx.textReady() ? ctx.verses(p).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : "…"; };
     const body = {
       word: () => `<span class="eyebrow">${r.gospelDay === r.dk ? X("Today's Gospel", "Evangelio de hoy") : X("This Sunday's Gospel", "Evangelio de este domingo")}</span><h2>${esc(ctx.refLabel(r.gospel))}</h2>
-        ${T("scriptureEnglish") ? `<p class="qmeta">${esc(T("scriptureEnglish"))}</p>` : ""}
-        <div class="passage"><p id="rverses">${vhtml(r.gospel)}</p></div>
-        <div class="gbtns"><button class="ghost" data-speak-ref="${esc(r.gospel)}">${esc(T("listen"))}</button><a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">${X("Official readings (USCCB)", "Leer en español (USCCB)")} ↗</a></div>`,
+        ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">${r.gospelDay === r.dk ? "Leer el Evangelio de hoy en español" : "Leer el Evangelio del domingo en español"} ↗</a></div>` : ""}
+        ${enOnly(`<div class="passage"><p id="rverses">${vhtml(r.gospel)}</p></div>
+        <div class="gbtns"><button class="ghost" data-speak-ref="${esc(r.gospel)}">${esc(T("listen"))}</button>${esES() ? "" : `<a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a>`}</div>`)}`,
       witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(T("saintOfDay"))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
           ${saint.s.years ? `<p class="qmeta">${esc(saint.s.years)}</p>` : ""}<p>${esc(L(saint.s).bio)}</p>${L(saint.s).quote ? `<blockquote>${esc(L(saint.s).quote)}</blockquote>` : ""}${patronOf(saint.s) ? `<p class="qmeta">${esc(patronOf(saint.s))}</p>` : ""}`
-        : `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(r.potd.era)}</p><p>${esc(r.potd.summary)}</p>`),
+        : `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(ctx.eraName(r.potd.era))}</p><p>${esc(r.potd.summary)}</p>`),
       play: () => `<span class="eyebrow">${X("Today's featured game", "El juego destacado de hoy")}</span><div class="rgame" style="--gc:${GCOL[r.game.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(r.game.id)}</span><h2>${esc(r.game.name)}</h2><p>${esc(r.game.desc)}</p></div>
         ${G.playedToday(r.game.id) ? `<p class="rok">${X("✓ Played today", "✓ Jugado hoy")}</p>`
           : `<button class="qnext big" id="rplay">${X("Play now", "Jugar ahora")}</button><p class="qmeta">${X("You'll come back here when you finish. Or tap Next and leave the game for later.", "Volverás aquí al terminar. O toca Siguiente y deja el juego para después.")}</p>`}`,
@@ -325,7 +334,7 @@
     // what today added to the collection, told once at the end
     const news = () => (st.news || []).map(([k, id]) => (k === "saint"
       ? `<p class="rnew">✦ ${X("New saint in your collection", "Nuevo santo en tu colección")}: <b>${esc(saint?.id === id ? L(saint.s).title || saint.s.name : id)}</b></p>`
-      : `<p class="rnew">✦ ${X("New book heard", "Nuevo libro escuchado")}: <b>${esc(ctx.refLabel(`${id} 1`).replace(/ 1$/, ""))}</b> · ${X(`${h.count("books")} of ${ctx.BOOKS.length} books`, `${h.count("books")} de ${ctx.BOOKS.length} libros`)}</p>`)).join("");
+      : `<p class="rnew">✦ ${X("New book heard", "Nuevo libro escuchado")}: <b>${esc(ctx.bookLabel(id))}</b> · ${X(`${h.count("books")} of ${ctx.BOOKS.length} books`, `${h.count("books")} de ${ctx.BOOKS.length} libros`)}</p>`)).join("");
     const doneHtml = () => { const s = h.summary(); return `<div class="rdone"><div class="rflame">${h.flameIcon}</div>
       <h2>${X("Done for today", "Hecho por hoy")}</h2><p class="rlead">${X("Go in peace.", "Ve en paz.")}</p>
       <div class="rnum" data-to="${s.current || s.total || 1}">${s.current || s.total || 1}</div><p><b>${esc(h.flameText(s))}</b></p><p class="qmeta">${X(`Best: ${h.nDays(s.best)} · In all: ${h.nDays(s.total)}`, `Mejor racha: ${h.nDays(s.best)} · En total: ${h.nDays(s.total)}`)}${h.graceLine ? ` · ${esc(h.graceLine(s))}` : ""}</p>
@@ -346,7 +355,10 @@
       if (id === "word") {
         got("book", ctx.parseRef(r.gospel)?.b);
         if (r.gospelDay === r.dk) timer = setTimeout(() => h.mark("gospel", r.dk), 10000);
-        if (!ctx.bibleReady()) ctx.loadBible().then(() => { const p = $("#rverses", el); if (p) p.innerHTML = vhtml(r.gospel); }).catch(() => {});
+        $("[data-esread]", el)?.addEventListener("click", () => { if (r.gospelDay === r.dk) h.mark("gospel", r.dk); });
+        // in Spanish the English text waits behind "Ver en inglés", and is only fetched if that is opened
+        const fill = () => { if (!ctx.textReady()) ctx.loadBible().then(() => { const p = $("#rverses", el); if (p) p.innerHTML = vhtml(r.gospel); }).catch(() => {}); };
+        if (esES()) $(".enpass", el)?.addEventListener("toggle", fill, { once: true }); else fill();
       }
       if (id === "witness" && saint && isSaint(saint.s)) got("saint", saint.id);
       $("#rnext", el).focus({ preventScroll: true });
@@ -445,7 +457,7 @@
         <p class="qmeta" id="wmsg" aria-live="polite"></p>
         <div class="wnav"><button class="qnext" id="wnext">${X("Continue", "Continuar")}</button></div>`,
       () => `<h1>${X("Ready for today?", "¿Listo para hoy?")}</h1>
-        <p>${X("Four short steps, about three minutes. Every seven days you keep earn a grace day, and a missed day uses one by itself: no guilt, ever.", "Cuatro pasos breves, unos tres minutos. Cada siete días cumplidos ganas un día de gracia, y un día perdido usa uno solo: sin culpas.")}</p>
+        <p>${X("Four short steps, about three minutes. Every seven days you keep earn a grace day, and a missed day uses one by itself: no guilt, ever.", "Cuatro pasos breves, unos tres minutos. Cada siete días cumplidos ganas un día de gracia, y si faltas un día, se usa uno automáticamente: sin culpas.")}</p>
         ${installed ? "" : `<p class="qmeta">${X("Tip: add this page to your home screen to open it like an app, even offline.", "Consejo: añade esta página a tu pantalla de inicio para abrirla como una app, incluso sin conexión.")}</p>`}
         <div class="wnav"><button class="qnext" id="wstart">${X("Begin", "Comenzar")}</button><button class="ghost" id="wlater">${X("Look around first", "Explorar primero")}</button></div>`,
     ];

@@ -430,6 +430,13 @@ a.chip { text-decoration: none; color: var(--fg); }
 .levels { flex-wrap: wrap; max-width: 100%; }
 .subnav { overflow-x: auto; scrollbar-width: none; }
 .subnav a { white-space: nowrap; flex: none; }
+.subnav.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.subnav.more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.subnav.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+/* the Rosary's four sets of mysteries stay on one line on a phone, in both languages */
+.beads .levels { display: flex; flex-wrap: nowrap; justify-self: stretch; max-width: 100%; }
+.beads .levels button { flex: 1 1 auto; min-width: 0; padding: 6px 8px; white-space: nowrap; }
+@media (max-width: 420px) { .beads .levels button { padding: 6px 4px; font-size: .9rem; } }
 
 .finder .levels a { padding: 6px 16px; text-decoration: none; color: var(--fg); font-family: var(--font-ui); font-weight: 500; }
 .finder .levels a.on { background: var(--lapis); color: var(--surface); }
@@ -598,6 +605,16 @@ a.ghost { color: var(--fg); }
 .startcard .ghost, .startcard .qnext, .usccb { min-height: 40px; }
 @media (max-width: 640px) { .startcard .qnext.big { justify-self: stretch; justify-content: center; } }
 .usccb { justify-self: start; }
+/* Spanish: the official readings come first; the English text waits behind "Ver en inglés" */
+.esread { display: grid; gap: 10px; justify-items: start; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); }
+.esread p { margin: 0; color: var(--muted); font-family: var(--font-ui); font-size: .92rem; line-height: 1.4; }
+.esread .qnext { text-decoration: none; }
+.enpass { margin: 6px 0 2px; }
+.enpass > summary { cursor: pointer; font-family: var(--font-ui); font-size: .9rem; color: var(--lapis); min-height: 32px; display: inline-flex; align-items: center; gap: 6px; list-style: none; }
+.enpass > summary::-webkit-details-marker { display: none; }
+.enpass > summary::before { content: "›"; display: inline-block; font-size: 1.1rem; line-height: 1; transition: transform .15s; }
+.enpass[open] > summary::before { transform: rotate(90deg); }
+.enpass[open] > summary { margin-bottom: 6px; }
 .flame { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--surface); color: var(--fg); text-decoration: none; font-family: var(--font-ui); font-weight: 500; }
 .flame .flico { flex: none; color: var(--muted); }

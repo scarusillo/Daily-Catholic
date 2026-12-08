@@ -9,12 +9,12 @@
 "epiphany|A": {
 "first": "isa 60:1-6",
 "psalm": "psa 72:1-13",
-"second": "eph 3:2-6",
+"second": "eph 3:2-3, 5-6",
 "gospel": "mat 2:1-12",
 "confidence": "high"
 },
 "baptism_of_lord|A": {
-"first": "isa 42:1-7",
+"first": "isa 42:1-4, 6-7",
 "psalm": "psa 29:1-10",
 "second": "act 10:34-38",
 "gospel": "mat 3:13-17",
@@ -35,7 +35,7 @@
 "confidence": "high"
 },
 "ordinary-4-sunday|A": {
-"first": "zep 2:3-3:13",
+"first": "zep 2:3, 3:12-13",
 "psalm": "psa 146:6-10",
 "second": "1co 1:26-31",
 "gospel": "mat 5:1-12",
@@ -66,11 +66,11 @@
 "first": "jol 2:12-18",
 "psalm": "psa 51:1-15",
 "second": "2co 5:20-6:2",
-"gospel": "mat 6:1-18",
+"gospel": "mat 6:1-6, 16-18",
 "confidence": "high"
 },
 "lent-1-sunday|A": {
-"first": "gen 2:7-3:7",
+"first": "gen 2:7-9, 3:1-7",
 "psalm": "psa 51:1-15",
 "second": "rom 5:12-19",
 "gospel": "mat 4:1-11",
@@ -98,10 +98,10 @@
 "confidence": "high"
 },
 "joseph|A": {
-"first": "2sa 7:4-16",
+"first": "2sa 7:4-5, 12-14, 16",
 "psalm": "psa 89:1-28",
-"second": "rom 4:13-22",
-"gospel": "mat 1:16-24",
+"second": "rom 4:13, 16-18, 22",
+"gospel": "mat 1:16, 18-21, 24",
 "confidence": "high"
 },
 "lent-5-sunday|A": {
@@ -112,7 +112,7 @@
 "confidence": "high"
 },
 "annunciation|A": {
-"first": "isa 7:10-8:10",
+"first": "isa 7:10-14, 8:10",
 "psalm": "psa 40:6-10",
 "second": "heb 10:4-10",
 "gospel": "luk 1:26-38",
@@ -136,7 +136,7 @@
 "first": "isa 49:1-6",
 "psalm": "psa 71:1-17",
 "second": null,
-"gospel": "jhn 13:21-38",
+"gospel": "jhn 13:21-33, 36-38",
 "confidence": "high"
 },
 "lent_holy_wednesday|A": {
@@ -147,7 +147,7 @@
 "confidence": "high"
 },
 "holy_thursday|A": {
-"first": "exo 12:1-14",
+"first": "exo 12:1-8, 11-14",
 "psalm": "psa 116:12-18",
 "second": "1co 11:23-26",
 "gospel": "jhn 13:1-15",
@@ -258,7 +258,7 @@
 "en": "Reading VI: The way of wisdom",
 "es": "Lectura VI: El camino de la sabidur\u00eda"
 },
-"ref": "bar 3:9-4:4"
+"ref": "bar 3:9-15, 3:32-4:4"
 },
 {
 "label": {
@@ -305,7 +305,7 @@
 ]
 },
 "easter_sunday|A": {
-"first": "act 10:34-43",
+"first": "act 10:34, 37-43",
 "psalm": "psa 118:1-23",
 "second": "col 3:1-4",
 "gospel": "jhn 20:1-9",
@@ -361,7 +361,7 @@
 "confidence": "high"
 },
 "easter-3-sunday|A": {
-"first": "act 2:14-33",
+"first": "act 2:14, 22-33",
 "psalm": "psa 16:1-11",
 "second": "1pe 1:17-21",
 "gospel": "luk 24:13-35",
@@ -375,7 +375,7 @@
 "confidence": "high"
 },
 "easter-4-sunday|A": {
-"first": "act 2:14-41",
+"first": "act 2:14, 36-41",
 "psalm": "psa 23:1-6",
 "second": "1pe 2:20-25",
 "gospel": "jhn 10:1-10",
@@ -389,14 +389,14 @@
 "confidence": "high"
 },
 "easter-6-sunday|A": {
-"first": "act 8:5-17",
+"first": "act 8:5-8, 14-17",
 "psalm": "psa 66:1-20",
 "second": "1pe 3:15-18",
 "gospel": "jhn 14:15-21",
 "confidence": "high"
 },
 "matthias|A": {
-"first": "act 1:15-26",
+"first": "act 1:15-17, 20-26",
 "psalm": "psa 113:1-8",
 "second": null,
 "gospel": "jhn 15:9-17",
@@ -412,19 +412,19 @@
 "pentecost|A": {
 "first": "act 2:1-11",
 "psalm": "psa 104:1-34",
-"second": "1co 12:3-13",
+"second": "1co 12:3-7, 12-13",
 "gospel": "jhn 20:19-23",
 "confidence": "high"
 },
 "holy_trinity|A": {
-"first": "exo 34:4-9",
+"first": "exo 34:4-6, 8-9",
 "psalm": "dan 3:52-56",
 "second": "2co 13:11-14",
 "gospel": "jhn 3:16-18",
 "confidence": "high"
 },
 "corpus_christi|A": {
-"first": "deu 8:2-16",
+"first": "deu 8:2-3, 14-16",
 "psalm": "psa 147:12-20",
 "second": "1co 10:16-17",
 "gospel": "jhn 6:51-58",
@@ -455,7 +455,7 @@
 "first": "isa 49:1-6",
 "psalm": "psa 139:1-15",
 "second": "act 13:22-26",
-"gospel": "luk 1:57-80",
+"gospel": "luk 1:57-66, 80",
 "confidence": "high"
 },
 "ordinary-13-sunday|A": {
@@ -468,7 +468,7 @@
 "peter_paul|A": {
 "first": "act 12:1-11",
 "psalm": "psa 34:1-8",
-"second": "2ti 4:6-18",
+"second": "2ti 4:6-8, 17-18",
 "gospel": "mat 16:13-19",
 "confidence": "high"
 },
@@ -504,7 +504,7 @@
 "first": "sng 3:1-4",
 "psalm": "psa 63:1-8",
 "second": null,
-"gospel": "jhn 20:1-18",
+"gospel": "jhn 20:1-2, 11-18",
 "confidence": "high"
 },
 "james|A": {
@@ -550,7 +550,7 @@
 "confidence": "high"
 },
 "assumption|A": {
-"first": "rev 11:19-12:10",
+"first": "rev 11:19, 12:1-6, 10",
 "psalm": "psa 45:9-15",
 "second": "1co 15:20-27",
 "gospel": "luk 1:39-56",
@@ -595,7 +595,7 @@
 "first": "mic 5:2-5",
 "psalm": "psa 13:5-6",
 "second": null,
-"gospel": "mat 1:1-23",
+"gospel": "mat 1:1-16, 18-23",
 "confidence": "high"
 },
 "ordinary-24-sunday|A": {
@@ -620,7 +620,7 @@
 "confidence": "high"
 },
 "matthew|A": {
-"first": "eph 4:1-13",
+"first": "eph 4:1-7, 11-13",
 "psalm": "psa 19:1-4",
 "second": null,
 "gospel": "mat 9:9-13",
@@ -634,7 +634,7 @@
 "confidence": "high"
 },
 "archangels|A": {
-"first": "dan 7:9-14",
+"first": "dan 7:9-10, 13-14",
 "psalm": "psa 138:1-5",
 "second": null,
 "gospel": "jhn 1:47-51",
@@ -676,7 +676,7 @@
 "confidence": "high"
 },
 "all_saints|A": {
-"first": "rev 7:2-14",
+"first": "rev 7:2-4, 9-14",
 "psalm": "psa 24:1-6",
 "second": "1jn 3:1-3",
 "gospel": "mat 5:1-12",
@@ -697,9 +697,9 @@
 "confidence": "high"
 },
 "lateran_basilica|A": {
-"first": "ezk 47:1-12",
+"first": "ezk 47:1-2, 8-9, 12",
 "psalm": "psa 46:1-8",
-"second": "1co 3:9-17",
+"second": "1co 3:9-11, 16-17",
 "gospel": "jhn 2:13-22",
 "confidence": "medium"
 },
@@ -711,14 +711,14 @@
 "confidence": "high"
 },
 "christ_king|A": {
-"first": "ezk 34:11-17",
+"first": "ezk 34:11-12, 15-17",
 "psalm": "psa 23:1-6",
-"second": "1co 15:20-28",
+"second": "1co 15:20-26, 28",
 "gospel": "mat 25:31-46",
 "confidence": "high"
 },
 "advent-1-sunday|B": {
-"first": "isa 63:16-64:8",
+"first": "isa 63:16-17, 64:1, 3-8",
 "psalm": "psa 80:1-18",
 "second": "1co 1:3-9",
 "gospel": "mrk 13:33-37",
@@ -732,16 +732,16 @@
 "confidence": "medium"
 },
 "advent-2-sunday|B": {
-"first": "isa 40:1-11",
+"first": "isa 40:1-5, 9-11",
 "psalm": "psa 85:8-13",
 "second": "2pe 3:8-14",
 "gospel": "mrk 1:1-8",
 "confidence": "high"
 },
 "bvm_immaculate|B": {
-"first": "gen 3:9-20",
+"first": "gen 3:9-15, 20",
 "psalm": "psa 98:1-4",
-"second": "eph 1:3-12",
+"second": "eph 1:3-6, 11-12",
 "gospel": "luk 1:26-38",
 "confidence": "high"
 },
@@ -753,14 +753,14 @@
 "confidence": "medium"
 },
 "advent-3-sunday|B": {
-"first": "isa 61:1-11",
-"psalm": "luk 1:46-54",
+"first": "isa 61:1-2, 10-11",
+"psalm": "luk 1:46-50, 53-54",
 "second": "1th 5:16-24",
-"gospel": "jhn 1:6-28",
+"gospel": "jhn 1:6-8, 19-28",
 "confidence": "high"
 },
 "advent-4-sunday|B": {
-"first": "2sa 7:1-16",
+"first": "2sa 7:1-5, 8-12, 14, 16",
 "psalm": "psa 89:1-28",
 "second": "rom 14:24-26",
 "gospel": "luk 1:26-38",
@@ -774,16 +774,16 @@
 "confidence": "high"
 },
 "stephen|B": {
-"first": "act 6:8-7:59",
+"first": "act 6:8-10, 7:54-59",
 "psalm": "psa 31:2-16",
 "second": null,
 "gospel": "mat 10:17-22",
 "confidence": "high"
 },
 "holy_family|B": {
-"first": "gen 15:1-6",
+"first": "gen 15:1-6, 21:1-3",
 "psalm": "psa 105:1-9",
-"second": "heb 11:8-19",
+"second": "heb 11:8, 11-12, 17-19",
 "gospel": "luk 2:22-40",
 "confidence": "medium"
 },
@@ -804,12 +804,12 @@
 "epiphany|B": {
 "first": "isa 60:1-6",
 "psalm": "psa 72:1-13",
-"second": "eph 3:2-6",
+"second": "eph 3:2-3, 5-6",
 "gospel": "mat 2:1-12",
 "confidence": "high"
 },
 "baptism_of_lord|B": {
-"first": "isa 42:1-7",
+"first": "isa 42:1-4, 6-7",
 "psalm": "psa 29:1-10",
 "second": "act 10:34-38",
 "gospel": "mrk 1:7-11",
@@ -861,7 +861,7 @@
 "first": "jol 2:12-18",
 "psalm": "psa 51:1-15",
 "second": "2co 5:20-6:2",
-"gospel": "mat 6:1-18",
+"gospel": "mat 6:1-6, 16-18",
 "confidence": "high"
 },
 "lent-1-sunday|B": {
@@ -907,10 +907,10 @@
 "confidence": "high"
 },
 "joseph|B": {
-"first": "2sa 7:4-16",
+"first": "2sa 7:4-5, 12-14, 16",
 "psalm": "psa 89:1-28",
-"second": "rom 4:13-22",
-"gospel": "mat 1:16-24",
+"second": "rom 4:13, 16-18, 22",
+"gospel": "mat 1:16, 18-21, 24",
 "confidence": "high"
 },
 "palm_sunday|B": {
@@ -931,7 +931,7 @@
 "first": "isa 49:1-6",
 "psalm": "psa 71:1-17",
 "second": null,
-"gospel": "jhn 13:21-38",
+"gospel": "jhn 13:21-33, 36-38",
 "confidence": "high"
 },
 "lent_holy_wednesday|B": {
@@ -942,7 +942,7 @@
 "confidence": "high"
 },
 "holy_thursday|B": {
-"first": "exo 12:1-14",
+"first": "exo 12:1-8, 11-14",
 "psalm": "psa 116:12-18",
 "second": "1co 11:23-26",
 "gospel": "jhn 13:1-15",
@@ -1053,7 +1053,7 @@
 "en": "Reading VI: The way of wisdom",
 "es": "Lectura VI: El camino de la sabidur\u00eda"
 },
-"ref": "bar 3:9-4:4"
+"ref": "bar 3:9-15, 3:32-4:4"
 },
 {
 "label": {
@@ -1100,7 +1100,7 @@
 ]
 },
 "easter_sunday|B": {
-"first": "act 10:34-43",
+"first": "act 10:34, 37-43",
 "psalm": "psa 118:1-23",
 "second": "col 3:1-4",
 "gospel": "jhn 20:1-9",
@@ -1156,7 +1156,7 @@
 "confidence": "high"
 },
 "annunciation|B": {
-"first": "isa 7:10-8:10",
+"first": "isa 7:10-14, 8:10",
 "psalm": "psa 40:6-10",
 "second": "heb 10:4-10",
 "gospel": "luk 1:26-38",
@@ -1205,7 +1205,7 @@
 "confidence": "high"
 },
 "matthias|B": {
-"first": "act 1:15-26",
+"first": "act 1:15-17, 20-26",
 "psalm": "psa 113:1-8",
 "second": null,
 "gospel": "jhn 15:9-17",
@@ -1214,12 +1214,12 @@
 "pentecost|B": {
 "first": "act 2:1-11",
 "psalm": "psa 104:1-34",
-"second": "1co 12:3-13",
+"second": "1co 12:3-7, 12-13",
 "gospel": "jhn 20:19-23",
 "confidence": "high"
 },
 "holy_trinity|B": {
-"first": "deu 4:32-40",
+"first": "deu 4:32-34, 39-40",
 "psalm": "psa 33:4-22",
 "second": "rom 8:14-17",
 "gospel": "mat 28:16-20",
@@ -1229,7 +1229,7 @@
 "first": "exo 24:3-8",
 "psalm": "psa 116:12-18",
 "second": "heb 9:11-15",
-"gospel": "mrk 14:12-26",
+"gospel": "mrk 14:12-16, 22-26",
 "confidence": "high"
 },
 "visitation|B": {
@@ -1240,9 +1240,9 @@
 "confidence": "high"
 },
 "sacred_heart|B": {
-"first": "hos 11:1-9",
+"first": "hos 11:1, 3-4, 8-9",
 "psalm": "isa 12:2-6",
-"second": "eph 3:8-19",
+"second": "eph 3:8-12, 14-19",
 "gospel": "jhn 19:31-37",
 "confidence": "high"
 },
@@ -1271,7 +1271,7 @@
 "first": "isa 49:1-6",
 "psalm": "psa 139:1-15",
 "second": "act 13:22-26",
-"gospel": "luk 1:57-80",
+"gospel": "luk 1:57-66, 80",
 "confidence": "high"
 },
 "ordinary-13-sunday|B": {
@@ -1284,7 +1284,7 @@
 "peter_paul|B": {
 "first": "act 12:1-11",
 "psalm": "psa 34:1-8",
-"second": "2ti 4:6-18",
+"second": "2ti 4:6-8, 17-18",
 "gospel": "mat 16:13-19",
 "confidence": "high"
 },
@@ -1320,7 +1320,7 @@
 "first": "sng 3:1-4",
 "psalm": "psa 63:1-8",
 "second": null,
-"gospel": "jhn 20:1-18",
+"gospel": "jhn 20:1-2, 11-18",
 "confidence": "high"
 },
 "ordinary-17-sunday|B": {
@@ -1359,7 +1359,7 @@
 "confidence": "high"
 },
 "assumption|B": {
-"first": "rev 11:19-12:10",
+"first": "rev 11:19, 12:1-6, 10",
 "psalm": "psa 45:9-15",
 "second": "1co 15:20-27",
 "gospel": "luk 1:39-56",
@@ -1397,7 +1397,7 @@
 "first": "mic 5:2-5",
 "psalm": "psa 13:5-6",
 "second": null,
-"gospel": "mat 1:1-23",
+"gospel": "mat 1:1-16, 18-23",
 "confidence": "high"
 },
 "ordinary-24-sunday|B": {
@@ -1422,7 +1422,7 @@
 "confidence": "high"
 },
 "matthew|B": {
-"first": "eph 4:1-13",
+"first": "eph 4:1-7, 11-13",
 "psalm": "psa 19:1-4",
 "second": null,
 "gospel": "mat 9:9-13",
@@ -1436,7 +1436,7 @@
 "confidence": "high"
 },
 "archangels|B": {
-"first": "dan 7:9-14",
+"first": "dan 7:9-10, 13-14",
 "psalm": "psa 138:1-5",
 "second": null,
 "gospel": "jhn 1:47-51",
@@ -1492,7 +1492,7 @@
 "confidence": "high"
 },
 "all_saints|B": {
-"first": "rev 7:2-14",
+"first": "rev 7:2-4, 9-14",
 "psalm": "psa 24:1-6",
 "second": "1jn 3:1-3",
 "gospel": "mat 5:1-12",
@@ -1513,9 +1513,9 @@
 "confidence": "high"
 },
 "lateran_basilica|B": {
-"first": "ezk 47:1-12",
+"first": "ezk 47:1-2, 8-9, 12",
 "psalm": "psa 46:1-8",
-"second": "1co 3:9-17",
+"second": "1co 3:9-11, 16-17",
 "gospel": "jhn 2:13-22",
 "confidence": "medium"
 },
@@ -1537,7 +1537,7 @@
 "first": "jer 33:14-16",
 "psalm": "psa 25:4-14",
 "second": "1th 3:12-4:2",
-"gospel": "luk 21:25-36",
+"gospel": "luk 21:25-28, 34-36",
 "confidence": "high"
 },
 "andrew|C": {
@@ -1550,14 +1550,14 @@
 "advent-2-sunday|C": {
 "first": "bar 5:1-9",
 "psalm": "psa 126:1-6",
-"second": "php 1:4-11",
+"second": "php 1:4-6, 8-11",
 "gospel": "luk 3:1-6",
 "confidence": "high"
 },
 "bvm_immaculate|C": {
-"first": "gen 3:9-20",
+"first": "gen 3:9-15, 20",
 "psalm": "psa 98:1-4",
-"second": "eph 1:3-12",
+"second": "eph 1:3-6, 11-12",
 "gospel": "luk 1:26-38",
 "confidence": "high"
 },
@@ -1583,9 +1583,9 @@
 "confidence": "high"
 },
 "holy_family|C": {
-"first": "1sa 1:20-28",
+"first": "1sa 1:20-22, 24-28",
 "psalm": "psa 84:1-9",
-"second": "1jn 3:1-24",
+"second": "1jn 3:1-2, 21-24",
 "gospel": "luk 2:41-52",
 "confidence": "high"
 },
@@ -1613,15 +1613,15 @@
 "epiphany|C": {
 "first": "isa 60:1-6",
 "psalm": "psa 72:1-13",
-"second": "eph 3:2-6",
+"second": "eph 3:2-3, 5-6",
 "gospel": "mat 2:1-12",
 "confidence": "high"
 },
 "baptism_of_lord|C": {
-"first": "isa 42:1-7",
+"first": "isa 42:1-4, 6-7",
 "psalm": "psa 29:1-10",
 "second": "act 10:34-38",
-"gospel": "luk 3:15-22",
+"gospel": "luk 3:15-16, 21-22",
 "confidence": "high"
 },
 "ordinary-2-sunday|C": {
@@ -1698,7 +1698,7 @@
 "first": "jol 2:12-18",
 "psalm": "psa 51:1-15",
 "second": "2co 5:20-6:2",
-"gospel": "mat 6:1-18",
+"gospel": "mat 6:1-6, 16-18",
 "confidence": "high"
 },
 "lent-1-sunday|C": {
@@ -1723,14 +1723,14 @@
 "confidence": "high"
 },
 "joseph|C": {
-"first": "2sa 7:4-16",
+"first": "2sa 7:4-5, 12-14, 16",
 "psalm": "psa 89:1-28",
-"second": "rom 4:13-22",
-"gospel": "mat 1:16-24",
+"second": "rom 4:13, 16-18, 22",
+"gospel": "mat 1:16, 18-21, 24",
 "confidence": "high"
 },
 "annunciation|C": {
-"first": "isa 7:10-8:10",
+"first": "isa 7:10-14, 8:10",
 "psalm": "psa 40:6-10",
 "second": "heb 10:4-10",
 "gospel": "luk 1:26-38",
@@ -1768,7 +1768,7 @@
 "first": "isa 49:1-6",
 "psalm": "psa 71:1-17",
 "second": null,
-"gospel": "jhn 13:21-38",
+"gospel": "jhn 13:21-33, 36-38",
 "confidence": "high"
 },
 "lent_holy_wednesday|C": {
@@ -1779,7 +1779,7 @@
 "confidence": "high"
 },
 "holy_thursday|C": {
-"first": "exo 12:1-14",
+"first": "exo 12:1-8, 11-14",
 "psalm": "psa 116:12-18",
 "second": "1co 11:23-26",
 "gospel": "jhn 13:1-15",
@@ -1890,7 +1890,7 @@
 "en": "Reading VI: The way of wisdom",
 "es": "Lectura VI: El camino de la sabidur\u00eda"
 },
-"ref": "bar 3:9-4:4"
+"ref": "bar 3:9-15, 3:32-4:4"
 },
 {
 "label": {
@@ -1937,7 +1937,7 @@
 ]
 },
 "easter_sunday|C": {
-"first": "act 10:34-43",
+"first": "act 10:34, 37-43",
 "psalm": "psa 118:1-23",
 "second": "col 3:1-4",
 "gospel": "jhn 20:1-9",
@@ -2051,7 +2051,7 @@
 "pentecost|C": {
 "first": "act 2:1-11",
 "psalm": "psa 104:1-34",
-"second": "1co 12:3-13",
+"second": "1co 12:3-7, 12-13",
 "gospel": "jhn 20:19-23",
 "confidence": "high"
 },
@@ -2080,7 +2080,7 @@
 "first": "isa 49:1-6",
 "psalm": "psa 139:1-15",
 "second": "act 13:22-26",
-"gospel": "luk 1:57-80",
+"gospel": "luk 1:57-66, 80",
 "confidence": "high"
 },
 "ordinary-12-sunday|C": {
@@ -2093,7 +2093,7 @@
 "peter_paul|C": {
 "first": "act 12:1-11",
 "psalm": "psa 34:1-8",
-"second": "2ti 4:6-18",
+"second": "2ti 4:6-8, 17-18",
 "gospel": "mat 16:13-19",
 "confidence": "high"
 },
@@ -2129,7 +2129,7 @@
 "first": "sng 3:1-4",
 "psalm": "psa 63:1-8",
 "second": null,
-"gospel": "jhn 20:1-18",
+"gospel": "jhn 20:1-2, 11-18",
 "confidence": "high"
 },
 "ordinary-16-sunday|C": {
@@ -2175,7 +2175,7 @@
 "confidence": "high"
 },
 "assumption|C": {
-"first": "rev 11:19-12:10",
+"first": "rev 11:19, 12:1-6, 10",
 "psalm": "psa 45:9-15",
 "second": "1co 15:20-27",
 "gospel": "luk 1:39-56",
@@ -2213,7 +2213,7 @@
 "first": "mic 5:2-5",
 "psalm": "psa 13:5-6",
 "second": null,
-"gospel": "mat 1:1-23",
+"gospel": "mat 1:1-16, 18-23",
 "confidence": "high"
 },
 "ordinary-23-sunday|C": {
@@ -2238,7 +2238,7 @@
 "confidence": "high"
 },
 "matthew|C": {
-"first": "eph 4:1-13",
+"first": "eph 4:1-7, 11-13",
 "psalm": "psa 19:1-4",
 "second": null,
 "gospel": "mat 9:9-13",
@@ -2252,7 +2252,7 @@
 "confidence": "high"
 },
 "archangels|C": {
-"first": "dan 7:9-14",
+"first": "dan 7:9-10, 13-14",
 "psalm": "psa 138:1-5",
 "second": null,
 "gospel": "jhn 1:47-51",
@@ -2308,7 +2308,7 @@
 "confidence": "medium"
 },
 "all_saints|C": {
-"first": "rev 7:2-14",
+"first": "rev 7:2-4, 9-14",
 "psalm": "psa 24:1-6",
 "second": "1jn 3:1-3",
 "gospel": "mat 5:1-12",
@@ -2329,9 +2329,9 @@
 "confidence": "high"
 },
 "lateran_basilica|C": {
-"first": "ezk 47:1-12",
+"first": "ezk 47:1-2, 8-9, 12",
 "psalm": "psa 46:1-8",
-"second": "1co 3:9-17",
+"second": "1co 3:9-11, 16-17",
 "gospel": "jhn 2:13-22",
 "confidence": "medium"
 },
@@ -2364,9 +2364,9 @@
 "confidence": "high"
 },
 "bvm_immaculate|A": {
-"first": "gen 3:9-20",
+"first": "gen 3:9-15, 20",
 "psalm": "psa 98:1-4",
-"second": "eph 1:3-12",
+"second": "eph 1:3-6, 11-12",
 "gospel": "luk 1:26-38",
 "confidence": "high"
 },
@@ -2385,7 +2385,7 @@
 "confidence": "medium"
 },
 "advent-3-sunday|A": {
-"first": "isa 35:1-10",
+"first": "isa 35:1-6, 10",
 "psalm": "psa 146:6-10",
 "second": "jas 5:7-10",
 "gospel": "mat 11:2-11",
@@ -2406,7 +2406,7 @@
 "confidence": "high"
 },
 "stephen|A": {
-"first": "act 6:8-7:59",
+"first": "act 6:8-10, 7:54-59",
 "psalm": "psa 31:2-16",
 "second": null,
 "gospel": "mat 10:17-22",
@@ -2427,10 +2427,10 @@
 "confidence": "high"
 },
 "holy_family|A": {
-"first": "sir 3:2-14",
+"first": "sir 3:2-6, 12-14",
 "psalm": "psa 128:1-5",
 "second": "col 3:12-21",
-"gospel": "mat 2:13-23",
+"gospel": "mat 2:13-15, 19-23",
 "confidence": "high"
 }
 }

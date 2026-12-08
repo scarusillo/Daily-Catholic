@@ -4,6 +4,12 @@
   const ERAS = ["Primeval", "Patriarchs", "Exodus & Wilderness", "Conquest & Judges", "United Monarchy",
     "Divided Kingdom", "Exile", "Return & Restoration", "Maccabean", "Life of Christ", "Apostolic Church"];
   const ERA_SHORT = ["Primeval", "Patriarchs", "Exodus", "Judges", "Monarchy", "Divided", "Exile", "Return", "Maccabees", "Christ", "Church"];
+  const ERAS_ES = ["Los orígenes", "Patriarcas", "Éxodo y desierto", "Conquista y Jueces", "Monarquía unida",
+    "Reino dividido", "Destierro", "Regreso y restauración", "Macabeos", "Vida de Cristo", "Iglesia apostólica"];
+  const ERA_SHORT_ES = ["Orígenes", "Patriarcas", "Éxodo", "Jueces", "Monarquía", "División", "Destierro", "Regreso", "Macabeos", "Cristo", "Iglesia"];
+  // an era's name in the reader's language (the data keeps the English name)
+  const eraName = (e, short) => { const i = ERAS.indexOf(e), es = window.I18N?.lang === "es"; if (i < 0) return e || ""; return (short ? (es ? ERA_SHORT_ES : ERA_SHORT) : es ? ERAS_ES : ERAS)[i]; };
+  const nVerses = (n) => (QES() ? `${n} versículo${n === 1 ? "" : "s"}` : `${n} verse${n === 1 ? "" : "s"}`);
   const DEUTERO = new Set(["tob", "jdt", "1ma", "2ma", "wis", "sir", "bar"]);
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -39,21 +45,48 @@
   }
   async function loadMentions() { MENTIONS ??= await getJSON("data/mentions.json"); return MENTIONS; }
 
+  // "gen 3:9-15, 20" / "eph 1:3-6, 11-12" / "isa 7:10-14, 8:10": the Lectionary skips verses, so a reference may have
+  // several comma-separated pieces (a verse range in the same chapter, or a new chapter:verse). c1..v2 is the whole span;
+  // segs (only when there is more than one piece) are the verses actually read.
   function parseRef(s) {
-    const m = /^([1-3]?[a-z]{2,3}) (\d+)(?::(\d+))?(?:-(?:(\d+):)?(\d+))?$/.exec(s || "");
+    const m = /^([1-3]?[a-z]{2,3}) (\d+)(?::(\d+))?(?:-(?:(\d+):)?(\d+))?((?:, ?(?:\d+:)?\d+(?:-(?:\d+:)?\d+)?)*)$/.exec(s || "");
     if (!m) return null;
-    const [, b, c1, v1, c2, v2] = m;
-    if (!v1) return { b, c1: +c1, v1: 1, c2: +c1, v2: 999 };
-    return { b, c1: +c1, v1: +v1, c2: c2 ? +c2 : +c1, v2: v2 ? +v2 : +v1 };
+    const [, b, c1, v1, c2, v2, more] = m;
+    if (!v1) return more ? null : { b, c1: +c1, v1: 1, c2: +c1, v2: 999 };
+    const first = { c1: +c1, v1: +v1, c2: c2 ? +c2 : +c1, v2: v2 ? +v2 : +v1 };
+    if (!more) return { b, ...first };
+    const segs = [first];
+    let c = first.c2;
+    for (const p of more.split(",").slice(1)) {
+      const q = /^ ?(?:(\d+):)?(\d+)(?:-(?:(\d+):)?(\d+))?$/.exec(p);
+      if (!q) return null;
+      const sc = q[1] ? +q[1] : c, ec = q[3] ? +q[3] : sc;
+      segs.push({ c1: sc, v1: +q[2], c2: ec, v2: q[4] ? +q[4] : +q[2] });
+      c = ec;
+    }
+    const last = segs[segs.length - 1];
+    return { b, c1: first.c1, v1: first.v1, c2: last.c2, v2: last.v2, segs };
   }
+  // true when chapter c, verse v is read in the reference (each piece of a reference that skips verses)
+  const inRef = (r, c, v) => (r.segs || [r]).some((s) => (c > s.c1 || (c === s.c1 && v >= s.v1)) && (c < s.c2 || (c === s.c2 && v <= s.v2)));
+  // a book's name in the reader's language
+  function bookLabel(b) {
+    const es = window.I18N?.lang === "es" ? window.I18N.T("books." + b) : null;
+    return es && es !== "books." + b ? es : BOOK[b]?.name || b;
+  }
+  // "Psalm 98:1-4" (one psalm; "Psalms" is the book), "Genesis 3:9-15, 20"; Spanish writes chapter and verse the way
+  // the Leccionario does: "Salmo 98, 1-4", "Génesis 3, 9-15. 20", "Lucas 1, 39–2, 5"
   function refLabel(s) {
     const r = parseRef(s);
     if (!r || !BOOK[r.b]) return s;
-    const tail = s.slice(s.indexOf(" ") + 1);
-    const es = window.I18N?.lang === "es" ? window.I18N.T("books." + r.b) : null;
-    return `${es && es !== "books." + r.b ? es : BOOK[r.b].name} ${tail}`;
+    const es = window.I18N?.lang === "es";
+    let tail = s.slice(s.indexOf(" ") + 1).replace(/, ?/g, ", ");
+    if (es) tail = tail.replace(/, /g, ". ").replace(/(\d)-(\d+):/g, "$1–$2:").replace(/:/g, ", ");
+    const name = r.b === "psa" && r.c1 === r.c2 ? (es ? "Salmo" : "Psalm") : bookLabel(r.b);
+    return `${name} ${tail}`;
   }
   function verses(r) {
+    if (r.segs) return r.segs.flatMap((s) => verses({ b: r.b, ...s }));
     const out = [], chs = BIBLE[r.b];
     for (let c = r.c1; c <= r.c2 && c <= chs.length; c++) {
       const ch = chs[c - 1];
@@ -173,6 +206,8 @@
 
   /* ---------- the Bible reader: books, then chapters, then the text ---------- */
   const SEC_ES = { Pentateuch: "Pentateuco", Historical: "Libros históricos", Wisdom: "Libros sapienciales", Prophets: "Profetas", Gospels: "Evangelios", Acts: "Hechos", Letters: "Cartas", Revelation: "Apocalipsis" };
+  // the Books chart has a few columns per section: short labels so they do not run into each other
+  const SEC_ES_SHORT = { Pentateuch: "Pentateuco", Historical: "Históricos", Wisdom: "Sapienciales", Prophets: "Profetas", Gospels: "Evang.", Acts: "Hch", Letters: "Cartas", Revelation: "Ap" };
   const SEC_EN = { Historical: "History", Wisdom: "Wisdom", Letters: "Letters" };
   const bookName = (b) => { const es = window.I18N.lang === "es" ? window.I18N.T("books." + b.id) : null; return es && es !== "books." + b.id ? es : b.name; };
   async function renderRead(root, path) {
@@ -364,7 +399,7 @@
       ERAS.forEach((e, i) => {
         const x = t.applyX(xs(i));
         if (x < -60 || x > w + 60 || i % every) return;
-        ctx.fillText((gap < 120 ? ERA_SHORT[i] : e).toUpperCase(), x, 12);
+        ctx.fillText(eraName(e, gap < 120).toUpperCase(), x, 12);
       });
     }
     G.draw = draw;
@@ -378,8 +413,8 @@
     window.addEventListener("resize", resizeMap);
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { buildEraColors(); draw(); });
 
-    $("#legend").innerHTML = ERAS.map((e) => `<span><i style="background:${eraColor(e)}"></i>${e}</span>`).join("") +
-      `<span><span class="ln"></span>Family</span><span><span class="ln d"></span>Other link</span>`;
+    $("#legend").innerHTML = ERAS.map((e) => `<span><i style="background:${eraColor(e)}"></i>${esc(eraName(e))}</span>`).join("") +
+      `<span><span class="ln"></span>${QES() ? "Familia" : "Family"}</span><span><span class="ln d"></span>${QES() ? "Otro vínculo" : "Other link"}</span>`;
   }
   function resizeMap() { if (G) { G.canvas.width = 0; G.draw(); } }
   function focusOnMap(id) {
@@ -417,10 +452,11 @@
         const x = left + i * cw + cw / 2;
         if (b.section !== lastSec) {
           svg += `<line x1="${x - cw / 2}" x2="${x - cw / 2}" y1="${top - 100}" y2="${H}" stroke="var(--line)"/>`;
-          svg += `<text x="${x - cw / 2 + 3}" y="${top - 92}" font-size="10" style="fill:var(--gold)" font-weight="700">${esc(b.section.toUpperCase())}</text>`;
+          // a one-book section in the middle (Acts) has no room for its name: the book name below says it
+          if (i === BOOKS.length - 1 || BOOKS[i + 1].section === b.section) svg += `<text x="${x - cw / 2 + 3}" y="${top - 92}" font-size="10" style="fill:var(--gold)" font-weight="700">${esc((es ? SEC_ES_SHORT[b.section] || b.section : b.section).toUpperCase())}</text>`;
           lastSec = b.section;
         }
-        svg += `<text transform="translate(${x + 3},${top - 6}) rotate(-60)" font-size="10.5"${DEUTERO.has(b.id) ? ' style="fill:var(--rubric)"' : ""}>${esc(b.name)}</text>`;
+        svg += `<text transform="translate(${x + 3},${top - 6}) rotate(-60)" font-size="10.5"${DEUTERO.has(b.id) ? ' style="fill:var(--rubric)"' : ""}>${esc(bookLabel(b.id))}</text>`;
       });
       rows.forEach((p, j) => {
         const y = top + j * rh;
@@ -431,7 +467,7 @@
         for (const [b, n] of Object.entries(p.books)) {
           const i = BOOKS.findIndex((x) => x.id === b);
           if (i < 0) continue;
-          svg += `<circle cx="${left + i * cw + cw / 2}" cy="${y + rh / 2}" r="${Math.max(1.6, rs(n))}" fill="${c}"><title>${esc(p.name)} · ${esc(BOOK[b].name)}: ${n} verse${n === 1 ? "" : "s"}</title></circle>`;
+          svg += `<circle cx="${left + i * cw + cw / 2}" cy="${y + rh / 2}" r="${Math.max(1.6, rs(n))}" fill="${c}"><title>${esc(p.name)} · ${esc(bookLabel(b))}: ${nVerses(n)}</title></circle>`;
         }
         svg += `</g>`;
       });
@@ -445,7 +481,7 @@
   /* ---------- people directory ---------- */
   function renderPeople() {
     const es = window.I18N.lang === "es";
-    $("#pera").innerHTML = `<option value="">${es ? "Todas las épocas" : "All eras"}</option>` + ERAS.map((e) => `<option>${esc(e)}</option>`).join("");
+    $("#pera").innerHTML = `<option value="">${es ? "Todas las épocas" : "All eras"}</option>` + ERAS.map((e) => `<option value="${esc(e)}">${esc(eraName(e))}</option>`).join("");
     $("#pbook").innerHTML = `<option value="">${es ? "Todos los libros" : "All books"}</option>` + BOOKS.map((b) => `<option value="${b.id}">${esc(es ? window.I18N.T("books." + b.id) : b.name)}</option>`).join("");
     const draw = () => {
       const t = $("#pf").value.trim().toLowerCase(), era = $("#pera").value, bk = $("#pbook").value;
@@ -453,7 +489,7 @@
         (!t || p.name.toLowerCase().includes(t) || p.role.toLowerCase().includes(t) || p.aliases.some((a) => a.toLowerCase().includes(t))));
       rows.sort((a, b) => (bk ? (b.books[bk] || 0) - (a.books[bk] || 0) : 0) || b.mentions - a.mentions);
       $("#pcount").textContent = es ? `${rows.length} de ${PEOPLE.length} personas` : `${rows.length} of ${PEOPLE.length} people`;
-      $("#plist").innerHTML = rows.slice(0, 400).map((p) => `<li><button data-id="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.role)}${p.role && p.era ? " · " : ""}${esc(p.era)} · ${p.mentions} ${es ? "versículos" : "verses"}</span></button></li>`).join("");
+      $("#plist").innerHTML = rows.slice(0, 400).map((p) => `<li><button data-id="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.role)}${p.role && p.era ? " · " : ""}${esc(eraName(p.era))} · ${p.mentions} ${es ? "versículos" : "verses"}</span></button></li>`).join("");
     };
     ["#pf", "#pera", "#pbook"].forEach((s) => $(s).addEventListener("input", draw));
     $("#plist").onclick = (e) => { const b = e.target.closest("button[data-id]"); if (b) openPerson(b.dataset.id); };
@@ -486,10 +522,10 @@
       const n = p.books[b.id];
       const x = 4 + i * cw;
       const hh = n === undefined ? 3 : 4 + (n / max) * 14;
-      svg += `<rect x="${x + 1}" y="${base + 2}" width="${cw - 2}" height="${hh}" rx="1" fill="${n === undefined ? "var(--line)" : eraColor(p.era)}"><title>${esc(b.name)}${n !== undefined ? `: ${n} verse${n === 1 ? "" : "s"}` : ""}</title></rect>`;
+      svg += `<rect x="${x + 1}" y="${base + 2}" width="${cw - 2}" height="${hh}" rx="1" fill="${n === undefined ? "var(--line)" : eraColor(p.era)}"><title>${esc(bookLabel(b.id))}${n !== undefined ? `: ${nVerses(n)}` : ""}</title></rect>`;
     });
     const ntX = 4 + BOOKS.findIndex((b) => b.testament === "NT") * cw;
-    svg += `<text x="4" y="${h - 1}" font-size="9">Genesis</text><text x="${ntX}" y="${h - 1}" font-size="9">Matthew</text><text x="${W - 4}" y="${h - 1}" font-size="9" text-anchor="end">Revelation</text>`;
+    svg += `<text x="4" y="${h - 1}" font-size="9">${esc(bookLabel("gen"))}</text><text x="${ntX}" y="${h - 1}" font-size="9">${esc(bookLabel("mat"))}</text><text x="${W - 4}" y="${h - 1}" font-size="9" text-anchor="end">${esc(bookLabel("rev"))}</text>`;
     return svg + "</svg>";
   }
 
@@ -512,9 +548,9 @@
     ].filter(([, a]) => a.length);
     const booksIn = Object.keys(p.books);
     $("#pbody").innerHTML = `
-      <div class="p-eyebrow">${esc(p.role || "Person")} · ${esc(p.era)}</div>
+      <div class="p-eyebrow">${esc(p.role || (QES() ? "Persona" : "Person"))} · ${esc(eraName(p.era))}</div>
       <h2 class="p-name">${esc(p.name)}</h2>
-      ${p.aliases.length ? `<div class="p-alias">${T("panel.alias")} ${esc(p.aliases.join(", "))}</div>` : ""}
+      ${p.aliases.length ? `<div class="p-alias">${QES() && p.gender === "f" ? "También llamada" : T("panel.alias")} ${esc(p.aliases.join(", "))}</div>` : ""}
       ${p.feast ? `<div class="feast">${T("panel.feast")}: ${esc(p.feast)}</div>` : ""}
       <div class="p-actions">${"speechSynthesis" in window ? `<button class="ghost small" data-speak-person="${p.id}">${T("listen")}</button>` : ""}${window.claude?.use ? `<button class="ghost small" id="fixbtn">${T("panel.correction")}</button>` : ""}</div>
       <form id="fixform" class="fixform" hidden>
@@ -527,14 +563,16 @@
       </form>
       ${p.summary ? `<div class="p-sec"><p>${esc(p.summary)}</p></div>` : ""}
       ${fam.length ? `<div class="p-sec"><h3>${T("panel.family")}</h3><div class="tree">${fam.map(([l, a]) => `<div class="gen"><span class="lbl">${l}</span>${a.map((x) => chip(x)).join("")}</div>`).join("")}</div></div>` : ""}
-      ${p.relations.length ? `<div class="p-sec"><h3>${T("panel.connections")}</h3><ul class="rels">${p.relations.map((r) => `<li><span class="t">${esc(r.type)}</span>${chip(r.to)}${r.ref ? `<button class="ref" data-ref="${esc(r.ref)}">${esc(refLabel(r.ref))}</button>` : ""}</li>`).join("")}</ul></div>` : ""}
+      ${p.relations.length ? `<div class="p-sec"><h3>${T("panel.connections")}</h3><ul class="rels">${p.relations.map((r) => `<li><span class="t">${esc(relType(r.type, p))}</span>${chip(r.to)}${r.ref ? `<button class="ref" data-ref="${esc(r.ref)}">${esc(refLabel(r.ref))}</button>` : ""}</li>`).join("")}</ul></div>` : ""}
       <div class="p-sec"><h3>${T("panel.across")}</h3>
-        <p class="qmeta">${p.mentions ? `Named in ${p.mentions} verse${p.mentions === 1 ? "" : "s"} across ${booksIn.length} book${booksIn.length === 1 ? "" : "s"}.` : `Appears in ${booksIn.map((b) => BOOK[b]?.name).join(", ")}.`}</p>
+        <p class="qmeta">${p.mentions
+          ? (QES() ? `Nombrad${p.gender === "f" ? "a" : "o"} en ${nVerses(p.mentions)} de ${booksIn.length} libro${booksIn.length === 1 ? "" : "s"}.` : `Named in ${nVerses(p.mentions)} across ${booksIn.length} book${booksIn.length === 1 ? "" : "s"}.`)
+          : `${QES() ? "Aparece en" : "Appears in"} ${booksIn.map((b) => bookLabel(b)).join(", ")}.`}</p>
         <div class="strip">${bookStrip(p)}</div></div>
       ${p.catholic ? `<div class="p-sec"><h3>${T("panel.catholic")}</h3><p class="catholic">${esc(p.catholic)}</p></div>` : ""}
       ${p.know.length ? `<div class="p-sec"><h3>${T("panel.know")}</h3><ul class="know">${p.know.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>` : ""}
-      ${p.keyPassages.length ? `<div class="p-sec"><h3>${T("panel.key")}</h3><div id="kp" class="p-sec" style="margin:0"><p class="loading">Loading Scripture…</p></div></div>` : ""}
-      <div class="p-sec"><h3>${T("panel.every")} ${esc(p.name)}</h3><div id="allm"><p class="loading">Loading…</p></div></div>`;
+      ${p.keyPassages.length ? `<div class="p-sec"><h3>${T("panel.key")}</h3><div id="kp" class="p-sec" style="margin:0"><p class="loading">${QES() ? "Cargando la Escritura…" : "Loading Scripture…"}</p></div></div>` : ""}
+      <div class="p-sec"><h3>${T("panel.every")} ${esc(p.name)}</h3><div id="allm"><p class="loading">${QES() ? "Cargando…" : "Loading…"}</p></div></div>`;
     $("#panel").hidden = false;
     $("#panel").scrollTop = 0;
     focusOnMap(id);
@@ -550,8 +588,8 @@
     const bks = Object.keys(m);
     $("#allm").innerHTML = bks.length ? bks.map((b) => {
       const refs = m[b].split(" ");
-      return `<details class="bk" data-b="${b}"><summary>${esc(BOOK[b].name)} <span>${refs.length}</span></summary><div class="vv"></div></details>`;
-    }).join("") : `<p class="qmeta">No verse names ${esc(p.name)} directly in this translation; see the key passages above.</p>`;
+      return `<details class="bk" data-b="${b}"><summary>${esc(bookLabel(b))} <span>${refs.length}</span></summary><div class="vv"></div></details>`;
+    }).join("") : `<p class="qmeta">${QES() ? `Ningún versículo nombra directamente a ${esc(p.name)} en esta traducción; mira los pasajes clave de arriba.` : `No verse names ${esc(p.name)} directly in this translation; see the key passages above.`}</p>`;
     $("#allm").querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => {
       const box = d.querySelector(".vv");
       if (!d.open || box.childElementCount) return;
@@ -559,7 +597,7 @@
       box.innerHTML = m[b].split(" ").map((cv) => {
         const [c, v] = cv.split(":").map(Number);
         const t = v === 0 ? HEADINGS[b]?.[c] : BIBLE[b][c - 1][v - 1];
-        return `<p><b>${v === 0 ? `${c}, title` : `${c}:${v}`}</b>${highlight(t || "", names)}</p>`;
+        return `<p><b>${v === 0 ? `${c}, ${QES() ? "título" : "title"}` : `${c}:${v}`}</b>${highlight(t || "", names)}</p>`;
       }).join("");
     }));
   }
@@ -821,10 +859,12 @@
   }
 
   /* ---------- Spanish profiles: swap display fields in place, keep English for search/masking ---------- */
-  let PEOPLE_ES = null;
+  let PEOPLE_ES = null, RELS_ES = null;
+  // a connection label ("killed by") in the reader's language; "{o}"/"{a}" agree with the person the panel is about
+  const relType = (t, p) => { const s = QES() && RELS_ES?.[t]; if (!s) return t; const f = p?.gender === "f"; return s.replace(/\{o\}/g, f ? "a" : "o").replace(/\{a\}/g, f ? "a" : ""); };
   async function applyPeopleLang() {
     const es = window.I18N.lang === "es";
-    if (es && !PEOPLE_ES) { try { PEOPLE_ES = await getJSON("data/people_es.json"); } catch { PEOPLE_ES = {}; } }
+    if (es && !PEOPLE_ES) { try { [PEOPLE_ES, RELS_ES] = await Promise.all([getJSON("data/people_es.json"), getJSON("data/relations_es.json").catch(() => ({}))]); } catch { PEOPLE_ES = {}; } }
     for (const p of PEOPLE) {
       if (es) {
         const o = PEOPLE_ES[p.id];
@@ -849,8 +889,8 @@
       return;
     }
     window.BPM = {
-      store, getJSON, esc, chip, sheet, newDots, refLabel, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user, _quiz: makeQuiz,
-      get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS,
+      store, getJSON, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user, _quiz: makeQuiz,
+      get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS, textReady: () => !!BIBLE,
     };
     if (window.BPM_CONFIG?.donateUrl) { const g = document.getElementById("givelink"); if (g) g.hidden = false; }
     setupSearch(); setupPanel();
@@ -869,7 +909,8 @@
     });
     await applyPeopleLang();
     route();
-    loadBible();
+    // the Bible text (about 4.7 MB) is not fetched here: each view that shows Scripture loads it when opened, and the
+    // service worker saves a copy in the background on the first visit, for offline use
   }
   boot();
 })();

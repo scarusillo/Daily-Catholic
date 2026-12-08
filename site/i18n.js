@@ -7,7 +7,7 @@
       today: "Today", pray: "Pray", play: "Play", bible: "Bible", journeys: "Reading plans", music: "Music", sacraments: "Sacraments", mass: "Find a Church",
       collection: "Me", me: "Me", read: "Read", plans: "Reading plans", plansShort: "Plans", findPerson: "Search the people of the Bible", map: "Map", people: "People", booksTab: "Books", more: "More", games: "Games", back: "Back",
       footer: "Scripture: World English Bible, Catholic Edition (public domain). Teaching notes are study summaries; consult the Catechism of the Catholic Church for authoritative teaching.",
-      scriptureEnglish: "",
+      scriptureEnglish: "", fit: "Fit", fitMap: "Fit map", zoomIn: "Zoom in", zoomOut: "Zoom out",
       // today
       todayReadings: "Today's Mass readings", sundayReadings: "This Sunday's readings", firstReading: "First reading", psalm: "Responsorial Psalm", secondReading: "Second reading", gospel: "Gospel",
       peopleInReading: "People in this reading:", listen: "▶ Listen", stop: "■ Stop", saintOfDay: "Saint of the day", alsoToday: "Also today:", biblicalSaints: "Biblical saints celebrated today",
@@ -38,14 +38,14 @@
       panel: { family: "Family", parents: "Parents", siblings: "Siblings", spouses: "Spouses", children: "Children", connections: "Connections", across: "Across the books", catholic: "In Catholic teaching", know: "What to know", key: "Key passages", every: "Every passage that names", feast: "Feast", alias: "Also called", correction: "Suggest a correction" },
     },
     es: {
-      today: "Hoy", pray: "Orar", play: "Jugar", bible: "Biblia", journeys: "Planes de lectura", music: "Música", sacraments: "Sacramentos", mass: "Buscar Iglesia",
+      today: "Hoy", pray: "Rezar", play: "Jugar", bible: "Biblia", journeys: "Planes de lectura", music: "Música", sacraments: "Sacramentos", mass: "Buscar Iglesia",
       collection: "Perfil", me: "Perfil", read: "Leer", plans: "Planes de lectura", plansShort: "Planes", findPerson: "Buscar personas de la Biblia", map: "Mapa", people: "Personas", booksTab: "Libros", more: "Más", games: "Juegos", back: "Volver",
       footer: "Escritura: World English Bible, edición católica (dominio público; en inglés). Las notas son resúmenes de estudio; consulte el Catecismo de la Iglesia Católica para la enseñanza autorizada.",
-      scriptureEnglish: "Los textos bíblicos se muestran en inglés por ahora.",
+      scriptureEnglish: "Los textos bíblicos se muestran en inglés por ahora.", fit: "Ajustar", fitMap: "Ajustar el mapa", zoomIn: "Acercar", zoomOut: "Alejar",
       todayReadings: "Lecturas de la Misa de hoy", sundayReadings: "Lecturas de este domingo", firstReading: "Primera lectura", psalm: "Salmo responsorial", secondReading: "Segunda lectura", gospel: "Evangelio",
       peopleInReading: "Personas en esta lectura:", listen: "▶ Escuchar", stop: "■ Detener", saintOfDay: "Santo del día", alsoToday: "También hoy:", biblicalSaints: "Santos bíblicos que se celebran hoy",
       personOfDay: "Personaje del día", todaysGames: "Juegos de hoy", played: "✓ Jugado", playNow: "Jugar", continueJourney: "Continúa tu camino",
-      readingsNote: "Las lecturas siguen el Leccionario de la Misa (EE. UU.). La numeración de versículos sigue la World English Bible y puede variar un poco respecto a su misal.",
+      readingsNote: "Las lecturas siguen el Leccionario de la Misa (EE. UU.). La numeración de versículos sigue la World English Bible y puede variar un poco respecto a tu misal.",
       unverified: "cita aún no verificada; revise su misal", reminders: "Recordatorio diario", reminderLede: "Recibe un recordatorio cada día para las lecturas y los juegos.",
       reminderTime: "Hora", addToCalendar: "Agregar a mi calendario", reminderSet: "Recordatorio diario a las", reminderIcs: "Se creó un archivo de calendario. Ábrelo para agregar un recordatorio diario al calendario de tu teléfono.",
       season: { ordinary: "Tiempo Ordinario", advent: "Adviento", christmas: "Navidad", lent: "Cuaresma", triduum: "Triduo Pascual", easter: "Pascua" }, week: "semana", colour: "color litúrgico",
@@ -95,6 +95,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = I18N.T(el.dataset.t); });
     document.querySelectorAll("[data-t-ph]").forEach((el) => { el.placeholder = I18N.T(el.dataset.tPh); });
+    document.querySelectorAll("[data-t-aria]").forEach((el) => { el.setAttribute("aria-label", I18N.T(el.dataset.tAria)); });
     document.querySelectorAll(".langtog button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   }
   window.I18N = I18N;

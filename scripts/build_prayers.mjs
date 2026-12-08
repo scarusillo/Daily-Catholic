@@ -23,7 +23,7 @@ for (const f of fs.readdirSync(PC).sort()) {
 // Spanish titles: take the first words of the Spanish text when the package has no title field.
 const ES_TITLES = { "sign-of-the-cross": "La Señal de la Cruz", "our-father": "Padre Nuestro", "hail-mary": "Ave María", "glory-be": "Gloria", "apostles-creed": "Credo de los Apóstoles",
   "act-of-contrition": "Acto de contrición", "act-of-faith": "Acto de fe", "act-of-hope": "Acto de esperanza", "act-of-love": "Acto de caridad", "angelus": "El Ángelus", "regina-caeli": "Regina Caeli",
-  "memorare": "Acordaos", "salve-regina": "Dios te salve, Reina y Madre", "prayer-to-st-michael": "Oración a San Miguel Arcángel", "prayer-to-guardian-angel": "Oración al Ángel de la Guarda",
+  "memorare": "Acuérdate", "salve-regina": "Dios te salve, Reina y Madre", "prayer-to-st-michael": "Oración a San Miguel Arcángel", "prayer-to-guardian-angel": "Oración al Ángel de la Guarda",
   "come-holy-spirit": "Ven, Espíritu Santo", "morning-offering": "Ofrecimiento de obras", "grace-before-meals": "Bendición de la mesa", "grace-after-meals": "Acción de gracias después de comer",
   "anima-christi": "Alma de Cristo", "eternal-rest": "Dale, Señor, el descanso eterno", "prayer-for-the-dead": "Oración por los difuntos", "prayer-of-st-francis": "Oración de San Francisco",
   "fatima-prayer": "Oración de Fátima", "magnificat": "Magníficat", "eternal-father": "Padre Eterno", "for-the-sake-of-his-sorrowful-passion": "Por su dolorosa Pasión", "holy-god": "Santo Dios",
@@ -259,5 +259,11 @@ const shelf = {};
 for (const [g, ids] of Object.entries(SHELF)) ids.forEach((id, i) => { shelf[id] = [g, i]; });
 for (const p of prayers) if (shelf[p.id]) p.group = shelf[p.id][0];
 prayers.sort((a, b) => (shelf[a.id]?.[1] ?? 99) - (shelf[b.id]?.[1] ?? 99));
+// Spanish as prayed in the Americas (tú / ustedes, as in the US and Mexican Spanish Missal), where the package has the Spain (vosotros) form
+const ES_TEXT = {
+  memorare: ["Acuérdate, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a tu protección, implorando tu asistencia y reclamando tu socorro, haya sido abandonado de ti. Animado con esta confianza, a ti también acudo, oh Madre, Virgen de las vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante tu presencia soberana. No deseches mis humildes súplicas, oh Madre del Verbo divino, antes bien, escúchalas y acógelas benignamente. Amén."],
+  confiteor: ["Yo confieso ante Dios todopoderoso y ante ustedes, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a ustedes, hermanos, que intercedan por mí ante Dios, nuestro Señor."],
+};
+for (const p of prayers) if (ES_TEXT[p.id]) p.es.text = ES_TEXT[p.id];
 fs.writeFileSync(path.join(ROOT, "public/data/prayers.json"), JSON.stringify({ prayers, rosary, chaplet, angelus, reginaCaeli, examen, stations, credit: "Prayer texts: CodexCommunion prayer-collection; rosario (MIT)." }));
 console.log(prayers.length, "prayers;", Object.values(mysteries).reduce((a, m) => a + m.items.length, 0), "mysteries");

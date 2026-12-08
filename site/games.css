@@ -153,7 +153,8 @@
 .dpin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); } .dpin.you { background: var(--g-low); } .dpin.ans { background: var(--g-good); }
 
 /* ---------- hub ---------- */
-.hub { gap: 14px; }
+/* the Play hub only: Pray, Reading plans, Sacraments and Music also use .hub, with the site's own card layout */
+:where(#view-play) .hub { gap: 14px; }
 .hubhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .hubhead > div:first-child { display: grid; gap: 2px; }
 .hubhead h1 { margin: 0; font-size: 2.1rem; line-height: 1; }
@@ -162,27 +163,27 @@
 .hdots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--gold) 55%, var(--line)); transition: background-color .3s; }
 .hdots i.on { background: var(--gk-near); border-color: var(--gk-near); }
 .hubline { margin: -4px 0 2px; color: var(--muted); font-family: var(--font-ui); font-size: .95rem; }
-.hub h2 { margin: 8px 0 -4px; font: 700 .82rem var(--font-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-.hub .gcards { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.hub .gcards.mores { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.hub .gcard { --tint: var(--lapis); display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 14px 14px 14px 12px; min-height: 84px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--fg); cursor: pointer; box-shadow: var(--g-shadow); transition: transform .14s, border-color .15s, box-shadow .15s; }
-.hub .gcard:hover { border-color: var(--tint); transform: translateY(-1px); }
-.hub .gcard.g-loaves { --tint: #b98215; } .hub .gcard.g-links { --tint: #6f4aa8; } .hub .gcard.g-pilgrim { --tint: #b2442f; }
-.hub .gcard.g-threads { --tint: #2f7d59; } .hub .gcard.g-tap { --tint: #2c6fa6; }
-.hub .gbadge { position: relative; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--tint) 16%, var(--surface)); color: color-mix(in srgb, var(--tint) 82%, var(--fg)); }
-.hub .gbadge > .gi { width: 30px; height: 30px; background: none; }
-.hub .gcard.lead .gbadge { width: 64px; height: 64px; border-radius: 18px; } .hub .gcard.lead .gbadge > .gi { width: 34px; height: 34px; }
-.hub .gtick { position: absolute; right: -5px; bottom: -5px; width: 24px; height: 24px; border-radius: 50%; background: var(--g-good); color: #fff; display: grid; place-items: center; border: 2px solid var(--surface); }
-.hub .gbadge .gtick .gi { width: 13px; height: 13px; stroke-width: 3.2; }
-.hub .gtext { display: grid; gap: 3px; min-width: 0; }
-.hub .gname { font: 700 1.22rem/1.15 var(--font-body); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.hub .gname em { font: 700 .66rem var(--font-ui); letter-spacing: .07em; text-transform: uppercase; font-style: normal; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--gk-near) 30%, var(--surface)); color: color-mix(in srgb, var(--gold) 60%, var(--fg)); }
-.hub .gdesc { font: .92rem/1.3 var(--font-ui); color: var(--muted); }
-.hub .gcard.done .gdesc { color: var(--g-good); font-weight: 700; }
-.hub .gstreak { font: 600 .78rem var(--font-ui); color: color-mix(in srgb, var(--gold) 70%, var(--fg)); }
-.hub .ggo { font-size: 1.6rem; color: var(--tint); line-height: 1; }
-.hub .gcard.featured { border-color: color-mix(in srgb, var(--gk-near) 70%, var(--line)); background: color-mix(in srgb, var(--gk-near) 7%, var(--surface)); }
-.hub .gcount { margin-top: 6px; line-height: 1.7; }
+:where(#view-play) .hub h2 { margin: 8px 0 -4px; font: 700 .82rem var(--font-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+:where(#view-play) .hub .gcards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+:where(#view-play) .hub .gcards.mores { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+:where(#view-play) .hub .gcard { --tint: var(--lapis); display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 14px 14px 14px 12px; min-height: 84px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--fg); cursor: pointer; box-shadow: var(--g-shadow); transition: transform .14s, border-color .15s, box-shadow .15s; }
+:where(#view-play) .hub .gcard:hover { border-color: var(--tint); transform: translateY(-1px); }
+:where(#view-play) .hub .gcard.g-loaves { --tint: #b98215; } :where(#view-play) .hub .gcard.g-links { --tint: #6f4aa8; } :where(#view-play) .hub .gcard.g-pilgrim { --tint: #b2442f; }
+:where(#view-play) .hub .gcard.g-threads { --tint: #2f7d59; } :where(#view-play) .hub .gcard.g-tap { --tint: #2c6fa6; }
+:where(#view-play) .hub .gbadge { position: relative; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--tint) 16%, var(--surface)); color: color-mix(in srgb, var(--tint) 82%, var(--fg)); }
+:where(#view-play) .hub .gbadge > .gi { width: 30px; height: 30px; background: none; }
+:where(#view-play) .hub .gcard.lead .gbadge { width: 64px; height: 64px; border-radius: 18px; } :where(#view-play) .hub .gcard.lead .gbadge > .gi { width: 34px; height: 34px; }
+:where(#view-play) .hub .gtick { position: absolute; right: -5px; bottom: -5px; width: 24px; height: 24px; border-radius: 50%; background: var(--g-good); color: #fff; display: grid; place-items: center; border: 2px solid var(--surface); }
+:where(#view-play) .hub .gbadge .gtick .gi { width: 13px; height: 13px; stroke-width: 3.2; }
+:where(#view-play) .hub .gtext { display: grid; gap: 3px; min-width: 0; }
+:where(#view-play) .hub .gname { font: 700 1.22rem/1.15 var(--font-body); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(#view-play) .hub .gname em { font: 700 .66rem var(--font-ui); letter-spacing: .07em; text-transform: uppercase; font-style: normal; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--gk-near) 30%, var(--surface)); color: color-mix(in srgb, var(--gold) 60%, var(--fg)); }
+:where(#view-play) .hub .gdesc { font: .92rem/1.3 var(--font-ui); color: var(--muted); }
+:where(#view-play) .hub .gcard.done .gdesc { color: var(--g-good); font-weight: 700; }
+:where(#view-play) .hub .gstreak { font: 600 .78rem var(--font-ui); color: color-mix(in srgb, var(--gold) 70%, var(--fg)); }
+:where(#view-play) .hub .ggo { font-size: 1.6rem; color: var(--tint); line-height: 1; }
+:where(#view-play) .hub .gcard.featured { border-color: color-mix(in srgb, var(--gk-near) 70%, var(--line)); background: color-mix(in srgb, var(--gk-near) 7%, var(--surface)); }
+:where(#view-play) .hub .gcount { margin-top: 6px; line-height: 1.7; }
 
 /* ---------- Five Loaves ---------- */
 .game.loaves { gap: 8px; }
