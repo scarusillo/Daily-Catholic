@@ -384,3 +384,77 @@
   .game .glow, .cnd.out::after { display: none; }
   .game [data-msg].pulse::after { animation: none; }
 }
+
+/* ---------- levels: the header's level button, its sheet, the hub's switch ---------- */
+.game .gnum .glvl { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; padding: 2px 8px; margin: -6px 0; border: 1px solid color-mix(in srgb, currentColor 35%, var(--line)); border-radius: 999px; background: none; font: 700 .8rem var(--font-ui); cursor: pointer; }
+@media (max-width: 400px) { .game .gnum .gno { display: none; } .game .gnum .glvl { padding: 2px 6px; } }
+.game .gnum .glvl:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.game .glvl.lk, .gsheet .glvl.lk { color: color-mix(in srgb, var(--gold) 75%, var(--fg)); }
+.gcaret { font-size: .7em; opacity: .75; margin-left: 2px; }
+.gsheet .glvl { font-weight: 700; } .gsheet .glvl.l1 { color: var(--g-good); } .gsheet .glvl.l2 { color: var(--g-mid); } .gsheet .glvl.l3 { color: var(--g-low); }
+.gsheet .glevels { display: grid; gap: 10px; }
+.gsheet .glevel { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.gsheet .glevel b { font: 700 1.08rem var(--font-ui); }
+.gsheet .glevel > span { font: .92rem/1.35 var(--font-ui); color: var(--muted); }
+.gsheet .glevel.on { border-color: var(--lapis); box-shadow: inset 0 0 0 1px var(--lapis); background: color-mix(in srgb, var(--lapis) 6%, var(--surface)); }
+.hubtier { display: inline-flex; justify-self: start; padding: 3px; gap: 2px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 7%, var(--surface)); border: 1px solid var(--line); }
+.hubtier button { min-height: 38px; padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 .9rem var(--font-ui); cursor: pointer; }
+.hubtier button.on { background: var(--surface); color: var(--fg); font-weight: 700; box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.hub .gcard.g-picture { --tint: #8a5a2b; }
+/* three more games on two columns: the last one takes the whole row */
+.hub .gcards.mores > .gcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.game .chbanner .chtier { display: block; margin-top: 6px; padding: 6px 12px; min-height: 36px; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; font: 700 .88rem var(--font-ui); cursor: pointer; }
+
+/* ---------- Kids help, labels that step aside ---------- */
+.game .whint { margin: 0; padding: 8px 12px; border-radius: 12px; text-align: center; font: .98rem/1.35 var(--font-ui); background: color-mix(in srgb, var(--gk-near) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gk-near) 40%, var(--line)); }
+.game .whint:empty { display: none; }
+.game .whint .wfirst { display: inline-block; font-weight: 700; color: var(--lapis); }
+.game .whint .wfirst i { font-style: normal; font-size: 1.1em; }
+.game.loaves.hinted .wgrid { width: min(100%, 320px, max(200px, calc((100vh - 420px - var(--gdock, 0px)) * .82))); }
+.game .tapmap .plhide { display: none; }
+
+/* ---------- Lineage Links and Threads: the board takes the room the phone has ---------- */
+.game.links { --lt: clamp(68px, calc((100svh - var(--gtop, 0px) - var(--gdock, 0px) - 300px) / 4), 96px); }
+.game.links .ltile, .game.links .lgroup { min-height: var(--lt); }
+.game.links .ltile { font-size: clamp(.8rem, 3.8vw, 1.05rem); }
+.game.links .ltile.long { font-size: clamp(.66rem, 3vw, .9rem); }
+.game .tgrid-wrap { width: min(100%, calc(var(--cols, 6) * 66px), max(240px, calc((100svh - var(--gtop, 0px) - var(--gdock, 0px) - 330px) * var(--cols, 6) / var(--rows, 6)))); }
+@media (max-width: 700px) {
+  /* what is left under a short board goes around it, so the board sits in the middle of the screen, not at the top */
+  .game.threads:not(:has(#tdone > *)), .game.links:not(:has(#ldone > *)) { min-height: calc(100svh - var(--gtop, 0px) - var(--gdock, 0px) - 36px); align-content: space-evenly; }
+}
+
+/* ---------- In the Picture ---------- */
+.game.picture { gap: 10px; }
+.game .picart { margin: 0; position: relative; display: grid; place-items: center; height: clamp(200px, calc(100svh - var(--gtop, 0px) - var(--gdock, 0px) - 330px), 560px); transition: height .25s; }
+.game.picture.answered .picart { height: clamp(150px, calc(100svh - var(--gtop, 0px) - var(--gdock, 0px) - 520px), 420px); }
+.game .picart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 3px 10px rgb(30 20 5 / .3)); }
+.game .picart img.in { opacity: 1; }
+.game .picart.noart::after { content: "🖼️"; font-size: 3rem; }
+.game .picopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.game .picopts.three { grid-template-columns: 1fr; }
+.game .popt { min-height: 52px; padding: 8px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); font: 700 1rem/1.2 var(--font-ui); cursor: pointer; box-shadow: var(--g-shadow); transition: background-color .15s, border-color .15s, opacity .2s; }
+.game .picopts.three .popt { min-height: 48px; font-size: 1.05rem; }
+.game .popt:hover:not(:disabled) { border-color: var(--lapis); }
+.game .popt.right { background: var(--g-good); border-color: var(--g-good); color: #fff; opacity: 1; }
+.game .popt.wrong { background: var(--g-low); border-color: var(--g-low); color: #fff; opacity: 1; animation: gshake .42s; }
+.game .popt.dim { opacity: .45; }
+.game .popt:disabled { cursor: default; }
+.game .picres { display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--g-shadow); }
+.game .picres.good { border-color: color-mix(in srgb, var(--g-good) 50%, var(--line)); }
+.game .picline { margin: 0; font: 1.02rem/1.35 var(--font-ui); }
+.game .picres.good .picline > b:first-child { color: var(--g-good); } .game .picres.low .picline > b:first-child { color: var(--g-low); }
+.game .picabout { justify-self: start; padding: 4px 6px 4px 0; color: var(--muted); font: .86rem var(--font-ui); text-align: left; }
+.game .picabout span { white-space: normal; }
+.game .picabout i { background: color-mix(in srgb, var(--fg) 12%, var(--surface)); color: var(--fg); }
+.game .picres .tapend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.game .picres .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gsheet .picrow, .game .picrow { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; }
+.gsheet .picrow + .picrow, .game .picrow + .picrow { padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--gold) 18%, var(--line)); }
+.gsheet .picrow .qmeta, .game .picrow .qmeta { margin: 2px 0 4px; font-size: .8rem; }
+.gsheet .picrow > div > b, .game .picrow > div > b { font-size: 1.02rem; }
+.gsheet .picrow.good > div > b::before, .game .picrow.good > div > b::before { content: "✓ "; color: var(--g-good); }
+.gsheet .picrow.low > div > b::before, .game .picrow.low > div > b::before { content: "✗ "; color: var(--g-low); }
+.picthumb { width: 64px; height: 64px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: color-mix(in srgb, var(--fg) 12%, var(--surface)); }
+.picthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.demo-pic { flex-wrap: wrap; } .demo-pic .dopt { padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font: 700 .95rem var(--font-ui); } .demo-pic .dopt.right { background: var(--g-good); border-color: var(--g-good); color: #fff; }

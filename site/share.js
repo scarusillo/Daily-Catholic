@@ -212,6 +212,7 @@
     pilgrim: (r) => [r.s.map((v) => (v ? "hit" : "miss"))],
     threads: (r) => { const t = [...r.log].map((x) => (x === "s" ? "star" : x === "h" ? "near" : "hit")), out = []; for (let i = 0; i < t.length; i += 8) out.push(t.slice(i, i + 8)); return out; },
     tap: (r) => [r.s.map((v) => ({ t: v >= 900 ? "hit" : v >= 500 ? "near" : v > 0 ? "low" : "miss", label: String(v) }))],
+    picture: (r) => [r.r.map((v) => (v ? "hit" : "miss"))],
   };
   function drawCell(g, x, y, s, c, P) {
     const t = typeof c === "string" ? c : c.t, r = s * 0.17;
@@ -461,15 +462,24 @@
       short: (r) => X(`${r.s.reduce((a, b) => a + b, 0).toLocaleString("en-US")} pts`, `${r.s.reduce((a, b) => a + b, 0).toLocaleString("es-US")} puntos`),
       me: (r) => { const t = r.s.reduce((a, b) => a + b, 0).toLocaleString(window.I18N?.locale?.()); const m = (3000).toLocaleString(window.I18N?.locale?.()); return X(`I scored ${t} of ${m}`, `Hice ${t} de ${m} puntos`); },
     },
+    picture: {
+      // one mark per painting: 1 named, 0 missed
+      enc: (r) => r.r.join(""),
+      dec: (c) => (/^[01]{5}$/.test(c) ? { r: [...c].map(Number) } : null),
+      score: (r) => r.r.reduce((a, b) => a + b, 0),
+      line: (r, who) => { const n = r.r.reduce((a, b) => a + b, 0); return X(`${who} named ${n} of 5 paintings`, `${who} acertó ${n} de 5 cuadros`); },
+      short: (r) => `${r.r.reduce((a, b) => a + b, 0)}/5`,
+      me: (r) => { const n = r.r.reduce((a, b) => a + b, 0); return X(`I named ${n} of 5 paintings`, `Acerté ${n} de 5 cuadros`); },
+    },
   };
-  const NAMES = () => ({ loaves: X("Five Loaves", "Cinco Panes"), links: X("Lineage Links", "Linajes"), pilgrim: X("Pilgrimage", "Peregrinación"), threads: X("Threads", "Hilos"), tap: X("Holy Land Tap", "Toca Tierra Santa") });
+  const NAMES = () => ({ loaves: X("Five Loaves", "Cinco Panes"), links: X("Lineage Links", "Linajes"), pilgrim: X("Pilgrimage", "Peregrinación"), threads: X("Threads", "Hilos"), tap: X("Holy Land Tap", "Toca Tierra Santa"), picture: X("In the Picture", "En el cuadro") });
   // a first name as typed or as it came in a link: letters, numbers, spaces and . ' - only, at most 20
   const cleanName = (s) => String(s ?? "").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .'’-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 20).trim();
   const who = (n) => cleanName(n) || X("Your friend", "Quien te retó");
   const ymd = (dk) => dk.replace(/-/g, "");
   function challengeUrl(id, mine, name, dk = dayKey()) {
     const code = CODEC[id]?.enc(mine), n = cleanName(name);
-    return `${SITE()}#play/${id}?c=${code}&d=${ymd(dk)}${n ? `&n=${encodeURIComponent(n)}` : ""}`;
+    return `${SITE()}#play/${id}?c=${code}&d=${ymd(dk)}${mine?.k ? "&l=k" : ""}${n ? `&n=${encodeURIComponent(n)}` : ""}`;
   }
   // reads a link's query; keeps a valid challenge for today, or notes that it was for another day
   let note = null;
@@ -482,7 +492,7 @@
     const dk = `${m[1]}-${m[2]}-${m[3]}`, back = new Date(+m[1], +m[2] - 1, +m[3]);
     if (dayKey(back) !== dk) return null; // 20261340 is not a day
     const r = CODEC[id].dec(c); if (!r) return null;
-    const ch = { g: id, dk, c, n: cleanName(p.get("n")) };
+    const ch = { g: id, dk, c, n: cleanName(p.get("n")), ...(p.get("l") === "k" ? { k: 1 } : {}) };
     if (dk !== dayKey()) { note = { ...ch, at: Date.now() }; return ch; }
     const all = Object.fromEntries(Object.entries(ls.get("bpm.challenge", {})).filter(([, v]) => v && v.dk === dayKey()));
     all[id] = ch; ls.set("bpm.challenge", all);
@@ -493,8 +503,11 @@
     const ch = ls.get("bpm.challenge", {})?.[id];
     if (!ch || ch.dk !== dayKey() || !CODEC[id]) return null;
     const r = CODEC[id].dec(String(ch.c || "")); if (!r) return null;
-    return { ...ch, n: cleanName(ch.n), r };
+    return { ...ch, n: cleanName(ch.n), k: ch.k === 1 ? 1 : 0, r };
   }
+  // the level this device plays at (games.js keeps the choice); a challenge is only compared within one level
+  const kidsHere = () => ls.get("bpm.kids", false) === true;
+  const tierWord = (k) => (k ? X("the Kids level", "el nivel Niños") : X("today's level", "el nivel del día"));
   // the banner over a game: what the friend did, never how; or why an old challenge was not used
   function banner(id, root, played) {
     root.querySelector(".chbanner")?.remove();
@@ -508,8 +521,11 @@
       head.insertAdjacentHTML("afterend", `<div class="chbanner old" role="status"><span>${esc(html)}</span><button class="chx" aria-label="${esc(X("Dismiss", "Cerrar"))}">×</button></div>`);
     } else {
       const ch = active(id); if (!ch || played) return;
-      html = `${CODEC[id].line(ch.r, who(ch.n))} — ${X("can you beat it?", "¿puedes superarlo?")}`;
-      head.insertAdjacentHTML("afterend", `<div class="chbanner" role="status"><span class="chico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.500a2.500 2.500 0 0 0 2.700 4.500M17 6h2.500a2.500 2.500 0 0 1-2.700 4.500"/></svg></span><span>${esc(html)}</span><button class="chx" aria-label="${esc(X("Dismiss", "Cerrar"))}">×</button></div>`);
+      // a friend on the other level played another board: say so, and offer theirs
+      const other = !!ch.k !== kidsHere();
+      html = `${CODEC[id].line(ch.r, who(ch.n))}${other ? ` ${X(`on ${tierWord(ch.k)}`, `en ${tierWord(ch.k)}`)}` : ""} — ${X("can you beat it?", "¿puedes superarlo?")}`;
+      const sw = other ? `<button class="chtier" data-tier="${ch.k ? "kids" : "std"}">${esc(ch.k ? X("Play the Kids level", "Jugar el nivel Niños") : X("Play today's level", "Jugar el nivel del día"))}</button>` : "";
+      head.insertAdjacentHTML("afterend", `<div class="chbanner" role="status"><span class="chico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.500a2.500 2.500 0 0 0 2.700 4.500M17 6h2.500a2.500 2.500 0 0 1-2.700 4.500"/></svg></span><span>${esc(html)}${sw}</span><button class="chx" aria-label="${esc(X("Dismiss", "Cerrar"))}">×</button></div>`);
     }
     root.querySelector(".chbanner .chx").onclick = (e) => e.currentTarget.closest(".chbanner").remove();
   }
@@ -522,6 +538,8 @@
   function vsHtml(id, mine) {
     const ch = active(id), C = CODEC[id];
     if (!ch || !mine) return "";
+    // two different boards are not a contest
+    if (!!ch.k !== !!mine.k) { const them = who(ch.n); return `<section class="vs" aria-label="${esc(X(`You vs ${them}`, `Tú contra ${them}`))}"><span class="eyebrow">${esc(X(`You vs ${them}`, `Tú contra ${them}`))}</span><p class="vsv">${esc(X(`${them} played ${tierWord(ch.k)} and you played ${tierWord(mine.k)}, so your boards were different. Try ${tierWord(ch.k)} to compare.`, `${them} jugó ${tierWord(ch.k)} y tú ${tierWord(mine.k)}, así que sus tableros fueron distintos. Prueba ${tierWord(ch.k)} para comparar.`))}</p></section>`; }
     let me; try { me = C.dec(C.enc(mine)); } catch { me = null; }
     if (!me) return "";
     const a = C.score(me), b = C.score(ch.r), them = who(ch.n);

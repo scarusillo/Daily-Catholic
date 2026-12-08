@@ -109,7 +109,9 @@
   /* ---------- routing ---------- */
   const VIEWS = ["today", "pray", "map", "canon", "people", "journeys", "play", "music", "sacraments", "mass", "about", "me", "read"];
   const PRAY_VIEWS = ["pray", "rosary", "chaplet", "confession", "massguide", "decade", "angelus", "examen", "stations"];
-  const GAME_VIEWS = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz"];
+  const GAME_VIEWS = ["pilgrim", "loaves", "threads", "links", "tap", "picture"];
+  // games that were retired (the daily quiz, the hidden-name acrostic): old links and bookmarks land on the Play hub
+  const RETIRED_GAMES = ["quiz", "acrostic"];
   const BIBLE_SECTIONS = ["read", "journeys", "people", "map", "canon"];
   // which tab of the five lights up for each page
   const TAB_OF = { map: "bible", canon: "bible", people: "bible", read: "bible", journeys: "bible", music: "pray", sacraments: "pray", mass: "pray", about: "me", me: "me" };
@@ -125,6 +127,7 @@
     try { h = decodeURIComponent(raw); } catch { /* a malformed address opens Today */ }
     const pm = /^play\/([a-z]+)$/.exec(h);
     if (pm) h = GAME_VIEWS.includes(pm[1]) ? pm[1] : "play";
+    if (RETIRED_GAMES.includes(h)) { h = "play"; history.replaceState(null, "", "#play"); }
     if (query && GAME_VIEWS.includes(h)) { try { if (window.BPM_SHARE?.takeChallenge(h, query)) window.BPM_COUNT?.event(`challenge/${h}/opened`); } catch { /* ignored */ } }
     if (query || pm) history.replaceState(null, "", "#" + h);
     if (h === "collection") h = "me"; // the old name of the Me page
@@ -157,7 +160,6 @@
     if (section !== lastSection) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastSection = section; }
     if (section === "today") window.BPM_TODAY.renderToday(el);
     else if (section === "journeys") window.BPM_TODAY.renderJourneys(el, journeyReq);
-    else if (view === "quiz") renderQuiz(el);
     else if (section === "pray") window.BPM_PRAY.render(view, el);
     else if (section === "music") window.BPM_PARISH.renderMusic(el, subReq);
     else if (section === "sacraments") window.BPM_PARISH.renderSacraments(el, subReq);
@@ -646,151 +648,7 @@
     history.replaceState(null, "", "#" + (rp ? `read/${rp}` : v));
   }
 
-  /* ---------- daily quiz ---------- */
-  function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
   function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
-  const QES = () => window.I18N?.lang === "es";
-  const QX = (en, es) => (QES() ? es : en);
-  const LEVELS = { easy: { min: 40, get label() { return QX("Easy", "Fácil"); } }, medium: { min: 10, get label() { return QX("Medium", "Medio"); } }, hard: { min: 3, get label() { return QX("Hard", "Difícil"); } } };
-  function makeQuiz(dateKey, level = "medium") {
-    const R = rng([...(dateKey + level)].reduce((a, c) => a * 31 + c.charCodeAt(0), 7));
-    const pickFrom = (arr) => arr[Math.floor(R() * arr.length)];
-    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const lv = LEVELS[level];
-    const notable = PEOPLE.filter((p) => p.summary.length > 80 && p.mentions >= lv.min && (level !== "hard" || p.mentions < 60));
-    // four different choices: no repeats, and none that differs from another only by capitals or accents
-    const flat = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-    const distract = (right, pool, n = 3) => {
-      const opts = [right], seen = new Set([flat(right)]);
-      let guard = 0;
-      while (opts.length < n + 1 && pool.length && guard++ < 200) { const o = pickFrom(pool); if (!seen.has(flat(o))) { seen.add(flat(o)); opts.push(o); } }
-      return shuffle(opts);
-    };
-    // blank the person's name as a whole word (so "Dan" leaves "Daniel" alone), accents and capitals included
-    const LET = "A-Za-zÀ-ÖØ-öø-ÿ", ACC = { a: "[aáàâä]", e: "[eéèêë]", i: "[iíìîï]", o: "[oóòôö]", u: "[uúùûü]", n: "[nñ]" };
-    const mask = (p, text) => {
-      let t = text;
-      for (const n of [p.name, ...p.aliases].filter(Boolean).sort((a, b) => b.length - a.length)) t = t.replace(new RegExp(`(^|[^${LET}])${flat(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[aeioun]/g, (c) => ACC[c])}(?![${LET}])`, "gi"), "$1____");
-      return t;
-    };
-    const makers = [
-      () => { // who is described
-        const p = pickFrom(notable);
-        const pool = notable.filter((x) => x.era === p.era && x.id !== p.id).map((x) => x.name);
-        if (pool.length < 3) return null;
-        return { prompt: `${QX("Who is this?", "¿Quién es?")} “${mask(p, p.summary)}”`, opts: distract(p.name, pool), answer: p.name, id: p.id };
-      },
-      () => { // parent
-        const kids = notable.filter((p) => p.father && P[p.father]);
-        const p = pickFrom(kids);
-        const pool = PEOPLE.filter((x) => x.gender === "m" && x.children.length && x.era === P[p.father].era && x.id !== p.father).map((x) => x.name);
-        if (pool.length < 3) return null;
-        return { prompt: QX(`Who was the father of ${p.name}?`, `¿Quién fue el padre de ${p.name}?`), opts: distract(P[p.father].name, pool), answer: P[p.father].name, id: p.id };
-      },
-      () => { // spouse
-        const ps = notable.filter((p) => p.spouses.length === 1);
-        const p = pickFrom(ps); const s = p && P[p.spouses[0]];
-        if (!s) return null;
-        const pool = PEOPLE.filter((x) => x.gender === s.gender && x.spouses.length && x.id !== s.id).map((x) => x.name);
-        return { prompt: QX(`Who was married to ${p.name}?`, `¿Con quién estuvo casado/a ${p.name}?`), opts: distract(s.name, pool), answer: s.name, id: p.id };
-      },
-      () => { // book most mentioned
-        const p = pickFrom(notable.filter((x) => Object.keys(x.books).length >= 2));
-        const [best] = Object.entries(p.books).sort((a, b) => b[1] - a[1]);
-        const bn = (id) => (QES() ? window.I18N.T("books." + id) : BOOK[id].name);
-        // a book that ties for the most mentions would be a second right answer, so it is not offered
-        return { prompt: QX(`In which book is ${p.name} mentioned most often?`, `¿En qué libro se menciona más a ${p.name}?`), opts: distract(bn(best[0]), BOOKS.filter((b) => (p.books[b.id] || 0) < best[1]).map((b) => bn(b.id))), answer: bn(best[0]), id: p.id };
-      },
-      () => { // feast
-        const fs = PEOPLE.filter((p) => p.feast);
-        if (fs.length < 4) return null;
-        const p = pickFrom(fs);
-        return { prompt: QX(`On what day does the Church celebrate ${p.name}?`, `¿Qué día celebra la Iglesia a ${p.name}?`), opts: distract(p.feast, [...new Set(fs.map((x) => x.feast))]), answer: p.feast, id: p.id };
-      },
-      () => { // fact
-        const p = pickFrom(notable.filter((x) => x.know.length));
-        const pool = notable.filter((x) => x.id !== p.id && x.era === p.era).map((x) => x.name);
-        if (pool.length < 3) return null;
-        return { prompt: `${QX("Which person fits this fact?", "¿Qué persona corresponde a este dato?")} “${mask(p, pickFrom(p.know))}”`, opts: distract(p.name, pool), answer: p.name, id: p.id };
-      },
-    ];
-    const qs = [], used = new Set();
-    let guard = 0;
-    // five questions about five different people, each with a full set of four choices
-    while (qs.length < 5 && guard++ < 300) {
-      const q = makers[qs.length % makers.length === 4 && R() < 0.5 ? 4 : Math.floor(R() * makers.length)]();
-      if (q && !used.has(q.prompt) && !used.has(q.id) && q.opts.length === 4) { used.add(q.prompt); used.add(q.id); qs.push(q); }
-    }
-    return qs;
-  }
-  function renderQuiz(root) {
-    const key = todayKey();
-    const level = store.get("bpm.quizLevel", "medium");
-    const qs = makeQuiz(key, level);
-    // today's progress is kept per level and language, so trying another level does not wipe a finished round
-    let saved = store.get("bpm.quiz", null);
-    if (!saved || saved.day !== key || typeof saved.runs !== "object" || !saved.runs) saved = { day: key, runs: {} };
-    const run = `${level}.${window.I18N.lang}`;
-    let st = saved.runs[run];
-    if (!st || !Array.isArray(st.picks) || st.picks.length > qs.length || !(st.i >= 0)) st = { i: 0, picks: [] };
-    st.i = Math.min(st.i, st.picks.length);
-    saved.runs[run] = st;
-    const hist = store.get("bpm.quizHist", {});
-    const save = () => store.set("bpm.quiz", saved);
-    const draw = () => {
-      // the last answer gets its "Correct" or "The answer is…" like the others; results come after See results
-      const full = st.picks.length >= qs.length, done = full && st.i >= qs.length;
-      const score = st.picks.filter((x, i) => x === qs[i].answer).length;
-      const dots = qs.map((q, i) => `<i class="${i < st.picks.length ? (st.picks[i] === q.answer ? "ok" : "no") : i === st.i ? "cur" : ""}"></i>`).join("");
-      let body;
-      if (full && qs.length) {
-        // the day's first finished round is the one that counts; replaying another level does not rewrite it
-        if (hist[key] === undefined) { hist[key] = score; store.set("bpm.quizHist", hist); }
-        const gs = store.get("bpm.g.quiz", { days: {} }); if (!gs.days || typeof gs.days !== "object") gs.days = {}; if (!gs.days[key]) { gs.days[key] = { score, level }; store.set("bpm.g.quiz", gs); window.BPM_HABIT?.mark("game", key); }
-      }
-      const streak = window.BPM_GAMES.streak("quiz");
-      if (done) {
-        body = `<div class="qcard"><h2>${QX(`${score} of ${qs.length} today`, `${score} de ${qs.length} hoy`)}</h2>
-          <p class="qexp">${score === qs.length ? QX("A perfect round.", "¡Ronda perfecta!") : QX("Open the people you missed to read their stories.", "Abre las personas que fallaste para leer su historia.")} ${QX("A new quiz arrives tomorrow.", "Mañana llega un nuevo quiz.")}</p>
-          <div class="tree">${qs.map((q, i) => `<div class="gen"><span class="lbl">${st.picks[i] === q.answer ? QX("Right", "Bien") : QX("Missed", "Fallada")}</span>${chip(q.id)}</div>`).join("")}</div>
-          <button class="qnext" id="qshare">${QX("Share result", "Compartir resultado")}</button></div>`;
-      } else {
-        const q = qs[st.i];
-        const answered = st.picks.length > st.i;
-        body = `<div class="qcard"><div class="qprompt">${esc(q.prompt)}</div>
-          <div class="qopts">${q.opts.map((o) => {
-            const cls = answered ? (o === q.answer ? "right" : o === st.picks[st.i] ? "wrong" : "") : "";
-            return `<button class="${cls}" data-o="${esc(o)}" ${answered ? "disabled" : ""}>${esc(o)}</button>`;
-          }).join("")}</div>
-          ${answered ? `<p class="qexp">${st.picks[st.i] === q.answer ? QX("Correct.", "¡Correcto!") : QX(`The answer is ${esc(q.answer)}.`, `La respuesta es ${esc(q.answer)}.`)} ${chip(q.id)}</p><button class="qnext">${st.i + 1 < qs.length ? QX("Next question", "Siguiente pregunta") : QX("See results", "Ver resultados")}</button>` : ""}
-        </div>`;
-      }
-      const focused = document.activeElement?.closest?.(".quiz") ? document.activeElement : null;
-      root.innerHTML = `<div class="quiz game"><div class="ghead"><button class="back" data-go="play">‹ ${QX("Games", "Juegos")}</button><h1>${QX("Daily Quiz", "Quiz diario")}</h1><span class="qmeta">${QX(streak === 1 ? "1 day streak" : `${streak} day streak`, streak === 1 ? "racha de 1 día" : `racha de ${streak} días`)}</span></div>
-        <div class="levels" role="group" aria-label="${QX("Difficulty", "Dificultad")}">${Object.entries(LEVELS).map(([k, v]) => `<button class="${k === level ? "on" : ""}" data-level="${k}" aria-pressed="${k === level}">${v.label}</button>`).join("")}</div>
-        <div class="dots" role="img" aria-label="${QX(`Question ${Math.min(st.i + 1, qs.length)} of ${qs.length}, ${score} right so far`, `Pregunta ${Math.min(st.i + 1, qs.length)} de ${qs.length}, ${score} correctas`)}">${dots}</div><div aria-live="polite">${body}</div></div>`;
-      // the page is redrawn on every answer; put the keyboard back on what comes next
-      if (focused) (root.querySelector(".qnext") || root.querySelector(".qopts button:not(:disabled)") || root.querySelector(".back"))?.focus({ preventScroll: true });
-    };
-    // (the Play view is shared with the other games, which clear this handler when they mount)
-    root.onclick = (e) => {
-      if (!root.querySelector(".quiz")) return;
-      const sh = e.target.closest("#qshare");
-      if (sh) {
-        // right and wrong in order, never the questions or the answers
-        const n = Math.floor((Date.parse(key) - Date.parse("2026-10-20")) / 864e5) + 1, score = st.picks.filter((x, i) => x === qs[i].answer).length;
-        window.BPM_HABIT.share(`The Daily Catholic · ${QX("Daily Quiz", "Quiz diario")} #${n}\n${qs.map((q, i) => (st.picks[i] === q.answer ? "✝️" : "▫️")).join("")} ${score}/${qs.length}\n${window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/"}`, sh,
-          { title: QX("Daily Quiz", "Quiz diario"), sub: `#${n} · ${new Date(key + "T12:00").toLocaleDateString(window.I18N.locale(), { month: "long", day: "numeric", year: "numeric" })}`, cells: [qs.map((q, i) => (st.picks[i] === q.answer ? "on" : "off"))], big: `${score} / ${qs.length}` });
-        return;
-      }
-      const lv = e.target.closest("[data-level]");
-      if (lv) { store.set("bpm.quizLevel", lv.dataset.level); renderQuiz(root); return; }
-      const o = e.target.closest(".qopts button[data-o]");
-      if (o && st.picks.length === st.i && st.i < qs.length) { st.picks.push(o.dataset.o); save(); draw(); return; }
-      if (e.target.closest(".qnext") && st.picks.length > st.i) { st.i++; save(); draw(); return; }
-    };
-    draw();
-  }
 
   /* ---------- listen (text to speech) ---------- */
   let speaking = null;
@@ -840,7 +698,7 @@
   const explored = () => Object.keys(store.get("bpm.seen", {})).length;
   function badges() {
     const n = explored(), seen = store.get("bpm.seen", {});
-    const games = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz"];
+    const games = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz", "picture"];
     const plays = games.reduce((a, g) => a + Object.keys(store.get(`bpm.g.${g}`, { days: {} }).days).length, 0);
     const best = Math.max(0, ...games.map((g) => window.BPM_GAMES?.streak(g) || 0));
     const apostles = ["peter", "andrew", "james-son-of-zebedee", "john-apostle", "philip-apostle", "bartholomew", "matthew", "thomas", "james-son-of-alphaeus", "jude-thaddeus", "simon-the-zealot", "matthias"];
@@ -889,7 +747,7 @@
       return;
     }
     window.BPM = {
-      store, getJSON, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user, _quiz: makeQuiz,
+      store, getJSON, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user,
       get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS, textReady: () => !!BIBLE,
     };
     if (window.BPM_CONFIG?.donateUrl) { const g = document.getElementById("givelink"); if (g) g.hidden = false; }
