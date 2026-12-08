@@ -1,0 +1,233 @@
+{
+  "note": "Seasonal devotions shown at the top of Pray in their windows (dates are computed in site/season.js). Texts marked 'written' were written for this app and await review; the rest are traditional.",
+  "wreath": {
+    "title": { "en": "The Advent wreath", "es": "La corona de Adviento" },
+    "explain": {
+      "en": "A ring of evergreen for God's love without end, and four candles for the four Sundays of Advent: one more is lit each week as Christmas draws near. The rose candle belongs to the third Sunday, Gaudete, “Rejoice!”",
+      "es": "Un círculo de ramas siempre verdes, por el amor de Dios que no tiene fin, y cuatro velas por los cuatro domingos de Adviento: cada semana se enciende una más mientras se acerca la Navidad. La vela rosa es la del tercer domingo, Gaudete, «¡Alégrense!»"
+    },
+    "family": {
+      "en": "For families at home: light the candles at dinner each evening of the week and say this week's prayer together. Anyone may lead.",
+      "es": "Para las familias en casa: enciendan las velas en la cena cada noche de la semana y recen juntos la oración de esta semana. Cualquiera puede guiarla."
+    },
+    "christmas": {
+      "en": "Christmas has come. Many families add a white candle in the middle of the wreath, the Christ candle, and light it with the other four through the Christmas season, until the Baptism of the Lord.",
+      "es": "Ha llegado la Navidad. Muchas familias añaden una vela blanca en el centro de la corona, la vela de Cristo, y la encienden con las otras cuatro durante todo el tiempo de Navidad, hasta el Bautismo del Señor."
+    },
+    "source": {
+      "en": "Each week's prayer is that Sunday's ancient collect from the Roman Missal, prayed in families for generations.",
+      "es": "La oración de cada semana es la antigua colecta de ese domingo del Misal Romano, rezada en las familias desde hace generaciones."
+    },
+    "weeks": [
+      {
+        "light": { "en": "Light the first purple candle.", "es": "Enciendan la primera vela morada." },
+        "ref": "isa 2:5",
+        "prayer": {
+          "en": "Stir up your power, O Lord, and come, that by your protection we may be rescued from the dangers that threaten us because of our sins, and be saved by your deliverance. You who live and reign for ever and ever. Amen.",
+          "es": "Despierta, Señor, tu poder y ven, para que tu protección nos libre de los peligros que nos amenazan por nuestros pecados, y tu salvación nos rescate. Tú que vives y reinas por los siglos de los siglos. Amén."
+        }
+      },
+      {
+        "light": { "en": "Light two purple candles.", "es": "Enciendan dos velas moradas." },
+        "ref": "isa 40:3",
+        "prayer": {
+          "en": "Stir up our hearts, O Lord, to make ready the way for your only Son, so that through his coming we may serve you with purified minds. Through Christ our Lord. Amen.",
+          "es": "Despierta, Señor, nuestros corazones para preparar los caminos de tu Hijo único, para que, por su venida, merezcamos servirte con el alma purificada. Por Cristo nuestro Señor. Amén."
+        }
+      },
+      {
+        "light": { "en": "Light the two purple candles and the rose candle: rejoice, the Lord is near.", "es": "Enciendan las dos velas moradas y la vela rosa: alégrense, el Señor está cerca." },
+        "ref": "php 4:4-5",
+        "prayer": {
+          "en": "Lord, bend your ear to our prayers, and lighten the darkness of our minds by the grace of your coming. You who live and reign for ever and ever. Amen.",
+          "es": "Inclina, Señor, tu oído a nuestras súplicas, e ilumina las tinieblas de nuestra mente con la gracia de tu visita. Tú que vives y reinas por los siglos de los siglos. Amén."
+        }
+      },
+      {
+        "light": { "en": "Light all four candles.", "es": "Enciendan las cuatro velas." },
+        "ref": "isa 7:14",
+        "prayer": {
+          "en": "Stir up your power, O Lord, and come; help us with your great strength, so that what our sins hold back, your loving mercy may hasten by the help of your grace. You who live and reign for ever and ever. Amen.",
+          "es": "Despierta, Señor, tu poder y ven; socórrenos con tu gran fuerza, para que, con la ayuda de tu gracia, tu misericordia apresure lo que nuestros pecados retrasan. Tú que vives y reinas por los siglos de los siglos. Amén."
+        }
+      }
+    ]
+  },
+  "oant": {
+    "title": { "en": "The O Antiphons", "es": "Las antífonas «Oh»" },
+    "desc": { "en": "Today's great “O” of Advent, one for each of the seven days before Christmas Eve.", "es": "La gran «Oh» de Adviento de hoy, una para cada uno de los siete días antes de Nochebuena." },
+    "intro": {
+      "en": "From December 17 to 23 the Church sings one of seven ancient antiphons before the Magnificat at Evening Prayer. Each calls on Christ by a title from the prophet Isaiah and ends with “Come!” They are also the verses of “O Come, O Come, Emmanuel.”",
+      "es": "Del 17 al 23 de diciembre la Iglesia canta una de siete antiguas antífonas antes del Magníficat en las Vísperas. Cada una invoca a Cristo con un título del profeta Isaías y termina con «¡Ven!». Son también las estrofas del canto «Oh ven, oh ven, Emmanuel»."
+    },
+    "ero": {
+      "en": "Read the Latin first words backwards, from the last day to the first: Emmanuel, Rex, Oriens, Clavis, Radix, Adonai, Sapientia. Their first letters spell ERO CRAS, “Tomorrow I will be there.”",
+      "es": "Lee las primeras palabras latinas al revés, del último día al primero: Emmanuel, Rex, Oriens, Clavis, Radix, Adonai, Sapientia. Sus iniciales forman ERO CRAS: «Mañana estaré aquí»."
+    },
+    "items": [
+      { "latinTitle": "O Sapientia", "name": { "en": "O Wisdom", "es": "Oh Sabiduría" }, "ref": "isa 11:2-3",
+        "latin": "O Sapientia, quae ex ore Altissimi prodiisti, attingens a fine usque ad finem, fortiter suaviterque disponens omnia: veni ad docendum nos viam prudentiae.",
+        "en": "O Wisdom, who came forth from the mouth of the Most High, reaching from end to end and ordering all things mightily and sweetly: come, and teach us the way of prudence.",
+        "es": "Oh Sabiduría, que brotaste de los labios del Altísimo, abarcando del uno al otro confín y ordenándolo todo con firmeza y suavidad: ven y muéstranos el camino de la prudencia." },
+      { "latinTitle": "O Adonai", "name": { "en": "O Lord", "es": "Oh Adonai" }, "ref": "isa 33:22",
+        "latin": "O Adonai, et Dux domus Israel, qui Moysi in igne flammae rubi apparuisti, et ei in Sina legem dedisti: veni ad redimendum nos in brachio extento.",
+        "en": "O Adonai, Lord and Ruler of the house of Israel, who appeared to Moses in the flame of the burning bush and gave him the law on Sinai: come, and redeem us with outstretched arm.",
+        "es": "Oh Adonai, Pastor de la casa de Israel, que te apareciste a Moisés en la llama de la zarza ardiente y en el Sinaí le diste tu ley: ven a librarnos con el poder de tu brazo." },
+      { "latinTitle": "O Radix Iesse", "name": { "en": "O Root of Jesse", "es": "Oh Renuevo de Jesé" }, "ref": "isa 11:1-10",
+        "latin": "O Radix Iesse, qui stas in signum populorum, super quem continebunt reges os suum, quem gentes deprecabuntur: veni ad liberandum nos, iam noli tardare.",
+        "en": "O Root of Jesse, who stand as a sign for the peoples, before whom kings shall keep silent and whom the nations shall seek: come to deliver us, and delay no longer.",
+        "es": "Oh Renuevo del tronco de Jesé, que te alzas como signo para los pueblos, ante quien los reyes enmudecen y a quien imploran las naciones: ven a librarnos, no tardes más." },
+      { "latinTitle": "O Clavis David", "name": { "en": "O Key of David", "es": "Oh Llave de David" }, "ref": "isa 22:22",
+        "latin": "O Clavis David, et sceptrum domus Israel, qui aperis, et nemo claudit, claudis, et nemo aperit: veni, et educ vinctum de domo carceris, sedentem in tenebris et umbra mortis.",
+        "en": "O Key of David and scepter of the house of Israel, who open and no one shuts, who shut and no one opens: come, and lead the prisoner from the prison house, who sits in darkness and the shadow of death.",
+        "es": "Oh Llave de David y Cetro de la casa de Israel, que abres y nadie puede cerrar, cierras y nadie puede abrir: ven y saca de la cárcel al cautivo que vive en tinieblas y en sombra de muerte." },
+      { "latinTitle": "O Oriens", "name": { "en": "O Dayspring", "es": "Oh Sol naciente" }, "ref": "isa 9:2",
+        "latin": "O Oriens, splendor lucis aeternae, et sol iustitiae: veni, et illumina sedentes in tenebris et umbra mortis.",
+        "en": "O Dayspring, splendor of light eternal and sun of justice: come, and give light to those who sit in darkness and the shadow of death.",
+        "es": "Oh Sol que naces de lo alto, resplandor de la luz eterna, Sol de justicia: ven ahora a iluminar a los que viven en tinieblas y en sombra de muerte." },
+      { "latinTitle": "O Rex Gentium", "name": { "en": "O King of the Nations", "es": "Oh Rey de las naciones" }, "ref": "isa 9:6",
+        "latin": "O Rex Gentium, et desideratus earum, lapisque angularis, qui facis utraque unum: veni, et salva hominem, quem de limo formasti.",
+        "en": "O King of the nations and their desire, the cornerstone who makes the two one: come, and save the human race, which you fashioned from clay.",
+        "es": "Oh Rey de las naciones y Deseado de los pueblos, Piedra angular que haces de los dos pueblos uno solo: ven y salva al hombre que formaste del barro de la tierra." },
+      { "latinTitle": "O Emmanuel", "name": { "en": "O Emmanuel", "es": "Oh Emmanuel" }, "ref": "isa 7:14",
+        "latin": "O Emmanuel, Rex et legifer noster, exspectatio gentium, et Salvator earum: veni ad salvandum nos, Domine, Deus noster.",
+        "en": "O Emmanuel, our King and Lawgiver, the hope of the nations and their Savior: come and save us, O Lord our God.",
+        "es": "Oh Emmanuel, Rey y Legislador nuestro, esperanza de las naciones y Salvador de los pueblos: ven a salvarnos, Señor Dios nuestro." }
+    ]
+  },
+  "andrew": {
+    "title": { "en": "The Christmas Novena of St. Andrew", "es": "La novena de Navidad de San Andrés" },
+    "desc": { "en": "A short prayer said fifteen times a day from November 30 until Christmas Eve.", "es": "Una oración breve que se reza quince veces al día desde el 30 de noviembre hasta Nochebuena." },
+    "intro": {
+      "en": "This old prayer is called the St. Andrew Christmas Novena because it begins on his feast, November 30, and is said every day until Christmas Eve. It is traditionally prayed fifteen times a day, all at once or spread through the day, for a particular intention.",
+      "es": "Esta antigua oración se llama la novena de Navidad de San Andrés porque comienza en su fiesta, el 30 de noviembre, y se reza cada día hasta Nochebuena. Por tradición se reza quince veces al día, de una vez o repartida a lo largo del día, por una intención particular."
+    },
+    "intention": {
+      "en": "Bring to mind what you are asking of God, for yourself or for someone you love.",
+      "es": "Piensa en lo que le pides a Dios, para ti o para alguien a quien quieres."
+    },
+    "prayer": {
+      "en": ["Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in piercing cold.", "In that hour vouchsafe, O my God, to hear my prayer and grant my desires, through the merits of our Savior Jesus Christ, and of his blessed Mother. Amen."],
+      "es": ["Salve y bendita sea la hora y el momento en que el Hijo de Dios nació de la purísima Virgen María, a medianoche, en Belén, en medio de un frío penetrante.", "En esa hora, dígnate, oh Dios mío, escuchar mi oración y conceder mis deseos, por los méritos de nuestro Salvador Jesucristo y de su santísima Madre. Amén."]
+    }
+  },
+  "guadalupe": {
+    "title": { "en": "Novena to Our Lady of Guadalupe", "es": "Novena a la Virgen de Guadalupe" },
+    "feastTitle": { "en": "Our Lady of Guadalupe", "es": "Nuestra Señora de Guadalupe" },
+    "desc": { "en": "Nine days with Mary and St. Juan Diego, December 3 to 11, before her feast.", "es": "Nueve días con María y san Juan Diego, del 3 al 11 de diciembre, antes de su fiesta." },
+    "feastDesc": { "en": "Today is her feast. Pray with the Mother of the Americas.", "es": "Hoy es su fiesta. Reza con la Madre de América." },
+    "art": "guadalupe",
+    "intro": {
+      "en": "In December 1531, on the hill of Tepeyac near Mexico City, the Virgin Mary appeared to Juan Diego Cuauhtlatoatzin, a poor Indigenous man, and left her image on his cloak. Each day of the novena tells one part of the story, then prays to her as a family. It takes about five minutes.",
+      "es": "En diciembre de 1531, en el cerro del Tepeyac, cerca de la Ciudad de México, la Virgen María se apareció a Juan Diego Cuauhtlatoatzin, un indígena humilde, y dejó su imagen en su tilma. Cada día de la novena cuenta una parte de la historia y luego le reza en familia. Dura unos cinco minutos."
+    },
+    "source": {
+      "en": "The daily meditations and the novena prayer were written for this app from the traditional account of the apparitions, the Nican Mopohua.",
+      "es": "Las meditaciones diarias y la oración de la novena se escribieron para esta app a partir del relato tradicional de las apariciones, el Nican Mopohua."
+    },
+    "prayer": {
+      "en": ["Our Lady of Guadalupe, Mother of the true God for whom we live, you came to Saint Juan Diego on the hill of Tepeyac and called him the littlest of your children.", "Look on us with the same tenderness. Hear our prayer for our intentions, for our families, and for all the peoples of the Americas.", "Lead us to your Son Jesus, and teach us to trust as Juan Diego trusted, remembering your words: “Am I not here, I who am your mother?” Amen."],
+      "es": ["Virgen de Guadalupe, Madre del verdaderísimo Dios por quien se vive, tú viniste a san Juan Diego en el cerro del Tepeyac y lo llamaste el más pequeño de tus hijos.", "Míranos con la misma ternura. Escucha nuestra oración por nuestras intenciones, por nuestras familias y por todos los pueblos de América.", "Llévanos a tu Hijo Jesús y enséñanos a confiar como confió Juan Diego, recordando tus palabras: «¿No estoy yo aquí, que soy tu madre?». Amén."]
+    },
+    "days": [
+      { "title": { "en": "Called by name", "es": "Llamado por su nombre" }, "ref": "isa 43:1",
+        "body": { "en": "Before dawn on Saturday, December 9, 1531, Juan Diego was walking to Mass when he heard birds singing on the hill of Tepeyac. A gentle voice called him by name: “Juanito, Juan Dieguito.” God knows each of us by name and comes to meet us on the ordinary road of our day.",
+                  "es": "Antes del amanecer del sábado 9 de diciembre de 1531, Juan Diego caminaba a Misa cuando oyó cantar a los pájaros en el cerro del Tepeyac. Una voz dulce lo llamó por su nombre: «Juanito, Juan Dieguito». Dios conoce a cada uno por su nombre y sale a nuestro encuentro en el camino de todos los días." } },
+      { "title": { "en": "The Mother of the true God", "es": "La Madre del verdadero Dios" }, "ref": "jhn 2:5",
+        "body": { "en": "On the hilltop he saw a young woman shining like the sun. She told him she was the ever-virgin Holy Mary, Mother of the true God, and asked for a little house, a church, where she could show her love and help to all who call on her. Mary always leads us to her Son.",
+                  "es": "En la cumbre vio a una joven resplandeciente como el sol. Ella le dijo que era la siempre virgen Santa María, Madre del verdadero Dios, y le pidió una casita, un templo, donde mostrar su amor y su auxilio a todos los que la invoquen. María siempre nos lleva a su Hijo." } },
+      { "title": { "en": "God chooses the little ones", "es": "Dios escoge a los pequeños" }, "ref": "1co 1:27",
+        "body": { "en": "Juan Diego went to Bishop Juan de Zumárraga, who listened kindly but did not believe him. He went back and begged the Lady to send someone more important. She answered that she had many messengers, but she had chosen him. God works through the humble.",
+                  "es": "Juan Diego fue a ver al obispo fray Juan de Zumárraga, que lo escuchó con bondad pero no le creyó. Volvió y le rogó a la Señora que enviara a alguien más importante. Ella le respondió que tenía muchos mensajeros, pero lo había escogido a él. Dios actúa por medio de los humildes." } },
+      { "title": { "en": "Asking for a sign", "es": "La petición de una señal" }, "ref": "luk 18:1",
+        "body": { "en": "The next day Juan Diego tried again. This time the bishop asked for a sign that the message truly came from heaven. Juan Diego carried the request back to the Lady, and she promised to give it. Keep praying, even when the answer is slow to come.",
+                  "es": "Al día siguiente Juan Diego volvió a intentarlo. Esta vez el obispo pidió una señal de que el mensaje venía de verdad del cielo. Juan Diego llevó la petición a la Señora, y ella prometió darla. Sigue orando, aunque la respuesta tarde en llegar." } },
+      { "title": { "en": "At the bedside of the sick", "es": "Junto al enfermo" }, "ref": "mat 25:36",
+        "body": { "en": "But Juan Diego's uncle, Juan Bernardino, fell gravely ill, and Juan Diego stayed home to care for him. Love for the sick and the old is never a detour from God; it is the way to him.",
+                  "es": "Pero su tío, Juan Bernardino, cayó gravemente enfermo, y Juan Diego se quedó en casa para cuidarlo. Amar a los enfermos y a los ancianos nunca nos aparta de Dios: es el camino hacia él." } },
+      { "title": { "en": "“Am I not here?”", "es": "«¿No estoy yo aquí?»" }, "ref": "mat 11:28",
+        "body": { "en": "On December 12 Juan Diego hurried for a priest and took another path to avoid the Lady. She came down to meet him all the same: “Am I not here, I who am your mother? Are you not under my shadow and protection?” She told him his uncle was already healed. Bring her your worries tonight.",
+                  "es": "El 12 de diciembre Juan Diego corría a buscar a un sacerdote y tomó otro camino para no encontrarse con la Señora. Ella bajó a su encuentro de todos modos: «¿No estoy yo aquí, que soy tu madre? ¿No estás bajo mi sombra y resguardo?». Le dijo que su tío ya estaba sano. Llévale hoy tus preocupaciones." } },
+      { "title": { "en": "Roses in December", "es": "Rosas en diciembre" }, "ref": "isa 35:1",
+        "body": { "en": "She sent him to the top of the rocky hill, where nothing grows in winter. There he found Castilian roses in bloom. He gathered them in his tilma, his cloak, and she arranged them with her own hands. Grace can flower where we least expect it.",
+                  "es": "Ella lo mandó a la cumbre del cerro pedregoso, donde nada crece en invierno. Allí encontró rosas de Castilla en flor. Las recogió en su tilma, y ella las acomodó con sus propias manos. La gracia puede florecer donde menos lo esperamos." } },
+      { "title": { "en": "The image on the tilma", "es": "La imagen en la tilma" }, "ref": "luk 1:52",
+        "body": { "en": "Before the bishop, Juan Diego opened his tilma. The roses fell to the floor, and on the cloth was the image of the Virgin. The bishop fell to his knees. A church was built at Tepeyac, and the image is still there today, visited by millions of pilgrims.",
+                  "es": "Ante el obispo, Juan Diego abrió su tilma. Las rosas cayeron al suelo, y en la tela apareció la imagen de la Virgen. El obispo cayó de rodillas. Se construyó un templo en el Tepeyac, y la imagen sigue allí hoy, visitada por millones de peregrinos." } },
+      { "title": { "en": "Mother of the Americas", "es": "Madre de América" }, "ref": "rev 12:1",
+        "body": { "en": "In the image Mary stands clothed with the sun, the moon beneath her feet, her hands joined in prayer, and wears the sash of a woman expecting a child. She carries Jesus to the peoples of the Americas. She is the patroness of the Americas and of unborn children; pray tonight for mothers and the children they carry.",
+                  "es": "En la imagen María aparece vestida de sol, con la luna bajo sus pies, las manos juntas en oración y el cinto de una mujer que espera un hijo. Lleva a Jesús a los pueblos de América. Es patrona de América y de los niños por nacer; reza hoy por las madres y por los hijos que esperan." } }
+    ],
+    "feast": {
+      "title": { "en": "Her feast day", "es": "El día de su fiesta" }, "ref": "luk 1:46-55",
+      "body": { "en": "On December 12, 1531, the Virgin left her image on Juan Diego's tilma. Before dawn today many communities sing “Las Mañanitas” to her, and parishes fill with roses, music and dancers. Thank her, and with her, praise God: “My soul proclaims the greatness of the Lord.”",
+                "es": "El 12 de diciembre de 1531 la Virgen dejó su imagen en la tilma de Juan Diego. Antes del amanecer de hoy muchas comunidades le cantan «Las Mañanitas», y las parroquias se llenan de rosas, música y danzantes. Dale gracias y, con ella, alaba a Dios: «Proclama mi alma la grandeza del Señor»." }
+    }
+  },
+  "posadas": {
+    "title": { "en": "Las Posadas", "es": "Las Posadas" },
+    "desc": { "en": "Nine nights, December 16 to 24, walking with Mary and Joseph as they look for shelter.", "es": "Nueve noches, del 16 al 24 de diciembre, caminando con María y José que buscan posada." },
+    "art": "bruegel_census",
+    "intro": {
+      "en": "Las Posadas (“the inns”) is a Christmas tradition from Mexico, now kept by families and parishes across the Americas. For nine nights, December 16 to 24, people walk with Mary and Joseph as they look for a place to stay in Bethlehem. One group stays outside with candles as the pilgrims; another waits inside as the innkeepers. They sing back and forth, verse by verse, until the door opens. Then everyone goes in to pray, often the Rosary, and to celebrate with piñatas, ponche and tamales.",
+      "es": "Las Posadas son una tradición navideña de México que hoy viven familias y parroquias de toda América. Durante nueve noches, del 16 al 24 de diciembre, acompañamos a María y a José que buscan dónde quedarse en Belén. Un grupo se queda afuera con velas, como los peregrinos; otro espera adentro, como los posaderos. Cantan por turnos, verso a verso, hasta que la puerta se abre. Entonces todos entran a rezar, muchas veces el Rosario, y a celebrar con piñatas, ponche y tamales."
+    },
+    "versions": {
+      "en": "The words are sung in Spanish. They vary from town to town; this is one common version. English lines are a translation to follow along, not for singing.",
+      "es": "La letra varía de un pueblo a otro; esta es una versión muy conocida."
+    },
+    "ref": "luk 2:1-7",
+    "verses": [
+      { "who": "out", "es": ["En el nombre del cielo", "os pido posada,", "pues no puede andar", "mi esposa amada."], "en": "In the name of heaven I ask you for shelter, for my beloved wife can go no farther." },
+      { "who": "in", "es": ["Aquí no es mesón,", "sigan adelante,", "yo no puedo abrir,", "no sea algún tunante."], "en": "This is no inn, keep moving on. I can't open the door; you might be a rogue." },
+      { "who": "out", "es": ["No seas inhumano,", "tennos caridad,", "que el Dios de los cielos", "te lo premiará."], "en": "Don't be heartless, have pity on us, and the God of heaven will reward you." },
+      { "who": "in", "es": ["Ya se pueden ir", "y no molestar,", "porque si me enfado", "los voy a apalear."], "en": "Now go on your way and stop bothering us, for if I get angry I'll chase you off with a stick." },
+      { "who": "out", "es": ["Venimos rendidos", "desde Nazaret,", "yo soy carpintero", "de nombre José."], "en": "We have come all the way from Nazareth, worn out. I am a carpenter; Joseph is my name." },
+      { "who": "in", "es": ["No me importa el nombre,", "déjenme dormir,", "pues ya les he dicho", "que no hemos de abrir."], "en": "I don't care about your name; let me sleep. I've already told you we will not open." },
+      { "who": "out", "es": ["Posada te pide,", "amado casero,", "por solo una noche", "la Reina del Cielo."], "en": "Dear innkeeper, the Queen of Heaven asks you for shelter, for just one night." },
+      { "who": "in", "es": ["Pues si es una reina", "quien lo solicita,", "¿cómo es que de noche", "anda tan solita?"], "en": "Well, if it's a queen who is asking, how is it that she travels all alone at night?" },
+      { "who": "out", "es": ["Mi esposa es María,", "es Reina del Cielo,", "y madre va a ser", "del Divino Verbo."], "en": "My wife is Mary, the Queen of Heaven, and she is to be the mother of the Divine Word." },
+      { "who": "in", "es": ["¿Eres tú José?", "¿Tu esposa es María?", "Entren, peregrinos,", "no los conocía."], "en": "Are you Joseph? Is your wife Mary? Come in, pilgrims, I didn't recognize you!" },
+      { "who": "out", "es": ["Dios pague, señores,", "vuestra caridad,", "y os colme el cielo", "de felicidad."], "en": "May God repay your kindness, good people, and may heaven fill you with happiness." },
+      { "who": "all", "es": ["¡Dichosa la casa", "que abriga este día", "a la Virgen pura,", "la hermosa María!"], "en": "Blessed is the house that shelters this day the pure Virgin, beautiful Mary!" },
+      { "who": "in", "es": ["Entren, santos peregrinos, peregrinos,", "reciban este rincón,", "que aunque es pobre la morada, la morada,", "os la doy de corazón."], "en": "Come in, holy pilgrims, and take this little corner: though my home is poor, I give it to you with all my heart." }
+    ],
+    "after": {
+      "en": "The door is open and the pilgrims come in. Many families now pray the Rosary, or one decade, before the celebration begins.",
+      "es": "La puerta se abre y los peregrinos entran. Muchas familias rezan entonces el Rosario, o un misterio, antes de empezar la fiesta."
+    }
+  },
+  "creche": {
+    "title": { "en": "Christmas blessings at home", "es": "Bendiciones de Navidad en casa" },
+    "desc": { "en": "Bless your Nativity scene and your Christmas tree, with the whole family.", "es": "Bendice tu nacimiento y tu árbol de Navidad, con toda la familia." },
+    "art": "nativity",
+    "intro": {
+      "en": "Simple prayers for a family to bless the Nativity scene on Christmas Eve or Christmas Day, and the Christmas tree. Anyone may lead. A priest or deacon can also bless them for you.",
+      "es": "Oraciones sencillas para que la familia bendiga el nacimiento en Nochebuena o el día de Navidad, y el árbol de Navidad. Cualquiera puede guiarlas. También un sacerdote o un diácono puede bendecirlos."
+    },
+    "source": {
+      "en": "These family prayers were written for this app in the spirit of the Church's household blessings.",
+      "es": "Estas oraciones familiares se escribieron para esta app en el espíritu de las bendiciones familiares de la Iglesia."
+    },
+    "sets": {
+      "creche": {
+        "label": { "en": "Nativity scene", "es": "Nacimiento" },
+        "ref": "luk 2:1-14",
+        "lead": { "en": "Someone places the Child Jesus in the manger, if he is not there yet. Then the one leading prays:", "es": "Alguien coloca al Niño Jesús en el pesebre, si aún no está. Luego quien guía reza:" },
+        "prayer": {
+          "en": ["Lord God, on this holy night your Son was born of the Virgin Mary and laid in a manger in Bethlehem.", "Bless this Nativity scene and all who gather before it. As we look on the Child, his Mother and Saint Joseph, the shepherds and the animals, fill our home with the peace the angels sang of, and make our hearts a place where Jesus is always welcome.", "We ask this through Christ our Lord. Amen."],
+          "es": ["Señor Dios, en esta noche santa tu Hijo nació de la Virgen María y fue recostado en un pesebre en Belén.", "Bendice este nacimiento y a todos los que se reúnen ante él. Al contemplar al Niño, a su Madre y a san José, a los pastores y a los animales, llena nuestro hogar de la paz que cantaron los ángeles, y haz de nuestro corazón un lugar donde Jesús siempre sea bienvenido.", "Te lo pedimos por Cristo nuestro Señor. Amén."]
+        }
+      },
+      "tree": {
+        "label": { "en": "Christmas tree", "es": "Árbol de Navidad" },
+        "ref": "isa 9:2-6",
+        "lead": { "en": "The lights of the tree are switched on. Then the one leading prays:", "es": "Se encienden las luces del árbol. Luego quien guía reza:" },
+        "prayer": {
+          "en": ["Holy Lord, we bless this tree, green in the middle of winter, a sign of the life that never ends.", "Its lights remind us of Christ, the Light of the world, who came to scatter our darkness. May all who gather around it find joy, generosity and peace, and may the gifts we give point to your greatest gift, your Son, born for us.", "We ask this through Christ our Lord. Amen."],
+          "es": ["Señor santo, bendecimos este árbol, verde en medio del invierno, signo de la vida que no termina.", "Sus luces nos recuerdan a Cristo, la Luz del mundo, que vino a disipar nuestras tinieblas. Que todos los que se reúnan a su alrededor encuentren alegría, generosidad y paz, y que los regalos que demos nos lleven a tu mayor regalo, tu Hijo, nacido para nosotros.", "Te lo pedimos por Cristo nuestro Señor. Amén."]
+        }
+      }
+    }
+  }
+}

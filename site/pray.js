@@ -86,9 +86,10 @@
       }
       if (view === "massguide") { MASSG ??= await C().getJSON("data/mass.json"); return renderMassGuide(root); }
       PR ??= await C().getJSON("data/prayers.json");
+      await window.BPM_SEASON?.ready().catch(() => {}); // the seasonal devotions (season.js)
       if (view === "rosary" || view === "chaplet") return renderGuided(root, view);
       if (DEVOTIONS.includes(view)) sub = view; // ready for direct routes, should the app add them
-      if (sub && !DEVOTIONS.includes(sub)) sub = null;
+      if (sub && !DEVOTIONS.includes(sub) && !window.BPM_SEASON?.has(sub)) sub = null;
       if (sub) return renderGuided(root, sub);
       return renderPrayers(root);
     } catch {
@@ -132,7 +133,8 @@
     ];
     root.innerHTML = `<div class="hub prayhome">
       <div class="ghead"><h1>${esc(T("pray"))}</h1></div><p class="lede">${esc(X("Guided prayer, one step at a time, and every prayer a Catholic knows.", "Oración guiada, paso a paso, y todas las oraciones que un católico conoce."))}</p>
-      ${prayed.length ? `<p class="prayedtoday" role="status"><b>✓ ${esc(X("Prayed today", "Rezado hoy"))}:</b> ${prayed.filter((k) => KIND[k]).map((k) => esc(X(...KIND[k]))).join(" · ")}</p>` : ""}
+      ${prayed.length ? `<p class="prayedtoday" role="status"><b>✓ ${esc(X("Prayed today", "Rezado hoy"))}:</b> ${prayed.filter((k) => KIND[k] || window.BPM_SEASON?.kindName(k)).map((k) => esc(KIND[k] ? X(...KIND[k]) : window.BPM_SEASON.kindName(k))).join(" · ")}</p>` : ""}
+      ${window.BPM_SEASON?.praySection(prayed) || ""}
       <section class="tsec"><h2>${esc(X("Guided prayer", "Oración guiada"))}</h2><div class="gcards two">${tiles.map((t) => t[1]).join("")}</div></section>
       <section class="tsec"><h2>${esc(X("Mass and the sacraments", "La Misa y los sacramentos"))}</h2><div class="librow">${LIB.map(([h, n, d, i]) => `<a class="rowlink" href="${h}">${ic(i)}<span><b>${esc(n)}</b><span class="s">${esc(d)}</span></span><span class="chev" aria-hidden="true">›</span></a>`).join("")}</div></section>
       <section class="tsec"><h2>${esc(X("Prayers", "Oraciones"))}</h2>
@@ -242,14 +244,14 @@
       ${st.say ? `<p class="say">${esc(L(st.say))}</p>` : ""}
       ${also ? `<div class="ptext"><span class="eyebrow">${esc(L(also).title)}</span>${lines(L(also).text)}</div>` : ""}
       ${st.lead ? `<p class="qmeta">${esc(L(st.lead))}</p>` : ""}
-      ${p || st.text ? `<div class="ptext">${lines(st.text ? L(st.text) : L(p).text)}</div>` : ""}</div>`;
+      ${p || st.text ? `<div class="ptext">${lines(st.text ? L(st.text) : L(p).text)}</div>` : ""}${L(st.after) ? `<p class="qmeta after">${esc(L(st.after))}</p>` : ""}</div>`;
   }
 
   /* ---------- guided prayer: one engine for every devotion ----------
      Position is kept per devotion in "bpm.<kind>" as { day, set, pos } and resumes for the rest of that day. */
   let CUR_SET = null;
   function renderGuided(root, name) {
-    const ctx = C(), dev = DEV[name](), key = `bpm.${name}`;
+    const ctx = C(), dev = DEV[name] ? DEV[name]() : window.BPM_SEASON.devotion(name), key = `bpm.${name}`;
     const saved = ctx.store.get(key, {}) || {};
     const sameDay = saved.day === new Date().toDateString();
     const valid = (s) => (dev.sets ? dev.sets.some((x) => x.id === s) : s === dev.set);
