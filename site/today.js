@@ -51,6 +51,9 @@
   const patronOf = (s) => window.I18N.L(s).patron || s.patron;
   // only people count as "saints met"; feasts of the Lord and other celebrations have cards too but are not collected
   const isSaint = (s) => !s.kind || s.kind === "saint" || s.kind === "mary";
+  // a solemnity or feast of the Lord or of Our Lady (season.js) is "Today's feast", and is not collected as a saint met
+  const feastLbl = (id, s) => window.BPM_SEASON?.label(id, s?.kind) || null;
+  const collectable = (id, s) => isSaint(s) && !window.BPM_SEASON?.isFeastId(id, s?.kind);
   // drawn icons, one stroke weight, used for the four steps and the rows on Today
   const ICON = {
     word: '<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/>',
@@ -74,12 +77,12 @@
     if (!root.querySelector(".today")) root.innerHTML = `<div class="today"><div class="skel"><i class="tall"></i><i></i><i></i></div></div>`;
     try {
       [CAL, READ, SAINTS] = await Promise.all([CAL || ctx.getJSON("data/calendar.json"), READ || ctx.getJSON("data/readings.json").catch(() => ({})),
-        SAINTS || ctx.getJSON("data/saints.json").catch(() => ({})), A()?.ready()]);
+        SAINTS || ctx.getJSON("data/saints.json").catch(() => ({})), A()?.ready(), window.BPM_SEASON?.ready()]);
     } catch { CAL = CAL || {}; READ = READ || {}; SAINTS = SAINTS || {}; }
     // Don't hold the page for the Bible text (the largest download): draw now, fill passages in when it arrives.
     const ready = ctx.bibleReady();
     if (!ready) Promise.all([ctx.loadBible(), ctx.loadMentions()]).then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); else root.querySelectorAll(".passage p[data-ref]").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); }); }).catch(() => {});
-    const now = new Date(), dk = dayKey(now), day = CAL[dk];
+    const now = new Date(), dk = dayKey(now), day = CAL[dk], SI = window.BPM_SEASON?.info(now) || null;
     const fi = feastIndex();
     const saints = fi[dk.slice(5)] || [];
     // today's own readings (Sunday/feast key, else weekday key); fall back to the coming Sunday
@@ -89,9 +92,12 @@
     const rday = rdate && CAL[rdate], rd = rday && READ[rday[5] || rday[6]];
     const P = ctx.P;
     const notable = ctx.PEOPLE.filter((p) => (p._en?.summary ?? p.summary).length > 120 && p.mentions >= 10);
-    const potd = notable[Math.floor((Date.parse(dk) / 864e5) * 7919) % notable.length];
     const cel = day?.[4] || [];
     const main = cel[0];
+    // on a feast of Our Lady, Mary; on a feast of the Lord, the person it is about; otherwise one by the date
+    const feastWho = window.BPM_SEASON?.personFor(SI, main?.[3] && SAINTS[main[3]], P);
+    const potd = (feastWho && P[feastWho]) || notable[Math.floor((Date.parse(dk) / 864e5) * 7919) % notable.length];
+    const litc = SI?.color === "rose" ? "rose" : main?.[1]; // rose on Gaudete and Laetare Sundays
     const G = window.BPM_GAMES;
     // saint of the day: today's memorials/feasts with a write-up
     const sotd = cel.map((c) => c[3] && SAINTS[c[3]] ? { id: c[3], s: SAINTS[c[3]] } : null).filter(Boolean);
@@ -102,13 +108,13 @@
     const tmr = new Date(now); tmr.setDate(tmr.getDate() + 1);
     const tk = dayKey(tmr), trow = CAL[tk], tcel = trow?.[4] || [], tc = tcel.find((c) => c[3] && SAINTS[c[3]]) || tcel[0];
     const feat = G.featured(dk);
-    const colour = COLOURS[main?.[1]] || "var(--gold)";
+    const colour = COLOURS[litc] || "var(--gold)";
     const art = A()?.forDay(dk, day) || null;
     RIT = { dk, gospel: rd?.gospel || null, gospelDay: rdate, game: feat, potd, colour, also: alsoReady, art,
-      title: main ? celTitle(main, day) : T("today"), dateStr, season: day ? T("season." + day[0]) : "", litKey: main?.[1] || "green",
+      title: main ? celTitle(main, day) : T("today"), dateStr, season: day ? T("season." + day[0]) : "", litKey: litc || "green",
       saint: () => (sotd.find(({ s }) => isSaint(s)) || sotd[0] || (also ? { id: also.id, s: also, also: true } : null)),
       teaser: `${X("Tomorrow", "Mañana")}: ${[tc && celTitle(tc, trow), G.featured(tk)?.name].filter(Boolean).join(" · ")}` };
-    const colName = main?.[1] ? (T("colours." + main[1]) !== "colours." + main[1] ? T("colours." + main[1]) : main[1]) : "";
+    const colName = litc ? (T("colours." + litc) !== "colours." + litc ? T("colours." + litc) : litc) : "";
     const seasonLine = day ? `${esc(T("season." + day[0]))}${day[1] ? ` · ${esc(X("Week", "Semana"))} ${day[1]}` : ""}${colName ? ` · <span class="cname">${esc(colName[0].toUpperCase() + colName.slice(1))}</span>` : ""}` : "";
     const lead = leadGames(G), others = lead.filter((g) => g !== feat).slice(0, 2);
     const fplayed = feat && G.playedToday(feat.id);
@@ -120,6 +126,7 @@
         ${art ? A().figure(art, { eager: true, about: true }) : ""}
         <div class="band"></div>
         <div class="htext">
+          ${window.BPM_SEASON?.badge(SI) || ""}
           <span class="eyebrow">${esc(dateStr)}</span>
           <h1>${esc(main ? celTitle(main, day) : T("today"))}</h1>
           ${seasonLine ? `<p class="season"><i class="lcol" aria-hidden="true"></i>${seasonLine}</p>` : ""}
@@ -128,7 +135,7 @@
         <div class="hflame">${H()?.flame() || ""}</div>
         ${window.BPM_SHARE ? `<button class="hshare" id="hshare" aria-label="${esc(X("Share today as a picture", "Compartir el día como imagen"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>${X("Share", "Compartir")}</span></button>` : ""}
       </section>
-
+      ${window.BPM_SEASON?.banner(SI) || ""}
       <section class="start" id="start"></section>
       </div><div class="tcol">
 
@@ -204,7 +211,7 @@
   // the saint in one line: a portrait (or their initial in the day's colour), the name and one sentence; tap for the story
   function saintLine({ id, s, also: isAlso }) {
     const L = (o) => window.I18N.L(o), name = L(s).title || s.name;
-    return `<span class="eyebrow">${isAlso ? X("Also remembered today", "También recordamos hoy") : esc(window.I18N.T("saintOfDay"))}</span>
+    return `<span class="eyebrow">${isAlso ? X("Also remembered today", "También recordamos hoy") : esc(feastLbl(id, s) || window.I18N.T("saintOfDay"))}</span>
       <button class="saintline" data-saintsheet="${esc(id)}">${portrait(id, name)}
         <span><b>${esc(name)}</b><span class="one">${esc(firstSentence(L(s).bio))}</span><span class="more">${X("Read more", "Leer más")} ›</span></span></button>`;
   }
@@ -219,11 +226,11 @@
     if (!s) return;
     const L = (o) => window.I18N.L(o), a = A()?.portrait(id), ctx = C(), who = (s.people || []).filter((x) => ctx.P[x]);
     ctx.sheet(`<div class="sheet">${a ? `<div class="sheetart art">${A().img(a)}</div>` : ""}
-      <span class="eyebrow">${esc(window.I18N.T("saintOfDay"))}${s.years ? ` · ${esc(s.years)}` : ""}</span><h2>${esc(L(s).title || s.name)}</h2>
+      <span class="eyebrow">${esc(feastLbl(id, s) || window.I18N.T("saintOfDay"))}${s.years ? ` · ${esc(s.years)}` : ""}</span><h2>${esc(L(s).title || s.name)}</h2>
       <p>${esc(L(s).bio)}</p>${L(s).quote ? `<blockquote class="say">${esc(L(s).quote)}</blockquote>` : ""}${patronOf(s) ? `<p class="qmeta">${esc(patronOf(s))}</p>` : ""}
       ${who.length ? `<div class="chips">${who.map((x) => ctx.chip(x)).join("")}</div>` : ""}
       ${a ? `<p class="gfoot">${esc(A().credit(a))}</p>` : ""}</div>`);
-    if (isSaint(s)) H()?.collect("saints", id);
+    if (collectable(id, s)) H()?.collect("saints", id);
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-saintsheet]"); if (b) openSaint(b.dataset.saintsheet); });
 
@@ -308,11 +315,11 @@
     const NAME = { word: X("The Word", "La Palabra"), witness: X("A witness", "Un testigo"), play: X("Play", "Jugar"), amen: X("Amen", "Amén") };
     const vhtml = (ref) => { const p = ctx.parseRef(ref); return p && ctx.bibleReady() ? ctx.verses(p).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : "…"; };
     const body = {
-      word: () => `<span class="eyebrow">${r.gospelDay === r.dk ? X("Today's Gospel", "Evangelio de hoy") : X("This Sunday's Gospel", "Evangelio de este domingo")}</span><h2>${esc(ctx.refLabel(r.gospel))}</h2>
+      word: () => `${window.BPM_SEASON?.ritualNote() || ""}<span class="eyebrow">${r.gospelDay === r.dk ? X("Today's Gospel", "Evangelio de hoy") : X("This Sunday's Gospel", "Evangelio de este domingo")}</span><h2>${esc(ctx.refLabel(r.gospel))}</h2>
         ${T("scriptureEnglish") ? `<p class="qmeta">${esc(T("scriptureEnglish"))}</p>` : ""}
         <div class="passage"><p id="rverses">${vhtml(r.gospel)}</p></div>
         <div class="gbtns"><button class="ghost" data-speak-ref="${esc(r.gospel)}">${esc(T("listen"))}</button><a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">${X("Official readings (USCCB)", "Leer en español (USCCB)")} ↗</a></div>`,
-      witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(T("saintOfDay"))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
+      witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(feastLbl(saint.id, saint.s) || T("saintOfDay"))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
           ${saint.s.years ? `<p class="qmeta">${esc(saint.s.years)}</p>` : ""}<p>${esc(L(saint.s).bio)}</p>${L(saint.s).quote ? `<blockquote>${esc(L(saint.s).quote)}</blockquote>` : ""}${patronOf(saint.s) ? `<p class="qmeta">${esc(patronOf(saint.s))}</p>` : ""}`
         : `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(r.potd.era)}</p><p>${esc(r.potd.summary)}</p>`),
       play: () => `<span class="eyebrow">${X("Today's featured game", "El juego destacado de hoy")}</span><div class="rgame" style="--gc:${GCOL[r.game.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(r.game.id)}</span><h2>${esc(r.game.name)}</h2><p>${esc(r.game.desc)}</p></div>
@@ -348,7 +355,7 @@
         if (r.gospelDay === r.dk) timer = setTimeout(() => h.mark("gospel", r.dk), 10000);
         if (!ctx.bibleReady()) ctx.loadBible().then(() => { const p = $("#rverses", el); if (p) p.innerHTML = vhtml(r.gospel); }).catch(() => {});
       }
-      if (id === "witness" && saint && isSaint(saint.s)) got("saint", saint.id);
+      if (id === "witness" && saint && collectable(saint.id, saint.s)) got("saint", saint.id);
       $("#rnext", el).focus({ preventScroll: true });
     }
     function stepArt(id) {

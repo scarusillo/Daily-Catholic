@@ -1,0 +1,61 @@
+/* The Church's year (season.js): the Advent wreath on Today, the holy-day banner, "This season" on Pray,
+   and a thin line in the day's liturgical colour under the header. */
+
+/* the day's colour, a little brighter at night so it still reads on the dark bar */
+:root { --season-c: transparent; }
+:root[data-lit="violet"] { --season-c: #6b3fa0; }
+:root[data-lit="rose"] { --season-c: #d97aa6; }
+:root[data-lit="white"] { --season-c: #c9a84a; }
+:root[data-lit="green"] { --season-c: #3c7a4a; }
+:root[data-lit="red"] { --season-c: #b3282d; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-lit="violet"] { --season-c: #a07ad4; }
+  :root:not([data-theme="light"])[data-lit="green"] { --season-c: #5fa36e; }
+  :root:not([data-theme="light"])[data-lit="red"] { --season-c: #e0605f; }
+}
+:root[data-theme="dark"][data-lit="violet"] { --season-c: #a07ad4; }
+:root[data-theme="dark"][data-lit="green"] { --season-c: #5fa36e; }
+:root[data-theme="dark"][data-lit="red"] { --season-c: #e0605f; }
+:root[data-lit] .bar::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none; opacity: .6;
+  background: linear-gradient(90deg, transparent, var(--season-c) 18%, var(--season-c) 82%, transparent); }
+
+/* the wreath badge, sitting on the edge between the painting and the day's name (left: the caption is on the right) */
+.hero .htext { position: relative; }
+.hero .htext:has(.sbadge) > .eyebrow { padding-left: 76px; min-height: 30px; }
+.sbadge { position: absolute; top: -38px; left: 10px; z-index: 2; width: 68px; height: 68px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); background: var(--surface); box-shadow: var(--shadow-2);
+  transition: transform .15s var(--ease); }
+.sbadge:hover { transform: translateY(-1px) scale(1.03); }
+.sbadge:active { transform: scale(.97); }
+.sbadge .wreath { display: block; margin-top: -2px; }
+
+/* candle flames: a slow, small flicker; still when motion is reduced */
+.wreath .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: sflick 2.6s ease-in-out infinite; }
+.wreath .glow { animation: sglow 2.6s ease-in-out infinite; }
+@keyframes sflick { 0%, 100% { transform: scale(1, 1) rotate(0deg); } 30% { transform: scale(.9, 1.08) rotate(-3deg); } 55% { transform: scale(1.05, .94) rotate(2deg); } 80% { transform: scale(.96, 1.04) rotate(-1deg); } }
+@keyframes sglow { 0%, 100% { opacity: .85; } 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .wreath .fl, .wreath .glow { animation: none; } }
+
+.seasonsheet .sbig { display: grid; place-items: center; margin: 4px auto 8px; width: 148px; height: 148px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--gold-bright) 16%, var(--surface)), var(--surface) 70%); }
+.seasonsheet h3 { margin-top: var(--s4); }
+.seasonsheet .rprayer { margin: var(--s3) 0; font-size: 1.08rem; line-height: 1.55; }
+
+/* the holy-day note under the hero: calm, never alarm red */
+.hdo { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; padding: 12px 14px; border-radius: var(--r);
+  border: 1px solid var(--line); border-left: 4px solid color-mix(in srgb, var(--gold-bright) 70%, var(--line)); background: var(--surface); font-family: var(--font-ui); }
+.hdo.on { background: color-mix(in srgb, var(--gold-bright) 9%, var(--surface)); border-color: color-mix(in srgb, var(--gold-bright) 45%, var(--line)); border-left-color: var(--gold-bright); }
+.hdoic svg, .hdoline svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.hdot { display: grid; gap: 2px; }
+.hdot b { font-size: 1.02rem; line-height: 1.25; color: var(--fg); }
+.hdot span { color: var(--muted); font-size: .94rem; line-height: 1.35; }
+.hdolink { grid-column: 2; justify-self: start; font-weight: 700; text-decoration: none; padding: 6px 0 2px; min-height: 32px; }
+.hdolink:hover { text-decoration: underline; }
+.today .tcol > .hdo { margin-top: var(--s3); }
+.hdoline { display: flex; gap: 8px; align-items: center; margin: 0 0 var(--s2); font-family: var(--font-ui); font-size: .92rem; color: var(--muted); }
+.hdoline svg { width: 20px; height: 20px; flex: none; }
+
+/* "This season" on Pray */
+.seasonsec .swart { aspect-ratio: 16 / 9; display: grid; place-items: center; background: radial-gradient(circle at 50% 65%, #4a3a6e, #1e1830 75%); }
+.seasonsec .swart .wreath { width: 40%; height: auto; max-width: 120px; }
+.beadcard .after { font-style: italic; margin-top: var(--s2); }
