@@ -188,6 +188,23 @@
     const h = Math.sin((b[0] - a[0]) * t / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin((b[1] - a[1]) * t / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   };
+  // OpenStreetMap often drops the apostrophe ("Saint Johns Church"): put it back for display, only for a known saint's
+  // name followed by Church/Parish/Cathedral…, so "Saint James", "St. Agnes", "St. Francis" and "Saints Peter and Paul" stay as they are
+  const SAINT_NAMES = new Set(("Agatha Albert Ambrose Andrew Ann Anne Anthony Augustine Barbara Bartholomew Basil Bede Benedict Bernard Boniface Brendan Bridget Brigid "
+    + "Casimir Catherine Catharine Cecilia Charles Christopher Clare Clement Columba Columbkille Cyril Dominic Edmund Edward Elizabeth Eugene Frances Gabriel Genevieve "
+    + "Gerard Gertrude Gregory Hedwig Helen Henry Hubert Hugh Ignatius Isidore Jerome Joachim Joan John Joseph Jude Justin Kateri Katherine Kevin Kilian Lawrence Leo "
+    + "Leonard Louis Lucy Luke Malachy Margaret Mark Martha Martin Mary Matthew Michael Monica Norbert Patrick Paul Peter Philip Philomena Pius Raphael Raymond Rita "
+    + "Robert Rocco Rose Sebastian Simon Stephen Teresa Theresa Therese Thomas Timothy Ursula Veronica Victor Vincent William").split(" "));
+  const prettyName = (n) => String(n || "").replace(/^((?:Saint|St\.?) )([A-Z][a-z]+)s(?= (?:Church|Parish|Cathedral|Chapel|Basilica|Shrine|Oratory|Catholic|Roman|R\.? ?C)\b)/,
+    (m, st, nm) => (SAINT_NAMES.has(nm) ? `${st}${nm}'s` : m));
+  // the Eastern Catholic Churches and the Latin Church, as OpenStreetMap tags them
+  const RITES = { byzantine_catholic: ["Byzantine Catholic", "bizantino"], ukrainian_greek_catholic: ["Ukrainian Greek Catholic", "ucraniano grecocatólico"],
+    greek_catholic: ["Greek Catholic", "grecocatólico"], maronite: ["Maronite", "maronita"], melkite: ["Melkite", "melquita"], chaldean_catholic: ["Chaldean Catholic", "caldeo"],
+    "syro-malabar": ["Syro-Malabar", "siro-malabar"], syro_malabar: ["Syro-Malabar", "siro-malabar"], "syro-malankara": ["Syro-Malankara", "siro-malankar"],
+    armenian_catholic: ["Armenian Catholic", "armenio católico"], ruthenian: ["Ruthenian", "rutenio"], coptic_catholic: ["Coptic Catholic", "copto católico"],
+    syriac_catholic: ["Syriac Catholic", "siríaco católico"], romanian_greek_catholic: ["Romanian Greek Catholic", "rumano grecocatólico"],
+    slovak_greek_catholic: ["Slovak Greek Catholic", "eslovaco grecocatólico"], latin: ["Latin", "latino"] };
+  const riteLabel = (r) => { const k = String(r).toLowerCase().replace(/\s+/g, "_"), n = RITES[k]; return n ? X(`${n[0]} rite`, `Rito ${n[1]}`) : X(`${r.replace(/_/g, " ")} rite`, `Rito ${r.replace(/_/g, " ")}`); };
   const isMajor = (name, cathedral) => !!cathedral || /cathedral|basilica|shrine|oratory|friary|monastery|abbey|franciscan|dominican|capuchin|carmel|national shrine|chapel of|adoration/i.test(name || "");
   // the prebuilt list: load the index once, then only the tiles the search circle touches
   async function tileChurches(origin, radiusMi) {
@@ -282,13 +299,13 @@
   }
   async function renderFinder(root, mode = "mass") {
     const ctx = C();
-    const last = ctx.store.get("bpm.finder", { zip: "", radius: 50 });
+    const last = ctx.store.get("bpm.finder", { zip: "", radius: 10 });
     const conf = mode === "confession";
     root.innerHTML = `<div class="hub finder">
       <div class="levels" role="group" aria-label="${X("What are you looking for?", "¿Qué buscas?")}"><a href="#mass" class="${conf ? "" : "on"}">${X("Mass", "Misa")}</a><a href="#confess" class="${conf ? "on" : ""}">${X("Confession", "Confesión")}</a><a href="#myparish">${X("My parish", "Mi parroquia")}</a></div>
       <div class="ghead"><h1>${conf ? X("Find Confession", "Buscar Confesión") : X("Find a Mass", "Buscar Misa")}</h1></div>
       <p class="lede">${conf
-        ? X("Catholic churches near you where you can go to Confession. Churches with listed confession times come first, then cathedrals, shrines and friaries, which usually hear confessions on weekdays too.", "Iglesias católicas cerca de ti donde puedes confesarte. Primero aparecen las que tienen horario de confesiones publicado y luego catedrales, santuarios y conventos, que suelen confesar también entre semana.")
+        ? X("Catholic churches near you where you can go to Confession. Churches with listed confession times come first, then the closest ones; cathedrals, shrines and friaries, which often hear confessions on weekdays too, move up a little and are marked.", "Iglesias católicas cerca de ti donde puedes confesarte. Primero aparecen las que tienen horario de confesiones publicado y luego las más cercanas; las catedrales, santuarios y conventos, que suelen confesar también entre semana, suben un poco y van marcados.")
         : X("Catholic churches near you, closest first, with Mass times where they're listed, a link to each parish and directions.", "Iglesias católicas cerca de ti, de la más cercana a la más lejana, con horarios de Misa cuando están disponibles, el enlace a cada parroquia y cómo llegar.")}</p>
       <form id="ffind" class="findform">
         <label for="fzip">${X("ZIP code", "Código postal")}</label>
@@ -324,26 +341,30 @@
       }
       const seen = new Set();
       const today = new Date().getDay();
-      const rank = (r) => (!conf ? 0 : r.conf ? (onDay(r.conf, today) ? 0 : 1) : r.major ? 2 : 3);
+      const rank = (r) => (!conf ? 0 : r.conf ? (onDay(r.conf, today) ? 0 : 1) : 2);
       const rows = found.filter((r) => r.name && r.lat != null)
         .filter((r) => { const k = r.name + "|" + r.lat.toFixed(3) + r.lon.toFixed(3); if (seen.has(k)) return false; seen.add(k); return true; })
-        .filter((r) => r.d <= radius)
-        // in Confession mode, nearby churches with listed or likely weekday times rise above distant ones
-        .sort((a, b) => {
-          const ka = conf && a.d <= 10 ? rank(a) : 4, kb = conf && b.d <= 10 ? rank(b) : 4;
-          return ka - kb || a.d - b.d;
-        });
-      msg.textContent = rows.length
-        ? X(`${rows.length} Catholic church${rows.length === 1 ? "" : "es"} within ${radius} miles of ${label}.`, `${rows.length} iglesia${rows.length === 1 ? "" : "s"} católica${rows.length === 1 ? "" : "s"} a menos de ${radius} millas de ${label}.`)
+        .filter((r) => r.d <= radius);
+      // in Confession mode, nearby churches with listed confession times come first. A cathedral, shrine or friary
+      // (often weekday confessions) is ranked as if it were MAJOR_MI closer, so it can pass a slightly nearer parish but
+      // never jumps over the parishes down the road; Latin and Eastern Catholic churches are listed alike
+      const MAJOR_MI = 1.5;
+      const key = (r) => (!conf || r.d > 10 ? 4 : rank(r));
+      const near = (r) => (conf && r.major && !r.conf && r.d <= 10 ? Math.max(0, r.d - MAJOR_MI) : r.d);
+      rows.sort((a, b) => key(a) - key(b) || near(a) - near(b) || a.d - b.d);
+      const shown = rows.slice(0, 300), unsure = shown.filter((r) => !r.confirmed).length;
+      msg.textContent = shown.length
+        ? X(`${shown.length} church${shown.length === 1 ? "" : "es"} within ${radius} miles of ${label}${!unsure ? "" : unsure === shown.length ? " (not marked Catholic on the map)" : `, including ${unsure} not marked Catholic on the map`}.`,
+          `${shown.length} iglesia${shown.length === 1 ? "" : "s"} a menos de ${radius} millas de ${label}${!unsure ? "" : unsure === shown.length ? ` (no figura${unsure === 1 ? "" : "n"} como católica${unsure === 1 ? "" : "s"} en el mapa)` : unsure === 1 ? ", incluida 1 que no figura como católica en el mapa" : `, incluidas ${unsure} que no figuran como católicas en el mapa`}.`)
         : X(`No Catholic churches found within ${radius} miles of ${label}. Try a larger distance.`, `No se encontraron iglesias católicas a menos de ${radius} millas de ${label}. Prueba una distancia mayor.`);
-      $("#flist", root).innerHTML = rows.slice(0, 300).map((r) => {
-        const q = encodeURIComponent(`${r.name} ${r.city} ${conf ? X("confession times", "horario de confesiones") : X("Mass times", "horario de misas")}`);
+      $("#flist", root).innerHTML = shown.map((r) => {
+        const q = encodeURIComponent(`${prettyName(r.name)} ${r.city} ${conf ? X("confession times", "horario de confesiones") : X("Mass times", "horario de misas")}`);
         const confToday = conf && onDay(r.conf, today);
-        return `<li class="church"><div class="ctop"><b>${esc(r.name)}</b><span class="dist">${r.d < 10 ? r.d.toFixed(1) : Math.round(r.d)} mi</span></div>
+        return `<li class="church"><div class="ctop"><b>${esc(prettyName(r.name))}</b><span class="dist">${r.d < 10 ? r.d.toFixed(1) : Math.round(r.d)} mi</span></div>
           ${confToday ? `<span class="badge-today">${X("Confession listed today", "Confesiones hoy")}</span>` : conf && !r.conf && r.major ? `<span class="badge-likely">${X("Often has weekday confession", "Suele confesar entre semana")}</span>` : ""}
           ${r.addr ? `<div class="qmeta">${esc(r.addr)}</div>` : ""}
           ${r.confirmed ? "" : `<div class="qmeta cnote">${X("Not marked Catholic on the map — check the parish website", "No figura como católica en el mapa — revisa el sitio de la parroquia")}</div>`}
-          ${r.rite && !/^(catholic|roman_catholic)$/.test(r.rite) ? `<div class="qmeta">${X("", "rito ")}${esc(r.rite.replace(/_/g, " "))}${X(" rite", "")}</div>` : ""}
+          ${r.rite && !/^(catholic|roman_catholic)$/.test(r.rite) ? `<div class="qmeta">${esc(riteLabel(r.rite))}</div>` : ""}
           ${conf && r.conf ? `<div class="mtimes"><span class="eyebrow">${X("Confession times (as listed)", "Horario de confesiones (según el mapa)")}</span>${esc(prettyTimes(r.conf))}</div>` : ""}
           ${r.times ? `<div class="mtimes"><span class="eyebrow">${X("Mass times (as listed)", "Horario de Misas (según el mapa)")}</span>${esc(prettyTimes(r.times))}</div>` : ""}
           <div class="chips">

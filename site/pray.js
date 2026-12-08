@@ -8,7 +8,17 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const SUBS = [["pray", "prayers"], ["rosary", "rosary"], ["chaplet", "chapletShort"], ["confession", "confession"], ["massguide", "theMass"]];
   let PR = null, CONF = null, MASSG = null;
-  const subnav = (cur) => `<nav class="subnav">${SUBS.map(([id, k]) => `<a href="#${id}" class="${id === cur ? "on" : ""}">${esc(T(k))}</a>`).join("")}</nav>`;
+  // on a phone the tabs scroll sideways: keep the open one in view, and fade the edge that has more tabs past it
+  function tabHint() {
+    document.querySelectorAll(".view:not([hidden]) .subnav").forEach((nav) => {
+      const a = nav.querySelector("a.on");
+      if (a) { const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect(); if (r.right > n.right || r.left < n.left) nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2; }
+      const edge = () => { nav.classList.toggle("more-r", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2); nav.classList.toggle("more-l", nav.scrollLeft > 2); };
+      if (!nav.dataset.hint) { nav.dataset.hint = "1"; nav.addEventListener("scroll", edge, { passive: true }); }
+      edge();
+    });
+  }
+  const subnav = (cur) => (queueMicrotask(tabHint), `<nav class="subnav">${SUBS.map(([id, k]) => `<a href="#${id}" class="${id === cur ? "on" : ""}">${esc(T(k))}</a>`).join("")}</nav>`);
   const lines = (arr) => (arr || []).map((x) => `<p>${esc(x)}</p>`).join("");
   const refBtn = (r) => (r ? `<button class="ref" data-ref="${esc(r)}">${esc(C().refLabel(r))}</button>` : "");
 
