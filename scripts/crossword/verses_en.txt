@@ -1,0 +1,416 @@
+# The Daily Catholic: Bible Mini crossword, everyday words with Scripture fill-in clues.
+# Drafted by verse_clues.py from the World English Bible (Catholic Edition), then chosen and checked by hand.
+# Same format as en.txt: WORD | clue | link | flags
+AWAY | 'They had no root, they withered ___' (Matthew 13:6) | mat 13:6
+SONS | 'A certain man had two ___' (Luke 15:11) | luk 15:11
+KNOW | 'Therefore by their fruits you will ___ them' (Matthew 7:20) | mat 7:20
+DAYS | 'Forty ___, being tempted by the devil' (Luke 4:2) | luk 4:2
+PUT | 'They ___ new wine into fresh wineskins' (Mark 2:22) | mrk 2:22
+GOOD | 'Others fell on ___ soil and yielded fruit' (Matthew 13:8) | mat 13:8
+EVERY | '___ mountain and hill will be brought low' (Luke 3:5) | luk 3:5
+SAW | 'They all ___ him and were troubled' (Mark 6:50) | mrk 6:50
+WORDS | 'The disciples were amazed at his ___' (Mark 10:24) | mrk 10:24
+SAY | 'Who do you ___ that I am?' (Matthew 16:15) | mat 16:15
+EYES | 'Blessed are your ___, for they see' (Matthew 13:16) | mat 13:16
+TELL | 'I ___ you, don't swear at all' (Matthew 5:34) | mat 5:34
+YEARS | 'It took forty six ___ to build this temple!' (John 2:20) | jhn 2:20
+YEAR | 'To proclaim the acceptable ___ of the Lord' (Luke 4:19) | luk 4:19
+LEFT | 'They immediately ___ their nets and followed him' (Matthew 4:20) | mat 4:20
+YOUNG | 'Go and search diligently for the ___ child' (Matthew 2:8) | mat 2:8
+THING | 'Can any good ___ come out of Nazareth?' (John 1:46) | jhn 1:46
+DEAD | 'The child is not ___, but is asleep' (Mark 5:39) | mrk 5:39
+LIVED | 'The Word became flesh and ___ among us' (John 1:14) | jhn 1:14
+TAKEN | 'One will be ___ and one will be left' (Matthew 24:40) | mat 24:40
+BACK | 'He went away, washed, and came ___ seeing' (John 9:7) | jhn 9:7
+NIGHT | 'Master, we worked all ___ and caught nothing' (Luke 5:5) | luk 5:5
+TOLD | 'He ___ me everything that I have done' (John 4:39) | jhn 4:39
+STOOD | 'All the multitude ___ on the beach' (Matthew 13:2) | mat 13:2
+CAST | 'Why weren't we able to ___ it out?' (Matthew 17:19) | mat 17:19
+MUCH | 'Aren't you of ___ more value than they?' (Matthew 6:26) | mat 6:26
+FELL | 'Others ___ on good soil and yielded fruit' (Matthew 13:8) | mat 13:8
+LONG | 'How ___ will you hold us in suspense?' (John 10:24) | jhn 10:24
+WHOLE | 'As many as touched it were made ___' (Matthew 14:36) | mat 14:36
+SINS | 'If your brother ___ against you, rebuke him' (Luke 17:3) | luk 17:3
+MONTH | 'This is the sixth ___ with her who was called barren' (Luke 1:36) | luk 1:36
+BUILT | 'He loves our nation, and he ___ our synagogue for us' (Luke 7:5) | luk 7:5
+WINE | Jesus changed water into it at Cana | jhn 2:9
+LAID | 'Again he ___ his hands on his eyes' (Mark 8:25) | mrk 8:25
+WAYS | 'The crooked will become straight, and the rough ___ smooth' (Luke 3:5) | luk 3:5
+ASKED | 'They woke him up and ___ him' (Mark 4:38) | mrk 4:38
+KNOWN | 'Each tree is ___ by its own fruit' (Luke 6:44) | luk 6:44
+FOOD | 'The laborer is worthy of his ___' (Matthew 10:10) | mat 10:10
+SHOW | 'How do you say, ___ us the Father'?' (John 14:9) | jhn 14:9
+FAR | 'You are not ___ from God's Kingdom' (Mark 12:34) | mrk 12:34
+FIND | 'You will ___ rest for your souls' (Matthew 11:29) | mat 11:29
+WOMEN | 'Two ___ will be grinding at the mill' (Matthew 24:41) | mat 24:41
+MALE | 'From the beginning of the creation, God made them ___ and female' (Mark 10:6) | mrk 10:6
+TIMES | 'Before the rooster crows, you will deny me three ___' (Matthew 26:75) | mat 26:75
+LAY | 'They begged him to ___ his hand on him' (Mark 7:32) | mrk 7:32
+BEGAN | 'Again he ___ to teach by the seaside' (Mark 4:1) | mrk 4:1
+ABLE | 'Why weren't we ___ to cast it out?' (Matthew 17:19) | mat 17:19
+FLED | 'All the disciples left him and ___' (Matthew 26:56) | mat 26:56
+CALL | 'Go, ___ your husband, and come here' (John 4:16) | jhn 4:16
+CRIED | 'He ___ out with a loud voice' (Luke 4:33) | luk 4:33
+KIND | 'He is ___ toward the unthankful and evil' (Luke 6:35) | luk 6:35
+SAVE | 'He can't ___ himself' (Matthew 27:42) | mat 27:42
+SAT | 'As they ___ and were eating, Jesus said' (Mark 14:18) | mrk 14:18
+FORTY | '___ days, being tempted by the devil' (Luke 4:2) | luk 4:2
+LIVES | 'By your endurance you will win your ___' (Luke 21:19) | luk 21:19
+GATES | 'Our feet are standing within your ___, Jerusalem!' (Psalm 122:2) | psa 122:2
+LANDS | 'Shout for joy to the Lord, all you ___!' (Psalm 100:1) | psa 100:1
+AROSE | 'He ___ and departed to his house' (Matthew 9:7) | mat 9:7
+TREES | 'See the fig tree and all the ___' (Luke 21:29) | luk 21:29
+GOING | 'Lord, we don't know where you are ___' (John 14:5) | jhn 14:5
+BORE | 'He took our infirmities and ___ our diseases' (Matthew 8:17) | mat 8:17
+HOLD | 'How long will you ___ us in suspense?' (John 10:24) | jhn 10:24
+MEET | 'Behold, all the city came out to ___ Jesus' (Matthew 8:34) | mat 8:34
+ONES | 'The Kingdom of Heaven belongs to ___ like these' (Matthew 19:14) | mat 19:14
+HALF | 'Behold, Lord, ___ of my goods I give to the poor' (Luke 19:8) | luk 19:8
+LOOK | 'They will ___ on him whom they pierced' (John 19:37) | jhn 19:37
+NORTH | 'You have created the ___ and the south' (Psalm 89:12) | psa 89:12
+LIPS | 'My mouth shall praise you with joyful ___' (Psalm 63:5) | psa 63:5
+EARS | 'Whoever has ___ to hear, let him hear' (Mark 4:9) | mrk 4:9
+SIT | '___ here, while I go there and pray' (Matthew 26:36) | mat 26:36
+LEAVE | 'I will not ___ you orphans' (John 14:18) | jhn 14:18
+ATE | 'Our fathers ___ the manna in the wilderness' (John 6:31) | jhn 6:31
+NEVER | 'I will tell them, I ___ knew you' (Matthew 7:23) | mat 7:23
+SAVED | 'He ___ others, but he can't save himself' (Matthew 27:42) | mat 27:42
+BREAK | 'He won't ___ a bruised reed' (Matthew 12:20) | mat 12:20
+RISE | 'On the third day he will ___ again' (Mark 10:34) | mrk 10:34
+IDOLS | 'You shall make no cast ___ for yourselves' (Exodus 34:17) | exo 34:17
+FAVOR | 'Don't be afraid, Mary, for you have found ___ with God' (Luke 1:30) | luk 1:30
+SHAME | 'Their faces shall never be covered with ___' (Psalm 34:5) | psa 34:5
+ANGRY | 'He was ___ and would not go in' (Luke 15:28) | luk 15:28
+BOUND | 'Annas sent him ___ to Caiaphas, the high priest' (John 18:24) | jhn 18:24
+LOVED | 'Now Jesus ___ Martha, and her sister, and Lazarus' (John 11:5) | jhn 11:5
+SOUTH | 'Abram traveled, still going on toward the ___' (Genesis 12:9) | gen 12:9
+CARRY | '___ no purse, nor wallet, nor sandals' (Luke 10:4) | luk 10:4
+SMALL | 'Other ___ boats were also with him' (Mark 4:36) | mrk 4:36
+SWORE | 'The oath which he ___ to Abraham our father' (Luke 1:73) | luk 1:73
+NAMED | 'They came to a place which was ___ Gethsemane' (Mark 14:32) | mrk 14:32
+HATE | 'Love your enemies, do good to those who ___ you' (Luke 6:27) | luk 6:27
+FOOT | 'If your ___ causes you to stumble, cut it off' (Mark 9:45) | mrk 9:45
+KNOWS | 'No one ___ the Son, except the Father' (Matthew 11:27) | mat 11:27
+EATEN | 'Those who had ___ were about four thousand' (Mark 8:9) | mrk 8:9
+SOULS | 'You will find rest for your ___' (Matthew 11:29) | mat 11:29
+BROKE | 'She ___ the jar and poured it over his head' (Mark 14:3) | mrk 14:3
+NEXT | 'The ___ day, he saw Jesus coming to him, and said' (John 1:29) | jhn 1:29
+WROTE | 'He asked for a writing tablet, and ___' (Luke 1:63) | luk 1:63
+NAMES | 'Now the ___ of the twelve apostles are these' (Matthew 10:2) | mat 10:2
+HAIR | 'Not a ___ of your head will perish' (Luke 21:18) | luk 21:18
+KNEW | 'He himself ___ what was in man' (John 2:25) | jhn 2:25
+FACES | 'Becoming terrified, they bowed their ___ down to the earth' (Luke 24:5) | luk 24:5
+BOWED | 'When they saw him, they ___ down to him' (Matthew 28:17) | mat 28:17
+EARLY | 'Abraham rose ___ in the morning, and saddled his donkey' (Genesis 22:3) | gen 22:3
+BED | 'The door is now shut, and my children are with me in ___' (Luke 11:7) | luk 11:7
+SOLD | 'Aren't two sparrows ___ for an assarion coin?' (Matthew 10:29) | mat 10:29
+EVER | 'Nothing like this has ___ been seen in Israel!' (Matthew 9:33) | mat 9:33
+COVER | 'He will ___ you with his feathers' (Psalm 91:4) | psa 91:4
+LAMBS | 'Behold, I send you out as ___ among wolves' (Luke 10:3) | luk 10:3
+DOORS | 'Jesus came, the ___ being locked, and stood in the middle, and said' (John 20:26) | jhn 20:26
+DRY | 'He turned the sea into ___ land' (Psalm 66:6) | psa 66:6
+LOVES | 'He who ___ his life will lose it' (John 12:25) | jhn 12:25
+WANT | 'If you ___, let's make three tents here' (Matthew 17:4) | mat 17:4
+THINK | 'Why do you ___ evil in your hearts?' (Matthew 9:4) | mat 9:4
+NEED | 'Buy what things we ___ for the feast' (John 13:29) | jhn 13:29
+SIGNS | 'These ___ will accompany those who believe' (Mark 16:17) | mrk 16:17
+LOUD | 'He cried out with a ___ voice' (Luke 4:33) | luk 4:33
+SIXTY | 'Some one hundred times as much, some ___, and some thirty' (Matthew 13:8) | mat 13:8
+TENTS | 'If you want, let's make three ___ here' (Matthew 17:4) | mat 17:4
+AGE | 'In the ___ to come eternal life' (Mark 10:30) | mrk 10:30
+MOVED | 'When he saw him, he was ___ with compassion' (Luke 10:33) | luk 10:33
+GOATS | 'The high mountains are for the wild ___' (Psalm 104:18) | psa 104:18
+TOP | 'Now the tunic was without seam, woven from the ___ throughout' (John 19:23) | jhn 19:23
+APART | 'What therefore God has joined together, don't let man tear ___' (Matthew 19:6) | mat 19:6
+POUR | '___ out your heart before him' (Psalm 62:8) | psa 62:8
+WINGS | 'Hide me under the shadow of your ___' (Psalm 17:8) | psa 17:8
+DRAW | 'A woman of Samaria came to ___ water' (John 4:7) | jhn 4:7
+LYING | 'Come, see the place where the Lord was ___' (Matthew 28:6) | mat 28:6
+FRONT | 'He took them, and ate in ___ of them' (Luke 24:43) | luk 24:43
+SHOWN | 'He has ___ strength with his arm' (Luke 1:51) | luk 1:51
+FIFTH | 'There was evening and there was morning, a ___ day' (Genesis 1:23) | gen 1:23
+OATH | 'Again he denied it with an ___' (Matthew 26:72) | mat 26:72
+PAY | 'When they couldn't ___, he forgave them both' (Luke 7:42) | luk 7:42
+FAIL | 'I prayed for you, that your faith wouldn't ___' (Luke 22:32) | luk 22:32
+SOON | '___ afterwards, he went to a city called Nain' (Luke 7:11) | luk 7:11
+MINE | 'All things that the Father has are ___' (John 16:15) | jhn 16:15
+ORDER | 'When he returns, he finds it swept and put in ___' (Luke 11:25) | luk 11:25
+CEASE | 'Where there are various languages, they will ___' (1 Corinthians 13:8) | 1co 13:8
+GREW | 'The thorns ___ up and choked them' (Matthew 13:7) | mat 13:7
+HARM | 'Is it lawful on the Sabbath to do good, or to do ___?' (Luke 6:9) | luk 6:9
+TENTH | 'It was about the ___ hour' (John 1:39) | jhn 1:39
+ONCE | 'At ___ Jesus gave them permission' (Mark 5:13) | mrk 5:13
+NOISE | 'There is the ___ of war in the camp' (Exodus 32:17) | exo 32:17
+THREW | 'They ___ him out' (John 9:34) | jhn 9:34
+NEEDY | 'Sell what you have and give gifts to the ___' (Luke 12:33) | luk 12:33
+HATED | 'You will be ___ by all men for my name's sake' (Luke 21:17) | luk 21:17
+MET | 'As they went to tell his disciples, behold, Jesus ___ them, saying' (Matthew 28:9) | mat 28:9
+EXALT | 'My father's God, and I will ___ him' (Exodus 15:2) | exo 15:2
+SEAT | 'The scribes and the Pharisees sit on Moses' ___' (Matthew 23:2) | mat 23:2
+STARS | 'There will be signs in the sun, moon, and ___' (Luke 21:25) | luk 21:25
+PLAIN | 'Lot chose the ___ of the Jordan for himself' (Genesis 13:11) | gen 13:11
+HARD | 'This is a ___ saying!' (John 6:60) | jhn 6:60
+MOON | 'There will be signs in the sun, ___, and stars' (Luke 21:25) | luk 21:25
+DIES | 'If it ___, it bears much fruit' (John 12:24) | jhn 12:24
+FLOUR | 'You shall make them of fine wheat ___' (Exodus 29:2) | exo 29:2
+HILLS | 'O you mountains and ___, bless the Lord!' (Daniel 3:75) | dan 3:75
+WRONG | 'He answered one of them, Friend, I am doing you no ___' (Matthew 20:13) | mat 20:13
+LACK | 'What do I still ___?' (Matthew 19:20) | mat 19:20
+ENDS | 'All the ___ of the earth shall fear him' (Psalm 67:7) | psa 67:7
+LARGE | 'He will himself show you a ___ upper room furnished and ready' (Mark 14:15) | mrk 14:15
+LAWS | 'I will put my ___ into their mind' (Hebrews 8:10) | heb 8:10
+USE | 'In praying, don't ___ vain repetitions as the Gentiles do' (Matthew 6:7) | mat 6:7
+CHOSE | 'Lot ___ the Plain of the Jordan for himself' (Genesis 13:11) | gen 13:11
+HEARS | 'Whatever he ___, he will speak' (John 16:13) | jhn 16:13
+BUY | '___ what things we need for the feast' (John 13:29) | jhn 13:29
+BEG | 'They began to ___ him to depart from their region' (Mark 5:17) | mrk 5:17
+GROW | 'Consider the lilies of the field, how they ___' (Matthew 6:28) | mat 6:28
+SLEPT | 'Now while the bridegroom delayed, they all slumbered and ___' (Matthew 25:5) | mat 25:5
+DREW | 'Which, when it was filled, fishermen ___ up on the beach' (Matthew 13:48) | mat 13:48
+SNARE | 'Let their table before them become a ___' (Psalm 69:22) | psa 69:22
+TURNS | 'He ___ it wherever he desires' (Proverbs 21:1) | pro 21:1
+EATS | 'This man welcomes sinners, and ___ with them' (Luke 15:2) | luk 15:2
+STEPS | 'My ___ have held fast to your paths' (Psalm 17:5) | psa 17:5
+LIONS | 'My soul is among ___' (Psalm 57:4) | psa 57:4
+PAST | 'How unsearchable are his judgments, and his ways ___ tracing out!' (Romans 11:33) | rom 11:33
+MEANS | 'You go and learn what this ___' (Matthew 9:13) | mat 9:13
+LOW | 'Every mountain and hill will be brought ___' (Luke 3:5) | luk 3:5
+DRANK | 'They all ___ of it' (Mark 14:23) | mrk 14:23
+FAINT | 'They will walk, and not ___' (Isaiah 40:31) | isa 40:31
+HID | 'I was afraid, and went away and ___ your talent in the earth' (Matthew 25:25) | mat 25:25
+OUGHT | 'There are six days in which men ___ to work' (Luke 13:14) | luk 13:14
+BLUE | '___, purple, scarlet, fine linen, goats' hair' (Exodus 25:4) | exo 25:4
+PATHS | 'Make his ___ straight!' (Matthew 3:3) | mat 3:3
+SIXTH | 'It was about the ___ hour' (John 4:6) | jhn 4:6
+FALLS | 'A house divided against itself ___' (Luke 11:17) | luk 11:17
+THICK | '___ darkness was under his feet' (Psalm 18:9) | psa 18:9
+OXEN | 'Yes, you have rescued me from the horns of the wild ___' (Psalm 22:21) | psa 22:21
+LOOKS | 'He ___ like him' (John 9:9) | jhn 9:9
+BIRD | 'Our soul has escaped like a ___ out of the fowler's snare' (Psalm 124:7) | psa 124:7
+AROMA | 'The Lord smelled the pleasant ___' (Genesis 8:21) | gen 8:21
+USED | 'They had brick for stone, and they ___ tar for mortar' (Genesis 11:3) | gen 11:3
+TORN | 'Even though there were so many, the net wasn't ___' (John 21:11) | jhn 21:11
+REPAY | 'Whatever you spend beyond that, I will ___ you when I return' (Luke 10:35) | luk 10:35
+TEARS | 'Immediately the father of the child cried out with ___' (Mark 9:24) | mrk 9:24
+GOODS | 'Soul, you have many ___ laid up for many years' (Luke 12:19) | luk 12:19
+TORE | 'The high priest ___ his clothing, saying' (Matthew 26:65) | mat 26:65
+DUTY | 'We have done our ___' (Luke 17:10) | luk 17:10
+SITS | 'Isn't it he who ___ at the table?' (Luke 22:27) | luk 22:27
+VALOR | 'The Lord is with you, you mighty man of ___!' (Judges 6:12) | jdg 6:12
+SEEKS | 'He who ___ his life will lose it' (Matthew 10:39) | mat 10:39
+BURY | 'Lord, allow me first to go and ___ my father' (Matthew 8:21) | mat 8:21
+HEAVY | 'He came again and found them sleeping, for their eyes were ___' (Matthew 26:43) | mat 26:43
+CUBIT | 'Which of you by being anxious can add a ___ to his height?' (Luke 12:25) | luk 12:25
+SURE | 'How can I be ___ of this?' (Luke 1:18) | luk 1:18
+ADD | 'Which of you by being anxious, can ___ one moment to his lifespan?' (Matthew 6:27) | mat 6:27
+PITY | 'He will have ___ on the poor and needy' (Psalm 72:13) | psa 72:13
+DARK | 'It was now ___, and Jesus had not come to them' (John 6:17) | jhn 6:17
+VOWS | 'Pay your ___ to the Most High' (Psalm 50:14) | psa 50:14
+NINTH | 'About the ___ hour Jesus cried with a loud voice, saying' (Matthew 27:46) | mat 27:46
+MIDST | 'He, standing in the ___ of them, said' (Daniel 13:48) | dan 13:48
+FINDS | 'Blessed is he who ___ no occasion for stumbling in me' (Matthew 11:6) | mat 11:6
+HIRED | 'Make me as one of your ___ servants' (Luke 15:19) | luk 15:19
+SHINE | 'To ___ on those who sit in darkness and the shadow of death' (Luke 1:79) | luk 1:79
+PORCH | 'He went out on the ___, and the rooster crowed' (Mark 14:68) | mrk 14:68
+CALLS | 'He ___ his own sheep by name and leads them out' (John 10:3) | jhn 10:3
+ALOUD | 'My tongue will sing ___ of your righteousness' (Psalm 51:14) | psa 51:14
+LAMPS | 'The wise took oil in their vessels with their ___' (Matthew 25:4) | mat 25:4
+CAVE | 'Now it was a ___, and a stone lay against it' (John 11:38) | jhn 11:38
+WAIST | 'He took a towel and wrapped a towel around his ___' (John 13:4) | jhn 13:4
+FEARS | 'What man is he who ___ the Lord?' (Psalm 25:12) | psa 25:12
+VISIT | 'Sick, and in prison, and you didn't ___ me' (Matthew 25:43) | mat 25:43
+HASTE | 'She came in immediately with ___ to the king and requested' (Mark 6:25) | mrk 6:25
+ASIDE | 'Arose from supper, and laid ___ his outer garments' (John 13:4) | jhn 13:4
+HEED | 'Take ___ what you hear' (Mark 4:24) | mrk 4:24
+TRIED | 'They ___ to seize him, but they feared the multitude' (Mark 12:12) | mrk 12:12
+DUE | 'You give them their food in ___ season' (Psalm 145:15) | psa 145:15
+WORSE | 'Sin no more, so that nothing ___ happens to you' (John 5:14) | jhn 5:14
+KNEES | 'Simon Peter, when he saw it, fell down at Jesus' ___, saying' (Luke 5:8) | luk 5:8
+HURT | 'Nothing will in any way ___ you' (Luke 10:19) | luk 10:19
+PRESS | 'Master, the multitudes ___ and jostle you, and you say, Who touched me?' (Luke 8:45) | luk 8:45
+DROVE | 'Immediately the Spirit ___ him out into the wilderness' (Mark 1:12) | mrk 1:12
+ARMS | 'Taking him in his ___, he said to them' (Mark 9:36) | mrk 9:36
+TREAD | 'You will ___ on the lion and cobra' (Psalm 91:13) | psa 91:13
+LOWER | 'You made him a little ___ than the angels' (Hebrews 2:7) | heb 2:7
+AFAR | 'When he saw Jesus from ___, he ran and bowed down to him' (Mark 5:6) | mrk 5:6
+SOWN | 'This is what was ___ by the roadside' (Matthew 13:19) | mat 13:19
+SEAS | 'The ___, and everything that moves therein!' (Psalm 69:34) | psa 69:34
+WISH | 'I ___ it were already kindled' (Luke 12:49) | luk 12:49
+UTTER | 'I will ___ things hidden from the foundation of the world' (Matthew 13:35) | mat 13:35
+FIRM | 'My covenant will stand ___ with him' (Psalm 89:28) | psa 89:28
+BELT | 'John was clothed with camel's hair and a leather ___ around his waist' (Mark 1:6) | mrk 1:6
+ROAR | 'Let the sea ___, and its fullness!' (Psalm 96:11) | psa 96:11
+MEAN | 'What does this parable ___?' (Luke 8:9) | luk 8:9
+WEAR | 'Nor yet for your body, what you will ___' (Matthew 6:25) | mat 6:25
+ADDED | 'There were ___ that day about three thousand souls' (Acts 2:41) | act 2:41
+TOMBS | 'He lived in the ___' (Mark 5:3) | mrk 5:3
+ASKS | 'Everyone who ___ receives' (Matthew 7:8) | mat 7:8
+MERRY | 'Take your ease, eat, drink, and be ___' (Luke 12:19) | luk 12:19
+OPENS | 'The Lord ___ the eyes of the blind' (Psalm 146:8) | psa 146:8
+FIGS | 'Do you gather grapes from thorns or ___ from thistles?' (Matthew 7:16) | mat 7:16
+EASE | 'Take your ___, eat, drink, and be merry' (Luke 12:19) | luk 12:19
+PLOT | 'Why do the nations rage, and the peoples ___ a vain thing?' (Psalm 2:1) | psa 2:1
+THANK | 'Father, I ___ you that you listened to me' (John 11:41) | jhn 11:41
+WINDS | 'O all you ___, bless the Lord!' (Daniel 3:66) | dan 3:66
+DOGS | 'Yes, even the ___ came and licked his sores' (Luke 16:21) | luk 16:21
+ROCKS | 'The earth quaked and the ___ were split' (Matthew 27:51) | mat 27:51
+BEARS | 'If it dies, it ___ much fruit' (John 12:24) | jhn 12:24
+MUSIC | 'As he came near to the house, he heard ___ and dancing' (Luke 15:25) | luk 15:25
+SAFE | 'Dwell in the land, and enjoy ___ pasture' (Psalm 37:3) | psa 37:3
+GROWS | 'A little yeast ___ through the whole lump' (Galatians 5:9) | gal 5:9
+HARPS | 'On the willows in that land, we hung up our ___' (Psalm 137:2) | psa 137:2
+MAID | 'The ___ who kept the door said to Peter' (John 18:17) | jhn 18:17
+MARRY | 'The children of this age ___ and are given in marriage' (Luke 20:34) | luk 20:34
+PLUCK | 'His disciples began, as they went, to ___ the ears of grain' (Mark 2:23) | mrk 2:23
+KISS | 'He came near to Jesus to ___ him' (Luke 22:47) | luk 22:47
+SHARE | 'Take this and ___ it among yourselves' (Luke 22:17) | luk 22:17
+VALUE | 'Aren't you of much more ___ than they?' (Matthew 6:26) | mat 6:26
+FLY | 'I would ___ away, and be at rest' (Psalm 55:6) | psa 55:6
+COLD | 'O you ___ and heat, bless the Lord!' (Daniel 3:71) | dan 3:71
+ACT | 'It is time to ___, Lord, for they break your law' (Psalm 119:126) | psa 119:126
+LEND | 'Even sinners ___ to sinners, to receive back as much' (Luke 6:34) | luk 6:34
+LOSE | 'He who seeks his life will ___ it' (Matthew 10:39) | mat 10:39
+SAIL | 'He set ___ from Ephesus' (Acts 18:21) | act 18:21
+SPLIT | 'The earth quaked and the rocks were ___' (Matthew 27:51) | mat 27:51
+LODGE | 'He has gone in to ___ with a man who is a sinner' (Luke 19:7) | luk 19:7
+SMELL | 'They have noses, but they don't ___' (Psalm 115:6) | psa 115:6
+HAPPY | 'You will be ___, and it will be well with you' (Psalm 128:2) | psa 128:2
+MOCK | 'All those who see me ___ me' (Psalm 22:7) | psa 22:7
+GRAY | '___ hair is a crown of glory' (Proverbs 16:31) | pro 16:31
+DOG | 'Am I a ___, that you come to me with sticks?' (1 Samuel 17:43) | 1sa 17:43
+POTS | 'Fill the water ___ with water' (John 2:7) | jhn 2:7
+BOIL | 'You shall not ___ a young goat in its mother's milk' (Exodus 34:26) | exo 34:26
+SKIES | 'Your faithfulness reaches to the ___' (Psalm 36:5) | psa 36:5
+REACH | '___ here your finger, and see my hands' (John 20:27) | jhn 20:27
+CRIES | 'She ___ after us' (Matthew 15:23) | mat 15:23
+NOON | 'Evening, morning, and at ___, I will cry out in distress' (Psalm 55:17) | psa 55:17
+SANG | 'The women ___ to one another as they played, and said' (1 Samuel 18:7) | 1sa 18:7
+SHONE | 'The stars ___ in their watches, and were glad' (Baruch 3:34) | bar 3:34
+NEST | 'The birds of the sky ___ by them' (Psalm 104:12) | psa 104:12
+SPEND | 'Whatever you ___ beyond that, I will repay you when I return' (Luke 10:35) | luk 10:35
+NOBLE | 'Many women do ___ things, but you excel them all' (Proverbs 31:29) | pro 31:29
+MIRTH | 'Come now, I will test you with ___' (Ecclesiastes 2:1) | ecc 2:1
+WEEKS | 'In those days I, Daniel, was mourning three whole ___' (Daniel 10:2) | dan 10:2
+FAME | 'They went out and spread abroad his ___ in all that land' (Matthew 9:31) | mat 9:31
+PAID | 'Today I have ___ my vows' (Proverbs 7:14) | pro 7:14
+HERB | 'You will eat the ___ of the field' (Genesis 3:18) | gen 3:18
+BURST | '___ out and sing for joy, yes, sing praises!' (Psalm 98:4) | psa 98:4
+FRESH | 'They put new wine into ___ wineskins' (Mark 2:22) | mrk 2:22
+DYING | 'Teacher, don't you care that we are ___?' (Mark 4:38) | mrk 4:38
+IDLE | 'About the eleventh hour he went out and found others standing ___' (Matthew 20:6) | mat 20:6
+MINDS | 'He opened their ___, that they might understand the Scriptures' (Luke 24:45) | luk 24:45
+WOVEN | 'Now the tunic was without seam, ___ from the top throughout' (John 19:23) | jhn 19:23
+SHOOK | 'Fear of him, the guards ___, and became like dead men' (Matthew 28:4) | mat 28:4
+LOWLY | 'He has put down princes from their thrones, and has exalted the ___' (Luke 1:52) | luk 1:52
+HOLDS | 'Your right hand ___ me up' (Psalm 63:8) | psa 63:8
+EXIST | 'I will sing praises to my God as long as I ___' (Psalm 146:2) | psa 146:2
+BAKED | 'They ___ unleavened cakes of the dough which they brought out of Egypt' (Exodus 12:39) | exo 12:39
+TIED | 'She ___ the scarlet line in the window' (Joshua 2:21) | jos 2:21
+SAD | 'What are you talking about as you walk, and are ___?' (Luke 24:17) | luk 24:17
+RIPE | 'The harvest of the earth is ___!' (Revelation 14:15) | rev 14:15
+TAIL | 'Stretch out your hand, and take it by the ___' (Exodus 4:4) | exo 4:4
+ALIEN | 'I am an ___ in their sight' (Job 19:15) | job 19:15
+BAG | 'Take no ___ for your journey, neither two coats, nor sandals, nor staff' (Matthew 10:10) | mat 10:10
+PLEAD | '___ my cause, and redeem me!' (Psalm 119:154) | psa 119:154
+AGED | 'I understand more than the ___, because I have kept your precepts' (Psalm 119:100) | psa 119:100
+STATE | 'He has looked at the humble ___ of his servant' (Luke 1:48) | luk 1:48
+FREED | 'Woman, you are ___ from your infirmity' (Luke 13:12) | luk 13:12
+LIAR | 'Hates his brother, he is a ___' (1 John 4:20) | 1jn 4:20
+SOWS | 'He who ___ the good seed is the Son of Man' (Matthew 13:37) | mat 13:37
+TELLS | 'He knows that he ___ the truth, that you may believe' (John 19:35) | jhn 19:35
+THIN | 'My body is ___ and lacks fat' (Psalm 109:24) | psa 109:24
+BLOT | 'According to the multitude of your tender mercies, ___ out my transgressions' (Psalm 51:1) | psa 51:1
+BEGUN | 'Having ___ in the Spirit, are you now completed in the flesh?' (Galatians 3:3) | gal 3:3
+AHEAD | 'Having said these things, he went on ___, going up to Jerusalem' (Luke 19:28) | luk 19:28
+SAVES | 'My shield is with God, who ___ the upright in heart' (Psalm 7:10) | psa 7:10
+RENEW | 'You ___ the face of the ground' (Psalm 104:30) | psa 104:30
+HUMAN | 'I speak in ___ terms because of the weakness of your flesh' (Romans 6:19) | rom 6:19
+BOOKS | 'The ___ were opened' (Daniel 7:10) | dan 7:10
+PIGS | 'They came out and went into the herd of ___' (Matthew 8:32) | mat 8:32
+TOIL | 'They don't ___, neither do they spin' (Matthew 6:28) | mat 6:28
+WORTH | 'The heart of the wicked is of little ___' (Proverbs 10:20) | pro 10:20
+WEEK | 'I fast twice a ___' (Luke 18:12) | luk 18:12
+LEAP | 'By my God, I ___ over a wall' (Psalm 18:29) | psa 18:29
+SACK | 'Behold, it was in the mouth of his ___' (Genesis 42:27) | gen 42:27
+BANK | 'You shall stand by the river's ___ to meet him' (Exodus 7:15) | exo 7:15
+RUNS | 'His word ___ very swiftly' (Psalm 147:15) | psa 147:15
+LIFTS | 'He brings low, he also ___ up' (1 Samuel 2:7) | 1sa 2:7
+SOLE | 'Every place on which the ___ of your foot treads shall be yours' (Deuteronomy 11:24) | deu 11:24
+DRAWS | 'My life ___ near to Sheol' (Psalm 88:3) | psa 88:3
+STIRS | 'Hatred ___ up strife, but love covers all wrongs' (Proverbs 10:12) | pro 10:12
+HUNG | 'On the willows in that land, we ___ up our harps' (Psalm 137:2) | psa 137:2
+IVORY | 'Out of ___ palaces stringed instruments have made you glad' (Psalm 45:8) | psa 45:8
+CHEST | 'He, leaning back, as he was, on Jesus' ___, asked him' (John 13:25) | jhn 13:25
+FIT | 'It is ___ neither for the soil nor for the manure pile' (Luke 14:35) | luk 14:35
+LYRE | 'Give thanks to the Lord with the ___' (Psalm 33:2) | psa 33:2
+TAXES | 'Is it lawful to pay ___ to Caesar, or not?' (Matthew 22:17) | mat 22:17
+LEAF | 'We all fade like a ___' (Isaiah 64:6) | isa 64:6
+FAULT | 'Finding ___ with them, he said' (Hebrews 8:8) | heb 8:8
+FLAX | 'He won't quench a smoking ___, until he leads justice to victory' (Matthew 12:20) | mat 12:20
+COW | 'The ___ and the bear will graze' (Isaiah 11:7) | isa 11:7
+OWL | 'I have become as an ___ of the waste places' (Psalm 102:6) | psa 102:6
+BINDS | 'He heals the broken in heart, and ___ up their wounds' (Psalm 147:3) | psa 147:3
+RESTS | 'My soul ___ in God alone' (Psalm 62:1) | psa 62:1
+NETS | 'They immediately left their ___ and followed him' (Matthew 4:20) | mat 4:20
+SOBER | 'Likewise, exhort the younger men to be ___ minded' (Titus 2:6) | tit 2:6
+LAKE | 'Let's go over to the other side of the ___' (Luke 8:22) | luk 8:22
+BENT | 'She was ___ over and could in no way straighten herself up' (Luke 13:11) | luk 13:11
+DOVES | 'To those who sold the ___, he said' (John 2:16) | jhn 2:16
+SOWED | 'The enemy who ___ them is the devil' (Matthew 13:39) | mat 13:39
+FROST | 'O you ___ and snow, bless the Lord!' (Daniel 3:72) | dan 3:72
+HAIRS | 'The very ___ of your head are all numbered' (Matthew 10:30) | mat 10:30
+DIP | 'Come here, and eat some bread, and ___ your morsel in the vinegar' (Ruth 2:14) | rut 2:14
+DELAY | 'I will hurry, and not ___, to obey your commandments' (Psalm 119:60) | psa 119:60
+GLEAN | 'Let her ___, and don't rebuke her' (Ruth 2:16) | rut 2:16
+GIRL | 'Make room, because the ___ isn't dead, but sleeping' (Matthew 9:24) | mat 9:24
+DIG | 'I don't have strength to ___' (Luke 16:3) | luk 16:3
+CHEER | 'Therefore, sirs, ___ up!' (Acts 27:25) | act 27:25
+RANKS | 'They sat down in ___, by hundreds and by fifties' (Mark 6:40) | mrk 6:40
+ABYSS | 'They have over them as king the angel of the ___' (Revelation 9:11) | rev 9:11
+TILL | 'There was not a man to ___ the ground' (Genesis 2:5) | gen 2:5
+DIM | 'My eyes are ___ from grief' (Psalm 88:9) | psa 88:9
+CORD | 'A threefold ___ is not quickly broken' (Ecclesiastes 4:12) | ecc 4:12
+HEALS | 'Who forgives all your sins, who ___ all your diseases' (Psalm 103:3) | psa 103:3
+VINES | 'He destroyed their ___ with hail, their sycamore fig trees with frost' (Psalm 78:47) | psa 78:47
+WOODS | 'All the trees of the ___ shall sing for joy' (Psalm 96:12) | psa 96:12
+MULE | 'The ___ that was under him went on' (2 Samuel 18:9) | 2sa 18:9
+FADE | 'I ___ away like an evening shadow' (Psalm 109:23) | psa 109:23
+BRIM | 'They filled them up to the ___' (John 2:7) | jhn 2:7
+EASY | 'My yoke is ___, and my burden is light' (Matthew 11:30) | mat 11:30
+LEVEL | 'Make a ___ highway in the desert for our God' (Isaiah 40:3) | isa 40:3
+FOLD | 'There they will lie down in a good ___' (Ezekiel 34:14) | ezk 34:14
+FLUTE | 'Say, We played the ___ for you, and you didn't dance' (Matthew 11:17) | mat 11:17
+WEEDS | 'Where did these darnel ___ come from?' (Matthew 13:27) | mat 13:27
+SORRY | 'They were exceedingly ___' (Matthew 17:23) | mat 17:23
+AWOKE | 'He ___ and rebuked the wind, and said to the sea' (Mark 4:39) | mrk 4:39
+AGREE | 'Didn't you ___ with me for a denarius?' (Matthew 20:13) | mat 20:13
+FEEL | 'They have hands, but they don't ___' (Psalm 115:7) | psa 115:7
+LATER | 'You don't know what I am doing now, but you will understand ___' (John 13:7) | jhn 13:7
+RIDER | 'He has thrown the horse and his ___ into the sea' (Exodus 15:1) | exo 15:1
+COVET | 'You shall not ___ your neighbor's house' (Exodus 20:17) | exo 20:17
+LIT | 'The lightnings ___ up the world' (Psalm 77:18) | psa 77:18
+WIPE | 'The Lord GOD will ___ away tears from off all faces' (Isaiah 25:8) | isa 25:8
+ERR | 'They are a people who ___ in their heart' (Psalm 95:10) | psa 95:10
+SUM | 'How vast is their ___!' (Psalm 139:17) | psa 139:17
+PROVE | 'Examine me, Lord, and ___ me' (Psalm 26:2) | psa 26:2
+DROP | 'My doctrine will ___ as the rain' (Deuteronomy 32:2) | deu 32:2
+WARM | 'How can one keep ___ alone?' (Ecclesiastes 4:11) | ecc 4:11
+WISER | 'Instruct a wise person, and he will be still ___' (Proverbs 9:9) | pro 9:9
+DECAY | 'He whom God raised up saw no ___' (Acts 13:37) | act 13:37
+CURED | 'Go in peace, and be ___ of your disease' (Mark 5:34) | mrk 5:34
+DARED | 'None of the disciples ___ inquire of him' (John 21:12) | jhn 21:12
+OWED | 'The one ___ five hundred denarii, and the other fifty' (Luke 7:41) | luk 7:41
+BOATS | 'Other small ___ were also with him' (Mark 4:36) | mrk 4:36
+SIGH | 'We bring our years to an end as a ___' (Psalm 90:9) | psa 90:9
+STERN | 'He himself was in the ___, asleep on the cushion' (Mark 4:38) | mrk 4:38
+TOKEN | 'It will be a ___ of the covenant between me and you' (Genesis 17:11) | gen 17:11
+ROLL | '___ a large stone to me today!' (1 Samuel 14:33) | 1sa 14:33
+BAKER | 'He hanged the chief ___, as Joseph had interpreted to them' (Genesis 40:22) | gen 40:22
+BOND | 'Above all these things, walk in love, which is the ___ of perfection' (Colossians 3:14) | col 3:14
+SWEPT | 'When he returns, he finds it ___ and put in order' (Luke 11:25) | luk 11:25
+LEAN | 'Yet they ___ on the Lord, and say' (Micah 3:11) | mic 3:11
+DARE | 'They didn't ___ to ask him any more questions' (Luke 20:40) | luk 20:40
+HYMNS | 'Speaking to one another in psalms, ___, and spiritual songs' (Ephesians 5:19) | eph 5:19
+WET | 'Let it be ___ with the dew of the sky' (Daniel 4:15) | dan 4:15
+HOPED | 'He ___ to see some miracle done by him' (Luke 23:8) | luk 23:8
+WAKE | 'When I ___ up, I am still with you' (Psalm 139:18) | psa 139:18

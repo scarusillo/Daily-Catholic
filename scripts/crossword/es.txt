@@ -1,0 +1,770 @@
+# The Daily Catholic: Bible Mini crossword, lista en español.
+# PALABRA | pista | enlace | marcas
+# La palabra se escribe con sus acentos (BELÉN); la cuadrícula los quita y conserva la Ñ.
+# enlace: una cita ("mat 5:13") o una persona ("@peter"). marcas: h = palabra más difícil.
+
+# ---------- tres letras ----------
+EVA | La primera mujer | @eve
+CAM | Uno de los tres hijos de Noé | @ham
+LOT | Sobrino de Abraham que salió de Sodoma | @lot
+DAN | Hijo de Jacob cuya tribu se estableció en el norte | @dan | h
+GAD | Hijo de Jacob y Zilpá | @gad | h
+ELÍ | Sacerdote de Siló que enseñó al joven Samuel | @eli
+JOB | Varón paciente que dijo: «El Señor me lo dio, el Señor me lo quitó» | job 1:21
+NOD | Tierra «al oriente del Edén» donde vivió Caín | gen 4:16 | h
+HUR | Ayudó a Aarón a sostener los brazos de Moisés | exo 17:12 | h
+NUN | Padre de Josué | @nun | h
+ANA | Madre de la Virgen María, según la tradición | @anne-mother-of-mary
+ANA | Profetisa anciana que vio al Niño en el Templo | @anna-prophetess
+PÍO | El padre ___ de Pietrelcina |
+PÍO | Nombre de doce papas |
+SOL | Josué le mandó detenerse | jos 10:13
+MAR | Jesús caminó sobre él | mat 14:25
+MAR | Moisés lo abrió para que Israel pasara | exo 14:21
+LUZ | «Hágase la ___» | gen 1:3
+LUZ | «Ustedes son la ___ del mundo» | mat 5:14
+PAZ | «Mi ___ les doy» | jhn 14:27
+SAL | «Ustedes son la ___ de la tierra» | mat 5:13
+PAN | «Danos hoy nuestro ___ de cada día» |
+PAN | «Yo soy el ___ de vida» | jhn 6:35
+RED | Pedro la echó y sacó ciento cincuenta y tres peces | jhn 21:11
+PEZ | Jonás pasó tres días en el vientre de uno | jon 1:17
+AVE | «___ María, llena eres de gracia» |
+OSO | El joven David luchó contra un león y un ___ | 1sa 17:34
+REY | David lo fue de Israel | @david
+REY | Cristo ___, fiesta del último domingo del año litúrgico |
+LEY | La Torá, en español |
+ORO | Primer regalo de los Magos | mat 2:11
+VID | «Yo soy la ___, ustedes los sarmientos» | jhn 15:5
+UVA | Fruto de la vid |
+DÍA | «Dios llamó a la luz ___» | gen 1:5
+MES | Cada uno de los doce del año |
+AÑO | Doce meses |
+HOY | «___ estarás conmigo en el paraíso» | luk 23:43
+VER | «Yo era ciego y ahora puedo ___» | jhn 9:25
+OÍR | «El que tenga oídos para ___, que oiga» | mrk 4:9
+IRA | Pecado capital del enojo desmedido |
+OJO | «¿Por qué ves la paja en el ___ de tu hermano?» | mat 7:3
+PIE | Jesús lavó cada ___ de sus discípulos | jhn 13:5
+UNO | «Que todos sean ___» | jhn 17:21
+DOS | Número de las tablas de la Ley | exo 34:4
+MIL | «Para el Señor, un día es como ___ años» | 2pe 3:8
+SER | ___ humano, creado a imagen de Dios |
+DAR | «Hay más dicha en ___ que en recibir» | act 20:35
+RÍO | El Jordán, por ejemplo | mat 3:6
+NOÉ | Construyó el arca | @noah
+SET | Tercer hijo de Adán y Eva | @seth
+RUT | Moabita que dijo: «Tu pueblo será mi pueblo» | rut 1:16
+LEA | Primera esposa de Jacob | @leah
+ASÁ | Rey de Judá que derribó los ídolos | @asa | h
+ALA | Cada una de las dos de un ave |
+ERA | «En el principio ___ el Verbo» | jhn 1:1
+FIN | «Yo soy ... el principio y el ___» | rev 22:13
+TEA | Antorcha; Gedeón y sus hombres las llevaban en cántaros | jdg 7:16 | h
+OLA | Pedro se hundía entre el viento y cada ___ | mat 14:30
+ORA | «___ pro nobis» (ruega por nosotros) |
+ORA | «___ et labora», lema benedictino |
+AMO | Dueño o patrón |
+SOR | Título de una monja: ___ Juana Inés |
+VEN | «___, Señor Jesús» | rev 22:20
+VEN | «___, Espíritu Santo» |
+DIO | Pasado de dar: él lo ___ todo |
+ARA | Altar, en lenguaje poético |
+TAU | Letra griega en forma de cruz, signo de san Francisco | | h
+SAN | ___ José, esposo de María |
+MÍO | «Señor ___ y Dios ___», dijo Tomás | jhn 20:28
+
+# ---------- cuatro letras ----------
+ARCA | Barco que construyó Noé | gen 6:14
+ARCA | ___ de la Alianza, que David llevó a Jerusalén | 2sa 6:15
+ADÁN | El primer hombre | @adam
+ABEL | Hijo de Adán, pastor de ovejas | @abel
+CAÍN | Hijo mayor de Adán, labrador | @cain
+ESAÚ | Hermano gemelo de Jacob | @esau
+LEVÍ | Tercer hijo de Jacob, padre de la tribu sacerdotal | @levi
+LEVÍ | Otro nombre del apóstol Mateo | mrk 2:14
+BOOZ | Pariente que se casó con Rut | @boaz
+SAÚL | Primer rey de Israel | @saul
+SAÚL | Nombre de Pablo antes de su conversión | act 13:9
+JOEL | Profeta: «Derramaré mi Espíritu sobre toda carne» | jol 2:28
+AMÓS | Profeta y pastor de Técoa | @amos
+JUAN | El discípulo amado | @john-apostle
+JUAN | El Bautista | @john-the-baptist
+JOSÉ | Esposo de la Virgen María | @joseph-husband-of-mary
+JOSÉ | Hijo de Jacob vendido por sus hermanos | @joseph-son-of-jacob
+SARA | Esposa de Abraham, que se rio | @sarah
+JUDÁ | Hijo de Jacob, de cuya tribu vino David | @judah
+JESÉ | Padre del rey David | @jesse
+TITO | Colaborador de Pablo que quedó en Creta | @titus
+ANÁS | Sumo sacerdote, suegro de Caifás | @annas
+LINO | Sucesor de Pedro como obispo de Roma |
+LEÓN | Daniel pasó la noche entre ellos | dan 6:16
+LEÓN | Nombre del papa elegido en 2025, el primero de Estados Unidos |
+LOBO | En el reino de paz de Isaías, vive con el cordero | isa 11:6
+ASNO | Animal en que Jesús entró en Jerusalén | mat 21:7
+BUEY | Animal de yunta |
+RANA | Segunda plaga de Egipto | exo 8:2
+MIEL | Tierra que mana leche y ___ | exo 3:8
+MANÁ | Pan del cielo en el desierto | exo 16:31
+VINO | Jesús convirtió el agua en ___ en Caná | jhn 2:9
+AGUA | Jesús la convirtió en vino | jhn 2:9
+AGUA | La samaritana fue a sacarla del pozo | jhn 4:7
+POZO | Jesús habló con la samaritana junto al de Jacob | jhn 4:6
+LAGO | El de Genesaret es el mar de Galilea | luk 5:1
+ROCA | «Sobre esta ___ edificaré mi Iglesia» | mat 16:18
+ROCA | Moisés la golpeó y brotó agua | exo 17:6
+NUBE | Columna de ___ de día | exo 13:21
+LUNA | La mujer del Apocalipsis la tiene bajo sus pies | rev 12:1
+ALMA | «Mi ___ glorifica al Señor» | luk 1:46
+VIDA | «Yo soy el camino, la verdad y la ___» | jhn 14:6
+AMOR | «Dios es ___» | 1jn 4:8
+GOZO | Fruto del Espíritu después del amor | gal 5:22
+FIEL | «Sé ___ hasta la muerte» | rev 2:10
+AMÉN | «Así sea», al final de la oración |
+MISA | Celebración de la Eucaristía |
+ALBA | Vestidura blanca para la Misa |
+ALBA | Primera luz del día |
+NAVE | Parte central del templo, donde está el pueblo |
+PAPA | Obispo de Roma |
+CURA | Sacerdote de una parroquia |
+ABAD | Superior de un monasterio |
+FRAY | Título de un fraile: ___ Martín de Porres |
+CORO | Grupo que canta en la Misa |
+VELA | Se enciende ante una imagen |
+VELO | El del Templo se rasgó en dos | mat 27:51
+CRUZ | Jesús la cargó hasta el Calvario | jhn 19:17
+NONA | Hora de oración de media tarde |
+EDÉN | Jardín de Adán y Eva | gen 2:8
+ROMA | Ciudad donde murieron Pedro y Pablo |
+SIÓN | Monte de Jerusalén; la ciudad de Dios | psa 48:2
+TIRO | Ciudad fenicia junto a Sidón | mat 11:21
+GAZA | Ciudad filistea donde Sansón derribó el templo | jdg 16:21
+MOAB | Tierra natal de Rut | rut 1:4
+EDOM | Tierra de los descendientes de Esaú | gen 36:8
+NEBO | Monte desde donde Moisés vio la Tierra Prometida | deu 34:1
+NILO | Río donde escondieron al niño Moisés | exo 2:3
+CANÁ | Pueblo de la boda y del primer signo | jhn 2:11
+NAÍN | Pueblo donde Jesús resucitó al hijo de una viuda | luk 7:11
+JOPE | Puerto donde Pedro resucitó a Tabita | act 9:36
+ASÍS | Ciudad de san Francisco y santa Clara |
+LIMA | Ciudad de santa Rosa y san Martín de Porres |
+RITA | Santa de los imposibles |
+ROSA | Santa ___ de Lima |
+ROSA | Color de los ornamentos del domingo Gaudete |
+CASA | «Yo y mi ___ serviremos al Señor» | jos 24:15
+MESA | «Preparas una ___ ante mí» | psa 23:5
+VIÑA | Los obreros de la ___ cobraron un denario | mat 20:2
+PEÑA | Roca grande |
+LEÑA | Isaac la cargó monte arriba | gen 22:6
+CAÑA | Los soldados se la pusieron a Jesús en la mano | mat 27:29
+NIÑO | El ___ Jesús en el pesebre | luk 2:16
+NIÑA | Jesús dijo: «La ___ no está muerta, sino dormida» | mrk 5:39
+SEÑA | Gesto para indicar algo |
+PAÑO | Tela; la Verónica limpió con uno el rostro de Jesús, según la tradición |
+DAÑO | Mal o perjuicio |
+HIGO | Fruto que Jesús buscó en la higuera | mrk 11:13
+RAMO | Los de olivo y palma se agitan el Domingo de ___s | jhn 12:13
+RAMA | Los sarmientos son las ___s de la vid | jhn 15:5
+SEDE | La Santa ___ |
+TORÁ | La Ley de Moisés |
+ORAR | Hablar con Dios |
+AMAR | «___ás al Señor tu Dios con todo tu corazón» | mat 22:37
+REÍR | «Tiempo de llorar y tiempo de ___» | ecc 3:4
+VIVO | «¿Por qué buscan entre los muertos al que está ___?» | luk 24:5
+PURO | «Dichosos los de corazón ___» | mat 5:8
+RICO | Más fácil es que un camello pase por el ojo de una aguja que un ___ entre en el Reino | mat 19:24
+COJO | «Los ___s andan» | mat 11:5
+MUDO | Que no puede hablar; Zacarías quedó así | luk 1:20
+SOLO | «No es bueno que el hombre esté ___» | gen 2:18
+ALTO | Altísimo: nombre de Dios |
+OCHO | Número de las bienaventuranzas |
+OCHO | Personas salvadas en el arca | 1pe 3:20
+DIEZ | Número de los mandamientos | exo 34:28
+DOCE | Número de los apóstoles | mat 10:2
+SEIS | Días de la creación antes del descanso | gen 2:2
+TRES | Días que Jonás pasó en el pez | jon 1:17
+CIEN | El pastor dejó noventa y nueve de las ___ ovejas | luk 15:4
+HIJO | «Este es mi ___ amado» | mat 3:17
+HIJO | El pródigo era el menor | luk 15:12
+OLOR | Fragancia, como la de una ofrenda grata a Dios | eph 5:2
+ARPA | El joven David la tocaba para Saúl | 1sa 16:23
+OBRA | «Dios terminó su ___» el séptimo día | gen 2:2
+ARAR | Trabajar la tierra; quien pone la mano en el arado no mira atrás | luk 9:62
+OREN | «Velen y ___» | mat 26:41
+ODRE | Nadie echa vino nuevo en ___s viejos | mrk 2:22
+ATAR | «Lo que ates en la tierra quedará atado en el cielo»: unir con nudo | mat 16:19
+ARCO | Dios lo puso en las nubes como señal de alianza | gen 9:13
+NADA | «El Señor es mi pastor, ___ me falta» | psa 23:1
+TODO | «___ fue hecho por medio de él» | jhn 1:3
+CENA | La última, la noche del Jueves Santo | luk 22:20
+DEDO | Jesús escribía en la tierra con él | jhn 8:6
+MANO | «En tus ___s encomiendo mi espíritu» | luk 23:46
+BOCA | «De la abundancia del corazón habla la ___» | mat 12:34
+OÍDO | Pedro se lo cortó a Malco, el siervo | jhn 18:10
+LANA | «Aunque sus pecados sean rojos como la grana, quedarán como ___» | isa 1:18
+ORLA | Borde del manto que tocó la mujer enferma | mat 9:20 | h
+ODIO | Lo contrario del amor |
+VARA | La de Aarón floreció | num 17:8
+VARA | «Tu ___ y tu cayado me sosiegan» | psa 23:4
+SANO | «No necesitan médico los ___s, sino los enfermos» | mat 9:12
+SUMO | ___ sacerdote, como Caifás | jhn 18:13
+ROBO | Lo que prohíbe el séptimo mandamiento |
+TEMO | «No ___ mal alguno, porque tú vas conmigo» | psa 23:4
+OTRO | «Al que te pegue en una mejilla, ofrécele la ___» | luk 6:29
+ALAS | «Escóndeme a la sombra de tus ___» | psa 17:8
+AVES | «Miren las ___ del cielo» | mat 6:26
+OLAS | El viento y las ___ obedecen a Jesús | mat 8:27
+NIDO | Las zorras tienen madrigueras y las aves del cielo su ___ | mat 8:20
+ISLA | Malta lo es; allí naufragó Pablo | act 28:1
+ASIA | Provincia de las siete Iglesias del Apocalipsis | rev 1:4
+HORA | «¿No pudieron velar ni una ___ conmigo?» | mat 26:40
+HORA | «Todavía no ha llegado mi ___», dijo Jesús en Caná | jhn 2:4
+LOSA | Piedra que cubre un sepulcro |
+AGAR | Madre de Ismael | @hagar
+ENOC | «Caminó con Dios, y desapareció» | gen 5:24
+OBED | Hijo de Rut y Booz, abuelo de David | @obed
+ACAB | Rey de Israel a quien enfrentó Elías | @ahab
+ABBA | «Padre», como oró Jesús en Getsemaní | mrk 14:36
+INRI | Letras del letrero sobre la cruz | jhn 19:19
+ECCE | «___ homo»: «Aquí tienen al hombre» | jhn 19:5 | h
+FIAT | «Hágase», el sí de María en latín | luk 1:38
+BODA | Jesús fue con su madre a una en Caná | jhn 2:1
+
+# ---------- cinco letras ----------
+ABRAM | Nombre de Abraham antes de que Dios se lo cambiara | gen 17:5
+ISAAC | Hijo de Abraham y Sara | @isaac
+JACOB | Gemelo de Esaú, llamado después Israel | @jacob
+AARÓN | Hermano de Moisés, primer sumo sacerdote | @aaron
+CALEB | Explorador que, con Josué, confió en la promesa | @caleb
+NOEMÍ | Suegra de Rut | @naomi
+DAVID | Pastorcito que llegó a ser rey | @david
+JONÁS | Profeta tragado por un gran pez | @jonah
+OSEAS | Profeta cuyo matrimonio reflejó el amor fiel de Dios | @hosea
+TOBIT | Padre ciego sanado por medio del ángel Rafael | @tobit
+PEDRO | Pescador a quien Jesús llamó «Roca» | @peter
+PABLO | Apóstol de los gentiles | @paul
+MATEO | Recaudador de impuestos que escribió un Evangelio | @matthew
+LUCAS | Médico que escribió un Evangelio y los Hechos | @luke
+TOMÁS | Apóstol que dijo: «Señor mío y Dios mío» | @thomas
+SIMÓN | Nombre de Pedro antes de que Jesús lo cambiara | @peter
+SIMÓN | El de Cirene ayudó a llevar la cruz | mrk 15:21
+JUDAS | Apóstol que traicionó a Jesús | @judas-iscariot
+JESÚS | Su nombre significa «Dios salva» | mat 1:21
+MARÍA | Madre de Jesús | @mary-mother-of-jesus
+MARÍA | Hermana de Marta que escuchaba a los pies de Jesús | @mary-of-bethany
+MARTA | Hermana de Lázaro, ocupada en muchos quehaceres | luk 10:40
+LIDIA | Vendedora de púrpura bautizada por Pablo | @lydia
+FÉLIX | Gobernador romano que tuvo preso a Pablo | @felix | h
+SILAS | Compañero de Pablo en la cárcel de Filipos | @silas
+JOSUÉ | Sucesor de Moisés que entró en la Tierra Prometida | @joshua
+ELÍAS | Profeta llevado al cielo en un carro de fuego | @elijah
+NAHÚM | Profeta que anunció la caída de Nínive | @nahum | h
+ÁNGEL | Gabriel lo es | luk 1:26
+SANTO | «___, ___, ___ es el Señor» | isa 6:3
+SANTA | ___ Teresa de Ávila |
+BEATO | Paso previo a la canonización |
+REINA | María, ___ del cielo |
+MADRE | «Ahí tienes a tu ___» | jhn 19:27
+PADRE | «___ nuestro, que estás en el cielo» |
+MONJA | Religiosa de un convento |
+MONJE | Religioso de un monasterio |
+CLERO | Conjunto de los sacerdotes y diáconos |
+LAICO | Fiel que no ha recibido el orden sagrado |
+SALMO | Uno de los ciento cincuenta cantos de la Biblia |
+HIMNO | Canto de alabanza |
+CANTO | Gregoriano, por ejemplo |
+CREDO | «Creo», en latín; se reza el domingo |
+DOGMA | Verdad definida solemnemente por la Iglesia |
+CANON | Lista oficial de los libros de la Biblia |
+ALTAR | Mesa del sacrificio en el templo |
+CÁLIZ | Copa del vino en la Misa |
+MITRA | Gorro alto y puntiagudo del obispo |
+CIRIO | El pascual se enciende en la Vigilia |
+ICONO | Imagen sagrada de las Iglesias orientales |
+SALVE | «Dios te ___, Reina y Madre» |
+CIELO | «Padre nuestro, que estás en el ___» |
+CARNE | «El Verbo se hizo ___» | jhn 1:14
+VERBO | «En el principio era el ___» | jhn 1:1
+LIBRO | El de la vida, en el Apocalipsis | rev 20:12
+CARTA | Pablo escribió una a los Romanos |
+ROLLO | Jesús desenrolló el de Isaías en la sinagoga | luk 4:17
+SELLO | El Cordero abrió los siete del libro | rev 6:1
+TRONO | Asiento del rey |
+MANTO | La mujer enferma tocó el borde del de Jesús | mat 9:20
+CETRO | Bastón de mando de un rey |
+BELÉN | Pueblo donde nació Jesús | mat 2:1
+SINAÍ | Monte de los Diez Mandamientos | exo 19:20
+HOREB | Monte de Dios donde Elías oyó una brisa suave | 1ki 19:8
+JUDEA | Región de Jerusalén | mat 2:1
+SIDÓN | Ciudad fenicia junto a Tiro | mat 11:21
+CRETA | Isla donde Pablo dejó a Tito | tit 1:5
+MALTA | Isla donde naufragó Pablo | act 28:1
+BABEL | Torre donde se confundieron las lenguas | gen 11:9
+TABOR | Monte que la tradición une a la Transfiguración |
+ÁVILA | Ciudad de santa Teresa |
+SIENA | Ciudad de santa Catalina |
+PADUA | Ciudad de la basílica de san Antonio |
+SEÑOR | «El ___ es mi pastor» | psa 23:1
+SEÑAL | «Esto les servirá de ___: encontrarán un niño envuelto en pañales» | luk 2:12
+SUEÑO | José recibió avisos de Dios en uno | mat 1:20
+DUEÑO | El ___ de la viña salió a contratar obreros | mat 20:1
+PAÑAL | El Niño estaba envuelto en ellos | luk 2:7
+OTOÑO | Estación de la cosecha en el norte |
+BARCA | Jesús dormía en ella durante la tormenta | mrk 4:38
+PECES | Dos ___ y cinco panes | mat 14:17
+ARENA | El necio edificó su casa sobre ella | mat 7:26
+MONTE | Sermón del ___ | mat 5:1
+CERRO | Colina |
+VALLE | «Aunque pase por un ___ oscuro, no temo» | psa 23:4
+CAMPO | Los lirios del ___ | mat 6:28
+TRIGO | Crece junto a la cizaña hasta la cosecha | mat 13:30
+GRANO | «Si el ___ de trigo no muere, queda solo» | jhn 12:24
+CEDRO | Árbol del Líbano usado en el Templo | 1ki 6:9
+PALMA | Ramo que se agitó al entrar Jesús en Jerusalén | jhn 12:13
+OLIVO | Monte de los ___s, al este de Jerusalén | mat 26:30
+NARDO | Perfume que María derramó sobre los pies de Jesús | jhn 12:3
+MIRRA | Tercer regalo de los Magos | mat 2:11
+ZARZA | Ardía sin consumirse ante Moisés | exo 3:2
+FUEGO | Lenguas como de ___ en Pentecostés | act 2:3
+LLAMA | El ángel se apareció a Moisés en una ___ de fuego | exo 3:2
+NIEVE | «Quedarán blancos como la ___» | isa 1:18
+POLVO | Miércoles de Ceniza: «Recuerda que eres ___...» | gen 3:19
+BARRO | Jesús lo untó en los ojos de un ciego | jhn 9:6
+FRUTO | «Por sus ___s los conocerán» | mat 7:20
+LECHE | Tierra que mana ___ y miel | exo 3:8
+OVEJA | El pastor buscó la que estaba perdida | luk 15:4
+CABRA | En el juicio, las ovejas a la derecha y las ___s a la izquierda | mat 25:33
+BURRO | Animal en que Jesús entró en Jerusalén | mat 21:7
+GALLO | Cantó después de la tercera negación de Pedro | mat 26:74
+ABEJA | Sansón halló un enjambre de ellas en un león | jdg 14:8
+PERRO | «También los ___s comen las migajas» | mat 15:27
+CERDO | El hijo pródigo los cuidaba | luk 15:15
+REZAR | Orar |
+CREER | «Dichosos los que ___án sin haber visto» | jhn 20:29
+PEDIR | «___, y se les dará» | mat 7:7
+TOCAR | La mujer quiso ___ el manto de Jesús | mrk 5:28
+SANAR | Jesús vino a ___ a los enfermos | luk 4:18
+LAVAR | Jesús quiso ___ los pies a sus discípulos | jhn 13:5
+COMER | «Tomen y ___: esto es mi cuerpo» | mat 26:26
+BEBER | La samaritana le dio a Jesús de ___ | jhn 4:7
+VENIR | «Dejen que los niños vengan a mí»: acercarse | mrk 10:14
+NACER | «Tienen que ___ de nuevo» | jhn 3:7
+MORIR | «Para mí la vida es Cristo, y ___ una ganancia» | php 1:21
+VIVIR | «No solo de pan vive el hombre»: existir | mat 4:4
+VELAR | «___ y oren» | mat 26:41
+SEGAR | Cosechar; «el que siembra y el que siega» | jhn 4:36
+ANDAR | «Levántate, toma tu camilla y ___» | jhn 5:8
+SUBIR | Zaqueo tuvo que ___ a un árbol | luk 19:4
+ABRIR | «Effetá», que significa «___te» | mrk 7:34
+NEGAR | Pedro lo hizo tres veces | mat 26:75
+PECAR | Ofender a Dios |
+ROBAR | Lo que prohíbe el séptimo mandamiento |
+JURAR | «No juren de ningún modo»: hacer un juramento | mat 5:34
+SIETE | Número de los sacramentos |
+NUEVE | Días de una novena |
+CINCO | Panes que alimentaron a la multitud | mat 14:17
+POBRE | «Dichosos los ___s de espíritu» | mat 5:3
+MANSO | «Aprendan de mí, que soy ___ y humilde» | mat 11:29
+CIEGO | Bartimeo lo era | mrk 10:46
+SORDO | Jesús le dijo «Effetá» | mrk 7:32
+SABIO | Salomón lo fue | 1ki 3:12
+NECIO | «Dice el ___ en su corazón: No hay Dios» | psa 14:1
+JUSTO | José era un hombre ___ | mat 1:19
+BUENO | «Vio Dios que era ___» | gen 1:10
+NUEVO | «Hago ___as todas las cosas» | rev 21:5
+VIEJO | Lo contrario de nuevo |
+LLENO | «Llena eres de gracia»: colmado |
+VACÍO | El sepulcro en la mañana de Pascua | luk 24:3
+TEMOR | El ___ de Dios es un don del Espíritu |
+VICIO | Lo contrario de la virtud |
+CULPA | «Por mi ___, por mi ___» |
+ÁRBOL | Zaqueo subió a uno para ver a Jesús | luk 19:4
+HACHA | «Ya está el ___ puesta a la raíz de los árboles» | mat 3:10
+CLAVO | Tomás quiso ver sus marcas | jhn 20:25
+LANZA | Un soldado traspasó con ella el costado de Jesús | jhn 19:34
+PERLA | Un comerciante lo vendió todo por una de gran valor | mat 13:46
+VIUDA | Echó dos moneditas en el templo | mrk 12:42
+NOCHE | Nicodemo fue a ver a Jesús de ___ | jhn 3:2
+TARDE | «Quédate con nosotros, porque es ___» | luk 24:29
+FIRME | «Manténganse ___s en la fe» | 1co 16:13
+GUIAR | El Espíritu los ___á hasta la verdad plena | jhn 16:13
+MAYOR | «El ___ de ellos es el amor» | 1co 13:13
+MENOR | El hijo ___ pidió su herencia | luk 15:12
+TUMBA | José de Arimatea dio la suya para Jesús | mat 27:60
+OLIVA | Fruto del olivo; con su aceite se unge |
+ORDEN | Sacramento del ___ sacerdotal |
+OBRAS | «La fe sin ___ está muerta» | jas 2:26
+TORRE | Babel quedó sin terminar | gen 11:4
+TIARA | Antigua corona del papa |
+NOVIA | La Iglesia, como esposa de Cristo |
+NOVIO | Jesús se llamó a sí mismo así: «¿Pueden ayunar mientras el ___ está con ellos?» | mrk 2:19
+CENAR | «Entraré en su casa y ___é con él» | rev 3:20
+TRIBU | Una de las doce de Israel |
+ÍDOLO | El becerro de oro lo era | exo 32:4
+REMAR | Los discípulos lo hacían contra el viento | mrk 6:48
+AMADO | «Este es mi Hijo ___» | mat 3:17
+ATRIO | Patio exterior del templo |
+CAÍDA | El primer pecado de Adán y Eva |
+RAMOS | Domingo de ___ | jhn 12:13
+LIRIO | «Fíjense en los ___s del campo» | mat 6:28
+OREJA | «El que tenga oídos...»: la ___ escucha |
+MANOS | «En tus ___ encomiendo mi espíritu» | luk 23:46
+TODOS | «Que ___ sean uno» | jhn 17:21
+PASTO | «En verdes ___s me hace descansar» | psa 23:2
+ASADO | El cordero de la Pascua se comía ___ | exo 12:8
+SENDA | «Tu palabra es luz en mi ___» | psa 119:105
+ROCÍO | El vellón de Gedeón amaneció mojado de él | jdg 6:37
+VERDE | Color litúrgico del tiempo ordinario |
+DOLOR | Nuestra Señora de los ___es |
+AYUNO | Práctica cuaresmal de privarse de comida |
+CUNA | Lugar donde duerme un bebé |
+MAGOS | Vinieron de Oriente siguiendo una estrella | mat 2:1
+DONES | Oro, incienso y mirra | mat 2:11
+REYES | Los Magos, en la tradición: los Santos ___ |
+
+# ---------- más palabras de todos los días (ayudan a llenar las cuadrículas pequeñas) ----------
+AJO | Diente de cocina con olor fuerte |
+AMA | Dueña de la casa |
+AÚN | Todavía |
+BOA | Serpiente grande que aprieta |
+CAL | Polvo blanco para pintar muros |
+COL | Verdura de hojas redondas |
+CON | «El Señor esté ___ ustedes» |
+ECO | La voz que el monte te devuelve |
+ESA | No esta, sino ___ |
+ESO | «Hagan ___ en memoria mía» | luk 22:19
+HAY | Forma del verbo haber: ___ un solo Dios |
+HOZ | Herramienta curva para segar el trigo |
+IDA | Viaje de ___ y vuelta |
+MAL | «Líbranos del ___» |
+NOS | «Perdona ___ nuestras ofensas» |
+OCA | Ave parecida al ganso |
+OSA | Hembra del oso |
+OYE | «___, Israel: el Señor es uno» | deu 6:4
+PAR | Dos de lo mismo, como unas sandalias |
+POR | «___ Cristo, con él y en él» |
+REO | Acusado ante el juez |
+SED | En la cruz Jesús dijo: «Tengo ___» | jhn 19:28
+SUR | Punto cardinal opuesto al norte |
+TAL | ___ para cual |
+TAN | Muy, delante de un adjetivo: ___ grande |
+TÍA | Hermana de tu madre |
+TÍO | Hermano de tu padre |
+TOS | Molestia de la garganta cuando te resfrías |
+UÑA | Crece en la punta del dedo |
+USO | Costumbre o manera de usar algo |
+VEZ | Había una ___... |
+VOZ | «Una ___ que grita en el desierto» | mat 3:3
+ARO | Anillo o argolla |
+UNA | Hombre y mujer serán «___ sola carne» | gen 2:24
+ASÍ | «___ como nosotros perdonamos a los que nos ofenden» |
+MÁS | «Hay ___ dicha en dar que en recibir» | act 20:35
+TUS | «Honra a ___ padres» (en plural) |
+SUS | Los apóstoles dejaron ___ redes | mat 4:20
+LOS | «Dichosos ___ pobres de espíritu» | mat 5:3
+LAS | ___ diez jóvenes de la parábola | mat 25:1
+DEL | «Bendito el fruto ___ vientre» | luk 1:42
+QUÉ | «¿___ debo hacer para heredar la vida eterna?» | luk 18:18
+ODA | Poema de alabanza |
+EJE | Barra sobre la que gira una rueda |
+ELE | Nombre de la letra L |
+EME | Nombre de la letra M |
+ENE | Nombre de la letra N |
+EFE | Nombre de la letra F |
+ERE | Nombre de la letra R |
+ESE | Nombre de la letra S |
+EÑE | Nombre de la letra Ñ |
+VEO | «Era ciego y ahora ___», dijo el hombre sanado | jhn 9:25
+DOY | «Mi paz les ___» | jhn 14:27
+VOY | «___ a prepararles un lugar» | jhn 14:2
+SOY | «Yo ___ el buen pastor» | jhn 10:11
+MUY | «Vio Dios que era ___ bueno» | gen 1:31
+LEE | El lector ___ la primera lectura en Misa |
+CAE | La lluvia ___ sobre justos e injustos | mat 5:45
+ATA | Verbo: ___ y desata | mat 16:19
+GOL | Lo que celebra el equipo de fútbol |
+ROL | Papel que hace un actor |
+OLÉ | ¡Grito de alegría en la plaza! |
+
+ALGO | Una cosa cualquiera |
+ANTE | Delante de: ___ el altar |
+ASAR | Cocinar al fuego, como el cordero de la Pascua | exo 12:8
+AULA | Salón de clases |
+AUTO | ___ sacramental, obra de teatro del Siglo de Oro |
+AYER | «Jesucristo es el mismo ___, hoy y siempre» | heb 13:8
+BAÑO | Lugar para lavarse |
+BESO | Judas entregó a Jesús con uno | mat 26:49
+BIEN | «Hagan el ___ a los que los odian» | luk 6:27
+BOTE | Barca pequeña |
+CAMA | «Levántate, toma tu ___ y anda» | jhn 5:8
+CARA | Rostro: Moisés la tenía radiante | exo 34:29
+CASO | Asunto o situación |
+CERA | De ella se hacen las velas |
+CERO | El número antes del uno |
+CIMA | Lo más alto del monte |
+COLA | Fila de gente que espera |
+COMO | «___ en el cielo, así en la tierra» |
+COPA | «Aparta de mí esta ___» | luk 22:42
+COSA | Objeto cualquiera |
+CUBO | Balde para el agua |
+DAMA | Señora |
+DATO | Información breve |
+DOTE | Talento o don natural |
+DUDA | Tomás la tuvo antes de ver | jhn 20:25
+ELLA | Isabel le dijo a ___: «Bendita tú entre las mujeres» | luk 1:42
+ELLO | Pronombre neutro: por ___ |
+ERES | «Tú ___ Pedro» | mat 16:18
+ESTA | «___ es mi sangre» | mat 26:28
+ESTE | «___ es mi Hijo amado» | mat 3:17
+ESTE | Punto cardinal por donde sale el sol |
+FAMA | La de Jesús se extendió por toda Galilea | mrk 1:28
+FARO | Torre con luz para los barcos |
+FILA | Hilera de bancas o de personas |
+FOCA | Animal marino de bigotes |
+FOTO | Imagen de la cámara |
+GATO | Animal casero que maúlla |
+GOTA | Pequeña porción de agua |
+GUÍA | Jesús llamó a los fariseos «___ de ciegos» | mat 15:14
+HIEL | Le dieron vino mezclado con ella en la cruz | mat 27:34
+HILO | Se usa para coser |
+HOJA | La higuera estéril tenía muchas, pero ningún fruto | mrk 11:13
+HOYO | Si un ciego guía a otro ciego, los dos caen en él | mat 15:14
+HUMO | El del incienso sube al cielo | rev 8:4
+IDEA | Pensamiento |
+IRIS | Arco ___, señal de la alianza con Noé | gen 9:13
+JOTA | Nombre de la letra J |
+LADO | Costado de Cristo, abierto por la lanza | jhn 19:34
+LAZO | Nudo de cinta |
+LEAL | Fiel |
+LEER | Jesús se levantó a ___ en la sinagoga de Nazaret | luk 4:16
+LEMA | Frase corta que guía, como «Ora et labora» |
+LIRA | Instrumento de cuerda como el arpa |
+LISO | Sin arrugas |
+LOMA | Colina pequeña |
+LORO | Pájaro que repite palabras |
+LOTE | Parte de un terreno |
+LUTO | Duelo por un difunto |
+MAPA | Muestra Galilea, Judea y Samaria |
+MASA | Harina con agua para hacer pan | mat 13:33
+MATE | Infusión de Sudamérica |
+META | Fin de la carrera | 2ti 4:7
+MINA | Moneda de la parábola de Lucas | luk 19:13
+MODO | Manera |
+MORA | Fruto pequeño y oscuro de una zarza |
+MULA | Animal de carga |
+MURO | Los de Jericó cayeron | jos 6:20
+NOTA | Do, re, mi... |
+NUEZ | Fruto seco de cáscara dura |
+OLER | Percibir con la nariz |
+ONDA | Ola pequeña |
+ORCA | Ballena blanca y negra |
+OSAR | Atreverse |
+PALA | Herramienta para cavar |
+PATO | Ave que hace cuac |
+PAVO | Ave grande de las fiestas |
+PELO | Hasta el último de tu cabeza está contado | mat 10:30
+PENA | Tristeza |
+PERA | Fruta en forma de campana |
+PESO | Lo que marca la balanza |
+PICO | Boca del ave |
+PILA | ___ bautismal, donde te bautizaron |
+PINO | Árbol de Navidad |
+PISO | Suelo de la casa |
+POCO | «Hombre de ___ fe» | mat 14:31
+POLO | Extremo norte o sur de la Tierra |
+PUMA | Felino de América |
+RATO | Momento corto |
+RAYO | Luz del sol |
+RISA | Sara la soltó al oír que tendría un hijo | gen 18:12
+RITO | Forma de celebrar una ceremonia: el ___ romano |
+ROPA | Se repartieron la de Jesús | jhn 19:24
+RUTA | Camino |
+SACO | Costal |
+SALA | Cuarto principal de la casa |
+SEDA | Tela fina hecha por un gusano |
+SOGA | Cuerda gruesa |
+SOPA | Plato caliente con caldo |
+TAZA | Para el café o el chocolate |
+TELA | Lienzo |
+TEMA | Asunto de una homilía |
+TIRA | Banda larga y angosta |
+TONO | Altura de un sonido |
+TORO | Macho de la vaca |
+TUBO | Pieza hueca y larga |
+UNIR | Juntar |
+URNA | Caja para votos o reliquias |
+USAR | Emplear |
+VASO | Ni uno de agua fresca dado a un pequeño quedará sin premio | mat 10:42
+VOTO | Promesa hecha a Dios, como los de los religiosos |
+YEMA | Lo amarillo del huevo |
+YUGO | «Mi ___ es suave» | mat 11:30
+ZONA | Región |
+ATÚN | Pez grande del mar |
+ALTA | No baja |
+ORAN | Lo que hacen los fieles en la iglesia |
+SALE | El sembrador ___ a sembrar | mat 13:3
+TOMA | «___ tu cruz y sígueme» | mrk 10:21
+NADA | «___ te turbe», escribió santa Teresa |
+REZA | Ora |
+ACTA | Documento escrito de una reunión |
+OTRA | «Preséntale también la ___ mejilla» | mat 5:39
+SANA | Jesús ___ a los enfermos |
+
+ABRIL | Mes de lluvias en primavera |
+AHORA | En este momento |
+ALDEA | Pueblo pequeño, como Belén |
+AMIGO | Jesús ya no nos llama siervos, sino esto | jhn 15:15
+ANCLA | Sujeta el barco; símbolo de la esperanza | heb 6:19
+ANTES | «___ que el gallo cante» | mat 26:34
+APOYO | Ayuda o sostén |
+AVENA | Cereal del desayuno |
+AYUDA | «Señor, ___ mi poca fe» | mrk 9:24
+BAILE | David lo hizo ante el arca | 2sa 6:14
+BALSA | Embarcación de troncos |
+BANCO | Asiento largo de la iglesia |
+BARBA | El aceite bajaba por la de Aarón | psa 133:2
+BESAR | Dar un beso |
+BOLSA | Judas la llevaba | jhn 12:6
+BRAZO | Moisés extendió su mano sobre el mar: parte del cuerpo | exo 14:21
+BRISA | Viento suave en que Elías sintió a Dios | 1ki 19:12
+BROTE | Retoño de una planta |
+CALLE | Camino de la ciudad |
+CALOR | Lo contrario del frío |
+CARGA | «Mi ___ es ligera» | mat 11:30
+CARRO | Elías subió al cielo en uno de fuego | 2ki 2:11
+CAUSA | Motivo |
+CERCA | «El Reino de Dios está ___» | mrk 1:15
+CHICO | Niño o muchacho |
+CLARA | Santa de Asís, amiga de san Francisco |
+CLAVE | Lo que abre un misterio |
+COBRE | Metal rojizo |
+COLOR | El morado es el de Adviento |
+CORAL | Del coro: canto ___ |
+CORTE | Lugar donde vive el rey |
+COSTA | Orilla del mar |
+CUEVA | Elías se refugió en una | 1ki 19:9
+DANZA | Baile |
+DEBER | Obligación |
+DECIR | Hablar |
+DULCE | Como la miel | psa 19:10
+ECHAR | «___ las redes» | luk 5:4
+ENERO | Primer mes del año |
+ERROR | Equivocación |
+ESTAR | Verbo: ___ en paz |
+ETAPA | Parte de un camino |
+FALDA | Ladera del monte |
+FALTA | Lo que se confiesa |
+FECHA | Día del calendario |
+FERIA | Día común de la semana en el calendario litúrgico |
+FIRMA | Nombre escrito a mano |
+FONDO | La parte más honda |
+FORMA | Figura |
+FRASE | Grupo de palabras |
+FRESA | Fruta roja pequeña |
+GANAR | «¿De qué le sirve al hombre ___ el mundo entero?» | mat 16:26
+GENTE | Multitud que seguía a Jesús |
+GLOBO | Esfera llena de aire |
+GRITO | Voz muy fuerte |
+GRUPO | Conjunto de personas |
+GUSTO | Placer |
+HABLA | «___, Señor, que tu siervo escucha» | 1sa 3:10
+HACER | «Me agrada ___ tu voluntad» | psa 40:8
+HIELO | Agua congelada |
+HOGAR | Casa de familia, como la de Nazaret |
+HONOR | Gloria y honra |
+HUEVO | Lo pone la gallina | luk 11:12
+HUMOR | Buen ánimo |
+IGUAL | Lo mismo |
+JOVEN | El ___ rico se fue triste | mat 19:22
+JUEGO | Diversión |
+JUGAR | Divertirse |
+JULIO | Séptimo mes |
+JUNIO | Mes del Sagrado Corazón |
+LABIO | Parte de la boca |
+LARGO | Que mide mucho |
+LÁPIZ | Para escribir |
+LETRA | Cada signo del alfabeto |
+LIBRE | Sin cadenas |
+LIMÓN | Fruta ácida y amarilla |
+LINDO | Bonito |
+LISTA | Relación de nombres |
+LLAVE | Jesús le dio a Pedro las del Reino: cada una | mat 16:19
+LLANO | Terreno plano |
+LUCHA | Jacob la tuvo con el ángel | gen 32:24
+LUGAR | «Voy a prepararles un ___» | jhn 14:2
+MANGO | Fruta tropical |
+MARZO | Mes de san José |
+METAL | Oro, plata o bronce |
+MIEDO | «No tengan ___» | mat 28:10
+MISMO | Igual |
+MUNDO | «Tanto amó Dios al ___» | jhn 3:16
+NADAR | Moverse en el agua |
+NARIZ | Por ella Dios sopló aliento de vida | gen 2:7
+NOBLE | De alta dignidad |
+NORTE | Punto cardinal |
+NUBES | El Hijo del hombre vendrá sobre ellas | mat 24:30
+OCASO | Puesta del sol |
+OESTE | Punto cardinal por donde se pone el sol |
+PAGAR | Saldar una deuda |
+PAPEL | Hoja para escribir |
+PARED | Muro |
+PARTE | «María escogió la mejor ___» | luk 10:42
+PASAR | Ir de un lado a otro |
+PASEO | Caminata |
+PATIO | Pedro negó a Jesús en el de la casa del sumo sacerdote | mat 26:69
+PAUSA | Silencio breve |
+PECHO | Juan se recostó en el de Jesús | jhn 13:25
+PIANO | Instrumento de teclas |
+PISTA | Señal que ayuda a adivinar |
+PLATA | Treinta monedas de ___ | mat 26:15
+PLATO | Recipiente para la comida |
+PLAZA | Lugar abierto de la ciudad |
+PLUMA | Del ave; también para escribir |
+POETA | El que escribe versos, como David |
+PRADO | El Buen Pastor me hace descansar en uno verde | psa 23:2
+PRISA | María fue «de ___» a ver a Isabel | luk 1:39
+PUNTO | Señal pequeña |
+QUESO | Se hace de leche |
+RAZÓN | Inteligencia humana |
+RECTO | Derecho, justo |
+REGLA | Norma de vida de una orden religiosa |
+REINO | «Venga a nosotros tu ___» |
+RELOJ | Marca la hora |
+RESTO | Lo que queda |
+RITMO | Compás de la música |
+ROBLE | Árbol fuerte de madera dura |
+RUEDA | Círculo que gira |
+SABER | Conocer |
+SALIR | Partir |
+SALUD | Bienestar del cuerpo |
+SALTO | Brinco |
+SECAR | Quitar el agua |
+SIGNO | Señal: el ___ de la cruz |
+SILLA | Asiento |
+SOBRE | Encima |
+SUAVE | «Mi yugo es ___» | mat 11:30
+SUELO | Piso, tierra |
+TABLA | Moisés bajó del monte con dos de piedra: cada una | exo 34:29
+TALLO | Tronco de la flor |
+TECHO | Bajaron al paralítico por él | mrk 2:4
+TIGRE | Felino rayado |
+TINTA | Para escribir |
+TOMAR | Agarrar |
+TORTA | Pastel |
+TRAJE | Vestido |
+TRATO | Acuerdo |
+TROPA | Grupo de soldados |
+TURNO | Vez que le toca a cada uno |
+ÚNICO | Sin otro igual: el Hijo ___ | jhn 3:16
+UNIÓN | Unidad |
+VACAS | Faraón soñó con siete gordas y siete flacas | gen 41:2
+VAPOR | Agua hecha gas |
+VELAS | Se encienden en la corona de Adviento |
+VENTA | Acción de vender |
+VERSO | Línea de un salmo |
+VIAJE | Camino a otro lugar |
+VISTA | El ciego la recobró | mrk 10:52
+VUELO | El de la paloma sobre el Jordán | mat 3:16
+ZORRO | Jesús llamó así a Herodes | luk 13:32
+MEDIR | Tomar la medida |
+ARENA | El necio construyó su casa sobre ella | mat 7:26

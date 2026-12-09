@@ -98,7 +98,7 @@
   function prune() {
     try {
       const cut = new Date(); cut.setDate(cut.getDate() - 14);
-      for (const k of Object.keys(localStorage)) { const m = /^bpm\.(threads|links|acrostic|tap|loaves|pilgrim|picture)\.(?:k\.)?(?:es\.)?(\d{4}-\d\d-\d\d)$/.exec(k); if (m && m[2] < dayKey(cut)) localStorage.removeItem(k); }
+      for (const k of Object.keys(localStorage)) { const m = /^bpm\.(threads|links|acrostic|tap|loaves|pilgrim|picture|crossword)\.(?:k\.)?(?:es\.)?(\d{4}-\d\d-\d\d)$/.exec(k); if (m && m[2] < dayKey(cut)) localStorage.removeItem(k); }
     } catch { /* storage unavailable */ }
   }
   // what the stats sheet shows for each game: who counts as a win, and how a day's result falls into the bars
@@ -109,6 +109,7 @@
     threads: { win: () => true, second: () => X("No hints", "Sin pistas"), secondVal: (rs) => `${rs.length ? Math.round((100 * rs.filter((r) => !r.hints).length) / rs.length) : 0}%`, head: () => X("Hints used", "Pistas usadas"), bars: ["0", "1", "2", "3+"], at: (r) => Math.min(3, r.hints || 0) },
     tap: { win: () => true, second: () => X("Best", "Mejor"), secondVal: (rs) => `${Math.max(0, ...rs.map((r) => Math.round((100 * r.score) / (r.max || 5000))))}%`, head: () => X("Score", "Puntuación"), bars: ["0%", "20%", "40%", "60%", "80%"], at: (r) => Math.min(4, Math.floor((5 * r.score) / (r.max || 5000))) },
     picture: { win: (r) => (r.right || 0) >= 3, head: () => X("Paintings named", "Cuadros acertados"), bars: ["0", "1", "2", "3", "4", "5"], at: (r) => Math.min(5, Math.max(0, r.right || 0)) },
+    crossword: { win: () => true, second: () => X("No help", "Sin ayuda"), secondVal: (rs) => `${rs.length ? Math.round((100 * rs.filter((r) => !r.help).length) / rs.length) : 0}%`, head: () => X("Solving time", "Tiempo"), bars: ["<1m", "1–2m", "2–4m", "4–8m", "8m+"], at: (r) => { const t = r.t || 0; return t < 60 ? 0 : t < 120 ? 1 : t < 240 ? 2 : t < 480 ? 3 : 4; } },
   };
   function summary(game) {
     const days = stats(game).days, keys = Object.keys(days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && days[k] && typeof days[k] === "object").sort(), T = TALLY[game];
@@ -171,6 +172,7 @@
   const NAMES = {
     loaves: () => X("Five Loaves", "Cinco Panes"), links: () => X("Lineage Links", "Linajes"), pilgrim: () => X("Pilgrimage", "Peregrinación"),
     threads: () => X("Threads", "Hilos"), tap: () => X("Holy Land Tap", "Toca Tierra Santa"), picture: () => X("In the Picture", "En el cuadro"),
+    crossword: () => X("Scripture Squares", "Crucigrama bíblico"),
   };
   const svg = (d, cls = "gi") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const GAME_ICONS = {
@@ -180,6 +182,8 @@
     links: '<rect x="3.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.600"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.600"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.600" fill="currentColor"/>',
     tap: '<path d="M12 21s-6.500-6.200-6.500-11a6.500 6.500 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>',
     picture: '<rect x="3.500" y="3.500" width="17" height="17" rx="1.500"/><rect x="6.500" y="6.500" width="11" height="11" rx=".8"/><circle cx="12" cy="10.200" r="1.700"/><path d="M8.800 17.500c.4-2 1.700-3.200 3.200-3.200s2.800 1.200 3.200 3.200"/>',
+    // a little grid: two shaded corners, and a cross in the middle square
+    crossword: '<rect x="3.500" y="3.500" width="17" height="17" rx="2.200"/><path d="M9.200 3.500v17M14.800 3.500v17M3.500 9.200h17M3.500 14.800h17"/><rect x="3.500" y="3.500" width="5.700" height="5.700" rx="1.200" fill="currentColor" stroke="none"/><rect x="14.800" y="14.800" width="5.700" height="5.700" rx="1.200" fill="currentColor" stroke="none"/><path d="M12 10.300v3.400M10.400 11.500h3.200" stroke-width="1.500"/>',
   };
   const ICON = {
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.600 9.400a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1.100.9-1.100 1.800"/><path d="M12 16.900v.1"/>',
@@ -273,6 +277,8 @@
       demo: `<div class="demo-row demo-tap"><span class="dpin you"></span><i></i><span class="dpin ans"></span><b>${X("12 km (7 mi) · 950 pts", "12 km · 950 puntos")}</b></div>` }),
     picture: () => ({ steps: [X("Five paintings from the Church's treasury of sacred art.", "Cinco cuadros del tesoro de arte sacro de la Iglesia."), X("For each one, choose who is in it or which Bible story it shows.", "En cada uno, elige quién aparece o qué historia de la Biblia muestra."), X("At the end, see each painting's story, its artist and the verse it comes from.", "Al final, descubre la historia de cada cuadro, su artista y el versículo del que viene.")],
       demo: `<div class="demo-row demo-pic"><span class="dopt">${X("Saint Peter", "San Pedro")}</span><span class="dopt right">${X("Moses", "Moisés")}</span></div>` }),
+    crossword: () => ({ steps: [X("Fill the little grid with words from the Bible and the Church. Answers run across and down.", "Llena la pequeña cuadrícula con palabras de la Biblia y de la Iglesia. Las respuestas van en horizontal y en vertical."), X("Tap a square to choose it; tap it again to switch between across and down. The arrows beside the clue go to the next one.", "Toca una casilla para elegirla; tócala otra vez para cambiar entre horizontal y vertical. Las flechas junto a la pista pasan a la siguiente."), X("Stuck? Check a square or the whole puzzle. You can reveal a square too, but then your result says \"with help\". The timer is gentle: pause it or hide it any time.", "¿Atascado? Comprueba una casilla o todo el crucigrama. También puedes revelar una casilla, pero tu resultado dirá «con ayuda». El tiempo no apura: páusalo u ocúltalo cuando quieras."), X("With a keyboard: type the letters; the arrows move, Tab goes to the next clue and Space switches direction.", "Con teclado: escribe las letras; las flechas te mueven, Tab pasa a la siguiente pista y la barra espaciadora cambia de dirección.")],
+      demo: `<div class="demo-row xwdemo"><span class="xc"><sup>1</sup><span>${X("A", "A")}</span></span><span class="xc"><span>${X("R", "R")}</span></span><span class="xc"><span>${X("K", "C")}</span></span><span class="xb"></span><span class="xc rv"><span>${X("S", "A")}</span></span></div>` }),
   };
   function showRules(id, first) {
     const r = RULES[id]?.(); if (!r) return;
@@ -331,6 +337,8 @@
     return Math.round(h);
   }
   const LEAD = ["loaves", "links", "pilgrim"], MORE = ["threads", "tap", "picture"];
+  // the hub's main list: the day's three, then the crossword (the three still make "today's three")
+  const MAIN = [...LEAD, "crossword"], ALL = [...MAIN, ...MORE];
   function statsHtml(id) {
     const s = summary(id), T = TALLY[id], top = Math.max(1, ...s.bars);
     const cell = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
@@ -339,7 +347,7 @@
   }
   // what to do next: the day's other games that are still unplayed, or the finish line
   function nextHtml(id) {
-    const rest = [...LEAD, ...MORE].filter((g) => g !== id && !playedToday(g));
+    const rest = ALL.filter((g) => g !== id && !playedToday(g));
     const all = LEAD.every((g) => playedToday(g));
     return `<div class="gnextwrap"><p class="gcount">${X("Next puzzle in", "Próximo juego en")} <b data-countdown>${countdown()}</b></p>
       ${rest.length ? `<div class="gnext">${rest.slice(0, 2).map((g, i) => `<button class="${i ? "ghost" : "qnext"}" data-go="${g}">${svg(GAME_ICONS[g])}${esc(NAMES[g]())} ›</button>`).join("")}</div>` : ""}
@@ -1860,6 +1868,288 @@
   }
 
   /* =====================================================================
+     SCRIPTURE SQUARES — a small daily crossword of words from the Bible and
+     the Church. The grids and clues are made ahead of time and checked
+     (scripts/crossword/build.py, validate.py); the date picks the day's grid
+     from its level's pool, the same for everyone.
+     ===================================================================== */
+  let XW = null, XW_ES = null, xwAbort = null;
+  async function xwData(es) {
+    if (es) { XW_ES ??= await C().getJSON("data/crossword_es.json").catch(() => null); if (XW_ES) return XW_ES; }
+    XW ??= await C().getJSON("data/crossword.json");
+    return XW;
+  }
+  // the answers: across, row by row, then down, column by column (the order build.py writes the clue choices in);
+  // a square can sit in one answer only, so every run of three or more is an answer and a single square is not
+  function xwSlots(rows) {
+    const n = rows.length, out = [], white = (r, c) => rows[r][c] !== "#";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n;) { if (!white(r, c)) { c++; continue; } const s = c; while (c < n && white(r, c)) c++; if (c - s >= 3) out.push({ dir: "a", cells: Array.from({ length: c - s }, (_, i) => r * n + s + i) }); }
+    for (let c = 0; c < n; c++) for (let r = 0; r < n;) { if (!white(r, c)) { r++; continue; } const s = r; while (r < n && white(r, c)) r++; if (r - s >= 3) out.push({ dir: "d", cells: Array.from({ length: r - s }, (_, i) => (s + i) * n + c) }); }
+    // the numbers: each square that begins an answer, in reading order
+    const starts = [...new Set(out.map((s) => s.cells[0]))].sort((a, b) => a - b);
+    for (const s of out) s.num = starts.indexOf(s.cells[0]) + 1;
+    return out;
+  }
+  // the day's puzzle for a level: Kids walks its own pool day by day; the other levels each walk theirs
+  function buildCrossword(dk, D, kids) {
+    if (!D) return null;
+    const pool = D[kids ? "k" : `l${levelOf(dk)}`] || [];
+    if (!pool.length) return null;
+    const at = kids ? mod(dayIndex(dk), pool.length) : mod(turn(dk), pool.length);
+    const [grid, ci = ""] = pool[at].split("/"), rows = grid.split("|"), n = rows.length, words = (kids ? D.kwords : D.words) || {};
+    const slots = xwSlots(rows);
+    slots.forEach((s, i) => {
+      s.ans = s.cells.map((x) => rows[Math.floor(x / n)][x % n]).join("");
+      const w = words[s.ans], c = w?.c?.[+ci[i] || 0] || w?.c?.[0] || ["", ""];
+      s.clue = c[0]; s.link = c[1] || ""; s.shown = w?.s || s.ans;
+    });
+    // once each answer has its clue, the clues go in the usual order: across by number, then down by number
+    slots.sort((a, b) => (a.dir === b.dir ? a.num - b.num : a.dir === "a" ? -1 : 1));
+    return { dk, n, rows, sol: rows.join(""), slots, id: `${kids ? "k" : "l" + levelOf(dk)}.${at}` };
+  }
+  const clock = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+  const xwDir = (d) => (d === "a" ? X("Across", "Horizontal") : X("Down", "Vertical"));
+  const XW_ICON = {
+    pause: '<path d="M9 6v12M15 6v12"/>', play: '<path d="M8 5.500v13l10-6.500z"/>',
+    eye: '<path d="M2.500 12s3.500-6.500 9.500-6.500S21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+    check: ICON.check, reveal: '<path d="M12 3.500l2.200 5.300 5.300 2.200-5.300 2.200L12 18.500l-2.200-5.300L4.500 11l5.300-2.200z"/>',
+    grid: '<rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M3.500 12h17M12 3.500v17"/>',
+  };
+  async function renderCrossword(root) {
+    const mine = mountId, es = ES();
+    const D = await xwData(es);
+    if (mine !== mountId) return;
+    const spanish = es && D === XW_ES, kids = kidsOn(), dk = dayKey(), n = dayIndex(dk) + 1;
+    const P = buildCrossword(dk, D, kids);
+    if (!P) { root.innerHTML = `<div class="game">${head("crossword", dk)}${unbuilt()}</div>`; wireHead(root, "crossword"); return; }
+    const N = P.n, SOL = P.sol, key = `bpm.crossword.${kids ? "k." : ""}${spanish ? "es." : ""}${dk}`;
+    const empty = () => ({ p: P.id, g: SOL.replace(/[^#]/g, " "), t: 0, help: 0, rv: [], ok: [], bad: [], done: 0, at: -1, dir: "a" });
+    let st = load(key, empty());
+    // a save made on another grid (the pool changed) starts again
+    if (st.p !== P.id || typeof st.g !== "string" || st.g.length !== SOL.length || [...st.g].some((ch, i) => (ch === "#") !== (SOL[i] === "#"))) st = empty();
+    for (const k of ["rv", "ok", "bad"]) if (!Array.isArray(st[k])) st[k] = [];
+    st.t = Math.max(0, Math.min(359999, Math.floor(+st.t || 0)));
+    const save = () => C().store.set(key, st);
+    const g = [...st.g];
+    const hideT = () => C().store.get("bpm.crossword.hideTimer", false) === true;
+    const wasDone = !!st.done;
+    const isWhite = (i) => Number.isInteger(i) && i >= 0 && i < SOL.length && SOL[i] !== "#";
+    const slotOf = (i, d) => P.slots.find((s) => s.dir === d && s.cells.includes(i));
+    const firstWhite = P.slots[0].cells[0];
+    let at = isWhite(st.at) ? st.at : firstWhite, dir = st.dir === "d" ? "d" : "a", paused = false;
+    if (!slotOf(at, dir)) dir = dir === "a" ? "d" : "a";
+    const KB = spanish ? ["QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM⌫"] : ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM⌫"];
+    const numAt = {}; for (const s of P.slots) numAt[s.cells[0]] = s.num;
+    root.innerHTML = `<div class="game xw${kids ? " kids" : ""}">
+      ${head("crossword", dk)}
+      <div class="xwtools">
+        <span class="xwtime"><button class="xwbtn" data-x="pause" aria-label="${X("Pause", "Pausa")}">${svg(XW_ICON.pause)}</button><b id="xwclock" aria-label="${X("Time", "Tiempo")}"></b><button class="xwbtn" data-x="hide" aria-pressed="false" aria-label="${X("Hide timer", "Ocultar el tiempo")}">${svg(XW_ICON.eye)}</button></span>
+        <span class="xwhelp" role="group" aria-label="${X("Check and reveal", "Comprobar y revelar")}"><span class="xwlbl" aria-hidden="true">${X("Check", "Comprobar")}</span><button class="xwbtn txt" data-x="cksq" aria-label="${X("Check square", "Comprobar casilla")}">${svg(XW_ICON.check)}<span>${X("Square", "Casilla")}</span></button><button class="xwbtn txt" data-x="ckall" aria-label="${X("Check puzzle", "Comprobar todo")}">${svg(XW_ICON.grid)}<span>${X("Puzzle", "Todo")}</span></button><button class="xwbtn txt" data-x="reveal" aria-label="${X("Reveal square", "Revelar casilla")}">${svg(XW_ICON.reveal)}<span>${X("Reveal", "Revelar")}</span></button></span>
+      </div>
+      <p class="xwmsg" id="xwmsg" aria-live="polite"></p>
+      <div class="xwwrap"><div class="xwgrid" id="xwgrid" role="grid" aria-label="${esc(X(`Crossword, ${N} by ${N}`, `Crucigrama de ${N} por ${N}`))}" style="--n:${N}">
+        ${Array.from({ length: N }, (_, r) => `<div class="xwrow" role="row">${Array.from({ length: N }, (_, c) => { const i = r * N + c; return isWhite(i) ? `<button class="xc" role="gridcell" data-i="${i}" tabindex="-1">${numAt[i] ? `<sup>${numAt[i]}</sup>` : ""}<span></span></button>` : `<span class="xb" role="gridcell" aria-label="${X("black square", "casilla negra")}"></span>`; }).join("")}</div>`).join("")}
+      </div><div class="xwpause" id="xwpause" hidden><p>${X("Paused", "En pausa")}</p><button class="qnext" data-x="resume">${svg(XW_ICON.play)}${X("Resume", "Seguir")}</button></div></div>
+      <div class="xwclue" id="xwclue"><button class="xwarr" data-x="prev" aria-label="${X("Previous clue", "Pista anterior")}">‹</button><button class="xwq" data-x="turn" aria-label="${X("Switch between across and down", "Cambiar entre horizontal y vertical")}"><b id="xwnum"></b><span id="xwtext"></span></button><button class="xwarr" data-x="next" aria-label="${X("Next clue", "Pista siguiente")}">›</button></div>
+      <p class="sr" id="xwsay" aria-live="polite"></p>
+      <div class="kb" id="kb">${KB.map((r) => `<div class="kbrow">${[...r].map((k) => `<button data-k="${k}" class="${k === "⌫" ? "wide" : ""}" aria-label="${k === "⌫" ? X("Delete", "Borrar") : k}">${k}</button>`).join("")}</div>`).join("")}</div>
+      <div id="xwdone"></div></div>`;
+    const $g = $("#xwgrid", root), cells = {};
+    root.querySelectorAll(".xc").forEach((b) => (cells[b.dataset.i] = b));
+    const full = () => g.every((ch, i) => !isWhite(i) || ch !== " ");
+    const solved = () => g.join("") === SOL;
+    const locked = (i) => st.rv.includes(i) || st.ok.includes(i);
+    const label = (i) => {
+      const r = Math.floor(i / N) + 1, c = (i % N) + 1, ss = ["a", "d"].map((d) => slotOf(i, d)).filter(Boolean);
+      return `${ss.map((s) => `${s.num} ${xwDir(s.dir)}`).join(", ")}; ${X(`row ${r}, column ${c}`, `fila ${r}, columna ${c}`)}: ${g[i] !== " " ? g[i] : X("blank", "vacía")}${st.rv.includes(i) ? `, ${X("revealed", "revelada")}` : st.bad.includes(i) ? `, ${X("wrong", "incorrecta")}` : st.ok.includes(i) ? `, ${X("checked", "comprobada")}` : ""}`;
+    };
+    function msg(t, tone = "") { const el = $("#xwmsg", root); if (!el) return; el.textContent = t; el.dataset.tone = tone; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+    function draw(focus = false) {
+      const s = slotOf(at, dir), inw = new Set(s?.cells || []);
+      for (const [i, b] of Object.entries(cells)) {
+        const k = +i;
+        b.lastChild.textContent = g[k] === " " ? "" : g[k];
+        b.className = `xc${inw.has(k) ? " inw" : ""}${k === at && !st.done ? " cur" : ""}${st.rv.includes(k) ? " rv" : ""}${st.bad.includes(k) ? " bad" : ""}${st.ok.includes(k) && !st.rv.includes(k) ? " ok" : ""}`;
+        b.tabIndex = k === at ? 0 : -1;
+        b.setAttribute("aria-label", label(k));
+        b.setAttribute("aria-selected", String(k === at));
+      }
+      if (s) { $("#xwnum", root).textContent = `${s.num}${spanish ? (s.dir === "a" ? "H" : "V") : (s.dir === "a" ? "A" : "D")}`; $("#xwtext", root).textContent = s.clue; $("#xwnum", root).setAttribute("aria-label", `${s.num} ${xwDir(s.dir)}`); }
+      if (focus && !st.done && root.contains(document.activeElement) && document.activeElement?.classList.contains("xc")) cells[at]?.focus({ preventScroll: true });
+    }
+    // what a screen reader hears on moving to another answer: its number, direction, clue and length
+    let lastSaid = null;
+    function announce() {
+      const s = slotOf(at, dir); if (!s || s === lastSaid) return;
+      lastSaid = s;
+      $("#xwsay", root).textContent = `${s.num} ${xwDir(s.dir)}: ${s.clue} (${X(`${s.cells.length} letters`, `${s.cells.length} letras`)})`;
+    }
+    function go(i, d = dir) {
+      if (!isWhite(i)) return;
+      at = i; dir = slotOf(i, d) ? d : d === "a" ? "d" : "a";
+      st.at = at; st.dir = dir; save(); draw(true); announce();
+    }
+    const order = () => P.slots; // across by number, then down by number
+    function jumpSlot(step, wantEmpty = false) {
+      const all = order(), s = slotOf(at, dir);
+      let k = Math.max(0, all.indexOf(s));
+      for (let t = 0; t < all.length; t++) {
+        k = mod(k + step, all.length);
+        const c = all[k], e = c.cells.find((x) => g[x] === " ");
+        if (!wantEmpty || e != null) { at = wantEmpty ? e : (c.cells.find((x) => g[x] === " ") ?? c.cells[0]); dir = c.dir; break; }
+      }
+      st.at = at; st.dir = dir; save(); draw(true); announce();
+    }
+    function type(ch) {
+      if (st.done || paused) return;
+      if (!locked(at)) { g[at] = ch; st.bad = st.bad.filter((x) => x !== at); }
+      st.g = g.join(""); buzz("tap");
+      cells[at]?.classList.add("pop"); setTimeout(() => cells[at]?.classList.remove("pop"), 160);
+      // on to the next empty square of this answer; with this answer full, to the next answer with a gap
+      const s = slotOf(at, dir), idx = s.cells.indexOf(at);
+      const next = s.cells.slice(idx + 1).find((x) => g[x] === " ") ?? s.cells.slice(0, idx).find((x) => g[x] === " ");
+      if (next != null) { at = next; st.at = at; save(); draw(true); }
+      else if (!full()) jumpSlot(1, true);
+      else { save(); draw(true); }
+      after();
+    }
+    function erase() {
+      if (st.done || paused) return;
+      const s = slotOf(at, dir), idx = s.cells.indexOf(at);
+      if (g[at] !== " " && !locked(at)) { g[at] = " "; }
+      else if (idx > 0) { at = s.cells[idx - 1]; if (!locked(at)) g[at] = " "; }
+      else { jumpSlot(-1); const p = slotOf(at, dir); at = p.cells[p.cells.length - 1]; if (!locked(at)) g[at] = " "; }
+      st.bad = st.bad.filter((x) => x !== at || g[x] !== " ");
+      st.g = g.join(""); st.at = at; save(); draw(true); announce();
+    }
+    function move(dr, dc) {
+      if (st.done || paused) return;
+      const want = dc ? "a" : "d";
+      // the first press of an arrow across the answer's direction turns the cursor; the next one moves it
+      if (dir !== want && slotOf(at, want)) { dir = want; st.dir = dir; save(); draw(true); announce(); return; }
+      let r = Math.floor(at / N), c = at % N;
+      for (;;) { r += dr; c += dc; if (r < 0 || c < 0 || r >= N || c >= N) return; if (isWhite(r * N + c)) return go(r * N + c, want); }
+    }
+    let nudged = false;
+    function after() {
+      if (!full()) { nudged = false; return; }
+      if (solved()) return finish(true);
+      if (!nudged) { nudged = true; msg(X("Not quite: a square or two is off. Try Check.", "Casi: hay alguna casilla mal. Prueba Comprobar."), "bad"); buzz("bad"); }
+    }
+    function tool(x) {
+      if (st.done || paused) return;
+      if (x === "cksq") {
+        if (g[at] === " ") return msg(X("Fill the square first.", "Primero llena la casilla."));
+        if (g[at] === SOL[at]) { if (!st.ok.includes(at)) st.ok.push(at); msg(X("That square is right.", "Esa casilla está bien."), "good"); }
+        else { if (!st.bad.includes(at)) st.bad.push(at); msg(X("That square is not right.", "Esa casilla no está bien."), "bad"); }
+      } else if (x === "ckall") {
+        let wrong = 0, filled = 0;
+        g.forEach((ch, i) => { if (!isWhite(i) || ch === " ") return; filled++; if (ch === SOL[i]) { if (!st.ok.includes(i)) st.ok.push(i); } else { wrong++; if (!st.bad.includes(i)) st.bad.push(i); } });
+        msg(!filled ? X("Nothing to check yet.", "Aún no hay nada que comprobar.") : wrong ? X(`${wrong} ${wrong > 1 ? "squares are" : "square is"} not right.`, `${wrong} ${wrong > 1 ? "casillas no están" : "casilla no está"} bien.`) : X("Everything so far is right.", "Todo lo que llevas está bien."), wrong ? "bad" : "good");
+      } else if (x === "reveal") {
+        if (!st.rv.includes(at)) st.rv.push(at);
+        g[at] = SOL[at]; st.bad = st.bad.filter((v) => v !== at); st.help = 1; st.g = g.join("");
+        msg(X("Square revealed. Your result will show you had help.", "Casilla revelada. Tu resultado dirá que tuviste ayuda."));
+        const s = slotOf(at, dir), nx = s.cells.find((v) => g[v] === " ");
+        if (nx != null) at = nx;
+      }
+      save(); draw(true);
+      if (x === "reveal") after();
+    }
+    // the clock: it runs while the puzzle is on screen and not paused, and stops while a sheet is open or the app is away
+    function showClock() {
+      const el = $("#xwclock", root), h = hideT();
+      if (!el) return;
+      el.textContent = h ? "–:––" : clock(st.t);
+      el.setAttribute("aria-label", h ? X("Timer hidden", "Tiempo oculto") : `${X("Time", "Tiempo")} ${clock(st.t)}`);
+      const hb = root.querySelector('[data-x="hide"]'); hb.setAttribute("aria-pressed", String(h)); hb.setAttribute("aria-label", h ? X("Show timer", "Mostrar el tiempo") : X("Hide timer", "Ocultar el tiempo"));
+    }
+    const timer = setInterval(() => {
+      if (mine !== mountId || !$g.isConnected) return clearInterval(timer);
+      if (st.done || paused || sheet || document.hidden) return;
+      st.t = Math.min(359999, st.t + 1); showClock();
+      if (st.t % 5 === 0) save();
+    }, 1000);
+    function pause(on) {
+      if (st.done) return;
+      paused = on;
+      $g.classList.toggle("paused", on); $("#xwpause", root).hidden = !on;
+      $("#xwclue", root).classList.toggle("paused", on);
+      const b = root.querySelector('[data-x="pause"]'); b.innerHTML = svg(on ? XW_ICON.play : XW_ICON.pause); b.setAttribute("aria-label", on ? X("Resume", "Seguir") : X("Pause", "Pausa"));
+      if (on) { save(); $("#xwpause button", root).focus({ preventScroll: true }); } else cells[at]?.focus({ preventScroll: true });
+    }
+    root.querySelector(".xw").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-x]"); if (!b) return;
+      const x = b.dataset.x;
+      if (x === "pause") pause(!paused);
+      else if (x === "resume") pause(false);
+      else if (x === "hide") { C().store.set("bpm.crossword.hideTimer", !hideT()); showClock(); }
+      else if (x === "prev") jumpSlot(-1);
+      else if (x === "next") jumpSlot(1);
+      else if (x === "turn") { if (slotOf(at, dir === "a" ? "d" : "a")) go(at, dir === "a" ? "d" : "a"); }
+      else tool(x);
+    });
+    // a tap on a square chooses it; a second tap on the chosen square turns between across and down
+    $g.addEventListener("click", (e) => {
+      const b = e.target.closest(".xc"); if (!b || st.done || paused) return;
+      const i = +b.dataset.i;
+      if (i === at) { if (slotOf(i, dir === "a" ? "d" : "a")) go(i, dir === "a" ? "d" : "a"); }
+      else go(i, dir);
+    });
+    $("#kb", root).addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b) return; b.dataset.k === "⌫" ? erase() : type(b.dataset.k); });
+    xwAbort?.abort(); xwAbort = new AbortController();
+    window.addEventListener("keydown", (e) => {
+      if (!root.isConnected || !$g.isConnected || root.closest("[hidden]") || sheet || st.done || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,textarea,select")) return;
+      const inGrid = !!e.target.closest?.(".xwgrid"), onCtl = !inGrid && e.target.closest?.("a,button,summary");
+      if (paused) return;
+      if (e.key === "Backspace" || e.key === "Delete") erase();
+      else if (e.key === "ArrowLeft" && !onCtl) move(0, -1);
+      else if (e.key === "ArrowRight" && !onCtl) move(0, 1);
+      else if (e.key === "ArrowUp" && !onCtl) move(-1, 0);
+      else if (e.key === "ArrowDown" && !onCtl) move(1, 0);
+      // Tab moves between answers only while the grid has the focus, so the page's own controls stay reachable
+      // (and past the last answer, or before the first, Tab leaves the grid as usual)
+      else if (e.key === "Tab" && inGrid) { const k = P.slots.indexOf(slotOf(at, dir)); if (e.shiftKey ? k <= 0 : k >= P.slots.length - 1) return; jumpSlot(e.shiftKey ? -1 : 1); }
+      else if ((e.key === " " || e.key === "Enter") && inGrid) { if (slotOf(at, dir === "a" ? "d" : "a")) go(at, dir === "a" ? "d" : "a"); }
+      // a Spanish keyboard types Á or Ü; the grid is unaccented, and only Ñ is a letter of its own
+      else if (e.key.length === 1 && /\p{L}/u.test(e.key)) { const k = /ñ/i.test(e.key) ? "Ñ" : plain(e.key).toUpperCase(); if ((spanish ? /^[A-ZÑ]$/ : /^[A-Z]$/).test(k)) type(k); else return; }
+      else return;
+      e.preventDefault();
+    }, { signal: xwAbort.signal });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) save(); }, { signal: xwAbort.signal });
+    const mask = () => { let m = 0; for (let i = 0; i < N * N; i++) if (SOL[i] === "#") m |= 1 << i; return m; };
+    const result = () => {
+      if (!st.done) return null;
+      const t = st.t, h = !!st.help;
+      const link = (s) => (s.link.startsWith("@") ? C().chip(s.link.slice(1)) : s.link && C().parseRef(s.link) ? `<button class="ref" data-ref="${esc(s.link)}">${esc(C().refLabel(s.link))}</button>` : "");
+      const list = (d) => `<h3>${esc(xwDir(d))}</h3><ol class="xwlist">${P.slots.filter((s) => s.dir === d).map((s) => `<li><span class="xwn">${s.num}</span><div><b>${esc(s.shown)}</b><p>${esc(s.clue)}</p>${link(s) ? `<div class="chips">${link(s)}</div>` : ""}</div></li>`).join("")}</ol>`;
+      const shape = Array.from({ length: N }, (_, r) => `<div class="sqrow">${Array.from({ length: N }, (_, c) => { const i = r * N + c; return `<i class="${SOL[i] === "#" ? "xb" : st.rv.includes(i) ? "present" : "correct"}"></i>`; }).join("")}</div>`).join("");
+      return { id: "crossword", dk, tone: "win", eyebrow: h ? X("Solved, with help", "Resuelto, con ayuda") : X("Solved", "Resuelto"), title: X(`in ${clock(t)}`, `en ${clock(t)}`),
+        sub: h ? X(`${st.rv.length} ${st.rv.length === 1 ? "square" : "squares"} revealed`, `${st.rv.length} ${st.rv.length === 1 ? "casilla revelada" : "casillas reveladas"}`) : X("No help needed", "Sin ninguna ayuda"),
+        grid: shape, body: `<div class="xwans">${list("a")}${list("d")}</div>`,
+        text: `The Daily Catholic · ${NAMES.crossword()} #${n}\n${X("Solved in", "Resuelto en")} ${clock(t)}${h ? X(" (with help)", " (con ayuda)") : ""}\n${SITE}#crossword`,
+        chal: { s: mask(), t, h: h ? 1 : 0, ...(kids ? { k: 1 } : {}) },
+        card: { id: "crossword", title: NAMES.crossword(), sub: cardSub(dk), big: clock(t), note: h ? X("with help", "con ayuda") : X("no help", "sin ayuda") } };
+    };
+    function finish(fresh) {
+      if ($("#xwdone", root).childElementCount) return;
+      if (!st.done) { st.done = 1; st.g = SOL; save(); }
+      clearInterval(timer);
+      const isNew = record("crossword", { t: st.t, help: st.help ? 1 : 0, ...(kids ? { k: 1 } : {}) }, dk) && fresh && !wasDone;
+      for (const id of ["#kb", "#xwclue", "#xwmsg"]) $(id, root).hidden = true;
+      root.querySelector(".xwtools").classList.add("over");
+      draw();
+      if (isNew && !calm()) $g.classList.add("won");
+      showClock();
+      conclude(root, $("#xwdone", root), result(), isNew, 1300);
+    }
+    wireHead(root, "crossword", result);
+    draw(); showClock();
+    if (st.done) { for (let i = 0; i < g.length; i++) g[i] = SOL[i]; finish(false); }
+    else announce();
+  }
+
+  /* =====================================================================
      HUB — three games lead the day; three more wait underneath.
      ===================================================================== */
   const DESC = {
@@ -1869,8 +2159,9 @@
     threads: () => X("Trace the hidden words through a board of letters.", "Sigue las palabras ocultas por un tablero de letras."),
     tap: () => X("Three moments from Scripture. Tap where they happened.", "Tres momentos de la Escritura. Toca dónde ocurrieron."),
     picture: () => X("Five sacred paintings. Who is in each one?", "Cinco cuadros sagrados. ¿Quién aparece en cada uno?"),
+    crossword: () => X("A little crossword of Bible and Church words, new each day.", "Un pequeño crucigrama de palabras de la Biblia y de la Iglesia, nuevo cada día."),
   };
-  const GAMES = [...LEAD, ...MORE].map((id) => ({ id, lead: LEAD.includes(id), get name() { return NAMES[id](); }, get desc() { return DESC[id](); } }));
+  const GAMES = ALL.map((id) => ({ id, lead: MAIN.includes(id), get name() { return NAMES[id](); }, get desc() { return DESC[id](); } }));
   // One of the three lead games is the day's headline, in turn through the week, so there is one clear thing to play.
   // Decided by the date alone: the same for everyone.
   const WEEK = ["pilgrim", "loaves", "links", "loaves", "pilgrim", "links", "loaves"];
@@ -1885,12 +2176,13 @@
     if (id === "threads") return r.hints ? X(`Done · ${r.hints} ${r.hints > 1 ? "hints" : "hint"}`, `Hecho · ${r.hints} ${r.hints > 1 ? "pistas" : "pista"}`) : X("Done · no hints", "Hecho · sin pistas");
     if (id === "tap") return `${(r.score || 0).toLocaleString(window.I18N?.locale())} ${X("pts", "puntos")}`;
     if (id === "picture") return X(`${r.right || 0} of 5 paintings`, `${r.right || 0} de 5 cuadros`);
+    if (id === "crossword") return `${X("Solved", "Resuelto")} · ${clock(r.t || 0)}${r.help ? ` · ${X("with help", "con ayuda")}` : ""}`;
     return X("Played", "Jugado");
   }
   function renderHub(root) {
     prune();
     const dk = dayKey(), feat = featured(dk), L = levelOf(dk);
-    const doneN = LEAD.filter(playedToday).length, allFive = [...LEAD, ...MORE].every(playedToday);
+    const doneN = LEAD.filter(playedToday).length, allFive = ALL.every(playedToday);
     const card = (g) => {
       const done = playedToday(g.id), s = streak(g.id);
       return `<button class="gcard g-${g.id}${g.lead ? " lead" : ""}${done ? " done" : ""}${g === feat && !done ? " featured" : ""}" data-go="${g.id}" aria-label="${esc(g.name)}. ${done ? esc(resultLine(g.id)) : X("Ready to play", "Listo para jugar")}">
@@ -1920,13 +2212,13 @@
     const mine = ++mountId;
     onScreen = { view, root };
     // the last game's listeners go with it (letter keys, drag tracking, size observers, the quiz's answer buttons)
-    threadsAbort?.abort(); loavesAbort?.abort(); root.onclick = null; closeSheet();
+    threadsAbort?.abort(); loavesAbort?.abort(); xwAbort?.abort(); root.onclick = null; closeSheet();
     for (const ro of watched.splice(0)) ro.disconnect();
     try {
       if (view === "play") return renderHub(root);
-      const render = { threads: renderThreads, links: renderLinks, loaves: renderLoaves, pilgrim: renderPilgrimage, tap: renderTap, picture: renderPicture }[view];
+      const render = { threads: renderThreads, links: renderLinks, loaves: renderLoaves, pilgrim: renderPilgrimage, tap: renderTap, picture: renderPicture, crossword: renderCrossword }[view];
       if (!render) return;
-      if (!CUR || (view === "pilgrim")) root.innerHTML = skeleton(view === "tap" || view === "picture" ? "map" : view === "loaves" ? "grid" : "tiles");
+      if (!CUR || (view === "pilgrim")) root.innerHTML = skeleton(view === "tap" || view === "picture" ? "map" : view === "loaves" || view === "crossword" ? "grid" : "tiles");
       await ready();
       if (view === "pilgrim") await C().loadBible();
       if (mine !== mountId) return; // another view was opened while the data loaded
@@ -1942,6 +2234,7 @@
   const loaded = (f) => (...a) => (CUR && THEMES && PLACES ? f(...a) : null);
   window.BPM_GAMES = { mount, playedToday, streak, GAMES, dayKey, featured, icon: (id) => svg(GAME_ICONS[id] || "", "gico"), onMap: (p) => inBox(p, EXTENTS.wide.box),
     _score: scoreGuess, _pilgrim: loaded((d) => pickPilgrim(d)), _build: { threads: loaded(buildThreads), links: loaded(buildLinks), tap: loaded(buildTap), picture: loaded(buildPicture) },
+    _crossword: async (dk, l = "en", kids = false) => { const D = await C().getJSON(l === "es" ? "data/crossword_es.json" : "data/crossword.json"); const p = buildCrossword(dk, D, kids); return p && { id: p.id, rows: p.rows, slots: p.slots.map(({ num, dir, ans, clue, link }) => ({ num, dir, ans, clue, link })) }; },
     _tapScore: tapScore, _kids: kidsOn, _picName: (k) => picName(k),
     _ready: ready, _level: levelOf, _fame: (id) => fame(id), _names: loaded(allNames), _spot: loaded(pilgrimSpot), _dayWords: loaded(dayWords),
     _loaves: async (dk, l) => { await ready(); const W = await C().getJSON(l === "es" ? "data/wordle_es.json" : "data/wordle.json"); return loavesAnswer(W, l, dk); } };

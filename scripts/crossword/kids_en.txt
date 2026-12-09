@@ -1,0 +1,385 @@
+# The Daily Catholic: Bible Mini crossword, Kids level (English).
+# Very easy clues for children and families. WORD | clue | link | flags
+
+# ---------- three letters ----------
+ARK | Noah's big boat | gen 6:14
+EVE | The first woman | @eve
+SUN | It shines in the sky by day | gen 1:16
+SEA | Jesus walked on it | mat 14:25
+SKY | Where the birds fly and the stars shine |
+GOD | He made the whole world | gen 1:1
+SON | Jesus is God's ___ | mat 3:17
+JOY | A happy, glad feeling |
+NET | Fishermen throw it into the water | jhn 21:6
+INN | There was no room for Mary and Joseph here | luk 2:7
+OIL | Olive ___, for lamps | mat 25:4
+FIG | A sweet fruit that grows on a tree | mrk 11:13
+RAM | A boy sheep with curly horns | gen 22:13
+EWE | A mother sheep |
+HEN | A mother chicken | mat 23:37
+FOX | A clever animal with a bushy tail | luk 13:32
+BEE | It makes honey | jdg 14:8
+ANT | A tiny, busy bug | pro 6:6
+OWL | A bird that hoots at night |
+COW | A farm animal that gives milk | isa 11:7
+DOG | A pet that barks |
+PIG | The lost son fed these animals | luk 15:15
+EGG | A bird hatches from it |
+EAR | You hear with it |
+EYE | You see with it |
+ARM | Your hand is at the end of it |
+CUP | You drink from it |
+POT | A pan for cooking |
+JAR | A pot for oil or water | 1ki 17:12
+MAT | A sick man was told: pick up your ___ and walk | jhn 5:8
+BED | You sleep in it |
+BOX | Something to keep things in |
+BAG | A sack to carry things |
+MUD | Wet, sticky dirt | jhn 9:6
+RED | The color of a strawberry |
+YES | Mary said this to God | luk 1:38
+RUN | Go fast on your feet |
+SIT | Rest on a chair |
+EAT | What you do at a meal |
+ASK | Jesus said: ___, and it will be given you | mat 7:7
+SEE | What eyes do |
+SAY | Speak words |
+NEW | Not old |
+OLD | Not new |
+BIG | Not small |
+TOP | The highest part |
+END | The last part of a story |
+DAY | Time when it is light |
+SIX | Days God worked before he rested | gen 2:2
+TEN | God gave ___ Commandments | exo 34:28
+TWO | One plus one |
+ONE | The number before two |
+ALL | Every single one |
+WAY | Jesus said: I am the ___ | jhn 14:6
+MAN | Adam was the first one | gen 2:7
+BOY | Young David was one when he fought Goliath | 1sa 17:42
+HOT | Not cold |
+WET | Covered in water |
+DRY | Not wet |
+WIN | Come first in a game |
+HAM | One of Noah's three sons | @ham
+ELI | Old priest who helped young Samuel | @eli
+JOB | Man who stayed faithful even when he lost everything | @job
+LEO | A pope's name that means "lion" |
+ICE | Frozen water |
+HUG | A warm squeeze with your arms |
+FUN | What a game should be |
+TOY | Something to play with |
+PET | A dog or cat that lives with you |
+CAT | A pet that purrs |
+BAT | A flying animal, or what you hit a ball with |
+HAT | It goes on your head |
+LEG | You walk on it |
+TOE | One of five on your foot |
+LIP | Part of your mouth |
+NAP | A short sleep |
+TEA | A warm drink |
+JAM | Fruit spread for bread |
+PIE | A baked treat with fruit inside |
+BUN | A small round bread |
+ROW | Move a boat with oars |
+OAR | A paddle for a boat |
+TUB | A bath |
+MOM | Mother |
+DAD | Father |
+SIS | Short for sister |
+KID | A child, or a baby goat |
+ZOO | A place to see many animals |
+YAK | A shaggy ox |
+APE | A big monkey |
+SAD | Not happy | luk 24:17
+MAD | Angry |
+GLAD | Very happy |
+NOD | Say yes with your head |
+WAX | What candles are made of |
+SAW | A tool for cutting wood |
+AXE | A tool for chopping wood | mat 3:10
+LID | The top of a pot |
+PAN | A pot for cooking |
+PEN | You write with it |
+RUG | A small carpet |
+TIN | A metal can |
+TAP | A light knock |
+TAG | A chasing game |
+ACT | Do something |
+AGE | How old you are |
+AIR | What you breathe |
+ADD | Put numbers together |
+ATE | Had a meal |
+AWE | Wonder at something great |
+BUD | A flower before it opens |
+CAN | A metal tin |
+CRY | Shed tears |
+CUB | A baby lion or bear | gen 49:9
+DEN | Daniel was put into the lions' ___ | dan 6:16
+DEW | Morning drops on the grass | jdg 6:37
+DIG | Make a hole in the ground |
+DOT | A tiny spot |
+DUG | Made a hole |
+FAN | It blows air to keep you cool |
+FED | Jesus ___ five thousand people | mat 14:21
+FIN | Part of a fish |
+FLY | What birds do |
+HAY | Dry grass for animals |
+HID | Kept out of sight |
+HOP | Jump like a bunny |
+INK | Used in a pen |
+JOT | A tiny mark |
+KEY | It opens a lock | mat 16:19
+LAP | Where a child sits on a grown-up |
+LED | Moses ___ the people out of Egypt |
+LIT | Set a candle burning |
+LOG | A big piece of a tree trunk |
+MAP | It shows where places are |
+MIX | Stir together |
+NUT | A hard seed you can eat |
+OAK | A big tree that grows acorns | gen 13:18
+OUT | Not in |
+OWN | Belong to you |
+PAY | Give money for something |
+PEA | A small green vegetable |
+PIN | A tiny pointy fastener |
+POP | A small burst |
+PUT | Place something down |
+RAN | Went very fast | jhn 20:4
+RIB | God made Eve from Adam's ___ | gen 2:22
+ROD | A shepherd's stick | psa 23:4
+SET | Put down |
+SEW | Make clothes with a needle | ecc 3:7
+SPY | Joshua sent one to Jericho | jos 2:1
+TAX | Matthew collected it | mat 9:9
+TIE | Fasten with a knot |
+TIP | The pointy end |
+TOW | Pull along |
+TRY | Do your best |
+USE | Put to work |
+WEB | A spider spins it |
+WED | Get married |
+WHO | Which person? |
+WHY | For what reason? |
+WON | Came first |
+YET | Up to now |
+
+# ---------- four letters ----------
+ADAM | The first man | @adam
+NOAH | He built the ark | @noah
+DOVE | A white bird that brought back an olive leaf | gen 8:11
+LAMB | A baby sheep | jhn 1:29
+STAR | It led the Wise Men to Jesus | mat 2:9
+FISH | Jonah was swallowed by a big ___ | jon 1:17
+BOAT | Jesus slept in one during a storm | mrk 4:38
+LOVE | God is ___ | 1jn 4:8
+HOPE | Trust that good things will come |
+PRAY | Talk with God |
+SING | Make music with your voice |
+MARY | The mother of Jesus | @mary-mother-of-jesus
+JOHN | He baptized Jesus in the river | @john-the-baptist
+PAUL | He wrote many letters to the first Christians | @paul
+MARK | He wrote a Gospel | @mark
+LUKE | A doctor who wrote a Gospel | @luke
+RUTH | She said to Naomi: your people will be my people | rut 1:16
+LION | Daniel was safe among them | dan 6:22
+BEAR | A big furry animal David fought | 1sa 17:34
+WOLF | A wild animal that howls |
+GOAT | A farm animal with a beard |
+CALF | A baby cow |
+COLT | A young donkey Jesus rode | mrk 11:2
+FROG | A green jumper that says ribbit | exo 8:2
+DEER | A forest animal with antlers | psa 42:1
+BIRD | It has wings and feathers |
+NEST | A bird's home |
+TREE | Zacchaeus climbed one to see Jesus | luk 19:4
+SEED | A plant grows from it | mat 13:31
+VINE | Grapes grow on it | jhn 15:5
+PALM | People waved its branches for Jesus | jhn 12:13
+LILY | A pretty flower Jesus talked about | mat 6:28
+ROSE | A flower with thorns |
+RAIN | Water falling from clouds | gen 7:12
+SNOW | White and cold, it falls in winter |
+WIND | Moving air you can feel |
+FIRE | Hot and bright, it burns |
+ROCK | A big hard stone |
+SAND | A foolish man built his house on it | mat 7:26
+HILL | A small mountain |
+CAVE | A hole in the side of a hill |
+WELL | A deep hole for getting water | jhn 4:6
+LAKE | Water with land all around it |
+SHIP | A very big boat |
+TENT | A home made of cloth |
+HOME | Where your family lives |
+DOOR | You open it to go in |
+ROOF | The top of a house | mrk 2:4
+BELL | It rings in a church tower |
+LAMP | A light to see by | psa 119:105
+BOOK | The Bible is one |
+MILK | A white drink from cows |
+SALT | It makes food tasty | mat 5:13
+FEET | Jesus washed the disciples' ___ | jhn 13:5
+HAND | You have five fingers on each one |
+FACE | Your eyes, nose and mouth are on it |
+HEAD | It sits on top of your neck |
+HAIR | It grows on your head |
+KNEE | The middle of your leg, where it bends |
+SOUL | The part of you that lives forever |
+HALO | A ring of light around a saint's head |
+AMEN | We say it at the end of a prayer |
+HOLY | Set apart for God |
+KING | David was one | @david
+GOLD | A gift the Wise Men gave | mat 2:11
+GIFT | A present |
+MAGI | The Wise Men | mat 2:1
+NOEL | A Christmas word in songs |
+EDEN | The garden of Adam and Eve | gen 2:8
+NILE | Baby Moses floated on this river in a basket | exo 2:3
+ABEL | Adam and Eve's son who kept sheep | @abel
+SAUL | The first king of Israel | @saul
+ESAU | Jacob's twin brother | @esau
+GOOD | God saw that it was ___ | gen 1:10
+KIND | Nice and caring |
+NICE | Pleasant and kind |
+HELP | Lend a hand |
+GIVE | Share with others |
+WASH | Clean with water |
+WALK | Jesus did this on water | mat 14:25
+KISS | A sign of love |
+READ | Look at words in a book |
+PLAY | Have fun |
+REST | God did this on the seventh day | gen 2:2
+WAKE | Stop sleeping |
+DAWN | When the sun comes up |
+MOON | It shines in the sky at night | gen 1:16
+WEEK | Seven days |
+BABY | Jesus was one in the manger | luk 2:12
+GIRL | A young lady |
+FOOD | What we eat |
+CAKE | A sweet treat for a birthday |
+MEAL | Breakfast, lunch or supper |
+TOWN | A small city |
+SHOE | It goes on your foot |
+COAT | Joseph's was very colorful | gen 37:3
+ROBE | A long loose garment |
+RING | A circle you wear on a finger | luk 15:22
+POPE | The leader of the Church |
+MASS | The great prayer we go to on Sunday |
+HYMN | A song to God |
+BUSY | Doing lots of things |
+CALM | Quiet and still | mrk 4:39
+FAST | Very quick |
+SLOW | Not fast |
+TALL | Very high, like Saul | 1sa 9:2
+SOFT | Not hard |
+WARM | A little hot |
+COLD | Not hot |
+DARK | No light |
+OPEN | Not shut |
+SHUT | Closed | gen 7:16
+FULL | No room left |
+LOST | The shepherd looked for the one that was ___ | luk 15:4
+FOUR | Number of Gospels |
+FIVE | Number of loaves that fed the crowd | mat 14:17
+NINE | One more than eight |
+ZERO | Nothing at all |
+POOR | Having very little |
+RICH | Having very much |
+EAST | The Wise Men came from there | mat 2:1
+WEST | Where the sun sets |
+SEAL | An animal that swims and barks |
+DUCK | A bird that quacks |
+MULE | Half horse, half donkey |
+ANTS | Tiny busy bugs that work together | pro 6:6
+POND | A small lake |
+NAIL | A carpenter hammers it |
+TOOL | A hammer or a saw |
+WOOD | Joseph the carpenter worked with it |
+NOSE | You smell with it |
+
+# ---------- five letters ----------
+JESUS | The Son of God | @jesus
+MOSES | He led God's people out of Egypt | @moses
+DAVID | Shepherd boy who beat Goliath | @david
+JONAH | He spent three days inside a big fish | @jonah
+PETER | Fisherman Jesus called "the Rock" | @peter
+JAMES | Brother of John, a fisherman and apostle | @james-son-of-zebedee
+SARAH | Abraham's wife, who laughed | @sarah
+ISAAC | Son of Abraham and Sarah | @isaac
+JACOB | He dreamed of a ladder to heaven | @jacob
+NAOMI | Ruth's mother-in-law | @naomi
+ANGEL | Gabriel is one | luk 1:26
+CROSS | Jesus died on it for us | jhn 19:17
+BREAD | Jesus fed the crowd with loaves of it | mat 14:19
+WATER | Jesus turned it into wine | jhn 2:9
+LIGHT | God said: let there be ___ | gen 1:3
+HEART | It beats in your chest |
+SHEEP | The Good Shepherd cares for them | jhn 10:11
+CAMEL | An animal with a hump |
+EAGLE | A big bird that soars high |
+RAVEN | A black bird that fed Elijah | 1ki 17:6
+HORSE | An animal you can ride |
+SNAKE | A long animal with no legs |
+STONE | A small rock |
+SLING | David used one to beat Goliath | 1sa 17:50
+GIANT | Goliath was one | 1sa 17:4
+CROWN | A king wears it |
+QUEEN | Esther was one | @esther
+PEACE | Calm and quiet, no fighting |
+GRACE | God's gift of his life in us |
+FAITH | Believing and trusting in God |
+HAPPY | Full of joy |
+THANK | Say ___ you |
+GLORY | ___ to God in the highest! | luk 2:14
+CHILD | A boy or a girl |
+MANNA | Bread from heaven in the desert | exo 16:31
+HONEY | Sweet food bees make |
+OLIVE | Fruit of a tree; the dove brought its leaf | gen 8:11
+PEARL | A shiny gem from an oyster | mat 13:46
+FLOOD | Lots of water that covered the earth in Noah's time | gen 7:17
+CLOUD | A puff in the sky |
+STORM | Wind and rain; Jesus calmed one | mrk 4:39
+RIVER | Jesus was baptized in the Jordan ___ | mat 3:6
+SHORE | Where the sea meets the land |
+EARTH | The world we live on |
+WORLD | God so loved the ___ | jhn 3:16
+SAINT | A holy person in heaven |
+ALTAR | The table at Mass |
+PSALM | A song in the Bible |
+SEVEN | The number of days in a week |
+THREE | The number of Wise Men's gifts | mat 2:11
+FORTY | Days and nights of rain on the ark | gen 7:12
+GIFTS | Presents |
+EMPTY | Jesus' tomb on Easter morning | luk 24:3
+RISEN | Jesus is ___! (Easter) | luk 24:6
+ALIVE | Living |
+SMILE | A happy face |
+FRUIT | Apples and grapes are this |
+APPLE | A red or green fruit |
+GRAPE | Fruit that grows on a vine |
+MOUSE | A tiny animal that squeaks |
+SLEEP | What you do at night |
+DREAM | Joseph had one about the stars | gen 37:9
+TOWEL | Jesus used one to dry the disciples' feet | jhn 13:5
+TABLE | You eat at it |
+CHAIR | You sit on it |
+HOUSE | A home |
+BEARD | Hair on a man's chin |
+TEETH | You chew with them |
+MOUTH | You talk and eat with it |
+SMELL | What your nose does |
+TASTE | What your tongue does |
+SHARE | Give some to others |
+GREEN | The color of grass |
+WHITE | The color of snow |
+BROWN | The color of a donkey |
+BLACK | The color of a raven |
+EIGHT | People saved in Noah's ark | 1pe 3:20
+DOZEN | Twelve |
+TWINS | Jacob and Esau were these | gen 25:24
+UNCLE | Your mom's or dad's brother |
+MERRY | Happy, as at Christmas |
+CAROL | A Christmas song |
+BEACH | Sand by the sea |
+OCEAN | A very big sea |

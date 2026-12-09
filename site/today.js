@@ -70,7 +70,7 @@
     star: '<path d="M12 3.5l2.4 5.1 5.6.6-4.2 3.8 1.2 5.5L12 15.7l-5 2.8 1.2-5.5L4 9.2l5.6-.6z"/>',
   };
   const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-  const GCOL = { loaves: "var(--gold-bright)", links: "#3c7a4a", pilgrim: "#7a4fae", threads: "var(--lapis)", tap: "#b0552b", acrostic: "#5d5546", quiz: "#5d5546" };
+  const GCOL = { loaves: "var(--gold-bright)", links: "#3c7a4a", pilgrim: "#7a4fae", threads: "var(--lapis)", tap: "#b0552b", crossword: "#1f7a80", acrostic: "#5d5546", quiz: "#5d5546" };
   // the three lead games, in the plan's order; whatever the games file calls them, never Hidden Name or the Quiz
   const leadGames = (G) => { const ids = G.LEAD_IDS || ["loaves", "links", "pilgrim"]; return ids.map((id) => G.GAMES.find((g) => g.id === id)).filter(Boolean); };
   const firstSentence = (t) => { const m = /^(.{30,150}?[.!?])(\s|$)/.exec(String(t || "")); return m ? m[1] : String(t || "").slice(0, 130).replace(/\s\S*$/, "") + "…"; };

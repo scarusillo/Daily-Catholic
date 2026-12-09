@@ -213,9 +213,12 @@
     threads: (r) => { const t = [...r.log].map((x) => (x === "s" ? "star" : x === "h" ? "near" : "hit")), out = []; for (let i = 0; i < t.length; i += 8) out.push(t.slice(i, i + 8)); return out; },
     tap: (r) => [r.s.map((v) => ({ t: v >= 900 ? "hit" : v >= 500 ? "near" : v > 0 ? "low" : "miss", label: String(v) }))],
     picture: (r) => [r.r.map((v) => (v ? "hit" : "miss"))],
+    // the day's grid: its shape (no letters), every square filled; with help, in the lighter mark
+    crossword: (r) => Array.from({ length: 5 }, (_, y) => Array.from({ length: 5 }, (_, x) => ((r.s >> (y * 5 + x)) & 1 ? "void" : r.h ? "near" : "hit"))),
   };
   function drawCell(g, x, y, s, c, P) {
     const t = typeof c === "string" ? c : c.t, r = s * 0.17;
+    if (t === "void") return; // a black square of the crossword: left empty
     const box = () => { g.beginPath(); g.roundRect(x, y, s, s, r); };
     let markColor = null;
     if (t === "hit") { box(); g.fillStyle = P.acc; g.fill(); markColor = lum(P.acc) > 0.35 ? "#1a1712" : "#ffffff"; }
@@ -471,8 +474,25 @@
       short: (r) => `${r.r.reduce((a, b) => a + b, 0)}/5`,
       me: (r) => { const n = r.r.reduce((a, b) => a + b, 0); return X(`I named ${n} of 5 paintings`, `Acerté ${n} de 5 cuadros`); },
     },
+    crossword: {
+      // help (0 or 1), the grid's black squares as 25 bits, then the time in seconds
+      enc: (r) => `${r.h ? 1 : 0}${b36(r.s, 5)}${b36(r.t, 1)}`,
+      dec(c) {
+        const m = /^([01])([0-9a-z]{5})([0-9a-z]{1,4})$/.exec(c); if (!m) return null;
+        const s = parseInt(m[2], 36), t = parseInt(m[3], 36);
+        if (s >= 2 ** 25 || t > 359999) return null;
+        let blacks = 0;
+        for (let i = 0; i < 25; i++) { const on = (s >> i) & 1; blacks += on; if (on !== ((s >> (24 - i)) & 1)) return null; } // the black squares are symmetric
+        return blacks <= 16 ? { h: +m[1], s, t } : null;
+      },
+      clock: (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`,
+      score: (r) => (r.h ? 0 : 1e6) + 360000 - r.t,
+      line(r, who) { return r.h ? X(`${who} solved it in ${this.clock(r.t)}, with help`, `${who} lo resolvió en ${this.clock(r.t)}, con ayuda`) : X(`${who} solved it in ${this.clock(r.t)}`, `${who} lo resolvió en ${this.clock(r.t)}`); },
+      short(r) { return `${this.clock(r.t)}${r.h ? X(" · help", " · ayuda") : ""}`; },
+      me(r) { return r.h ? X(`I solved it in ${this.clock(r.t)}, with help`, `Lo resolví en ${this.clock(r.t)}, con ayuda`) : X(`I solved it in ${this.clock(r.t)}`, `Lo resolví en ${this.clock(r.t)}`); },
+    },
   };
-  const NAMES = () => ({ loaves: X("Five Loaves", "Cinco Panes"), links: X("Lineage Links", "Linajes"), pilgrim: X("Pilgrimage", "Peregrinación"), threads: X("Threads", "Hilos"), tap: X("Holy Land Tap", "Toca Tierra Santa"), picture: X("In the Picture", "En el cuadro") });
+  const NAMES = () => ({ loaves: X("Five Loaves", "Cinco Panes"), links: X("Lineage Links", "Linajes"), pilgrim: X("Pilgrimage", "Peregrinación"), threads: X("Threads", "Hilos"), tap: X("Holy Land Tap", "Toca Tierra Santa"), picture: X("In the Picture", "En el cuadro"), crossword: X("Scripture Squares", "Crucigrama bíblico") });
   // a first name as typed or as it came in a link: letters, numbers, spaces and . ' - only, at most 20
   const cleanName = (s) => String(s ?? "").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .'’-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 20).trim();
   const who = (n) => cleanName(n) || X("Your friend", "Quien te retó");

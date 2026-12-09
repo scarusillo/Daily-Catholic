@@ -1,0 +1,907 @@
+# The Daily Catholic: Bible Mini crossword, English word list.
+# WORD | clue | link | flags
+# link: a Bible reference ("mat 5:13") or a person page ("@peter"), or empty.
+# flags: h = harder word, kept for Thursday to Saturday grids.
+# A word may have several lines: each is another clue for it, picked by the puzzle.
+# Quoted words in a clue ('...') must match the World English Bible text of the reference
+# (scripts/crossword/build.py checks them; "the Lord" stands for the divine name).
+
+# ---------- three letters ----------
+ARK | Noah's vessel | gen 6:14
+ARK | ___ of the Covenant, carried into Jerusalem by David | 2sa 6:15
+EVE | First woman, "mother of all the living" | @eve
+HAM | One of Noah's three sons | @ham
+LOT | Abraham's nephew, who left Sodom | @lot
+DAN | Son of Jacob whose tribe settled in the far north | @dan
+GAD | Son of Jacob and Zilpah, father of a tribe | @gad
+ELI | Priest at Shiloh who taught young Samuel | @eli
+JOB | He said, 'The Lord gave, and the Lord has taken away' | job 1:21
+JOB | Patient sufferer of the Old Testament | @job
+NOD | Land "east of Eden" where Cain settled | gen 4:16
+ASA | Third king of Judah, who tore down idols | @asa | h
+NUN | Religious sister |
+NUN | Joshua's father, or a sister in a convent | @nun
+HUR | He helped Aaron hold up Moses' hands | exo 17:12 | h
+HOR | Mount ___, where Aaron died | num 20:28 | h
+ALB | Long white vestment worn at Mass |
+ASH | ___ Wednesday, which opens Lent |
+GOD | 'In the beginning, ___ created the heavens and the earth' | gen 1:1
+SIN | What Confession forgives |
+SON | 'This is my beloved ___' (Matthew 3:17) | mat 3:17
+FIG | Tree Jesus found with leaves but no fruit | mrk 11:13
+OIL | Chrism is blessed ___ used at Confirmation |
+OIL | 'You anoint my head with ___' (Psalm 23:5) | psa 23:5
+VOW | Solemn promise made at a wedding or a profession |
+PEW | Church bench |
+INN | No room was found there in Bethlehem | luk 2:7
+EWE | Female sheep; Nathan's parable told of one little ___ lamb | 2sa 12:3
+RAM | Animal caught in a thicket on Mount Moriah | gen 22:13
+FOX | 'Go and tell that ___,' Jesus said of Herod | luk 13:32
+BEE | Samson found a swarm of these, with honey, in a lion | jdg 14:8
+ANT | 'Go to the ___, you sluggard' (Proverbs 6:6) | pro 6:6
+NET | Peter hauled one ashore holding 153 fish | jhn 21:11
+SEA | Galilee or Red, for example |
+SEA | Jesus walked on it toward the disciples' boat | mat 14:25
+SOW | 'The farmer went out to ___' (Mark 4:3) | mrk 4:3
+EAR | Peter cut off the right one of Malchus, the high priest's servant | jhn 18:10
+EYE | 'Why do you see the speck that is in your brother's ___?' | mat 7:3
+RIB | What God took from Adam to make the woman | gen 2:22
+SUN | 'The ___ stood still,' at Joshua's word | jos 10:13
+DAY | 'God called the light "___"' (Genesis 1:5) | gen 1:5
+END | 'I am ... the Beginning and the ___' (Revelation 22:13) | rev 22:13
+NEW | 'Behold, I am making all things ___' (Revelation 21:5) | rev 21:5
+OLD | ___ Testament: 46 books in a Catholic Bible |
+LAW | Torah, in English |
+WAY | 'I am the ___, the truth, and the life' (John 14:6) | jhn 14:6
+ONE | 'That they may all be ___' (John 17:21) | jhn 17:21
+TEN | Number of the Commandments | exo 34:28
+SIX | Days of creation before God rested | gen 2:2
+TWO | Number of stone tablets Moses carried down Sinai | exo 34:4
+JOY | 'The fruit of the Spirit is love, ___, peace' (Galatians 5:22) | gal 5:22
+AWE | Fear of the Lord, a gift of the Spirit, is also called wonder and ___ |
+YES | Mary's answer to the angel Gabriel, in a word | luk 1:38
+ART | 'Our Father, who ___ in heaven' |
+THY | '___ kingdom come, ___ will be done' |
+AVE | Latin "Hail," as in ___ Maria |
+DEO | 'Gloria in excelsis ___' |
+DEI | Agnus ___ (Lamb of God) |
+PAX | Latin for "peace" |
+LUX | "Fiat ___" (Let there be light) | gen 1:3
+REX | Latin for "king," as in Christus ___ |
+CHI | Greek letter X that begins "Christ" in Greek | | h
+RHO | Greek letter paired with chi in Christ's monogram | | h
+JAR | The widow's ___ of flour never ran out for Elijah | 1ki 17:16
+CUP | 'My ___ runs over' (Psalm 23:5) | psa 23:5
+CUP | Jesus asked in Gethsemane that it might pass from him | mat 26:39
+ROD | 'Your ___ and your staff, they comfort me' (Psalm 23:4) | psa 23:4
+ROD | Aaron's budded and bore almonds | num 17:8
+HEN | 'As a ___ gathers her chicks under her wings' (Matthew 23:37) | mat 23:37
+DEN | Daniel spent a night in the lions' ___ | dan 6:16
+PIT | Joseph's brothers threw him into one | gen 37:24
+MAT | 'Take up your ___, and walk' (John 5:8) | jhn 5:8
+MUD | Jesus put it on a blind man's eyes | jhn 9:6
+SEE | 'Though I was blind, now I ___' (John 9:25) | jhn 9:25
+SEE | Holy ___: the pope's office and authority |
+RED | Liturgical color of Pentecost and of martyrs |
+BOW | 'At the name of Jesus every knee should ___' (Philippians 2:10) | php 2:10
+BOW | God set it in the clouds as a sign of his covenant with Noah | gen 9:13
+EAT | 'Take, ___; this is my body' (Matthew 26:26) | mat 26:26
+ASK | '___, and it will be given you' (Matthew 7:7) | mat 7:7
+RUN | 'They will ___, and not be weary' (Isaiah 40:31) | isa 40:31
+LEO | Papal name chosen by the first pope from the United States, in 2025 |
+LEO | ___ the Great, pope who met Attila the Hun |
+PIO | Padre ___, Capuchin friar of San Giovanni Rotondo |
+PYX | Small case for carrying Communion to the sick | | h
+ITE | '___, missa est' (old Latin dismissal) | | h
+TAX | Matthew collected it before following Jesus | mat 9:9
+MAN | 'It is not good for the ___ to be alone' (Genesis 2:18) | gen 2:18
+LIE | What the Eighth Commandment forbids, broadly |
+ALL | '___ things were made through him' (John 1:3) | jhn 1:3
+BOY | Jesus at twelve, staying behind in the Temple | luk 2:43
+CRY | Jesus gave a loud one before he died | mat 27:50
+DEW | Gideon's fleece test used it | jdg 6:37
+FED | Jesus ___ five thousand with five loaves | mat 14:21
+FEW | 'Many are called, but ___ chosen' (Matthew 22:14) | mat 22:14
+INK | 'I don't want to do so with paper and ___' (2 John 12) | 2jn 1:12 | h
+KEY | Saint Peter is often shown holding one | mat 16:19
+LED | Moses ___ Israel out of Egypt |
+MAY | Month of Mary |
+OAK | Tree of Mamre, where Abraham camped | gen 13:18
+OWE | '___ no one anything, except to love one another' (Romans 13:8) | rom 13:8
+POT | Elisha's widow had only a ___ of oil, and it kept pouring | 2ki 4:2
+RAN | Peter and John ___ to the empty tomb | jhn 20:4
+RUE | Herb Jesus said the Pharisees tithed | luk 11:42 | h
+SKY | Jesus was taken up into it at the Ascension | act 1:9
+SPY | Joshua sent two men to Jericho as this, secretly | jos 2:1
+WAR | 'A time for ___, and a time for peace' (Ecclesiastes 3:8) | ecc 3:8
+WED | Joined in Matrimony |
+WHY | 'My God, my God, ___ have you forsaken me?' | mat 27:46
+WOE | '___ to you, scribes and Pharisees' (Matthew 23:13) | mat 23:13
+IRE | Wrath, in a word |
+ARM | God freed Israel "with a mighty hand and an outstretched ___" | deu 5:15
+URN | Vessel for a cremated person's ashes, laid to rest in a cemetery |
+AIR | Paul said he did not fight like one beating the ___ | 1co 9:26
+# ---------- four letters ----------
+ABEL | Adam's son, a keeper of sheep | @abel
+ADAM | First man, made from the dust | @adam
+CAIN | Adam's elder son, a tiller of the ground | @cain
+SETH | Third son of Adam and Eve | @seth
+NOAH | He built the ark | @noah
+SHEM | Son of Noah, ancestor of Abraham | @shem
+ESAU | Jacob's twin, who sold his birthright | @esau
+LEAH | Jacob's first wife, Rachel's sister | @leah
+LEVI | Third son of Jacob, father of the priestly tribe | @levi
+LEVI | Another name for the apostle Matthew | mrk 2:14
+RUTH | Moabite who said, 'Your people will be my people' | rut 1:16
+BOAZ | Kinsman who married Ruth | @boaz
+OBED | Son of Ruth and Boaz, grandfather of David | @obed
+SAUL | Israel's first king | @saul
+SAUL | Paul's name before his conversion | act 13:9
+AHAB | King of Israel whom Elijah confronted | @ahab
+JOEL | Prophet: 'I will pour out my Spirit on all flesh' | jol 2:28
+AMOS | Shepherd-prophet from Tekoa | @amos
+EZRA | Priest and scribe who read the Law to the returned exiles | @ezra
+PAUL | Apostle to the Gentiles | @paul
+JOHN | The Beloved Disciple | @john-apostle
+JOHN | The Baptist, who baptized Jesus | @john-the-baptist
+JUDE | Apostle and patron of lost causes | @jude-thaddeus
+MARK | Gospel writer, companion of Peter | @mark
+LUKE | The physician who wrote a Gospel and Acts | @luke
+ANNA | Elderly prophetess who saw the infant Jesus in the Temple | @anna-prophetess
+ANNE | Mother of Mary, by tradition | @anne-mother-of-mary
+MARY | Mother of Jesus | @mary-mother-of-jesus
+MARY | Sister of Martha who sat at Jesus' feet | @mary-of-bethany
+CLAY | 'We are the ___, and you our potter' (Isaiah 64:8) | isa 64:8
+LAMB | 'Behold, the ___ of God' (John 1:29) | jhn 1:29
+DOVE | The Spirit descended like one at Jesus' baptism | mat 3:16
+DOVE | Noah sent it out and it returned with an olive leaf | gen 8:11
+AMEN | "So be it," at the end of a prayer |
+NAVE | Main body of a church, where the people sit |
+APSE | Rounded space behind a church's altar |
+POPE | Bishop of Rome |
+RITE | Liturgical tradition, like the Roman or Byzantine |
+MASS | Celebration of the Eucharist |
+ICON | Sacred image of the Eastern churches |
+HALO | Ring of light around a saint's head |
+HYMN | Song of praise sung at Mass |
+TOMB | Joseph of Arimathea gave his new one for Jesus | mat 27:60
+ROBE | The father put the best one on the returning son | luk 15:22
+STAR | It led the Magi to Bethlehem | mat 2:9
+MAGI | Wise men from the East | mat 2:1
+GOLD | First of the Magi's three gifts | mat 2:11
+CANA | Town of Jesus' first sign | jhn 2:11
+NAIN | Town where Jesus raised a widow's only son | luk 7:11
+EDEN | Garden of Adam and Eve | gen 2:8
+ROME | City where Peter and Paul were martyred |
+ZION | Hill of Jerusalem; a name for God's city | psa 48:2
+TYRE | Phoenician port city, paired with Sidon in the Gospels | mat 11:21
+GAZA | Philistine city where Samson pulled down the temple | jdg 16:21
+MOAB | Ruth's homeland | rut 1:4
+EDOM | Land of Esau's descendants | gen 36:8
+NEBO | Mount from which Moses saw the Promised Land | deu 34:1
+NILE | River where baby Moses was hidden among the reeds | exo 2:3
+PALM | Branches waved as Jesus entered Jerusalem | jhn 12:13
+VINE | 'I am the ___. You are the branches' (John 15:5) | jhn 15:5
+TREE | ___ of Life, in the middle of Eden | gen 2:9
+SEED | The mustard ___ grows into a tree where birds nest | mat 13:31
+SEED | It fell on rocky ground, among thorns and on good soil | mat 13:4
+MILK | Land flowing with ___ and honey | exo 3:8
+SALT | 'You are the ___ of the earth' (Matthew 5:13) | mat 5:13
+LAMP | 'Your word is a ___ to my feet' (Psalm 119:105) | psa 119:105
+WELL | Jacob's ___, where Jesus met the Samaritan woman | jhn 4:6
+HORN | Rams' ___s sounded before Jericho's walls fell | jos 6:5
+HARP | Young David played it for King Saul | 1sa 16:23
+SONG | Psalm 96 calls for a new one | psa 96:1
+BELL | Church tower ringer; it rings for the Angelus |
+FIRE | Moses saw a bush burning with it | exo 3:2
+WIND | 'A sound like the rushing of a mighty ___' (Acts 2:2) | act 2:2
+ROCK | 'On this ___ I will build my assembly' (Matthew 16:18) | mat 16:18
+ROCK | Moses struck it and water came out | exo 17:6
+COPE | Long cape worn at Benediction |
+COWL | Monk's hood |
+VEIL | The Temple's was torn in two at Jesus' death | mat 27:51
+FONT | Baptismal basin |
+HOST | Consecrated bread at Mass |
+AMBO | Lectern from which the readings are proclaimed |
+DOME | Saint Peter's has a famous one by Michelangelo |
+MONK | Benedictine, for one |
+ALMS | Gifts to the poor, a Lenten practice | mat 6:2
+FAST | Lenten practice of going without food |
+LENT | Forty-day season before Easter |
+NOEL | Christmas carol word |
+HARK | '___! The Herald Angels Sing' |
+KING | Christ the ___, last Sunday of the Church's year |
+HOLY | Word sung three times in the Sanctus | isa 6:3
+LORD | 'The ___ is my shepherd' (Psalm 23:1) | psa 23:1
+LOVE | 'God is ___' (1 John 4:8) | 1jn 4:8
+HOPE | Theological virtue between faith and love | 1co 13:13
+ZEAL | '___ for your house will eat me up' (John 2:17) | jhn 2:17
+THEE | 'Hail Mary, full of grace, the Lord is with ___' |
+NAME | 'Hallowed be thy ___' |
+WILL | 'Thy ___ be done' |
+EVIL | 'Deliver us from ___' |
+HAIL | '___, holy Queen' |
+HAIL | Ice from the sky, the seventh plague of Egypt | exo 9:23
+ECCE | "___ homo": Pilate's "Behold, the man!" | jhn 19:5 | h
+FIAT | Mary's "let it be," in Latin | luk 1:38
+ABBA | "Father," as Jesus prayed in Gethsemane | mrk 14:36
+INRI | Latin initials on the sign above the Cross | jhn 19:19
+ASIA | Roman province of the seven churches of Revelation | rev 1:4
+ACTS | Book after John's Gospel | act 1:1
+SOUL | 'He restores my ___' (Psalm 23:3) | psa 23:3
+BODY | 'This is my ___ which is given for you' (Luke 22:19) | luk 22:19
+WORD | 'In the beginning was the ___' (John 1:1) | jhn 1:1
+SIGN | John calls Jesus' miracles this |
+VICE | Opposite of virtue |
+ENVY | Deadly sin that resents another's good |
+HELL | Eternal separation from God |
+FEET | Jesus washed the disciples' ___ | jhn 13:5
+MITE | Widow's tiny offering, in older Bibles | mrk 12:42
+LOST | 'He was ___, and is found' (Luke 15:24) | luk 15:24
+RING | The father put one on the returning son's hand | luk 15:22
+DOOR | 'I am the ___' (John 10:9) | jhn 10:9
+GATE | 'Enter in by the narrow ___' (Matthew 7:13) | mat 7:13
+PATH | 'Your word is ... a light for my ___' (Psalm 119:105) | psa 119:105
+ROAD | Emmaus ___, where two disciples met the risen Jesus | luk 24:13
+SEAL | The Lamb opened the seven of them on the scroll | rev 6:1
+BOOK | The dead were judged by what was written in it, in Revelation | rev 20:12
+CITY | 'The holy ___, New Jerusalem' (Revelation 21:2) | rev 21:2
+HILL | 'A city located on a ___ can't be hidden' (Matthew 5:14) | mat 5:14
+LILY | Flower that outshines Solomon in all his glory | mat 6:28
+MOTH | 'Where ___ and rust consume' (Matthew 6:19) | mat 6:19
+RUST | 'Where moth and ___ consume' (Matthew 6:19) | mat 6:19
+DAWN | The women came to the tomb as day began to ___ | mat 28:1
+HOUR | 'Couldn't you watch with me for one ___?' (Matthew 26:40) | mat 26:40
+TIME | 'For everything there is a season, and a ___' (Ecclesiastes 3:1) | ecc 3:1
+BORN | 'A time to be ___, and a time to die' (Ecclesiastes 3:2) | ecc 3:2
+WEEP | 'A time to ___, and a time to laugh' (Ecclesiastes 3:4) | ecc 3:4
+SING | '___ to the Lord a new song' (Psalm 96:1) | psa 96:1
+HEAL | 'Physician, ___ yourself!' (Luke 4:23) | luk 4:23
+SEEK | '___, and you will find' (Matthew 7:7) | mat 7:7
+GIVE | 'It is more blessed to ___ than to receive' (Acts 20:35) | act 20:35
+FEED | '___ my lambs' (John 21:15) | jhn 21:15
+TEND | '___ my sheep' (John 21:16) | jhn 21:16
+LEAD | '___ us not into temptation' |
+KEEP | 'The Lord bless you, and ___ you' (Numbers 6:24) | num 6:24
+FACE | Moses' ___ shone after he spoke with God | exo 34:29
+HEAR | '___, Israel,' the start of the Shema | deu 6:4
+HERE | '___ I am. Send me!' (Isaiah 6:8) | isa 6:8
+SEND | 'Here I am. ___ me!' (Isaiah 6:8) | isa 6:8
+COME | 'O ___, all ye faithful' |
+COME | '___, follow me' (Matthew 19:21) | mat 19:21
+REST | 'Come to me ... and I will give you ___' (Matthew 11:28) | mat 11:28
+YOKE | 'My ___ is easy, and my burden is light' (Matthew 11:30) | mat 11:30
+DENY | Peter did this three times | mat 26:75
+WEPT | 'Jesus ___': the Bible's shortest verse | jhn 11:35
+TEAR | 'He will wipe away every ___ from their eyes' (Revelation 21:4) | rev 21:4
+GLAD | 'We will rejoice and be ___ in it!' (Psalm 118:24) | psa 118:24
+WOOL | Sins red like crimson 'shall be as ___' (Isaiah 1:18) | isa 1:18
+SNOW | Sins like scarlet 'shall be as white as ___' (Isaiah 1:18) | isa 1:18
+LOAF | One of five that fed the crowd | mat 14:17
+FISH | Two of them fed five thousand, with five loaves | mat 14:17
+FISH | Jonah spent three days inside one | jon 1:17
+BOAT | Jesus slept in one during a storm | mrk 4:38
+SHIP | Paul's was wrecked off Malta | act 27:41
+CALM | 'There was a great ___' after Jesus rebuked the wind | mrk 4:39
+SINK | What Peter began to do when he doubted on the water | mat 14:30
+WALK | Jesus did it on the sea | mat 14:25
+ROOF | Friends lowered a paralyzed man through it | mrk 2:4
+WALL | Jericho's fell down flat | jos 6:20
+TENT | Abraham sat at its door when three visitors came | gen 18:1
+LAND | The Promised ___ |
+COLT | Young donkey Jesus rode into Jerusalem | mrk 11:2
+FROG | Second plague of Egypt, in the plural | exo 8:2
+REAP | 'Whatever a man sows, that he will also ___' (Galatians 6:7) | gal 6:7
+DUST | 'You are ___, and you shall return to ___' | gen 3:19
+DEEP | 'Darkness was on the surface of the ___' (Genesis 1:2) | gen 1:2
+RAIN | It fell forty days and forty nights | gen 7:12
+ROOT | 'The ___ of Jesse' (Isaiah 11:10) | isa 11:10
+STEW | Esau traded his birthright for some | gen 25:34
+MEAL | The widow had a handful of it in a jar | 1ki 17:12
+BONE | Ezekiel saw a valley full of dry ones | ezk 37:1
+POOL | Siloam or Bethesda, in Jerusalem | jhn 9:7
+WASH | 'Go, ___ in the pool of Siloam' (John 9:7) | jhn 9:7
+LAME | 'The ___ walk' (Matthew 11:5) | mat 11:5
+DEAF | 'The ___ hear' (Matthew 11:5) | mat 11:5
+SICK | Those who need a physician, Jesus said | mat 9:12
+LOTS | Soldiers cast them for Jesus' clothing | jhn 19:24
+WHIP | Jesus made one of cords in the Temple | jhn 2:15
+RICH | Easier for a camel through a needle's eye than for this man to enter God's Kingdom | mat 19:24
+POOR | 'Blessed are the ___ in spirit' (Matthew 5:3) | mat 5:3
+MEEK | Gentle, like those who shall inherit the earth in a Beatitude | mat 5:5
+PURE | 'Blessed are the ___ in heart' (Matthew 5:8) | mat 5:8
+HEIR | 'If children, then ___s' (Romans 8:17) | rom 8:17
+TWIN | What "Didymus," Thomas's name, means | jhn 11:16
+BABY | The ___ leaped in Elizabeth's womb | luk 1:41
+SEER | Old name for a prophet | 1sa 9:9
+WISE | ___ men from the East | mat 2:1
+FOOL | 'The ___ has said in his heart, "There is no God"' (Psalm 14:1) | psa 14:1
+IDOL | The golden calf, for one | exo 32:4
+BAAL | False god whose prophets Elijah faced on Carmel | 1ki 18:21
+KILL | What the Fifth Commandment forbids |
+VAIN | Second Commandment: do not take God's name in ___ |
+IRON | '___ sharpens ___' (Proverbs 27:17) | pro 27:17
+ONYX | Stones on the high priest's shoulder pieces | exo 28:9 | h
+RUBY | A worthy woman is worth far more than one, says Proverbs | pro 31:10
+FOUR | Number of the Gospels |
+FIVE | Number of loaves that fed the crowd | mat 14:17
+NINE | Days of a novena |
+LAST | 'The ___ will be first' (Matthew 20:16) | mat 20:16
+TALL | Like King Saul, head and shoulders above the people | 1sa 9:2
+WEAK | 'The spirit indeed is willing, but the flesh is ___' (Matthew 26:41) | mat 26:41
+WAIT | 'Those who ___ for the Lord will renew their strength' (Isaiah 40:31) | isa 40:31
+RACE | 'Let's run with perseverance the ___ that is set before us' (Hebrews 12:1) | heb 12:1
+KEPT | 'I have ___ the faith' (2 Timothy 4:7) | 2ti 4:7
+GAIN | 'To live is Christ, and to die is ___' (Philippians 1:21) | php 1:21
+LIVE | 'For to me to ___ is Christ' (Philippians 1:21) | php 1:21
+LIFE | 'I am the resurrection and the ___' (John 11:25) | jhn 11:25
+LIFT | 'I will ___ up my eyes to the hills' (Psalm 121:1) | psa 121:1
+HELP | 'Where does my ___ come from?' (Psalm 121:1) | psa 121:1
+HEAD | 'You anoint my ___ with oil' (Psalm 23:5) | psa 23:5
+HAND | 'My times are in your ___' (Psalm 31:15) | psa 31:15
+MIND | Love God with all your heart, soul and ___ | mat 22:37
+FEAR | 'I will ___ no evil, for you are with me' (Psalm 23:4) | psa 23:4
+GIFT | 'The free ___ of God is eternal life' (Romans 6:23) | rom 6:23
+BEAM | 'First remove the ___ out of your own eye' (Matthew 7:5) | mat 7:5
+BOLD | 'The righteous are as ___ as a lion' (Proverbs 28:1) | pro 28:1
+CARE | 'Take ___ of him,' said the Good Samaritan | luk 10:35
+DEED | Love 'in ___ and truth,' not in word only (1 John 3:18) | 1jn 3:18
+DOER | 'Be ___s of the word, and not only hearers' (James 1:22) | jas 1:22
+EAST | The Magi saw the star in the ___ | mat 2:2
+FALL | Adam and Eve's first sin, the ___ |
+FLEE | An angel told Joseph to ___ into Egypt | mat 2:13
+FREE | 'The truth will make you ___' (John 8:32) | jhn 8:32
+HIGH | Most ___: a name of God | gen 14:18
+KNEE | 'Every ___ should bow' (Philippians 2:10) | php 2:10
+MADE | 'All things were ___ through him' (John 1:3) | jhn 1:3
+MANY | '___ are called, but few chosen' (Matthew 22:14) | mat 22:14
+MILE | Go one with someone who forces you, then go two | mat 5:41
+NEAR | 'Draw ___ to God, and he will draw ___ to you' (James 4:8) | jas 4:8
+OPEN | 'Ephphatha!' means 'Be ___ed!' | mrk 7:34
+PART | 'Mary has chosen the good ___' (Luke 10:42) | luk 10:42
+PASS | 'Heaven and earth will ___ away' (Matthew 24:35) | mat 24:35
+READ | Jesus stood up in the Nazareth synagogue to do this | luk 4:16
+ROOM | The Last Supper was held in a large upper one | luk 22:12
+RULE | Saint Benedict's guide for monks |
+SAME | 'Jesus Christ is the ___ yesterday, today, and forever' (Hebrews 13:8) | heb 13:8
+SAND | The foolish man built his house on it | mat 7:26
+SEEN | 'Blessed are those who have not ___, and have believed' (John 20:29) | jhn 20:29
+SELL | '___ what you have, and give to the poor' (Matthew 19:21) | mat 19:21
+SENT | 'As the Father has ___ me, even so I send you' (John 20:21) | jhn 20:21
+SHUT | God ___ Noah in the ark | gen 7:16
+SIDE | A soldier pierced Jesus' ___ with a spear | jhn 19:34
+SLOW | '___ to speak, and ___ to anger' (James 1:19) | jas 1:19
+SOIL | Good ___ in the parable of the sower | mat 13:8
+STAY | '___ with us, for it is almost evening' (Luke 24:29) | luk 24:29
+TEST | 'You shall not ___ the Lord, your God' (Matthew 4:7) | mat 4:7
+TOWN | Bethlehem was David's home ___ | luk 2:4
+TRUE | 'Whatever things are ___ ... think about these' (Philippians 4:8) | php 4:8
+TURN | To repent is to ___ back to God |
+WIDE | The gate is ___ and the road is broad that leads to destruction | mat 7:13
+WILD | John the Baptist ate locusts and ___ honey | mat 3:4
+WING | 'Hide me under the shadow of your ___s' (Psalm 17:8) | psa 17:8
+WOOD | Isaac carried it up the mountain | gen 22:6
+WORK | On the seventh day God rested from all his ___ | gen 2:2
+HOME | Bethlehem: David's ___ town, Jesus' birthplace | luk 2:4
+REED | Soldiers put one in Jesus' right hand to mock him | mat 27:29
+EAST | Gate of the Temple in Ezekiel's vision faced this way | ezk 43:1
+ELIM | Oasis with twelve springs and seventy palms | exo 15:27 | h
+BEAR | Young David fought a lion and one to protect his sheep | 1sa 17:34
+WOLF | Isaiah's peaceable kingdom has it living with the lamb | isa 11:6
+LION | Daniel's den held them | dan 6:16
+LION | The ___ of the tribe of Judah (Revelation 5:5) | rev 5:5
+CALF | Golden idol made at Sinai | exo 32:4
+GOAT | Sheep at the right, ___s at the left, at the judgment | mat 25:33
+CROW | What the rooster did after Peter's third denial | mat 26:74
+COAT | Joseph's colorful garment | gen 37:3
+BRIDE | The Church, as Christ's ___ | rev 21:9
+PRAY | 'Lord, teach us to ___' (Luke 11:1) | luk 11:1
+OBEY | 'We must ___ God rather than men' (Acts 5:29) | act 5:29
+LUCY | Saint of light, honored December 13 |
+RITA | Saint of impossible causes |
+JOAN | Saint ___ of Arc |
+ROSE | Saint ___ of Lima, first saint of the Americas |
+ROSE | Color of the vestments on Gaudete Sunday |
+BEDE | The Venerable ___, English monk and historian |
+PIUS | Name of twelve popes, like the one who defined the Assumption |
+MORE | Saint Thomas ___, martyr of conscience |
+LIMA | City of Saint Rose and Saint Martin de Porres |
+NONE | Midafternoon hour of the Divine Office, or "not one" | | h
+BULL | Papal letter sealed with lead | | h
+DOVE | Symbol of the Holy Spirit |
+# ---------- five letters ----------
+ABRAM | Abraham's name before God changed it | gen 17:5
+SARAH | Abraham's wife, who laughed at the promise of a son | @sarah
+SARAI | Sarah's name before God changed it | gen 17:15
+HAGAR | Mother of Ishmael | @hagar
+ISAAC | Son of Abraham and Sarah | @isaac
+JACOB | Esau's twin, later named Israel | @jacob
+JUDAH | Son of Jacob, father of David's tribe | @judah
+ASHER | Son of Jacob whose bread would be rich | gen 49:20
+MOSES | He led Israel out of Egypt | @moses
+AARON | Moses' brother, the first high priest | @aaron
+CALEB | Spy who, with Joshua, trusted God's promise | @caleb
+NAOMI | Ruth's mother-in-law | @naomi
+JESSE | Father of King David | @jesse
+DAVID | Shepherd boy who became king | @david
+JONAH | Prophet swallowed by a great fish | @jonah
+HOSEA | Prophet whose marriage pictured God's faithful love | @hosea
+MICAH | Prophet who foretold a ruler from Bethlehem | mic 5:2
+NAHUM | Prophet who foretold Nineveh's fall | @nahum | h
+TOBIT | Blind father healed through the angel Raphael | @tobit
+ENOCH | He 'walked with God,' and God took him | gen 5:24
+PETER | Fisherman Jesus named "Rock" | @peter
+JAMES | Son of Zebedee, brother of John | @james-son-of-zebedee
+SIMON | Peter's name before Jesus renamed him | @peter
+SIMON | Man of Cyrene who carried Jesus' cross | mrk 15:21
+JUDAS | Apostle who betrayed Jesus | @judas-iscariot
+SILAS | Paul's companion in the Philippian jail | @silas
+TITUS | Paul's coworker left in Crete | @titus
+LYDIA | Seller of purple cloth baptized by Paul | @lydia
+HEROD | King who ordered the Magi to report back | @herod-the-great
+ANNAS | High priest, father-in-law of Caiaphas | @annas
+FELIX | Roman governor who kept Paul in prison | @felix | h
+RHODA | Servant girl who left Peter knocking at the gate | @rhoda | h
+LINUS | Peter's successor as Bishop of Rome |
+JESUS | The name means "God saves" | mat 1:21
+SATAN | The tempter in the desert | mat 4:10
+DEVIL | He tempted Jesus three times in the desert | mat 4:1
+DEMON | Unclean spirit Jesus cast out |
+ANGEL | Gabriel, for one | luk 1:26
+SAINT | Holy one in heaven |
+QUEEN | Mary, ___ of Heaven |
+CLARE | Saint of Assisi, friend of Saint Francis |
+AGNES | Young Roman martyr pictured with a lamb |
+BASIL | Saint ___ the Great, Doctor of the Church |
+DIEGO | Saint Juan ___, who saw Our Lady of Guadalupe |
+EDITH | Saint ___ Stein, Carmelite martyr |
+SETON | Saint Elizabeth Ann ___, first U.S.-born saint |
+PSALM | One of 150 sacred songs |
+CROSS | Jesus carried it to Calvary | jhn 19:17
+MYRRH | Third gift of the Magi | mat 2:11
+ALTAR | Table of sacrifice in a church |
+STOLE | Vestment a priest wears around his neck |
+MITER | Bishop's tall pointed hat |
+HABIT | Nun's or friar's garment |
+BEADS | They're counted with Hail Marys |
+RELIC | Bone or belonging of a saint, kept with honor |
+PATEN | Plate that holds the Host at Mass |
+CRYPT | Burial chamber beneath a church |
+SPIRE | Pointed top of a church steeple |
+TOWER | Babel's unfinished building | gen 11:4
+ABBEY | Monastery led by an abbot |
+ABBOT | Head of an abbey |
+FRIAR | Franciscan or Dominican brother |
+LAITY | Church members who are not ordained |
+FLOCK | Sheep in a shepherd's care; a parish, figuratively |
+SHEEP | 'My ___ hear my voice' (John 10:27) | jhn 10:27
+RAVEN | Bird that brought Elijah bread and meat | 1ki 17:6
+EAGLE | Symbol of Saint John the Evangelist |
+CAMEL | It goes through the eye of a needle more easily than the rich enter the Kingdom | mat 19:24
+SNAKE | Moses lifted up a bronze one in the desert | num 21:9
+DREAM | Joseph interpreted Pharaoh's | gen 41:25
+SEDER | Passover meal |
+TORAH | The Law of Moses; the first five books |
+TITHE | A tenth given to God | gen 14:20
+CAROL | Christmas song |
+GIFTS | Gold, frankincense and myrrh | mat 2:11
+GLORY | '___ to God in the highest' (Luke 2:14) | luk 2:14
+FAITH | 'Now ___ is assurance of things hoped for' (Hebrews 11:1) | heb 11:1
+GRACE | 'Hail Mary, full of ___' |
+MERCY | 'Blessed are the merciful, for they shall obtain ___' (Matthew 5:7) | mat 5:7
+PEACE | 'Blessed are the ___makers' (Matthew 5:9) | mat 5:9
+PEACE | 'My ___ I give to you' (John 14:27) | jhn 14:27
+PIETY | Gift of the Spirit: loving reverence for God |
+TRUTH | 'I am the way, the ___, and the life' (John 14:6) | jhn 14:6
+PRIDE | First of the seven deadly sins |
+SLOTH | Deadly sin of spiritual laziness |
+GREED | Deadly sin also called avarice |
+WRATH | Deadly sin of uncontrolled anger |
+FLESH | 'The Word became ___' (John 1:14) | jhn 1:14
+CREED | Statement of belief prayed at Sunday Mass |
+DOGMA | Truth solemnly defined by the Church |
+CANON | Official list of the Bible's books |
+KYRIE | '___ eleison' (Lord, have mercy) |
+AGNUS | '___ Dei' (Lamb of God) |
+CREDO | "I believe," in Latin |
+RABBI | "Teacher," as the disciples called Jesus | jhn 1:38
+LOGOS | Greek for "Word" in John 1:1 | jhn 1:1 | h
+AGAPE | Greek for self-giving love | | h
+ALPHA | 'I am the ___ and the Omega' (Revelation 22:13) | rev 22:13
+OMEGA | Last letter of the Greek alphabet; a title of Christ | rev 22:13
+EGYPT | Where the Holy Family fled from Herod | mat 2:14
+SINAI | Mountain of the Ten Commandments | exo 19:20
+HOREB | Mountain of God where Elijah heard a still small voice | 1ki 19:8
+JUDEA | Region around Jerusalem | mat 2:1
+SIDON | Phoenician city paired with Tyre | mat 11:21
+JOPPA | Port where Peter raised Tabitha | act 9:36
+CRETE | Island where Paul left Titus | tit 1:5
+MALTA | Island where Paul was shipwrecked | act 28:1
+BABEL | Tower where languages were confused | gen 11:9
+TABOR | Mount traditionally linked to the Transfiguration |
+CEDAR | Tree of Lebanon used in Solomon's Temple | 1ki 6:9
+OLIVE | Leaf the dove brought back to Noah | gen 8:11
+GRAIN | 'Unless a ___ of wheat falls into the earth and dies' (John 12:24) | jhn 12:24
+WHEAT | It grows with the weeds until harvest, in a parable | mat 13:30
+CHAFF | Psalm 1: 'like the ___ which the wind drives away' | psa 1:4
+MANNA | Bread from heaven in the desert | exo 16:31
+QUAIL | Birds God sent to feed Israel in the desert | exo 16:13
+HONEY | Land flowing with milk and ___ | exo 3:8
+YEAST | A little of it leavens the whole batch, in a parable | mat 13:33
+LIGHT | 'You are the ___ of the world' (Matthew 5:14) | mat 5:14
+LIGHT | 'Let there be ___' (Genesis 1:3) | gen 1:3
+WATER | Jesus turned it into wine at Cana | jhn 2:9
+CHANT | Gregorian ___ |
+CHOIR | Singers in a church loft |
+ORGAN | Church's "king of instruments" |
+FLAME | The angel appeared to Moses in a ___ of fire | exo 3:2
+CLOUD | Pillar of ___ by day | exo 13:21
+STONE | Rolled away from the tomb | mrk 16:4
+SLING | David's weapon against Goliath | 1sa 17:50
+ARMOR | 'Put on the whole ___ of God' (Ephesians 6:11) | eph 6:11
+STAFF | 'Your rod and your ___, they comfort me' (Psalm 23:4) | psa 23:4
+LINEN | Cloths left lying in the empty tomb | jhn 20:5
+NAILS | Thomas wanted to see their marks | jhn 20:25
+THORN | Paul's '___ in the flesh' (2 Corinthians 12:7) | 2co 12:7
+CROWN | Jesus' was made of thorns | jhn 19:2
+SKULL | Golgotha means 'Place of a ___' | jhn 19:17
+UPPER | ___ Room, where the Last Supper was held | mrk 14:15
+TOWEL | Jesus tied one around his waist to wash feet | jhn 13:4
+BASIN | Jesus poured water into one to wash feet | jhn 13:5
+COINS | The widow's two small ones | mrk 12:42
+PEARL | A merchant sold everything for one of great price | mat 13:46
+FIELD | Treasure hidden in a ___, in a parable | mat 13:44
+RISEN | 'He isn't here, but is ___' (Luke 24:6) | luk 24:6
+ARISE | '___, take up your mat, and walk' (John 5:8) | jhn 5:8
+TUNIC | Seamless garment the soldiers would not tear | jhn 19:23
+TABLE | 'You prepare a ___ before me' (Psalm 23:5) | psa 23:5
+MONEY | 'The love of ___ is a root of all kinds of evil' (1 Timothy 6:10) | 1ti 6:10
+WIDOW | She gave her last two small coins | mrk 12:42
+ENEMY | Jesus said to love even this person | mat 5:44
+CHILD | 'For a ___ is born to us' (Isaiah 9:6) | isa 9:6
+ELDER | Presbyter of the early Church |
+TRIBE | One of Israel's twelve |
+CROWD | Jesus fed a hungry one with loaves and fish | mat 14:19
+GUARD | Soldiers posted at Jesus' tomb | mat 27:66
+RULER | 'A ___ of the Jews,' Nicodemus | jhn 3:1
+HOUSE | 'As for me and my ___, we will serve the Lord' (Joshua 24:15) | jos 24:15
+SERVE | 'As for me and my house, we will ___ the Lord' (Joshua 24:15) | jos 24:15
+EARTH | 'God created the heavens and the ___' (Genesis 1:1) | gen 1:1
+WORLD | 'For God so loved the ___' (John 3:16) | jhn 3:16
+FLOOD | Noah's family survived it in the ark | gen 7:17
+FRUIT | Love, joy and peace are the ___ of the Spirit | gal 5:22
+APPLE | 'He kept him as the ___ of his eye' (Deuteronomy 32:10) | deu 32:10
+GRAPE | Fruit of the vine, pressed for Mass wine |
+HERBS | Bitter ___, eaten with the Passover lamb | exo 12:8
+BLIND | Bartimaeus was this beggar | mrk 10:46
+LEPER | One of ten came back to thank Jesus | luk 17:15
+TOUCH | A woman was healed by one to Jesus' clothes | mrk 5:28
+CLOAK | 'Let him have your ___ also' (Matthew 5:40) | mat 5:40
+DRINK | Jesus asked the Samaritan woman for one | jhn 4:7
+STORM | Jesus calmed one on the sea | mrk 4:39
+STILL | 'Be ___, and know that I am God' (Psalm 46:10) | psa 46:10
+STILL | 'He leads me beside ___ waters' (Psalm 23:2) | psa 23:2
+DWELL | 'I will ___ in the Lord's house forever' (Psalm 23:6) | psa 23:6
+HEART | 'Create in me a clean ___, O God' (Psalm 51:10) | psa 51:10
+CLEAN | 'Create in me a ___ heart, O God' (Psalm 51:10) | psa 51:10
+MIGHT | Love the Lord with all your heart, soul and ___ (Deuteronomy 6:5) | deu 6:5
+POWER | 'For the kingdom, the ___ and the glory are yours' |
+REIGN | 'He will ___ forever and ever!' (Revelation 11:15) | rev 11:15
+ALONE | 'Man shall not live by bread ___' (Matthew 4:4) | mat 4:4
+ALIVE | 'My son was dead, and is ___ again' (Luke 15:24) | luk 15:24
+THREE | 'Faith, hope, and love remain ... these ___' (1 Corinthians 13:13) | 1co 13:13
+FIRST | 'The last will be ___' (Matthew 20:16) | mat 20:16
+LEAST | 'One of the ___ of these my brothers' (Matthew 25:40) | mat 25:40
+GREAT | Pope Saint Gregory the ___ |
+SHORT | Zacchaeus was this, so he climbed a tree | luk 19:3
+SLEEP | What the disciples did in Gethsemane | mat 26:43
+AWAKE | '___, you who sleep' (Ephesians 5:14) | eph 5:14
+WATCH | '___ and pray' (Matthew 26:41) | mat 26:41
+PRIZE | 'I press on toward the goal for the ___' (Philippians 3:14) | php 3:14
+FIGHT | 'I have fought the good ___' (2 Timothy 4:7) | 2ti 4:7
+DEATH | '___, where is your sting?' (1 Corinthians 15:55) | 1co 15:55
+STING | 'Death, where is your ___?' (1 Corinthians 15:55) | 1co 15:55
+RAISE | 'Destroy this temple, and in three days I will ___ it up' (John 2:19) | jhn 2:19
+SHADE | 'The Lord is your ___ on your right hand' (Psalm 121:5) | psa 121:5
+HANDS | 'Father, into your ___ I commit my spirit!' (Luke 23:46) | luk 23:46
+ANGER | 'Slow to ___, and abundant in loving kindness' (Psalm 103:8) | psa 103:8
+ASHES | Placed on foreheads at the start of Lent |
+BIRTH | The Nativity celebrates Jesus' ___ |
+BOAST | 'Let him ___ in the Lord' (1 Corinthians 1:31) | 1co 1:31
+BOOTH | Feast of ___s, also called Tabernacles | lev 23:34
+BRICK | Israel made it in Egypt, later without straw | exo 5:7
+BROOK | David chose five smooth stones from one | 1sa 17:40
+BUILD | 'On this rock I will ___ my assembly' (Matthew 16:18) | mat 16:18
+CATCH | Miraculous ___ of fish | luk 5:6
+CHAIN | An angel freed Peter and his ___s fell off | act 12:7
+CHAIR | ___ of Saint Peter, a feast on February 22 |
+CHEEK | 'Whoever strikes you on your right ___, turn to him the other also' | mat 5:39
+CHIEF | Christ is the ___ cornerstone (Ephesians 2:20) | eph 2:20
+CLIMB | Zacchaeus did this up a sycamore tree | luk 19:4
+COUNT | '___ the stars, if you are able' (Genesis 15:5) | gen 15:5
+CRUMB | 'Even the dogs eat the ___s which fall from their masters' table' | mat 15:27
+DAILY | 'Give us this day our ___ bread' |
+DOUBT | 'Why did you ___?' Jesus asked Peter on the water | mat 14:31
+DOZEN | Number of apostles |
+EIGHT | Number of souls saved in the ark | 1pe 3:20
+ELECT | God's chosen ones |
+EMPTY | The tomb on Easter morning | luk 24:3
+ENTER | '___ in by the narrow gate' (Matthew 7:13) | mat 7:13
+ENTRY | Jesus' triumphal ___ into Jerusalem | mat 21:9
+EXILE | Israel's in Babylon lasted seventy years | jer 29:10
+FALSE | 'You shall not give ___ testimony' (Exodus 20:16) | exo 20:16
+FEVER | Jesus healed Peter's mother-in-law of one | mrk 1:31
+FIFTY | Pentecost is the ___th day of Easter |
+FLOOR | Threshing ___ where Ruth lay at Boaz's feet | rut 3:6
+FOUND | 'He was lost, and is ___' (Luke 15:24) | luk 15:24
+GIANT | Goliath, for one | 1sa 17:4
+GIVEN | 'Ask, and it will be ___ you' (Matthew 7:7) | mat 7:7
+GRANT | "Dona nobis pacem": "___ us peace" |
+GRASS | 'All flesh is like ___' (1 Peter 1:24) | 1pe 1:24
+GREET | '___ one another with a holy kiss' (Romans 16:16) | rom 16:16
+GUIDE | The Spirit 'will ___ you into all truth' (John 16:13) | jhn 16:13
+HONOR | '___ your father and your mother' (Exodus 20:12) | exo 20:12
+HORSE | Its rider in Revelation 19 is called Faithful and True | rev 19:11
+IMAGE | Humans are made in God's ___ | gen 1:27
+JUDGE | He will come again to ___ the living and the dead |
+KNEEL | What we do at the Consecration |
+KNOCK | '___, and it will be opened for you' (Matthew 7:7) | mat 7:7
+LABOR | 'You shall ___ six days' (Exodus 20:9) | exo 20:9
+LAUGH | What Sarah did at the news she'd bear a son | gen 18:12
+DANCE | 'A time to mourn, and a time to ___' (Ecclesiastes 3:4) | ecc 3:4
+MOURN | 'Blessed are those who ___' (Matthew 5:4) | mat 5:4
+LEARN | '___ from me, for I am gentle and humble in heart' (Matthew 11:29) | mat 11:29
+MAKER | ___ of heaven and earth, in the Creed |
+MOUNT | Sermon on the ___ | mat 5:1
+MOUTH | 'Out of the abundance of the heart, the ___ speaks' (Matthew 12:34) | mat 12:34
+OFFER | "___ it up," Catholics say of hardships |
+PIECE | Thirty ___s of silver | mat 26:15
+PITCH | Noah coated the ark with it inside and out | gen 6:14
+PLACE | 'I am going to prepare a ___ for you' (John 14:2) | jhn 14:2
+PLANT | 'A time to ___, and a time to pluck up' (Ecclesiastes 3:2) | ecc 3:2
+PRICE | Pearl of great ___ | mat 13:46
+PROUD | 'He has scattered the ___' (Luke 1:51) | luk 1:51
+QUIET | 'A gentle and ___ spirit' (1 Peter 3:4) | 1pe 3:4
+READY | 'Be ___, for in an hour that you don't expect, the Son of Man will come' | mat 24:44
+RIGHT | Christ is seated at the Father's ___ hand |
+RIVER | The Jordan, for one | mat 3:6
+ROYAL | 'A ___ priesthood' (1 Peter 2:9) | 1pe 2:9
+SEVEN | Number of sacraments |
+SHAKE | '___ the dust off your feet' (Matthew 10:14) | mat 10:14
+SHEET | Peter saw a vision of a great one let down from heaven | act 10:11
+SHOUT | Jericho's walls fell at Israel's great ___ | jos 6:20
+SIGHT | 'Recovering of ___ to the blind' (Luke 4:18) | luk 4:18
+SMOKE | Mount Sinai was all in ___ | exo 19:18
+SOUND | 'A ___ like the rushing of a mighty wind' (Acts 2:2) | act 2:2
+SPARE | 'He who didn't ___ his own Son' (Romans 8:32) | rom 8:32
+SPEAK | '___, for your servant hears' (1 Samuel 3:10) | 1sa 3:10
+STAND | '___ firm in the faith!' (1 Corinthians 16:13) | 1co 16:13
+STEAL | What the Seventh Commandment forbids |
+STRAW | Israel had to make bricks without it | exo 5:7
+SWEET | 'How ___ are your promises to my taste' (Psalm 119:103) | psa 119:103
+TASTE | 'Oh ___ and see that the Lord is good' (Psalm 34:8) | psa 34:8
+TEACH | 'Lord, ___ us to pray' (Luke 11:1) | luk 11:1
+TEETH | Weeping and gnashing of ___ | mat 8:12
+THIRD | 'On the ___ day he rose again' |
+THROW | 'He who is without sin among you, let him ___ the first stone' | jhn 8:7
+TIRED | Jesus, ___ from his journey, sat by the well | jhn 4:6
+TODAY | '___ you will be with me in Paradise' (Luke 23:43) | luk 23:43
+TOOTH | 'An eye for an eye, and a ___ for a ___' | mat 5:38
+TRIAL | Jesus' ___ before Pilate |
+TRULY | '___ this was the Son of God' (Matthew 27:54) | mat 27:54
+TRUST | '___ in the Lord with all your heart' (Proverbs 3:5) | pro 3:5
+TWICE | Before the rooster crows ___, Peter would deny Jesus three times | mrk 14:30
+VOICE | 'The ___ of one crying in the wilderness' (Mark 1:3) | mrk 1:3
+WHEEL | Ezekiel saw a ___ within a ___ | ezk 1:16
+WHITE | Liturgical color of Christmas and Easter |
+GREEN | Liturgical color of Ordinary Time |
+WOMAN | Revelation 12's figure, clothed with the sun | rev 12:1
+WOUND | 'By his ___s we are healed' (Isaiah 53:5) | isa 53:5
+WRITE | Jesus did this on the ground with his finger | jhn 8:6
+YOUTH | 'Let no man despise your ___' (1 Timothy 4:12) | 1ti 4:12
+BRASS | 'I have become sounding ___, or a clanging cymbal' (1 Corinthians 13:1) | 1co 13:1
+BREAD | 'Give us this day our daily ___' |
+BREAD | 'I am the ___ of life' (John 6:35) | jhn 6:35
+BLESS | '___ us, O Lord, and these thy gifts' |
+ADORE | 'O come, let us ___ him' |
+ATONE | To make amends for sin |
+KINGS | First and Second ___ (books of the Bible) |
+SONGS | Song of ___, the Bible's love poem |
+LATIN | The Church's traditional language |
+GREEK | Language of the New Testament |
+ROMAN | ___ Catholic |
+CURIA | The Vatican's offices that serve the pope |
+SYNOD | Gathering of bishops |
+TRENT | Council held from 1545 to 1563 |
+VICAR | Pope's title: ___ of Christ |
+USHER | Church greeter who helps people to their pews |
+AISLE | The bride walks up it |
+LAUDS | Morning Prayer of the Liturgy of the Hours |
+VIGIL | Evening Mass before a Sunday or a feast |
+FEAST | Celebration on the Church's calendar |
+SALVE | '___ Regina' (Hail, Holy Queen) |
+GHOST | Holy ___: older name for the Holy Spirit |
+PIETA | Michelangelo's statue of Mary holding her Son |
+AVILA | Spanish city of Saint Teresa |
+SIENA | Italian city of Saint Catherine |
+PADUA | City of Saint Anthony's basilica |
+SHEMA | Israel's great prayer from Deuteronomy 6 | deu 6:4
+SPAIN | Land Paul hoped to visit | rom 15:24
+ITALY | Paul sailed there as a prisoner | act 27:1
+SCALE | Something like ___s fell from Saul's eyes | act 9:18
+SPICE | The women brought ___s to the tomb | luk 24:1
+GUEST | Jesus was one at Zacchaeus's house | luk 19:7
+CLOTH | No one sews unshrunk ___ on an old garment | mrk 2:21
+SHORE | The risen Jesus cooked breakfast on Galilee's | jhn 21:9
+DAGON | Philistine god whose temple Samson brought down | jdg 16:23 | h
+TERCE | Midmorning hour of the Divine Office | | h
+WAGES | 'The ___ of sin is death' (Romans 6:23) | rom 6:23
+OLIVE | Mount of ___s, east of Jerusalem | mat 26:30
+
+# ---------- more short words ----------
+EGG | 'If he asks for an ___, he won't give him a scorpion, will he?' (Luke 11:12) | luk 11:12
+APE | Solomon's fleet brought gold, silver, ivory, ___s and peacocks | 1ki 10:22 | h
+HUT | Zion is left 'like a ___ in a field of melons' (Isaiah 1:8) | isa 1:8 | h
+WAX | 'As ___ melts before the fire' (Psalm 68:2) | psa 68:2
+WEB | The trust of the godless is 'a spider's ___' (Job 8:14) | job 8:14
+OUT | 'Lazarus, come ___!' (John 11:43) | jhn 11:43
+NOW | 'Behold, ___ is the acceptable time' (2 Corinthians 6:2) | 2co 6:2
+HOW | '___ can a man be born when he is old?' asked Nicodemus | jhn 3:4
+WHO | '___ is my neighbor?' (Luke 10:29) | luk 10:29
+OUR | 'Give us this day ___ daily bread' |
+AXE | Even now it 'lies at the root of the trees,' said John the Baptist | mat 3:10
+HAY | Gold, silver, stones, wood, ___ or straw: what we build with (1 Corinthians 3:12) | 1co 3:12
+SEW | 'A time to tear, and a time to ___' (Ecclesiastes 3:7) | ecc 3:7
+TAR | Babel's builders 'used ___ for mortar' (Genesis 11:3) | gen 11:3
+DINE | 'I will come in to him and will ___ with him' (Revelation 3:20) | rev 3:20
+DEER | 'As the ___ pants for the water brooks' (Psalm 42:1) | psa 42:1
+BUSH | It burned with fire but was not consumed | exo 3:2
+NIGHT | Nicodemus came to Jesus by ___ | jhn 3:2
+FORTY | Days of Lent | mat 4:2
+SHINE | 'The Lord make his face to ___ on you' (Numbers 6:25) | num 6:25
+ORDER | Religious community like the Franciscans or Dominicans |
+BAD | Fishermen kept the good fish, 'but the ___ they threw away' (Matthew 13:48) | mat 13:48
+BAR | 'Blessed are you, Simon ___ Jonah' (Matthew 16:17) | mat 16:17
+BAY | Shipwrecked off Malta, 'they noticed a certain ___ with a beach' | act 27:39 | h
+BIT | Horse and mule 'are controlled by ___ and bridle' (Psalm 32:9) | psa 32:9
+BOX | Judas kept the disciples' money ___ | jhn 12:6
+BUD | Aaron's rod did this overnight, and bore almonds | num 17:8
+CUB | 'Judah is a lion's ___' (Genesis 49:9) | gen 49:9
+DOE | 'Naphtali is a ___ set free' (Genesis 49:21) | gen 49:21 | h
+FAN | John said the Messiah's winnowing ___ is in his hand | luk 3:17 | h
+GAP | God sought someone to 'stand in the ___ before me' (Ezekiel 22:30) | ezk 22:30 | h
+HEM | 'You ___ me in behind and before' (Psalm 139:5) | psa 139:5
+LAP | 'The lot is cast into the ___' (Proverbs 16:33) | pro 16:33
+ORE | 'Copper is smelted out of the ___' (Job 28:2) | job 28:2 | h
+PAW | David was saved 'out of the ___ of the lion' (1 Samuel 17:37) | 1sa 17:37
+ROB | 'All who pass by the way ___ him' (Psalm 89:41) | psa 89:41
+ROT | 'The name of the wicked will ___' (Proverbs 10:7) | pro 10:7
+SAP | In old age the righteous 'will be full of ___ and green' (Psalm 92:14) | psa 92:14
+TIE | '___ them around your neck' (Proverbs 6:21) | pro 6:21
+TIN | Metal listed with gold, silver, bronze, iron and lead in Numbers 31:22 | num 31:22 | h
+TIP | The rich man asked for Lazarus to dip the ___ of his finger in water | luk 16:24
+WIN | 'Run like that, so that you may ___' (1 Corinthians 9:24) | 1co 9:24
+AIM | Paul made it his ___ to preach where Christ was not yet named | rom 15:20
+AGO | 'Your throne is established from long ___' (Psalm 93:2) | psa 93:2
+GET | '___ up, and don't be afraid' (Matthew 17:7) | mat 17:7
+GOT | 'When they ___ up into the boat, the wind ceased' (Matthew 14:32) | mat 14:32
+CUT | On Palm Sunday 'others ___ branches from the trees' (Matthew 21:8) | mat 21:8
+VAT | Isaiah: 'like him who treads in the wine ___' (Isaiah 63:2) | isa 63:2 | h
+ICE | 'By the breath of God, ___ is given' (Job 37:10) | job 37:10
+YET | 'My hour has not ___ come' (John 2:4) | jhn 2:4
+CAN | 'How ___ Satan cast out Satan?' (Mark 3:23) | mrk 3:23
+HIM | The voice at the Transfiguration: 'Listen to ___' | mat 17:5
+HIS | '___ mercy is for generations and generations' (Luke 1:50) | luk 1:50
+ARE | 'Blessed ___ you among women' (Luke 1:42) | luk 1:42
+WAS | 'In the beginning ___ the Word' (John 1:1) | jhn 1:1
+LET | '___ there be light' (Genesis 1:3) | gen 1:3
+MEN | 'On earth peace, good will toward ___' (Luke 2:14) | luk 2:14
+OFF | 'Take ___ your sandals,' God told Moses | exo 3:5
+TRY | 'Search me, God ... ___ me, and know my thoughts' (Psalm 139:23) | psa 139:23
+HOT | 'You are neither cold nor ___' (Revelation 3:15) | rev 3:15
+YOU | 'The Lord be with ___' |
+
+# ---------- more three-letter words (everyday words: they let the small grids fill) ----------
+ANY | 'Is ___ among you sick?' (James 5:14) | jas 5:14
+BIG | 'For it was very ___' (the stone at the tomb, Mark 16:4) | mrk 16:4
+COT | 'Let him down through the tiles with his ___' (Luke 5:19) | luk 5:19
+DID | 'When ___ we see you sick or in prison?' (Matthew 25:39) | mat 25:39
+DIE | 'Even if I must ___ with you, I will not deny you' (Matthew 26:35) | mat 26:35
+FAT | Pharaoh dreamed of seven cows 'sleek and ___' (Genesis 41:2) | gen 41:2
+FOR | '___ God so loved the world' (John 3:16) | jhn 3:16
+HAD | 'A certain man ___ two sons' (Luke 15:11) | luk 15:11
+HAS | 'He who ___ ears to hear, let him hear' (Matthew 11:15) | mat 11:15
+HER | 'Mary has chosen the good part, which will not be taken away from ___' (Luke 10:42) | luk 10:42
+ILL | Sick, as Lazarus was before Jesus came to Bethany | jhn 11:1
+ITS | 'A nation producing ___ fruit' (Matthew 21:43) | mat 21:43
+NOR | 'A disciple is not above his teacher, ___ a servant above his lord' (Matthew 10:24) | mat 10:24
+NOT | 'Man shall ___ live by bread alone' (Matthew 4:4) | mat 4:4
+OWN | 'He came to his ___' (John 1:11) | jhn 1:11
+SET | 'He will ___ the sheep on his right hand' (Matthew 25:33) | mat 25:33
+SHE | '___ came and worshiped him' (Matthew 15:25) | mat 15:25
+THE | '___ Word became flesh' (John 1:14) | jhn 1:14
+TOO | 'My Father is still working, so I am working, ___' (John 5:17) | jhn 5:17
+AND | 'Faith, hope, ___ love' (1 Corinthians 13:13) | 1co 13:13
+LAD | Boy, like the one with five barley loaves and two fish | jhn 6:9
+GEM | Precious stone, like those set in the high priest's breastplate | exo 28:17
+ROE | Small deer: 'My beloved is like a ___' (Song of Songs 2:9) | sng 2:9 | h
+RIM | Edge of a cup or bowl |
+ROW | Line of seats in church |
+PIG | Farm animal the prodigal son was sent to feed | luk 15:15
+COT | Small bed for a guest |
+RAW | Uncooked, as the Passover lamb was never to be eaten | exo 12:9
+ERA | Long age; the Christian one is counted from the birth of Christ |
+FOE | Enemy, whom Jesus asks us to love | mat 5:44
+ADO | Fuss, as in 'Much ___ About Nothing' |
+AYE | A yes vote |
+BAN | Forbid |
+CAP | Small hat with a brim |
+DOT | Tiny spot |
+EBB | Flow of the tide going out |
+EEL | Long, snakelike fish |
+ELM | Tall shade tree |
+FIN | A fish swims with it |
+FIR | Evergreen often used as a Christmas tree |
+FUN | Enjoyment, as at a parish picnic |
+HOE | Garden tool for weeding | isa 7:25
+HOP | Small jump |
+IVY | Climbing vine on old church walls |
+KID | Young goat, or a child |
+KIN | Relatives |
+LID | Cover for a pot |
+LIP | Part of the mouth |
+LOG | Piece of firewood |
+MAP | It shows Galilee, Judea and Samaria on a page |
+MIX | Stir together |
+MOB | Unruly crowd | act 24:18
+NUT | An almond, for one |
+ODD | Not even, like the number seven |
+ODE | Poem of praise |
+OAR | Paddle for rowing, as the disciples did on the lake | mrk 6:48
+ORB | Sphere topped with a cross, held by a king |
+PEA | Small green vegetable in a pod |
+PEG | Tent stake |
+PEN | Writing tool, or a fold for sheep |
+PET | Animal friend at home |
+PIN | Small fastener |
+RAG | Scrap of cloth |
+RAY | Beam of sunlight |
+RUB | Massage gently |
+RUG | Floor covering |
+SHY | Bashful |
+TAN | Light brown |
+TEA | Hot drink in a cup |
+TOE | One of ten on your feet |
+TOW | Pull with a rope |
+TOY | Plaything |
+TUB | Bath |
+WAG | What a happy dog's tail does |
+WIT | Quick cleverness |
+YEW | Evergreen tree with red berries |
+ACE | Expert, or the top playing card |
+AID | Help, as the Good Samaritan gave | luk 10:34
+AIL | Be sick |
+ARC | A rainbow's curved shape | gen 9:13
+DYE | Colour for cloth, like the purple Lydia sold | act 16:14
+EGO | One's sense of self, which humility keeps small |
+EKE | ___ out a living (get by) |
+ELK | Large deer |
+EON | A very long time |
+ERE | Before, in old poetry |
+LYE | 'Though you wash yourself with ___, and use much soap' (Jeremiah 2:22) | jer 2:22 | h
+NAG | Pester |
+NAP | Short sleep, like the one Jesus took in the boat during the storm | mat 8:24
+OAT | Grain for horses |
+RAT | Rodent |
+RYE | Grain for dark bread |
+SAG | Droop |
+SIP | Small taste of a drink |
+SIR | Polite title for a man |
+STY | Pigpen |
+SUE | Take to court |
+TAG | Game of chase |
+TEE | Golf peg |
+TON | Two thousand pounds |
+TOT | Small child |
+YEA | Old word for yes |
+OPT | Choose |

@@ -69,6 +69,7 @@ html.shx-on, html.shx-on body { overflow: hidden; }
 /* the same marks as the picture: filled (right), ringed (close), faint (missed); never colour alone */
 .mgrid i { --a: var(--lapis); width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-size: 0; background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .mgrid i.hit { background: var(--a); }
+.mgrid i.void { visibility: hidden; }
 .mgrid i.star { background: var(--gold-bright); }
 .mgrid i.near { background: color-mix(in srgb, var(--a) 18%, var(--surface)); box-shadow: inset 0 0 0 2.5px var(--a); }
 .mgrid i.low { background: color-mix(in srgb, var(--a) 22%, var(--surface)); }

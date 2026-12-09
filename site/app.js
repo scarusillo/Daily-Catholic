@@ -110,7 +110,7 @@
   /* ---------- routing ---------- */
   const VIEWS = ["today", "pray", "map", "canon", "people", "journeys", "play", "music", "sacraments", "mass", "about", "me", "read"];
   const PRAY_VIEWS = ["pray", "rosary", "chaplet", "confession", "massguide", "decade", "angelus", "examen", "stations"];
-  const GAME_VIEWS = ["pilgrim", "loaves", "threads", "links", "tap", "picture"];
+  const GAME_VIEWS = ["pilgrim", "loaves", "threads", "links", "tap", "picture", "crossword"];
   // games that were retired (the daily quiz, the hidden-name acrostic): old links and bookmarks land on the Play hub
   const RETIRED_GAMES = ["quiz", "acrostic"];
   const BIBLE_SECTIONS = ["read", "journeys", "people", "map", "canon"];
@@ -699,7 +699,7 @@
   const explored = () => Object.keys(store.get("bpm.seen", {})).length;
   function badges() {
     const n = explored(), seen = store.get("bpm.seen", {});
-    const games = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz", "picture"];
+    const games = ["pilgrim", "loaves", "threads", "links", "acrostic", "tap", "quiz", "picture", "crossword"];
     const plays = games.reduce((a, g) => a + Object.keys(store.get(`bpm.g.${g}`, { days: {} }).days).length, 0);
     const best = Math.max(0, ...games.map((g) => window.BPM_GAMES?.streak(g) || 0));
     const apostles = ["peter", "andrew", "james-son-of-zebedee", "john-apostle", "philip-apostle", "bartholomew", "matthew", "thomas", "james-son-of-alphaeus", "jude-thaddeus", "simon-the-zealot", "matthias"];

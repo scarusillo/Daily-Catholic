@@ -1,0 +1,388 @@
+# The Daily Catholic: Bible Mini crossword, lista del nivel Niños en español.
+# PALABRA | pista | enlace
+# Palabras que conoce un niño, con pistas muy sencillas. La cuadrícula quita los acentos y conserva la Ñ.
+
+# ---------- tres letras ----------
+EVA | La primera mujer | @eve
+NOÉ | Construyó un barco enorme para los animales | @noah
+MAR | Agua salada muy grande |
+SOL | Brilla en el cielo de día |
+LUZ | Lo contrario de la oscuridad | gen 1:3
+PAN | Lo comemos en el desayuno |
+PEZ | Nada en el agua |
+OSO | Animal grande y peludo del bosque |
+REY | David lo fue |
+ORO | Metal amarillo que brilla | mat 2:11
+UVA | Fruta pequeña y redonda que crece en racimos |
+DÍA | Lo contrario de la noche |
+AÑO | Tiene doce meses |
+HOY | Este día |
+OJO | Con él ves |
+PIE | Tienes dos; con ellos caminas |
+UNO | El primer número |
+DOS | Uno más uno |
+MIL | Diez veces cien |
+RÍO | El Jordán es uno |
+AVE | Pájaro |
+ALA | Las aves tienen dos |
+ARA | Altar |
+AMO | Dueño de un perro |
+ESO | No esto, sino ___ |
+ESA | No esta, sino ___ |
+MES | Enero es uno |
+PAZ | Lo que Jesús nos da | jhn 14:27
+SAL | Pone sabor en la comida | mat 5:13
+RED | Para pescar |
+LEY | Regla que hay que cumplir |
+TÍO | Hermano de papá o de mamá |
+TÍA | Hermana de papá o de mamá |
+OCA | Ave parecida al ganso |
+OSA | La mamá del osito |
+ECO | Tu voz que vuelve desde la montaña |
+SUR | Lo contrario del norte |
+MAL | Lo contrario del bien |
+VOZ | Con ella hablas y cantas |
+UÑA | La tienes en la punta del dedo |
+TOS | ¡Cof, cof! |
+AJO | Tiene olor fuerte en la cocina |
+COL | Verdura verde con muchas hojas |
+GOL | ¡Lo grita el equipo cuando mete la pelota! |
+SED | Ganas de tomar agua |
+VID | Planta que da uvas |
+OLA | Agua que se mueve en el mar |
+OÍR | Lo haces con los oídos |
+VER | Lo haces con los ojos |
+DAR | Regalar |
+SER | Existir |
+ORA | Reza |
+SOY | Yo ___ un niño |
+VOY | Yo ___ a la escuela |
+DOY | Te ___ un abrazo |
+MUY | Bastante: ___ grande |
+CON | Junto a: pan ___ leche |
+POR | Gracias ___ todo |
+DEL | De + el |
+LOS | El, la, ___, las |
+LAS | El, la, los, ___ |
+SUS | De ellos |
+TUS | ___ manos: las tuyas |
+ASÍ | De esta manera |
+MÁS | Lo contrario de menos |
+TAN | ___ grande como un elefante |
+HAY | ___ un perro en el jardín |
+ARO | Anillo |
+EJE | Barra en el centro de la rueda |
+IDA | Viaje de ___ y vuelta |
+ODA | Poema bonito |
+USO | Para qué sirve algo |
+VEZ | Había una ___... |
+CAL | Polvo blanco |
+BOA | Serpiente larga |
+LEO | Yo ___ un libro |
+VEO | Yo ___ con mis ojos |
+LEE | Ella ___ un cuento |
+CAE | La lluvia ___ del cielo |
+ELE | Letra L |
+EME | Letra M |
+ENE | Letra N |
+EFE | Letra F |
+ERE | Letra R |
+ESE | Letra S |
+EÑE | Letra Ñ |
+SAN | ___ José, esposo de María | @joseph-husband-of-mary
+FIN | Lo último de un cuento |
+TEA | Antorcha |
+QUÉ | ¿___ hora es? |
+
+# ---------- cuatro letras ----------
+ADÁN | El primer hombre | @adam
+ABEL | Hijo de Adán y Eva que cuidaba ovejas | @abel
+ARCA | El barco de Noé | gen 6:14
+AGUA | La bebemos cuando tenemos sed |
+ALMA | Dios nos la dio; no se ve |
+AMÉN | Palabra al final de una oración |
+AMOR | Dios es ___ | 1jn 4:8
+ASNO | Burro |
+BOCA | Con ella comes y hablas |
+CASA | Donde vive tu familia |
+CAMA | Donde duermes |
+CARA | Tiene ojos, nariz y boca |
+CENA | Comida de la noche |
+CRUZ | Señal de los cristianos |
+CUNA | Cama de un bebé |
+DEDO | Tienes diez en las manos |
+DIEZ | Mandamientos que Dios dio a Moisés | exo 20:1
+DOCE | Número de los apóstoles | mat 10:2
+EDÉN | Jardín de Adán y Eva | gen 2:8
+FIEL | Que cumple lo que promete |
+GATO | Hace miau |
+HIJO | Jesús es el ___ de Dios |
+HIJA | Una niña lo es de sus papás |
+HORA | Sesenta minutos |
+ISLA | Tierra rodeada de agua |
+JUAN | Apóstol amigo de Jesús | @john-apostle
+LAGO | Agua quieta y grande; Jesús caminó sobre uno |
+LANA | Viene de la oveja |
+LEÓN | Rey de la selva; Daniel estuvo con ellos | dan 6:22
+LOBO | Animal que aúlla |
+LUNA | Brilla de noche |
+MANO | Tienes dos, con cinco dedos cada una |
+MESA | Allí comemos |
+MIEL | La hacen las abejas |
+MISA | La celebramos el domingo |
+NIÑO | Jesús lo fue en Belén |
+NIÑA | Una chica pequeña |
+NIDO | Casita de los pájaros |
+NUBE | Blanca en el cielo |
+OCHO | Cuatro más cuatro |
+OSOS | Más de un oso |
+PAPÁ | Tu padre |
+PATO | Hace cuac |
+PERA | Fruta verde o amarilla |
+PINO | Árbol de Navidad |
+POZO | De él se saca agua | jhn 4:6
+RAMA | Parte de un árbol |
+RANA | Salta y hace croac |
+ROCA | Piedra grande |
+ROSA | Flor con espinas |
+SANO | Que no está enfermo |
+SAPO | Parece una rana |
+SEIS | Cinco más uno |
+SOPA | Comida caliente en plato hondo |
+TRES | Los Reyes Magos eran ___, dice la tradición |
+TORO | Animal con cuernos |
+VACA | Da leche |
+VASO | Para tomar agua |
+VELA | Da luz en el altar |
+VIDA | Dios nos la dio |
+VINO | Jesús convirtió el agua en ___ | jhn 2:9
+OÍDO | Con él oyes |
+OLAS | Se mueven en el mar |
+ORAR | Hablar con Dios |
+AMAR | Querer mucho |
+REÍR | Lo haces cuando algo es gracioso |
+ROPA | Te la pones cada día |
+SOPA | Plato con caldo |
+TAZA | Para el chocolate |
+PALA | Para cavar en la arena |
+BOTE | Barca pequeña |
+FOCA | Animal del mar con bigotes |
+PUMA | Gato grande de América |
+MULA | Animal de carga |
+LORO | Pájaro que habla |
+PAVO | Ave grande |
+MAPA | Dibujo de un país |
+NOTA | Do, re, mi |
+TODO | Lo contrario de nada |
+NADA | Lo contrario de todo |
+BIEN | Lo contrario de mal |
+BESO | Se da con cariño |
+HOJA | Verde, en el árbol |
+HILO | Para coser |
+TELA | De ella se hace la ropa |
+ALAS | Las tienen los pájaros |
+NUEZ | Fruto seco |
+PELO | Crece en tu cabeza |
+DADO | Cubo con puntos para jugar |
+SOFÁ | Asiento grande de la sala |
+TREN | Va sobre rieles |
+TÍOS | Hermanos de tus papás |
+OTRO | No este, sino ___ |
+GOTA | Un poquito de agua |
+YEMA | Lo amarillo del huevo |
+ROMA | Ciudad del Papa |
+PAPA | El sucesor de san Pedro |
+CERO | Nada, en números |
+FARO | Torre con luz junto al mar |
+DUDA | Lo que tenía Tomás | jhn 20:25
+ARPA | David la tocaba | 1sa 16:23
+ARCO | El de colores sale después de la lluvia | gen 9:13
+
+# ---------- cinco letras ----------
+JESÚS | El Hijo de Dios |
+MARÍA | La Madre de Jesús | @mary-mother-of-jesus
+PEDRO | Pescador que fue apóstol | @peter
+DAVID | Venció a Goliat con una honda | @david
+JONÁS | Estuvo dentro de un pez enorme | @jonah
+ISAAC | Hijo de Abraham y Sara | @isaac
+JACOB | Soñó con una escalera al cielo | gen 28:12
+ÁNGEL | Gabriel lo es | @gabriel-archangel
+BELÉN | Allí nació Jesús | mat 2:1
+CIELO | Está arriba, azul |
+MADRE | Mamá |
+PADRE | Papá |
+NOCHE | Cuando sale la luna |
+PERRO | Hace guau |
+OVEJA | Animal que da lana |
+CABRA | Animal que da leche y tiene cuernos |
+BURRO | Llevó a Jesús en Domingo de Ramos | mat 21:7
+CAMPO | Tierra con pasto y flores |
+FUEGO | Quema y calienta |
+LECHE | Bebida blanca |
+LIBRO | Se lee |
+MANOS | Las juntamos para orar |
+MONTE | Montaña |
+NIEVE | Blanca y fría |
+OLIVO | Árbol de las aceitunas |
+PALMA | La agitamos el Domingo de Ramos |
+PERLA | Joya del mar | mat 13:46
+REINA | Esposa del rey |
+SANTO | Amigo de Dios que está en el cielo |
+SANTA | Mujer que está en el cielo con Dios |
+SIETE | Días de la semana |
+TRIGO | Con él se hace el pan |
+VERDE | Color de la hierba |
+ABEJA | Hace miel |
+ÁRBOL | Tiene tronco y hojas |
+ARENA | Hay mucha en la playa |
+BARCA | Jesús enseñaba desde una | luk 5:3
+CINCO | Panes que Jesús multiplicó | mat 14:17
+DULCE | Como el azúcar |
+GALLO | Cantó cuando Pedro negó a Jesús | mat 26:74
+HIMNO | Canción de alabanza |
+HUEVO | Lo pone la gallina |
+JUEGO | Algo divertido |
+JUGAR | Lo que más te gusta hacer |
+LLAVE | Abre la puerta |
+LLAMA | Fuego de la vela |
+LUCAS | Escribió un Evangelio | @luke
+MATEO | Escribió un Evangelio | @matthew
+MUNDO | Dios lo creó | gen 1:1
+NUEVE | Ocho más uno |
+NUEVO | Lo contrario de viejo |
+VIEJO | Lo contrario de nuevo |
+PLATO | Para servir la comida |
+PRADO | Campo verde |
+QUESO | Se hace con leche |
+RATÓN | Animal pequeño que come queso |
+RELOJ | Te dice la hora |
+SILLA | Para sentarse |
+TECHO | Arriba de la casa |
+TIGRE | Gato grande con rayas |
+TORRE | Edificio muy alto |
+VELAS | Las soplas en tu cumpleaños |
+ZORRO | Animal astuto con cola peluda |
+AMIGO | Jesús es tu mejor ___ |
+CALOR | Lo sientes en verano |
+COLOR | Rojo o azul |
+CANTO | Música con la voz |
+GRANO | Semilla pequeña |
+LIMÓN | Fruta amarilla y ácida |
+MANGO | Fruta tropical muy rica |
+NARIZ | Con ella hueles |
+PLUMA | La tienen los pájaros |
+POBRE | Que no tiene dinero |
+SALMO | Canción de la Biblia |
+SEÑOR | Así llamamos a Jesús |
+SUEÑO | Lo tienes cuando estás cansado |
+TARDE | Después del mediodía |
+TOMAR | Agarrar |
+TRONO | Silla del rey |
+VALLE | Tierra entre montañas |
+OTOÑO | Estación en que caen las hojas |
+CEDRO | Árbol grande del Líbano |
+CARTA | Mensaje en papel |
+CUEVA | Hueco en la montaña |
+GENTE | Muchas personas |
+HOGAR | Casa con familia |
+PAPEL | Para escribir y dibujar |
+PATIO | Para jugar al aire libre |
+SALTO | Brinco |
+SOBRE | Arriba de |
+SUELO | Piso |
+TINTA | Para escribir con pluma |
+LÁPIZ | Para escribir y borrar |
+NIÑOS | Jesús dijo: «Dejen que vengan a mí» los ___ | mrk 10:14
+PECES | Jesús los multiplicó con los panes | mat 14:19
+PANES | Cinco, con dos peces | mat 14:17
+REYES | Los Magos de Oriente | mat 2:1
+ROSAS | Flores con espinas |
+
+# ---------- más palabras ----------
+AÚN | Todavía |
+AMA | Quiere mucho: ella ___ a su familia |
+ATA | Ella ___ sus zapatos |
+COL | Verdura redonda |
+GAS | Lo que hay en un globo que flota |
+HOZ | Herramienta curva para cortar el trigo |
+NOS | Dios ___ ama |
+PAR | Dos zapatos forman un ___ |
+POR | ___ favor |
+REO | Preso |
+RÍE | Se ___ de un chiste |
+TAL | ¿Qué ___? |
+UNE | Junta |
+USA | Él ___ una cuchara |
+VAS | Tú ___ a la escuela |
+VES | Tú ___ con los ojos |
+DAS | Tú ___ un regalo |
+ERES | Tú ___ mi amigo |
+ESTE | Por aquí sale el sol |
+OESTE | Por aquí se pone el sol |
+NORTE | Arriba en el mapa |
+ALTO | Lo contrario de bajo |
+BAJO | Lo contrario de alto |
+CAER | Ir hacia el suelo |
+COSA | Objeto |
+DAMA | Señora |
+DATO | Información |
+FILA | Una detrás de otra |
+FOTO | Imagen de la cámara |
+GOTAS | Caen cuando llueve |
+LADO | Costado |
+LEER | Lo haces con un libro |
+LIMA | Fruta verde y ácida |
+LOMA | Montaña pequeña |
+MAPA | Dibujo de la Tierra Santa |
+MASA | Para hacer pan |
+META | Final de la carrera |
+MORA | Fruta oscura y pequeña |
+NATA | Crema de la leche |
+OLER | Lo haces con la nariz |
+OREJA | Con ella oyes |
+PALO | Trozo de madera |
+PASO | Lo das al caminar |
+PESO | Lo que marca la balanza |
+PIPA | Semilla de girasol |
+PISO | Suelo |
+POCO | Lo contrario de mucho |
+RATA | Ratón grande |
+RATO | Momento |
+RAYO | Luz del sol |
+RISA | ¡Ja, ja, ja! |
+SACO | Bolsa grande |
+SALA | Cuarto de la casa |
+SEDA | Tela suave |
+SOGA | Cuerda |
+TAPA | Cubre la olla |
+TELA | Para hacer ropa |
+TIRA | Pedazo largo de papel |
+TORO | Animal con cuernos |
+TUBO | Pieza hueca y larga |
+UNIR | Juntar |
+USAR | Emplear |
+VELO | Tela fina que cubre |
+YEMA | Lo amarillo del huevo |
+ZONA | Lugar |
+ARROZ | Granos blancos para comer |
+AVENA | Cereal del desayuno |
+BOTAS | Zapatos altos |
+CAMAS | Donde duermen los niños |
+CASAS | Donde viven las familias |
+DEDOS | Tienes diez en las manos |
+LAGOS | Agua grande y tranquila |
+LOBOS | Aúllan a la luna |
+MESAS | Allí se come |
+NIDOS | Casitas de pájaros |
+NUBES | Blancas en el cielo |
+PATOS | Hacen cuac |
+PERAS | Frutas verdes |
+RAMAS | Partes del árbol |
+RANAS | Saltan y croan |
+ROCAS | Piedras grandes |
+SALSA | Para la comida |
+SOPAS | Platos con caldo |
+TAZAS | Para el chocolate |
+TORTA | Pastel |
+VACAS | Dan leche |
+VASOS | Para tomar agua |

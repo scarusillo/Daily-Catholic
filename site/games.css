@@ -458,3 +458,63 @@
 .picthumb { width: 64px; height: 64px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: color-mix(in srgb, var(--fg) 12%, var(--surface)); }
 .picthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .demo-pic { flex-wrap: wrap; } .demo-pic .dopt { padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font: 700 .95rem var(--font-ui); } .demo-pic .dopt.right { background: var(--g-good); border-color: var(--g-good); color: #fff; }
+
+/* ---------- Scripture Squares (the crossword) ----------
+   Parchment squares on a soft tray; the black squares are deep ink, each marked with a faint gold cross. */
+:root { --xw-block: #2b2833; --xw-cross: rgb(224 174 54 / .42); --xw-hl: color-mix(in srgb, var(--lapis) 13%, var(--surface)); --xw-hl-line: color-mix(in srgb, var(--lapis) 50%, var(--line)); --xw-num: var(--lapis); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --xw-block: #08090c; --xw-cross: rgb(230 192 101 / .38); --xw-hl: color-mix(in srgb, var(--lapis) 30%, var(--surface)); } }
+:root[data-theme="dark"] { --xw-block: #08090c; --xw-cross: rgb(230 192 101 / .38); --xw-hl: color-mix(in srgb, var(--lapis) 30%, var(--surface)); }
+.hub .gcard.g-crossword { --tint: #1f7a80; }
+.game.xw { gap: 8px; }
+.game .xwtools { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.game .xwtools.over .xwhelp, .game .xwtools.over [data-x="pause"] { display: none; }
+.game .xwtime { display: inline-flex; align-items: center; gap: 4px; font: 700 1rem var(--font-ui); font-variant-numeric: tabular-nums; }
+.game .xwtime b { min-width: 3.2em; text-align: center; }
+.game .xwhelp { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.game .xwhelp [data-x="reveal"] { margin-left: 6px; }
+.game .xwhelp .xwlbl { font: 700 .74rem var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 1px; }
+.game .xwbtn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; min-width: 38px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font: 600 .82rem var(--font-ui); cursor: pointer; }
+.game .xwbtn:hover { border-color: var(--lapis); color: var(--lapis); }
+.game .xwbtn .gi { width: 17px; height: 17px; }
+.game .xwbtn[aria-pressed="true"] { color: var(--muted); background: color-mix(in srgb, var(--fg) 6%, var(--surface)); }
+.game .xwmsg { min-height: 1.4em; margin: 0; text-align: center; font: 700 .9rem var(--font-ui); }
+.game .xwmsg[data-tone="bad"] { color: var(--g-low); } .game .xwmsg[data-tone="good"] { color: var(--g-good); }
+.game .xwmsg.pulse { animation: gpop .3s; }
+.game .xwwrap { position: relative; width: min(100%, 380px, max(230px, calc(100vh - 440px - var(--gdock, 0px)))); margin-inline: auto; }
+.game .xwgrid { display: grid; gap: 4px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 9%, var(--surface)); }
+.game .xwrow { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
+.xc, .xb { position: relative; aspect-ratio: 1; border-radius: 8px; }
+.xc { display: grid; place-items: center; padding: 0; border: 1.5px solid color-mix(in srgb, var(--fg) 26%, var(--line)); background: var(--surface); color: var(--fg); font: 700 clamp(1.15rem, 6.2vw, 1.9rem) var(--font-ui); cursor: pointer; transition: background-color .12s; }
+.xc sup { position: absolute; top: 3px; left: 5px; font: 800 .62rem/1 var(--font-ui); color: var(--xw-num); }
+.xc.inw { background: var(--xw-hl); border-color: var(--xw-hl-line); }
+.xc.cur { background: color-mix(in srgb, var(--gk-near) 48%, var(--surface)); border-color: var(--gk-near); box-shadow: 0 0 0 2px var(--gk-near); z-index: 1; }
+.xc.ok > span { color: color-mix(in srgb, var(--g-good) 75%, var(--fg)); }
+.xc.bad > span { color: var(--g-low); }
+.xc.bad::after { content: ""; position: absolute; inset: 14%; pointer-events: none; background: linear-gradient(to top right, transparent calc(50% - 1.2px), var(--g-low) 50%, transparent calc(50% + 1.2px)); opacity: .85; }
+/* a revealed square keeps a small gold corner */
+.xc.rv::before { content: ""; position: absolute; top: 0; right: 0; border: 7px solid transparent; border-top-color: var(--gk-near); border-right-color: var(--gk-near); border-radius: 0 6px 0 0; }
+.xc.pop > span { animation: gpop .14s; }
+.xc:focus-visible { outline: 3px solid var(--lapis); outline-offset: 1px; }
+.xb { background: var(--xw-block); }
+.xb::after { content: ""; position: absolute; inset: 28% 34%; background: linear-gradient(var(--xw-cross), var(--xw-cross)) center / 2px 100% no-repeat, linear-gradient(var(--xw-cross), var(--xw-cross)) center 36% / 100% 2px no-repeat; }
+.game .xwgrid.paused .xc > span, .game .xwgrid.paused sup { visibility: hidden; }
+.game .xwpause { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 86%, transparent); font: 700 1.15rem var(--font-ui); }
+.game .xwpause p { margin: 0; }
+.game .xwgrid.won .xc > span { animation: gbounce .7s ease-out; }
+.game .xwclue { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; width: min(100%, 500px); margin-inline: auto; }
+.game .xwarr { border: 0; border-radius: 12px; background: var(--gk-key); color: var(--fg); font: 400 1.7rem/1 var(--font-ui); cursor: pointer; padding: 0 0 3px; }
+.game .xwq { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--xw-hl); color: var(--fg); text-align: left; font: 500 1rem/1.3 var(--font-body); cursor: pointer; }
+.game .xwq b { flex: none; min-width: 2.2em; font: 800 .9rem var(--font-ui); color: var(--xw-num); }
+.game .xwclue.paused .xwq span { visibility: hidden; }
+.game .xwarr:focus-visible, .game .xwq:focus-visible, .game .xwbtn:focus-visible { outline: 3px solid var(--gk-near); outline-offset: 2px; }
+.xw.kids .xc { font-size: clamp(1.3rem, 7vw, 2rem); }
+.xwans h3 { margin: 12px 0 6px; font: 700 .8rem var(--font-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.xwans { text-align: left; }
+.xwlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.xwlist li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; }
+.xwn { font: 800 .85rem/1.6 var(--font-ui); color: var(--xw-num); }
+.xwlist b { font: 700 1rem var(--font-ui); letter-spacing: .05em; }
+.xwlist p { margin: 2px 0 4px; font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; }
+.xwlist .chips { margin-top: 2px; }
+.sqrow i.xb { visibility: hidden; }
+.demo-row.xwdemo { gap: 4px; } .xwdemo .xc, .xwdemo .xb { width: 42px; font-size: 1.3rem; cursor: default; }
