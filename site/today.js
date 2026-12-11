@@ -175,6 +175,7 @@
         <h2>${X("More today", "Más para hoy")}</h2>
         <button class="rowlink" data-id="${potd.id}"><span class="ricon">${svg("person")}</span><span><b>${esc(potd.name)}</b><span class="s">${esc(T("personOfDay"))} · ${esc(potd.role)}</span></span><span class="chev" aria-hidden="true">›</span></button>
         ${bsaints.length ? `<div class="rowlink" role="group"><span class="ricon">${svg("star")}</span><span><b>${esc(T("biblicalSaints"))}</b><span class="chips" style="margin-top:6px">${bsaints.map((id) => ctx.chip(id)).join("")}</span></span><span></span></div>` : ""}
+        ${window.BPM_JESSE?.todayRow(SI) || ""}
         <div id="jcont"></div>
         <div class="remindbox" id="remind"></div>
       </section>
