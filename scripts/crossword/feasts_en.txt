@@ -1,0 +1,746 @@
+# The Daily Catholic: Scripture Squares on the great feasts, English theme words.
+# A section [feast_id] holds the theme words for that feast's grid; [feast_id kids] for its Kids grid.
+# The feast ids are the calendar's (public/data/calendar.json), so the dates come from the calendar every year.
+# Same line format and rules as en.txt: WORD | clue | link | flags. A word may have several lines (other clues).
+# build.py fills each feast's grid from these words first, then from the everyday list (en.txt, kids_en.txt).
+
+[nativity]
+= #S#E#|CHILD|#END#|RENEW|#P#R#
+INN | 'There was no room for them in the ___' (Luke 2:7) | luk 2:7 | c
+NOEL | French for Christmas, sung in carols |  | c
+ANGEL | He told the shepherds, "Don't be afraid" | luk 2:10 | c
+ANGEL | Heavenly messenger who appeared to the shepherds | luk 2:9 | c
+GLORY | '___ to God in the highest' (Luke 2:14) | luk 2:14 | c
+PEACE | 'Prince of ___' (Isaiah 9:6) | isa 9:6 | c
+PEACE | 'On earth ___, good will toward men' (Luke 2:14) | luk 2:14 | c
+CHILD | 'For a ___ is born to us' (Isaiah 9:6) | isa 9:6 | c
+CHILD | The shepherds spread the word about this one | luk 2:17 | c
+BABY | 'You will find a ___ wrapped in strips of cloth' (Luke 2:12) | luk 2:12 | c
+FLOCK | Shepherds kept watch over it by night | luk 2:8 | c
+NIGHT | 'Silent ___', the carol |
+SIGN | 'The Lord himself will give you a ___' (Isaiah 7:14) | isa 7:14
+LORD | 'A Savior, who is Christ the ___' (Luke 2:11) | luk 2:11
+DAVID | Bethlehem is called his city | luk 2:4
+MARY | She 'kept all these sayings, pondering them in her heart' | luk 2:19 | c
+CLOTH | 'Wrapped in strips of ___' (Luke 2:12) | luk 2:12
+BIRTH | Christmas celebrates the Savior's ___ |  | c
+STAR | It went before the Magi to Bethlehem | mat 2:9 | c
+WORD | 'The ___ became flesh' (John 1:14) | jhn 1:14
+FLESH | In the Incarnation, God took on our ___ |
+LIGHT | 'The people who walked in darkness have seen a great ___' (Isaiah 9:2) | isa 9:2
+JOY | The angel's news was of great ___ 'to all the people' | luk 2:10 | c
+SON | 'A ___ is given to us' (Isaiah 9:6) | isa 9:6
+HAY | Bedding in the Christmas crib |  | c
+CAROL | Christmas song, like "Silent Night" |  | c
+CRIB | Nativity scene, set up under many a tree |  | c
+BORN | 'For a child is ___ to us' (Isaiah 9:6) | isa 9:6
+EVE | Christmas ___, the night of the Vigil Masses |
+GOD | Immanuel means '___ with us' (Matthew 1:23) | mat 1:23
+NEWS | 'Good ___ of great joy' (Luke 2:10) | luk 2:10
+FIELD | Where the shepherds were staying that night | luk 2:8
+HASTE | The shepherds came 'with ___' to Bethlehem | luk 2:16
+SAVED | God's Son came so the world might be ___ through him | jhn 3:17
+ADORE | 'O come, let us ___ him' (a carol) |
+HOLY | 'O ___ Night', a carol |
+SHEEP | Animals the shepherds watched over that night | luk 2:8 | c
+ROOM | 'There was no ___ for them in the inn' (Luke 2:7) | luk 2:7
+HARK | '___! The Herald Angels Sing' |  | c
+MASS | Midnight ___ |
+TOWN | 'O little ___ of Bethlehem' |
+ARMY | 'A multitude of the heavenly ___' (Luke 2:13) | luk 2:13 | c
+SKY | The angels went away from the shepherds 'into the ___' (Luke 2:15) | luk 2:15
+SEE | 'Let's go to Bethlehem, now, and ___ this thing' (Luke 2:15) | luk 2:15
+TODAY | 'There is born to you ___, in David's city, a Savior' (Luke 2:11) | luk 2:11
+GOOD | 'On earth peace, ___ will toward men' (Luke 2:14) | luk 2:14
+LAID | She ___ him in a feeding trough | luk 2:7
+YULE | ___tide, an old name for the Christmas season |
+TIDE | Christmas___, the season itself |
+MAN | In the Creed: 'and became ___' |
+SING | What the angels' praise invites us to do this night |
+SONG | A carol is one |
+NEAR | God came ___ to us in Jesus |
+
+[nativity kids]
+= #E###|AWE#K|PEACE|E#TOY|###W#
+STAR | It shone over the place where baby Jesus was | mat 2:9 | c
+INN | It had no room for Mary and Joseph | luk 2:7 | c
+BABY | Jesus was born as a little ___ | luk 2:12 | c
+ANGEL | It told the shepherds the good news | luk 2:10 | c
+SHEEP | The shepherds were watching these animals | luk 2:8 | c
+HAY | Dry grass in the manger |  | c
+MARY | Jesus' mother | @mary-mother-of-jesus | c
+JOY | A glad, happy feeling, like on Christmas |
+SING | What we do with Christmas carols |
+GIFT | Something you give at Christmas |  | c
+TREE | Christmas ___, with lights on it |  | c
+LAMB | A baby sheep |  | c
+BELL | It rings: ding-dong! |  | c
+CRIB | A little bed for a baby |  | c
+GLORY | The angels sang '___ to God in the highest' | luk 2:14
+PEACE | Calm and quiet, no fighting |
+NIGHT | The shepherds were out in the fields at ___ | luk 2:8
+SON | Jesus is God's ___ | mat 3:17
+LOVE | God gave us Jesus because of his great ___ | jhn 3:16
+GOD | Jesus is called Immanuel: ___ with us | mat 1:23
+BORN | Jesus was ___ in Bethlehem | mat 2:1
+HOLY | Set apart for God, like "___ Night" |
+KING | Jesus is the newborn ___ | mat 2:2
+SKY | Where the angels sang |
+TOWN | Bethlehem is a little one |
+TOY | A child's plaything |
+GOOD | Not bad at all |
+BOW | A ribbon tied on a present |
+WRAP | Put paper around a gift |
+CAROL | A Christmas song |  | c
+NOEL | A Christmas word in songs |  | c
+EWE | A mother sheep |  | c
+COW | Animal that says "moo" |  | c
+SNOW | Cold white flakes |
+
+[holy_family]
+= #H#S#|HOME#|#NOD#|#OBEY|#R#R#
+HOME | The Holy Family's was in Nazareth | luk 2:39 | c
+EGYPT | Where Joseph took Mary and the child, fleeing Herod | mat 2:14 | c
+FLEE | 'Take the young child and his mother, and ___ into Egypt' (Matthew 2:13) | mat 2:13 | c
+DREAM | How an angel spoke to Joseph in Egypt | mat 2:19 | c
+OBEY | 'Children, ___ your parents in all things' (Colossians 3:20) | col 3:20 | c
+HONOR | '___ your father and your mother' (Exodus 20:12) | exo 20:12 | c
+HOUSE | 'I must be in my Father's ___' (Luke 2:49) | luk 2:49 | c
+LOVE | 'Walk in ___, which is the bond of perfection' (Colossians 3:14) | col 3:14
+PEACE | 'Let the ___ of God rule in your hearts' (Colossians 3:15) | col 3:15
+ANNA | Prophetess who spoke of the child in the Temple | luk 2:38 | c
+MARY | Mother of the Holy Family | @mary-mother-of-jesus | c
+JESUS | 'The boy ___ stayed behind in Jerusalem' (Luke 2:43) | luk 2:43 | c
+SON | Mary in the Temple: '___, why have you treated us this way?' | luk 2:48
+FEAST | Each year the family went to Jerusalem for this, the Passover | luk 2:41
+HEART | Mary kept all these sayings in her ___ | luk 2:51
+WOOD | What Joseph, the carpenter, worked with | mat 13:55 | c
+THREE | Days Mary and Joseph searched before finding Jesus | luk 2:46
+GRACE | 'The ___ of God was upon him' (Luke 2:40) | luk 2:40
+HYMNS | Colossians: 'psalms, ___, and spiritual songs' | col 3:16
+LAW | They did all things 'according to the ___ of the Lord' (Luke 2:39) | luk 2:39
+KIN | Relatives, among whom Mary and Joseph looked for Jesus | luk 2:44
+DAY | 'They went a ___'s journey' (Luke 2:44) | luk 2:44
+BOY | Jesus, twelve years old in the Temple | luk 2:43 | c
+SWORD | Simeon to Mary: 'A ___ will pierce through your own soul' (Luke 2:35) | luk 2:35
+SOUL | 'A sword will pierce through your own ___' (Luke 2:35) | luk 2:35
+LIGHT | 'A ___ for revelation to the nations' (Luke 2:32) | luk 2:32
+DOVES | The family's Temple offering: a pair of them | luk 2:24 | c
+STARS | 'Count the ___, if you are able to count them' (Genesis 15:5) | gen 15:5
+ISAAC | Abraham's son, born of faith in God's promise | heb 11:17
+SARAH | 'By faith, even ___ herself received power to conceive' — Abraham's wife | @sarah
+FAITH | 'By ___ Abraham, when he was called, obeyed' (Hebrews 11:8) | heb 11:8
+EYES | Simeon: 'My ___ have seen your salvation' (Luke 2:30) | luk 2:30
+
+[holy_family kids]
+= #L###|WEB#B|HOUSE|O#DAD|###W#
+HOME | Where a family lives together |  | c
+MOM | Mary was Jesus' ___ | @mary-mother-of-jesus | c
+DAD | Joseph cared for Jesus like a ___ | @joseph-husband-of-mary | c
+LOVE | What a family shares |  | c
+EGYPT | Land the Holy Family went to, far from Herod | mat 2:14 | c
+OBEY | Do what your mom and dad ask | col 3:20
+PRAY | Families do it together to talk to God |
+MARY | Jesus' mother | @mary-mother-of-jesus | c
+WOOD | Joseph the carpenter worked with it | mat 13:55 | c
+SAW | A carpenter's tool for cutting |  | c
+HUG | A big squeeze from someone who loves you |
+CARE | Look after someone |
+HELP | Lend a hand at home |
+TABLE | A family sits around it to eat |
+MEAL | Breakfast, lunch or dinner |
+BABY | Jesus was a ___ in Mary's arms | luk 2:16 | c
+SON | Jesus was Mary's ___ |
+BOY | Jesus was once a ___ just like you | luk 2:43 | c
+KISS | A sign of love from mom or dad |
+PLAY | What children do for fun |
+BED | Where you sleep at night |
+SHARE | Give part of what you have |
+NAIL | A carpenter hammers it |  | c
+TOOL | A hammer or a saw |  | c
+TALK | Speak with someone |
+NAP | A short sleep |
+
+[mother_of_god]
+= #H#B#|FEEL#|#AVE#|#REST|#T#S#
+MARY | Mother of God, honored on New Year's Day | @mary-mother-of-jesus | c
+AVE | '___ Maria', the Hail Mary in Latin |  | c
+GRACE | 'Hail Mary, full of ___' |  | c
+HEART | Mary pondered all these things in her ___ | luk 2:19 | c
+BLESS | 'The Lord ___ you, and keep you' (Numbers 6:24) | num 6:24 | c
+KEEP | 'The Lord bless you, and ___ you' (Numbers 6:24) | num 6:24
+FACE | 'The Lord make his ___ to shine on you' (Numbers 6:25) | num 6:25
+PEACE | January 1 is also the World Day of ___ |  | c
+ABBA | The Spirit in our hearts cries '___, Father!' (Galatians 4:6) | gal 4:6 | c
+HEIR | 'If a son, then an ___ of God through Christ' (Galatians 4:7) | gal 4:7
+WOMAN | God sent his Son, 'born to a ___' (Galatians 4:4) | gal 4:4 | c
+NAME | On the eighth day he was given his ___, Jesus | luk 2:21 | c
+EIGHT | The Octave of Christmas lasts this many days |
+JESUS | The name means "God saves" | mat 1:21 | c
+YEAR | New ___'s Day, the Octave of Christmas |  | c
+SON | 'God sent out his ___, born to a woman' (Galatians 4:4) | gal 4:4
+HAIL | '___ Mary, full of grace' |  | c
+LAW | 'Born under the ___' (Galatians 4:4) | gal 4:4
+GOD | The Council of Ephesus called Mary Mother of ___ |
+SHINE | 'The Lord make his face to ___ on you' (Numbers 6:25) | num 6:25
+QUEEN | Mary, ___ of Peace |
+HASTE | The shepherds came to Mary 'with ___' | luk 2:16
+BABY | The shepherds found him lying in the feeding trough | luk 2:16
+HEARD | 'All who ___ it wondered' (Luke 2:18) | luk 2:18
+NEW | Like the year that begins on January 1 |  | c
+TIME | 'When the fullness of the ___ came' (Galatians 4:4) | gal 4:4
+LORD | 'The ___ bless you, and keep you' (Numbers 6:24) | num 6:24
+HOLY | '___ Mary, Mother of God, pray for us sinners' |  | c
+PRAY | 'Holy Mary, Mother of God, ___ for us sinners' |  | c
+AMEN | Last word of the Hail Mary |
+
+[mother_of_god kids]
+= #E###|AVE#N|PEACE|E#ROW|###W#
+MARY | The mother of Jesus | @mary-mother-of-jesus | c
+MOM | Another word for mother |  | c
+AVE | Hail, in Latin: ___ Maria |  | c
+YEAR | January 1 starts a new one |  | c
+NEW | Happy ___ Year! |  | c
+PEACE | We pray for it on January 1 |  | c
+JESUS | Mary's baby | mat 1:21 | c
+NAME | Jesus is a holy one |
+GOD | Mary is the Mother of ___ |
+LOVE | A mother's gift to her child |
+HAIL | '___ Mary, full of grace' |  | c
+BLESS | 'The Lord ___ you and keep you' | num 6:24
+HEART | Mary kept the shepherds' words in her ___ | luk 2:19
+SMILE | A happy face |
+BABY | Mary held him in her arms | luk 2:16 | c
+SON | Jesus is Mary's ___ |
+HOLY | Set apart for God |
+PRAY | Talk with God |
+HUG | A big squeeze from someone who loves you |
+STAR | It shines at night |
+SHEEP | The shepherds' animals | luk 2:8
+HAY | Dry grass in the manger |
+DAY | January 1 is New Year's ___ |
+GOOD | Not bad at all |
+
+[epiphany]
+= #D#C#|#REAP|#ELM#|CAKE#|#M#L#
+MAGI | Wise men who followed a star | mat 2:1 | c
+STAR | 'We saw his ___ in the east' (Matthew 2:2) | mat 2:2 | c
+GOLD | 'They will bring ___ and frankincense' (Isaiah 60:6) | isa 60:6 | c
+GOLD | Gift fit for a king | mat 2:11 | c
+MYRRH | Nicodemus brought it, with aloes, for the Lord's burial | jhn 19:39 | c
+MYRRH | Third gift of the Magi | mat 2:11 | c
+GIFTS | Gold, frankincense and myrrh |  | c
+EAST | The Magi came from there | mat 2:1 | c
+KINGS | 'Nations will come to your light, and ___ to the brightness of your rising' (Isaiah 60:3) | isa 60:3 | c
+HEROD | King troubled by news of a newborn king | mat 2:3 | c
+CAMEL | Isaiah saw a multitude of them coming from Midian | isa 60:6 | c
+LIGHT | 'Arise, shine; for your ___ has come' (Isaiah 60:1) | isa 60:1 | c
+LIGHT | 'I am the ___ of the world' (John 8:12) | jhn 8:12 | c
+ARISE | 'The Lord will ___ on you' (Isaiah 60:2) | isa 60:2
+SHINE | 'Arise, ___' (Isaiah 60:1) | isa 60:1 | c
+SHEBA | 'All from ___ will come' (Isaiah 60:6) | isa 60:6 | c
+JUDAH | 'You Bethlehem, land of ___' (Matthew 2:6) | mat 2:6
+HOUSE | The Magi found the child and his mother in one | mat 2:11
+JOY | 'They rejoiced with exceedingly great ___' (Matthew 2:10) | mat 2:10
+WAY | They 'went back to their own country another ___' (Matthew 2:12) | mat 2:12
+ADORE | Bow down and worship, as the Magi did | mat 2:11 | c
+CHALK | Blessed on Epiphany, to write the year over the door |  | c
+DREAM | How the Magi were warned not to return to Herod | mat 2:12 | c
+WISE | ___ men from the east | mat 2:1
+LAND | Bethlehem, '___ of Judah' | mat 2:6
+KING | 'Where is he who is born ___ of the Jews?' (Matthew 2:2) | mat 2:2 | c
+STAR | 'The ___, which they saw in the east, went before them' (Matthew 2:9) | mat 2:9 | c
+SEE | 'Lift up your eyes all around, and ___' (Isaiah 60:4) | isa 60:4
+EYES | 'Lift up your ___ all around' (Isaiah 60:4) | isa 60:4
+SEA | 'The abundance of the ___ will be turned to you' (Isaiah 60:5) | isa 60:5
+SONS | 'Your ___ will come from far away' (Isaiah 60:4) | isa 60:4
+MARY | The Magi 'saw the young child with ___, his mother' (Matthew 2:11) | mat 2:11
+RULER | Micah foretold one would come from Bethlehem | mic 5:2
+SAGES | Wise men, by another name |  | c
+DOOR | The Epiphany chalk blessing is written over it |
+CAKE | King ___, served on Epiphany with a tiny figure inside |  | c
+TREK | The Magi's long journey |
+
+[epiphany kids]
+= E##W#|A#BOW|SHINE|TAG#L|#M##L
+STAR | It led the Wise Men | mat 2:9 | c
+MAGI | The Wise Men | mat 2:1 | c
+GOLD | A shiny gift for a king | mat 2:11 | c
+GIFT | A present |  | c
+KING | The Wise Men looked for a newborn one | mat 2:2 | c
+KINGS | We call the Wise Men "the three ___" |  | c
+CAMEL | Animal with a hump, for long desert trips |  | c
+EAST | Where the sun comes up |  | c
+SKY | Where the star shone |
+CROWN | A king wears it on his head |  | c
+BOX | A gift may come in one |
+JOY | The Wise Men felt it when they saw the star | mat 2:10
+LIGHT | The star gave off ___ |
+HOME | The Wise Men went back to their own, another way | mat 2:12
+SHINE | What a star does |
+MAP | It helps you find the way |
+ROAD | A path for travelers |
+SAND | The desert is full of it |
+NIGHT | When the stars come out |
+MARY | Jesus' mother | @mary-mother-of-jesus
+BABY | The Wise Men found Jesus when he was little |
+BOW | Bend down low, as the Wise Men did |
+WISE | The Magi were ___ men | mat 2:1
+TRIP | A long journey |
+CAKE | King ___, a treat on Epiphany |  | c
+GIFTS | Presents |  | c
+
+[baptism_of_lord]
+= #R#S#|WASH#|#BEE#|#BELT|#I#L#
+DOVE | 'The Spirit descending on him like a ___' (Mark 1:10) | mrk 1:10 | c
+RIVER | 'Baptized by him in the Jordan ___' (Mark 1:5) | mrk 1:5 | c
+WATER | 'I baptized you in ___' (Mark 1:8) | mrk 1:8 | c
+JOHN | The Baptist, who baptized Jesus | @john-the-baptist | c
+VOICE | 'A ___ came out of the sky' (Mark 1:11) | mrk 1:11 | c
+SON | 'This is my beloved ___' (Matthew 3:17) | mat 3:17 | c
+LAMB | 'Behold, the ___ of God' (John 1:29) | jhn 1:29 | c
+HONEY | John ate locusts and wild ___ | mrk 1:6 | c
+CAMEL | John wore clothing of its hair | mat 3:4 | c
+FONT | Basin where babies are baptized today |  | c
+OIL | Chrism is this, blessed for anointing |  | c
+WHITE | Color of the baptismal garment |
+NAME | Given, or said aloud, at every baptism |
+SINS | John's baptism was for the forgiveness of ___ | mrk 1:4
+OPEN | When Jesus came up from the water, the heavens were this | mat 3:16
+STRAP | John was not worthy to loosen this of the Lord's sandals | mrk 1:7
+SOUL | 'My chosen, in whom my ___ delights' (Isaiah 42:1) | isa 42:1
+SHELL | Scallop used to pour baptismal water |  | c
+LIGHT | 'A ___ for the nations' (Isaiah 42:6) | isa 42:6
+WASH | What water does, a sign of baptism |  | c
+CREED | Its questions are asked of parents and godparents at the font |
+WILD | John ate locusts and ___ honey | mrk 1:6
+BELT | John's was of leather | mrk 1:6 | c
+REED | 'He won't break a bruised ___' (Isaiah 42:3) | isa 42:3
+HAND | 'I will hold your ___' (Isaiah 42:6) | isa 42:6
+BLIND | 'To open the ___ eyes' (Isaiah 42:7) | isa 42:7
+BORN | '___ of water and Spirit' (John 3:5) | jhn 3:5
+NEW | Baptism makes us a ___ creation |
+SEAL | Baptism marks the soul with a ___ that never fades |
+CROSS | Traced on the child's forehead at baptism |
+SKY | The voice came out of it | mrk 1:11
+SEE | Jesus 'saw the heavens parting' — the Spirit came down for all to ___ | mrk 1:10
+GOD | 'The Spirit of ___ descending as a dove' (Matthew 3:16) | mat 3:16
+
+[baptism_of_lord kids]
+= ###S#|#BEE#|RIVER|#RED#|#D###
+DOVE | A white bird, like the Holy Spirit at the river | mat 3:16 | c
+RIVER | Jesus was baptized in the Jordan ___ | mat 3:13 | c
+WATER | It is poured at a baptism |  | c
+JOHN | He baptized Jesus | @john-the-baptist | c
+SON | 'This is my beloved ___' | mat 3:17
+LAMB | A baby sheep |
+HONEY | Sweet food John the Baptist ate | mat 3:4 | c
+OIL | Used to anoint, like olive ___ |  | c
+NAME | Parents choose it for their baby |
+WET | What water makes you |  | c
+WASH | Clean with water |  | c
+SKY | The voice came from there | mrk 1:11
+FISH | It swims in a river |
+WHITE | Color of a baptism gown |
+BEE | It makes honey |  | c
+SWIM | Move through water |
+POUR | Tip water out of a jug |
+DROP | A tiny bit of water |
+RAIN | Water falling from the clouds |
+BIRD | It has wings and feathers |
+LOVE | God's gift to his Son, and to you |
+GOD | Jesus is the Son of ___ |
+SHELL | It holds the water poured at some baptisms |  | c
+LIGHT | A candle gives it |
+
+[bvm_guadalupe]
+= #S##J|SUN#U|OMEGA|N#TON|G##D#
+TILMA | Cloak of cactus fiber that carries Our Lady's image |  | c
+JUAN | First name of the visionary of Tepeyac |  | c
+DIEGO | Saint canonized in 2002, the visionary of Tepeyac |  | c
+ROSES | Flowers the visionary found blooming on the hill in December |  | c
+HILL | Tepeyac, where Our Lady appeared |  | c
+SUN | Revelation's woman is 'clothed with the ___' (Revelation 12:1) | rev 12:1 | c
+MOON | Our Lady of Guadalupe stands on it in her image |  | c
+STARS | They are scattered over Our Lady's mantle |  | c
+SIGN | 'A great ___ was seen in heaven' (Revelation 12:1) | rev 12:1
+CROWN | 'On her head a ___ of twelve stars' (Revelation 12:1) | rev 12:1 | c
+ANGEL | In the image, one holds up Our Lady's mantle and robe |  | c
+UNCLE | Our Lady healed the visionary's, who lay dying |  | c
+MARY | Mother of Jesus, who appeared at Tepeyac | @mary-mother-of-jesus | c
+CLOAK | Long garment with no sleeves |  | c
+HAIL | '___, holy Queen', a prayer to Our Lady |
+AVE | ___ Maria |
+SAINT | The visionary of Tepeyac became one in 2002 |
+QUEEN | Empress of the Americas, in a word |
+HASTE | Mary went to Elizabeth's town 'with ___' | luk 1:39
+BIRDS | The visionary heard them singing on the hill |  | c
+LADY | Our ___ of Guadalupe |
+GOLD | Precious metal; its color shines around her |
+RAYS | Beams of light all around her |  | c
+HEAL | Our Lady promised to ___ the visionary's dying relative |
+SICK | Juan Bernardino lay ___ until Our Lady cured him |
+JOY | Elizabeth's baby leaped for it at Mary's greeting | luk 1:44
+HOPE | Our Lady brought this to a whole people |
+ROSE | The Castilian kind filled the tilma |  | c
+SONG | Birds filled the hill with it the morning of the first apparition |
+
+[bvm_guadalupe kids]
+= ###O#|S#AIR|UNCLE|NET#D|#W###
+ROSES | Red flowers that filled a saint's cloak |  | c
+JUAN | Saint ___ Diego |  | c
+HILL | Our Lady met Juan Diego on one |  | c
+MOON | It shines in the sky at night |  | c
+STARS | They twinkle at night, and on Our Lady's cloak |  | c
+SUN | It shines in the sky by day |
+ANGEL | God's messenger |
+MARY | Mother of Jesus, who appeared at Tepeyac | @mary-mother-of-jesus | c
+MOM | Mary is our heavenly ___ |
+CLOAK | A long coat with no sleeves |  | c
+SAINT | A holy person in heaven |
+ROSE | A pretty flower with thorns |  | c
+PINK | A light red color |
+RED | The color of many roses |
+GOLD | A shiny yellow metal |
+BIRDS | They sing in the trees |  | c
+SING | What birds do in the morning |
+COLD | December weather |
+HOLY | Set apart for God |
+UNCLE | Juan Diego's sick ___ was made well |  | c
+SICK | Not feeling well |
+LADY | Our ___ of Guadalupe |  | c
+HELP | Lend a hand |
+LOVE | What a mother gives |
+SKY | Where the stars are |
+PRAY | Talk with God |
+
+[bvm_immaculate]
+= F##A#|I#EVE|ASKED|TIE#E|#N##N
+GRACE | 'Hail Mary, full of ___' |  | c
+AVE | ___ Maria |  | c
+HAIL | Gabriel's greeting, in the old translation | luk 1:28 | c
+EVE | Mary is called the new ___ | @eve | c
+HEEL | 'You will bruise his ___' (Genesis 3:15) | gen 3:15 | c
+HEAD | 'He will bruise your ___' (Genesis 3:15) | gen 3:15
+SNAKE | In art, Mary's foot crushes one | gen 3:15 | c
+ANGEL | Gabriel, sent to Nazareth | luk 1:26 | c
+SIN | Mary was preserved from original ___ |  | c
+ANNE | Mary's mother, honored with Joachim | @anne-mother-of-mary | c
+PURE | Without stain |  | c
+LILY | White flower, a sign of Mary's purity |  | c
+HOLY | 'That we would be ___ and without defect before him' (Ephesians 1:4) | eph 1:4
+EDEN | Garden where the first promise of a Redeemer was made | gen 3:15 | c
+FAVOR | 'You have found ___ with God' (Luke 1:30) | luk 1:30
+FIAT | Mary's "Let it be done", in Latin | luk 1:38 | c
+MARY | Conceived without sin, as the Church teaches | @mary-mother-of-jesus | c
+BLUE | Color of Mary's mantle in many images |
+DOGMA | Pius IX defined the Immaculate Conception as one in 1854 |  | c
+WOMAN | 'I will put hostility between you and the ___' (Genesis 3:15) | gen 3:15
+PIUS | Pope ___ IX, who proclaimed the dogma |  | c
+HID | 'I was afraid... so I ___ myself' (Genesis 3:10) | gen 3:10
+TREE | Its fruit was forbidden in Eden | gen 3:3
+ADAM | The first man | @adam
+REIGN | 'He will ___ over the house of Jacob forever' (Luke 1:33) | luk 1:33
+DAVID | 'The throne of his father ___' (Luke 1:32) | luk 1:32
+SON | 'Called the ___ of the Most High' (Luke 1:32) | luk 1:32
+JESUS | 'You... shall name him ___' (Luke 1:31) | luk 1:31
+WORD | 'Let it be done to me according to your ___' (Luke 1:38) | luk 1:38
+LORD | 'The ___ is with you!' (Luke 1:28) | luk 1:28
+CHOSE | 'He ___ us in him before the foundation of the world' (Ephesians 1:4) | eph 1:4
+STAIN | Mary was conceived without one |  | c
+STAR | Mary, ___ of the Sea |
+MOON | In images of the Immaculate, Mary stands on it |
+WHITE | A color of the Immaculate Conception's feast |
+
+[bvm_immaculate kids]
+= ###E#|M#AVE|ANGEL|TOE#I|#D###
+MARY | The mother of Jesus | @mary-mother-of-jesus | c
+ANGEL | Gabriel was one | luk 1:26 | c
+LILY | A white flower |  | c
+BLUE | Color of the sky |  | c
+PURE | Clean, without a spot |  | c
+HAIL | '___ Mary, full of grace' |  | c
+AVE | '___ Maria' |  | c
+GRACE | 'Hail Mary, full of ___' |  | c
+ANNE | Mary's mother | @anne-mother-of-mary | c
+EVE | The first woman | @eve
+YES | Mary's answer to the angel | luk 1:38 | c
+HOLY | Set apart for God |
+SNAKE | A long animal with no legs |  | c
+STAR | Mary is called the ___ of the Sea |
+SKY | It is blue on a sunny day |
+MOON | It shines at night |
+ROSE | A pretty flower |
+GOOD | Not bad at all |
+LOVE | God's great gift |
+WHITE | The color of snow |
+CROWN | A queen wears it |
+KIND | Nice and caring |
+PRAY | Talk with God |
+SAINT | A holy person in heaven |
+
+[easter_sunday]
+= #S#P#|RISEN|#EAT#|ANGEL|#A#R#
+RISEN | 'He is not here, for he has ___' (Matthew 28:6) | mat 28:6 | c
+TOMB | Joseph of Arimathea gave his new one for Jesus | mat 27:60 | c
+EMPTY | The tomb on Easter morning | luk 24:3 | c
+STONE | 'The ___ had been taken away from the tomb' (John 20:1) | jhn 20:1 | c
+LINEN | 'He saw the ___ cloths lying there' (John 20:5) | jhn 20:5 | c
+ALIVE | Death could not hold him: he is ___ |  | c
+PETER | He went into the tomb first, though the other disciple got there sooner | jhn 20:6 | c
+RAN | Peter and the other disciple ___ together | jhn 20:4 | c
+DAWN | 'As it began to ___ on the first day of the week' (Matthew 28:1) | mat 28:1 | c
+FIRST | Easter came on the ___ day of the week | jhn 20:1
+LAMB | The Paschal ___ |  | c
+LILY | White Easter flower |  | c
+EGG | Easter sign of new life |  | c
+JOY | 'With fear and great ___' (Matthew 28:8) | mat 28:8
+DAY | 'This is the ___ that the Lord has made' (Psalm 118:24) | psa 118:24
+GLAD | 'We will rejoice and be ___ in it!' (Psalm 118:24) | psa 118:24
+ANGEL | He rolled back the stone and sat on it | mat 28:2 | c
+SNOW | The angel's clothing was 'white as ___' (Matthew 28:3) | mat 28:3 | c
+MARY | Magdalene, first witness of the Risen Lord | @mary-magdalene
+YEAST | 'Purge out the old ___' (1 Corinthians 5:7) | 1co 5:7
+FIRE | The Easter Vigil begins around a new one |
+LIFE | 'I am the resurrection and the ___' (John 11:25) | jhn 11:25
+CLOTH | It had been on his head, rolled up by itself | jhn 20:7
+ROSE | He ___ from the dead |  | c
+EARLY | Mary Magdalene went to the tomb ___, while it was still dark | jhn 20:1
+DARK | It was still ___ when Mary Magdalene came to the tomb | jhn 20:1
+LOVED | The disciple whom Jesus ___ | jhn 20:2
+SAW | The other disciple went in, ___ and believed | jhn 20:8
+DEAD | 'He must rise from the ___' (John 20:9) | jhn 20:9
+NEW | 'That you may be a ___ lump' (1 Corinthians 5:7) | 1co 5:7
+TELL | 'Go quickly and ___ his disciples' (Matthew 28:7) | mat 28:7
+JOHN | The disciple who outran Peter to the tomb | jhn 20:4 | c
+PEACE | The Risen Lord's greeting | jhn 20:19
+
+[easter_sunday kids]
+= N##S#|E#BUD|STONE|TAX#E|#P##R
+EGG | An Easter sign of new life |  | c
+LILY | A white Easter flower |  | c
+TOMB | Jesus was not in it on Easter morning | luk 24:3 | c
+STONE | It was rolled away | mrk 16:4 | c
+ALIVE | Jesus is ___! |  | c
+JOY | A very happy feeling |
+LAMB | A baby sheep |
+SUN | It rises in the morning |  | c
+DAWN | Early morning, when the sun comes up |  | c
+RAN | Peter and John ___ to the tomb | jhn 20:4 | c
+ANGEL | It sat on the stone | mat 28:2 | c
+PETER | He ran to the tomb | jhn 20:4
+MARY | ___ Magdalene saw Jesus risen | @mary-magdalene
+SING | We ___ "Alleluia" at Easter |
+NEW | Easter brings ___ life |
+CHICK | A baby bird, just out of its egg |  | c
+LIFE | Jesus gives us new ___ |
+GLAD | Happy |
+HAPPY | Very glad |
+RISE | The sun does it every morning |
+BUD | A flower before it opens |  | c
+WHITE | Color of a lily |
+LIGHT | The Easter candle gives it |
+BELL | It rings on Easter morning |
+NEST | A bird's home |
+
+[pentecost]
+= #G#S#|CRETE|#AWE#|SPEAK|#E#L#
+FIRE | 'Tongues like ___ appeared' (Acts 2:3) | act 2:3 | c
+WIND | 'A sound like the rushing of a mighty ___' (Acts 2:2) | act 2:2 | c
+SOUND | It drew the crowd together in Jerusalem | act 2:6 | c
+DOVE | Symbol of the Holy Spirit |  | c
+FLAME | One rests over each apostle in the icons | act 2:3 | c
+PEACE | Jesus' greeting to the disciples on Easter evening | jhn 20:19
+RED | Color of the vestments at Pentecost |  | c
+GIFTS | Wisdom, counsel, fortitude and the rest |  | c
+MEDES | They heard the apostles in their own language, with the Parthians | act 2:9 | c
+CRETE | Island whose people heard the apostles in their own tongue | act 2:11 | c
+FIFTY | Pentecost means the ___th day |  | c
+LOVE | 'God's ___ has been poured into our hearts through the Holy Spirit' (Romans 5:5) | rom 5:5
+JOY | A fruit of the Spirit, after love | gal 5:22
+ROOM | The apostles stayed in the upper ___ | act 1:13 | c
+PETER | He preached, and about three thousand were baptized | act 2:41
+ABBA | The Spirit cries '___, Father!' (Galatians 4:6) | gal 4:6 | c
+BODY | 'In one Spirit we were all baptized into one ___' (1 Corinthians 12:13) | 1co 12:13
+LIFE | 'The Lord, the giver of ___' (the Creed) |
+SEVEN | The number of the gifts of the Spirit |
+WISE | Wisdom makes us this |
+HOUSE | The rushing wind 'filled all the ___ where they were sitting' (Acts 2:2) | act 2:2
+SPEAK | They began to ___ with other languages | act 2:4 | c
+SENT | 'As the Father has ___ me, even so I send you' (John 20:21) | jhn 20:21
+SINS | 'If you forgive anyone's ___, they have been forgiven them' (John 20:23) | jhn 20:23
+DOORS | They were locked where the disciples were gathered | jhn 20:19
+HANDS | The Risen Lord showed them his ___ and his side | jhn 20:20
+GLAD | 'The disciples therefore were ___ when they saw the Lord' (John 20:20) | jhn 20:20
+ASIA | One of the lands named in Acts 2 | act 2:9 | c
+ROME | 'Visitors from ___' (Acts 2:10) | act 2:10 | c
+LIBYA | Its parts 'around Cyrene' are named in Acts 2 | act 2:10 | c
+DRINK | 'All given to ___ into one Spirit' (1 Corinthians 12:13) | 1co 12:13
+FAITH | A fruit of the Spirit | gal 5:22
+MIGHT | 'The spirit of counsel and ___' (Isaiah 11:2) | isa 11:2
+FEAR | '___ of the Lord', a gift of the Spirit | isa 11:2
+AWE | Wonder before God, a gift of the Spirit |  | c
+
+[pentecost kids]
+= G##M#|I#HOT|FLAME|TOY#N|#G##T
+FIRE | Hot and bright, it burns |  | c
+WIND | Moving air you can feel |  | c
+DOVE | A white bird, a sign of the Holy Spirit |  | c
+FLAME | The bright part of a candle |  | c
+RED | The color of fire |  | c
+PETER | He spoke to the crowd that day | act 2:14
+LOVE | A gift of the Holy Spirit | gal 5:22
+JOY | A happy feeling, a gift of the Spirit | gal 5:22
+PEACE | Calm and quiet, no fighting |
+GIFT | A present |  | c
+SEVEN | The Holy Spirit has ___ gifts |  | c
+ROOM | The friends of Jesus were praying in one | act 1:13
+NOISE | A loud sound |
+KITE | It flies in the wind |  | c
+BLOW | What the wind does |  | c
+AIR | We breathe it |  | c
+HOT | Fire is very ___ |
+TALK | Speak with someone |
+CAKE | Pentecost is the Church's birthday: time for ___! |  | c
+PRAY | Talk with God |
+HELP | Lend a hand |
+KIND | Nice and caring |
+GOOD | Not bad at all |
+
+[assumption]
+= #AVE#|AGO#A|REIGN|K#COT|#LED#
+QUEEN | Mary, ___ of Heaven |  | c
+CROWN | 'On her head a ___ of twelve stars' (Revelation 12:1) | rev 12:1 | c
+ARK | 'The ___ of the Lord's covenant was seen in his temple' (Revelation 11:19) | rev 11:19 | c
+SIGN | 'A great ___ was seen in heaven' (Revelation 12:1) | rev 12:1 | c
+SOUL | 'My ___ magnifies the Lord' (Luke 1:46) | luk 1:46 | c
+BODY | Mary was taken up into heaven, ___ and soul |  | c
+HOLY | '___ is his name' (Luke 1:49) | luk 1:49
+NAME | 'Holy is his ___' (Luke 1:49) | luk 1:49
+MERCY | 'His ___ is for generations and generations' (Luke 1:50) | luk 1:50 | c
+PROUD | 'He has scattered the ___' (Luke 1:51) | luk 1:51 | c
+LOWLY | 'He has ... exalted the ___' (Luke 1:52) | luk 1:52 | c
+RICH | 'He has sent the ___ away empty' (Luke 1:53) | luk 1:53
+HASTE | Mary went to the hill country 'with ___' (Luke 1:39) | luk 1:39
+GLORY | Mary was taken up into heavenly ___ |  | c
+PIUS | Pope ___ XII defined the dogma in 1950 |  | c
+DEATH | 'The last enemy that will be abolished is ___' (1 Corinthians 15:26) | 1co 15:26
+ADAM | 'As in ___ all die, so also in Christ all will be made alive' (1 Corinthians 15:22) | 1co 15:22
+MOON | Revelation's woman has it 'under her feet' | rev 12:1 | c
+STARS | Twelve of them crown the woman of Revelation | rev 12:1 | c
+SUN | The woman of Revelation is 'clothed with the ___' | rev 12:1 | c
+MARY | Assumed into heaven | @mary-mother-of-jesus
+HOUSE | Mary stayed about three months, then returned to her ___ | luk 1:56
+ARM | 'He has shown strength with his ___' (Luke 1:51) | luk 1:51
+FEAR | 'His mercy is... on those who ___ him' | luk 1:50
+GOOD | 'He has filled the hungry with ___ things' (Luke 1:53) | luk 1:53
+HELP | 'He has given ___ to Israel, his servant' (Luke 1:54) | luk 1:54
+GOD | 'My spirit has rejoiced in ___ my Savior' (Luke 1:47) | luk 1:47
+REIGN | 'He must ___ until he has put all his enemies under his feet' (1 Corinthians 15:25) | 1co 15:25 | c
+FEET | 'All his enemies under his ___' (1 Corinthians 15:25) | 1co 15:25
+HAIL | '___, holy Queen' |  | c
+AVE | '___ Regina Caelorum', a hymn to Mary as Queen |  | c
+ROSE | Mystical ___, a title of Mary |
+STAR | Mary, ___ of the Sea |
+
+[assumption kids]
+= H##S#|O#OUT|MANNA|EVE#L|#E##L
+QUEEN | Mary, ___ of Heaven |  | c
+CROWN | A queen wears it |  | c
+MARY | The mother of Jesus | @mary-mother-of-jesus | c
+SKY | Above the clouds |  | c
+SUN | It shines by day |
+MOON | It shines at night |  | c
+STARS | They twinkle at night |  | c
+GLORY | Heaven is full of God's ___ |  | c
+HOLY | Set apart for God |
+ANGEL | God's messenger |
+SOUL | Mary sang, 'My ___ magnifies the Lord' | luk 1:46
+SING | Mary's song: she wanted to ___ God's praise | luk 1:46 | c
+CLOUD | Fluffy white thing in the sky |  | c
+GOLD | A shiny yellow metal |
+ROSE | A pretty flower |
+STAR | It twinkles at night |
+LOVE | What a mother gives |
+MOM | Mary is our heavenly ___ |
+HAIL | '___ Mary, full of grace' |  | c
+AVE | '___ Maria' |  | c
+HAPPY | Very glad |
+PRAY | Talk with God |
+GOD | Mary's Son is the Son of ___ |
+BODY | Mary went to heaven, ___ and soul |  | c
+HOME | Heaven is our forever ___ |
+ROSES | Flowers often given to Mary |
+
+[all_saints]
+= #C#E#|SEAL#|#DID#|#AMEN|#R#R#
+SAINT | Holy one in heaven |  | c
+HALO | Ring of light in a saint's picture |  | c
+ROBES | The great multitude was 'dressed in white ___' (Revelation 7:9) | rev 7:9 | c
+PALMS | Branches waved for Jesus in Jerusalem | jhn 12:13 | c
+LAMB | 'Salvation be to our God, who sits on the throne, and to the ___!' (Revelation 7:10) | rev 7:10 | c
+SEAL | The angel from the sunrise had the ___ of the living God | rev 7:2 | c
+POOR | 'Blessed are the ___ in spirit' (Matthew 5:3) | mat 5:3 | c
+PURE | 'Blessed are the ___ in heart' (Matthew 5:8) | mat 5:8 | c
+MOURN | 'Blessed are those who ___' (Matthew 5:4) | mat 5:4 | c
+MERCY | 'Blessed are the merciful, for they shall obtain ___' (Matthew 5:7) | mat 5:7 | c
+CLOUD | 'So great a ___ of witnesses' (Hebrews 12:1) | heb 12:1 | c
+RACE | 'Run with perseverance the ___' (Hebrews 12:1) | heb 12:1
+GLORY | 'Blessing, ___, wisdom, thanksgiving' (Revelation 7:12) | rev 7:12 | c
+WHITE | Liturgical color of All Saints |  | c
+HOPE | 'Everyone who has this ___ set on him purifies himself' (1 John 3:3) | 1jn 3:3
+LOVE | 'See how great a ___ the Father has given to us' (1 John 3:1) | 1jn 3:1
+AMEN | Praise before the throne begins and ends with it | rev 7:12 | c
+CROWN | 'I will give you the ___ of life' (Revelation 2:10) | rev 2:10 | c
+TRIBE | Twelve thousand were sealed from each ___ of Israel | rev 7:5
+HOLY | What every saint is |
+EARTH | 'Blessed are the gentle, for they shall inherit the ___' (Matthew 5:5) | mat 5:5
+SEE | 'Blessed are the pure in heart, for they shall ___ God' | mat 5:8
+GLAD | 'Rejoice, and be exceedingly ___' (Matthew 5:12) | mat 5:12
+LIKE | 'We will be ___ him' (1 John 3:2) | 1jn 3:2
+SEA | 'Don't harm the earth, the ___, or the trees' (Revelation 7:3) | rev 7:3
+FOUR | The angels held back the ___ winds of the earth | rev 7:1
+ELDER | One of them asked who the saints in white were | rev 7:13 | c
+TEARS | God will wipe away every one of them from their eyes | rev 7:17 | c
+NIGHT | They serve him 'day and ___ in his temple' (Revelation 7:15) | rev 7:15
+RELIC | Something kept from a saint, honored at the altar |  | c
+FEAST | November 1 is the ___ of All Saints |
+PRAY | Saints ___ for us |
+PEACE | 'Blessed are the ___makers' (Matthew 5:9) | mat 5:9
+NAME | Many receive a saint's at baptism |
+
+[all_saints kids]
+= #B##N|SEE#O|TEARS|A#TIE|R##B#
+SAINT | A holy person in heaven |  | c
+HALO | A ring of light around a saint's head |  | c
+HOLY | Set apart for God |  | c
+WHITE | The color of the saints' robes | rev 7:9 | c
+CROWN | A king wears it |  | c
+LOVE | The saints showed great ___ |
+PRAY | Talk with God |  | c
+GOOD | The opposite of bad |
+KIND | Nice and caring |
+PALMS | Branches the saints hold in their hands | rev 7:9 | c
+LAMB | A baby sheep |  | c
+AMEN | The word that ends a prayer |  | c
+SING | The saints ___ praise to God |
+GOLD | A shiny yellow metal |
+LIGHT | A candle gives it |
+HAPPY | Very glad |
+JOY | A happy feeling |
+HOPE | Wishing and trusting that good things will come |
+PEACE | Calm and quiet, no fighting |
+GLAD | Happy |
+NAME | Many children get a saint's ___ |
+SEE | We will ___ God in heaven | 1jn 3:2
+GOD | The saints are with ___ in heaven |
+HELP | The saints ___ us by their prayers |
+ROBE | A long white gown | rev 7:9 | c
+STAR | It shines at night |
+
+ALL | ___ Saints' Day, November 1 |  | c
+TEARS | In heaven God wipes them all away | rev 21:4
+SHINE | The good will ___ like the sun | mat 13:43
+SONG | The saints sing a new one | rev 5:9
+ANGEL | A messenger from God |
+KING | Jesus is the ___ of all the saints |

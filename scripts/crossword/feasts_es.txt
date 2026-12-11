@@ -1,0 +1,624 @@
+# The Daily Catholic: Crucigrama bíblico en las grandes fiestas, palabras del tema en español.
+# Una sección [fiesta] reúne las palabras del tema para la cuadrícula de esa fiesta; [fiesta kids], para la de Niños.
+# Los nombres de las fiestas son los del calendario (public/data/calendar.json): las fechas salen de ahí, cada año.
+# Mismo formato que es.txt: PALABRA | pista | enlace | marcas. La palabra lleva sus acentos; la cuadrícula los quita y conserva la Ñ.
+# build.py llena la cuadrícula de cada fiesta primero con estas palabras y luego con la lista de siempre.
+
+[nativity]
+= #EFE#|ESE#R|NOCHE|E#HOY|#PAZ#
+BELÉN | Allí nació Jesús, la ciudad de David | luk 2:4 | c
+NIÑO | «Encontrarán a un ___ envuelto en pañales» | luk 2:12 | c
+ÁNGEL | Anunció a los pastores una gran alegría | luk 2:10 | c
+PAZ | Los ángeles cantaron: «Gloria a Dios en el cielo, y en la tierra ___» | luk 2:14 | c
+LUZ | «El pueblo que andaba en tinieblas vio una gran ___» | isa 9:2
+JOSÉ | Esposo de María, de la casa de David | @joseph-husband-of-mary | c
+MARÍA | Guardaba todo esto y lo meditaba en su corazón | luk 2:19 | c
+OVEJA | La cuidaban los pastores aquella noche | luk 2:8 | c
+NOCHE | Los pastores velaban su rebaño de ___ | luk 2:8 | c
+MULA | Junto con el buey, calienta al Niño en muchos nacimientos |  | c
+BUEY | En el nacimiento, acompaña a la mula |  | c
+PAJA | Cama humilde del pesebre |  | c
+CUNA | Pesebre que le sirvió al Niño |  | c
+GOZO | El ángel anunció una noticia de gran ___ para todo el pueblo | luk 2:10 | c
+AMOR | Dios mandó a su Hijo por tanto ___ al mundo | jhn 3:16
+HIJO | «Un ___ se nos ha dado» | isa 9:6
+VERBO | «Y el ___ se hizo carne» | jhn 1:14
+CARNE | «Y el Verbo se hizo ___» | jhn 1:14
+SEÑAL | Isaías anunció una: la virgen concebirá | isa 7:14
+NACER | Lo que hizo Jesús en Belén |
+CANTO | Un villancico lo es |  | c
+NOEL | Navidad, en francés, como en el villancico «El primer ___» |  | c
+MISA | La de Nochebuena se celebra a medianoche |
+GALLO | Misa de ___, la de Nochebuena |
+CIELO | Los ángeles volvieron al ___ | luk 2:15
+SEÑOR | «Un Salvador, que es el Mesías, el ___» | luk 2:11
+DIOS | Emmanuel quiere decir «___ con nosotros» | mat 1:23
+HOY | «___ les ha nacido un Salvador» | luk 2:11 | c
+PRISA | Los pastores fueron a Belén a toda ___ | luk 2:16
+CAMPO | Allí pasaban la noche los pastores | luk 2:8
+REY | Nació el ___ de los judíos | mat 2:2
+ALAS | Las de los ángeles, en los nacimientos |  | c
+HALO | Círculo de luz sobre la cabeza del Niño en las estampas |  | c
+ASTRO | La estrella de Belén, en otra palabra |  | c
+PASTO | Hierba que comen las ovejas |  | c
+VELAR | Los pastores pasaban la noche así, cuidando el rebaño | luk 2:8
+SALVA | Jesús ___: eso quiere decir su nombre | mat 1:21
+NOS | «Un niño ___ ha nacido» | isa 9:6
+NACE | En Navidad, Jesús ___ en Belén |  | c
+CORO | Uno de ángeles alabó a Dios esa noche | luk 2:13 | c
+REY | El Niño de Belén es el ___ que vino a nacer pobre |
+MAGO | Figura del nacimiento que llega de Oriente |  | c
+
+[nativity kids]
+= PAN#B|#LOBO|MARIA|ESTE#|S#ENE
+NIÑO | El ___ Jesús |  | c
+BELÉN | Allí nació Jesús | mat 2:1 | c
+ÁNGEL | Cantó «Gloria a Dios» a los pastores | luk 2:14 | c
+OVEJA | Animal que dice «bee» |  | c
+MULA | Animal del nacimiento, junto al buey |  | c
+BUEY | Animal grande del pesebre |  | c
+PAJA | Pasto seco del pesebre |  | c
+CUNA | Camita de un bebé |  | c
+LUZ | La estrella daba mucha ___ |
+PAZ | Calma, sin peleas |
+AMOR | Dios nos dio a Jesús por ___ |
+MARÍA | La mamá de Jesús | @mary-mother-of-jesus | c
+JOSÉ | Cuidó a Jesús como un papá | @joseph-husband-of-mary | c
+NOCHE | Jesús nació de ___ |
+CANTO | Un villancico es un ___ de Navidad |  | c
+DIOS | Jesús es el Hijo de ___ |
+ÁRBOL | En Navidad lo adornamos con luces |  | c
+DULCE | Como el sabor del chocolate |
+BEBÉ | Jesús nació así, pequeñito |  | c
+MAMÁ | María era la ___ de Jesús |
+PAPÁ | José cuidaba a Jesús como un ___ |
+REY | Jesús es el ___ que vino a nacer pobre |  | c
+CIELO | De allí bajaron los ángeles |
+PAN | Belén quiere decir «casa del ___» |  | c
+REY | Lleva corona |  | c
+ALAS | Los ángeles las tienen en los dibujos |  | c
+CORO | Un grupo que canta junto |  | c
+PAPÁ | José cuidaba a Jesús como un ___ |
+ROSA | Una flor bonita |
+
+[holy_family]
+= O#ANA|CASA#|AMADO|#EDAD|UNO#A
+HOGAR | En Nazaret estaba el de la Sagrada Familia | luk 2:39 | c
+JOSÉ | El ángel le habló en sueños | mat 2:13 | c
+MARÍA | Madre de la Sagrada Familia | @mary-mother-of-jesus | c
+HUIR | El ángel le dijo a José: «Toma al niño y a su madre, y ___ a Egipto» | mat 2:13 | c
+SUEÑO | Así recibió José el aviso del ángel en Egipto | mat 2:19 | c
+HONRA | «___ a tu padre y a tu madre» | exo 20:12
+PADRE | «Tu ___ y yo te buscábamos angustiados» | luk 2:48 | c
+MADRE | «Su ___ conservaba todo esto en su corazón» | luk 2:51 | c
+DOCE | Jesús tenía esa edad cuando se quedó en el Templo | luk 2:42 | c
+ANA | Profetisa anciana que hablaba del niño en el Templo | luk 2:38 | c
+AMOR | «Por encima de todo, revístanse del ___» | col 3:14
+PAZ | «Que la ___ de Cristo reine en sus corazones» | col 3:15
+TRES | Días que pasaron buscando a Jesús | luk 2:46 | c
+LEY | Cumplieron todo lo que mandaba la ___ del Señor | luk 2:39
+CASA | «¿No sabían que yo debía estar en la ___ de mi Padre?» | luk 2:49 | c
+NIÑO | «El ___ iba creciendo y robusteciéndose» | luk 2:40 | c
+SABIO | Jesús crecía y se hacía cada vez más ___ | luk 2:52
+ALMA | «Y a ti, una espada te atravesará el ___» | luk 2:35
+OJOS | Simeón: «Mis ___ han visto a tu Salvador» | luk 2:30
+ISAAC | El hijo de la promesa, que Abraham ofreció con fe | heb 11:17 | c
+SARA | Esposa de Abraham, madre en su vejez | @sarah | c
+LUZ | «___ para alumbrar a las naciones» | luk 2:32
+EDAD | Jesús crecía en sabiduría, en ___ y en gracia | luk 2:52 | c
+VIAJE | El que hacían cada año a Jerusalén | luk 2:41 | c
+ORAR | Lo que hacía Ana en el Templo día y noche | luk 2:37
+SANTA | ___ María, la madre de esta familia |
+DIOS | Jesús se quedó en la casa de su Padre, ___ | luk 2:49
+VIO | Simeón ___ al Salvador antes de morir | luk 2:30
+PAN | La familia lo ganaba con el trabajo de José |
+
+[holy_family kids]
+= DOCE#|ARA#C|TARDE|O#TAN|#CASA
+HOGAR | La casa donde vive una familia |  | c
+CASA | Donde vives con tu familia |  | c
+MAMÁ | María era la ___ de Jesús |  | c
+PAPÁ | José cuidaba a Jesús como un ___ |  | c
+AMOR | Lo que comparte una familia |
+JOSÉ | Era carpintero | @joseph-husband-of-mary | c
+MARÍA | La mamá de Jesús | @mary-mother-of-jesus | c
+NIÑO | Jesús fue ___ como tú |  | c
+REZAR | Hablar con Dios |
+MESA | La familia se sienta a comer en ella |  | c
+CLAVO | El carpintero lo martilla |  | c
+BESO | Una muestra de cariño |  | c
+AYUDA | Lo que das cuando echas una mano |
+CENA | La comida de la noche |  | c
+PAN | Lo comemos en la mesa |
+HIJO | Jesús es el ___ de María |  | c
+CUNA | Camita de un bebé |
+DOCE | Jesús tenía ___ años en el Templo | luk 2:42 | c
+AMOR | Lo que se dan papá y mamá |
+DIOS | Jesús es el Hijo de ___ |
+
+[mother_of_god]
+= #ROSA|A#REY|MADRE|EÑE#R|NONA#
+MARÍA | Madre de Dios, celebrada el 1 de enero | @mary-mother-of-jesus | c
+AVE | «___ María, llena eres de gracia» |  | c
+MADRE | En Éfeso, la Iglesia la proclamó ___ de Dios |  | c
+PAZ | El 1 de enero es también la Jornada Mundial de la ___ |  | c
+ABBA | El Espíritu grita en nosotros: «___, Padre» | gal 4:6 | c
+MUJER | Dios envió a su Hijo, «nacido de una ___» | gal 4:4 | c
+LEY | Nacido bajo la ___, para rescatarnos | gal 4:4
+HIJO | «Ya no eres esclavo, sino ___» | gal 4:7
+AÑO | Doce meses, que empiezan el 1 de enero |  | c
+NUEVO | Lo contrario de viejo |  | c
+OCHO | A los ___ días le pusieron el nombre de Jesús | luk 2:21 | c
+JESÚS | Nombre que significa «Dios salva» | luk 2:21 | c
+SEÑOR | «Que el ___ te bendiga y te proteja» | num 6:24
+DIOS | María es Madre de ___ |
+SANTA | «___ María, Madre de Dios» |  | c
+RUEGA | «Santa María, Madre de Dios, ___ por nosotros» |  | c
+AMÉN | Última palabra del Avemaría |  | c
+PRISA | Los pastores fueron a toda ___ | luk 2:16
+NIÑO | Los pastores lo encontraron en el pesebre | luk 2:16
+LLENA | «Ave María, ___ eres de gracia» |  | c
+ÉFESO | Ciudad del concilio que llamó a María Madre de Dios |  | c
+REINA | María, ___ de la paz |
+NOS | «Ruega por ___ pecadores» |  | c
+ORA | «___ pro nobis» (en latín) |
+CARA | «Haga brillar su ___ sobre ti» (bendición de Números) | num 6:25
+SALVA | Jesús quiere decir «Dios ___» | mat 1:21
+HORA | «Ahora y en la ___ de nuestra muerte» |  | c
+AHORA | «___ y en la hora de nuestra muerte» |  | c
+ROSA | ___ mística, título de María |
+
+[mother_of_god kids]
+= P##U#|A#AVE|PERAS|AÑO#T|#E##E
+MARÍA | La mamá de Jesús | @mary-mother-of-jesus | c
+MAMÁ | María es nuestra ___ del cielo |  | c
+AVE | «___ María» |  | c
+AÑO | Doce meses |  | c
+NUEVO | ¡Feliz Año ___! |  | c
+PAZ | Calma, sin peleas |  | c
+JESÚS | El bebé de María | luk 2:21 | c
+DIOS | María es la Madre de ___ |
+AMOR | Lo que da una mamá |
+BEBÉ | Jesús lo era en brazos de María |  | c
+NIÑO | Un ___ pequeño |
+REZAR | Hablar con Dios |
+OVEJA | Animal de los pastores |
+PAJA | Pasto seco del pesebre |
+SANTA | ___ María, Madre de Dios |  | c
+DÍA | Tiene veinticuatro horas |  | c
+PAPÁ | El de Jesús en el cielo es Dios |
+
+[epiphany]
+= HUEVO|##SER|CETRO|ALA##|MIRRA
+MAGOS | Llegaron de Oriente siguiendo una estrella | mat 2:1 | c
+REYES | El 6 de enero, en muchas casas, es el Día de ___ |  | c
+ORO | Regalo digno de un rey | mat 2:11 | c
+MIRRA | Nicodemo la llevó, con áloe, para sepultar al Señor | jhn 19:39 | c
+MIRRA | Tercer regalo de los Magos | mat 2:11 | c
+DONES | Oro, incienso y mirra |  | c
+ASTRO | La estrella que guiaba a los Magos, en otras palabras |  | c
+LUZ | «¡Levántate, brilla, que llega tu ___!» | isa 60:1 | c
+SABÁ | «Todos los de ___ vendrán» | isa 60:6 | c
+JUDÁ | «Y tú, Belén, tierra de ___» | mat 2:6
+CASA | Allí encontraron los Magos al niño con su madre | mat 2:11
+SUEÑO | Así les avisó Dios a los Magos que no volvieran con Herodes | mat 2:12 | c
+ROSCA | Pan dulce en forma de corona que se parte el 6 de enero |  | c
+GOZO | Al ver la estrella, se llenaron de inmensa alegría y ___ | mat 2:10 | c
+NIÑO | Los Magos lo encontraron con su madre | mat 2:11
+MARÍA | Los Magos vieron al niño con ___, su madre | mat 2:11
+REY | «¿Dónde está el ___ de los judíos?» | mat 2:2 | c
+MAR | «Vendrán a ti los tesoros del ___» | isa 60:5
+OJOS | «Levanta los ___ y mira a tu alrededor» | isa 60:4
+HIJOS | «Tus ___ llegan de lejos» | isa 60:4
+GUÍA | La estrella les sirvió de ___ | mat 2:9
+SABIO | Otro nombre para cada uno de los Magos |
+TIZA | Con ella se escribe el año sobre la puerta en la bendición de Reyes |  | c
+RUTA | Volvieron a su tierra por otra ___ | mat 2:12 | c
+COFRE | Los Magos abrieron los suyos | mat 2:11 | c
+ESTE | Punto cardinal de Oriente |  | c
+CETRO | Lo lleva un rey en la mano |  | c
+TRONO | Silla de un rey |  | c
+PAJE | Ayudante de los Reyes en las cabalgatas |  | c
+PASTO | Los niños lo dejan para los camellos la noche del 5 de enero |  | c
+AGUA | También se deja para los camellos, junto a los zapatos |
+SALE | Por el oriente ___ el sol |
+
+[epiphany kids]
+= #OLA#|ERE#P|NOCHE|E#HOZ|#REY#
+MAGOS | Vinieron de Oriente a ver a Jesús | mat 2:1 | c
+REYES | Los Magos son los Santos ___ |  | c
+ORO | Metal amarillo que brilla | mat 2:11 | c
+REY | Lleva corona |  | c
+ROSCA | Pan dulce del 6 de enero |  | c
+LUZ | La estrella daba mucha ___ |
+CIELO | Allí brillaba la estrella |
+NOCHE | Cuando salen las estrellas |
+ARENA | El desierto está lleno de ella |  | c
+MAPA | Te ayuda a encontrar el camino |  | c
+NIÑO | Los Magos encontraron al ___ Jesús | mat 2:11
+MARÍA | La mamá de Jesús | @mary-mother-of-jesus
+GOZO | Alegría muy grande | mat 2:10 | c
+CASA | Allí encontraron los Magos a Jesús | mat 2:11
+CAJA | Un regalo puede venir en una |  | c
+VIAJE | Los Magos hicieron uno muy largo |  | c
+SOL | Sale por el oriente |
+PASTO | Hierba verde |  | c
+AGUA | Los camellos la toman |
+ESTE | Por ahí sale el sol |  | c
+
+[baptism_of_lord]
+= #N#G#|LAVAR|#CON#|REZAR|#R#R#
+AGUA | Juan bautizaba con ella | mrk 1:8 | c
+RÍO | El Jordán lo es | mrk 1:5 | c
+JUAN | El Bautista | @john-the-baptist | c
+VOZ | Desde el cielo se oyó una | mrk 1:11 | c
+HIJO | «Este es mi ___ amado» | mat 3:17 | c
+MIEL | Juan comía saltamontes y ___ silvestre | mrk 1:6 | c
+CIELO | Se abrió cuando Jesús salió del Jordán | mat 3:16 | c
+PILA | ___ bautismal, donde se bautiza hoy |  | c
+ÓLEO | El santo crisma es uno |  | c
+VELA | Los padrinos la reciben encendida en el bautismo |  | c
+CIRIO | El pascual se enciende en cada bautismo |  | c
+ALMA | «Mi elegido, en quien se complace mi ___» | isa 42:1
+LUZ | «Te hice ___ de las naciones» | isa 42:6
+CAÑA | «No quebrará la ___ cascada» | isa 42:3 | c
+CRUZ | Se traza en la frente del niño al bautizarlo |  | c
+SELLO | El bautismo marca el alma con un ___ que no se borra |  | c
+CUERO | Juan llevaba un cinturón de ___ | mrk 1:6 | c
+NUEVO | El bautizado es una criatura ___ |
+MANO | «Te tomé de la ___» (Isaías 42) | isa 42:6
+NACER | Jesús le dijo a Nicodemo que hay que volver a ___ | jhn 3:5
+UNGIR | Lo que se hace con el santo crisma |  | c
+DIGNO | Juan no se sentía ___ de desatarle las sandalias | mrk 1:7 | c
+GOTA | Una sola basta para empezar a mojar |  | c
+LAVAR | Lo que hace el agua, signo del bautismo |  | c
+SAL | En otros tiempos se ponía un poco en los labios del bautizado |  | c
+
+[baptism_of_lord kids]
+= ##N##|#RIO#|CIELO|#EVA#|##E##
+AGUA | Se derrama en el bautismo |  | c
+RÍO | El Jordán es uno | mat 3:13 | c
+JUAN | Bautizó a Jesús | @john-the-baptist | c
+MIEL | Dulce, la hacen las abejas |  | c
+VELA | Se enciende en el bautismo |  | c
+CIELO | Desde allí se oyó la voz de Dios | mat 3:17
+PEZ | Nada en el río |  | c
+NADAR | Moverse en el agua |  | c
+GOTA | Un poquito de agua |  | c
+LUZ | La vela da ___ |
+CRUZ | Señal que hacemos al rezar |  | c
+HIJO | «Este es mi ___ amado» | mat 3:17
+ABEJA | Insecto que hace miel |  | c
+OLA | Agua que sube y baja en el mar |  | c
+DIOS | Jesús es el Hijo de ___ |
+LAVAR | Limpiar con agua |  | c
+
+[bvm_guadalupe]
+= #M#S#|ROSAS|#ROL#|TILMA|#R#O#
+TILMA | Manto de fibra de maguey donde quedó la imagen de la Virgen |  | c
+JUAN | Nombre de pila del vidente del Tepeyac |  | c
+DIEGO | Santo canonizado en 2002, el vidente del Tepeyac |  | c
+ROSAS | Flores de Castilla que florecieron en pleno diciembre |  | c
+CERRO | El Tepeyac lo es |  | c
+LUNA | La Virgen de Guadalupe está de pie sobre ella |  | c
+SOL | La mujer del Apocalipsis está vestida de él | rev 12:1 | c
+MANTO | El de la Virgen está cubierto de estrellas |  | c
+ÁNGEL | En la imagen, uno sostiene el manto de la Virgen |  | c
+TÍO | La Virgen sanó al del vidente, que estaba muy enfermo |  | c
+NIÑA | Así le decía el vidente a la Virgen: «___ mía» |  | c
+MADRE | «¿No estoy yo aquí, que soy tu ___?» |  | c
+SEÑAL | El obispo le pidió una al vidente |
+MUJER | La del Apocalipsis está coronada de doce estrellas | rev 12:1
+REINA | Emperatriz de América, o ___ |
+FLOR | Una rosa, por ejemplo |  | c
+CANTO | Lo que oyó el vidente al llegar al Tepeyac |
+AVES | Pájaros, en otras palabras |  | c
+ORO | Metal precioso, de color dorado |
+RAYOS | Los dorados rodean a la Virgen en su imagen |  | c
+PRISA | María fue a ver a Isabel con ___ | luk 1:39
+GOZO | El niño de Isabel saltó de ___ al oír a María | luk 1:44
+SANTA | La Virgen de Guadalupe, Madre ___ de Dios |
+AMOR | La Virgen vino a mostrar el de Dios a su pueblo |
+CINTA | La que lleva la Virgen en la cintura, señal de que espera un hijo |  | c
+FRÍO | Diciembre en el cerro, y aun así había rosas |  | c
+DOCE | El ___ de diciembre es su fiesta |  | c
+PIES | La luna está bajo sus ___ | rev 12:1 | c
+ROSA | Flor de Castilla |  | c
+PAZ | La Virgen trajo consuelo y ___ a un pueblo herido |
+MES | Diciembre es el ___ de la Guadalupana |
+
+[bvm_guadalupe kids]
+= #S#C#|ROSAS|#PAN#|MANTO|#S#O#
+ROSAS | Flores rojas que llenaron la tilma |  | c
+JUAN | San ___ Diego |  | c
+CERRO | Un monte pequeño |  | c
+LUNA | Brilla de noche |  | c
+SOL | Brilla de día |
+ÁNGEL | Mensajero de Dios |
+MARÍA | La Virgen de Guadalupe | @mary-mother-of-jesus | c
+MAMÁ | La Virgen es nuestra ___ |  | c
+FLOR | La rosa es una |  | c
+AVES | Cantan en los árboles |  | c
+TÍO | El hermano de tu papá o de tu mamá |  | c
+FRÍO | Hace ___ en diciembre |  | c
+ORO | Metal amarillo que brilla |
+NIÑA | Una ___ es lo contrario de un niño |
+REZAR | Hablar con Dios |
+CANTO | Lo que hacen los pájaros por la mañana |
+AMOR | Lo que da una mamá |
+CIELO | Donde están las estrellas |
+ROJO | El color de muchas rosas |
+SOL | Brilla de día |
+ROSA | Una flor bonita |  | c
+MANTO | Una capa larga |  | c
+
+[bvm_immaculate]
+= P##S#|U#PAR|REINO|AVE#S|#A##A
+AVE | «___ María, llena eres de gracia» |  | c
+LLENA | «Ave María, ___ eres de gracia» |  | c
+EVA | A María la llaman la nueva ___ | @eve | c
+TALÓN | «Tú le morderás el ___» | gen 3:15 | c
+MUJER | «Pondré enemistad entre ti y la ___» | gen 3:15
+ÁNGEL | Gabriel, enviado a Nazaret | luk 1:26 | c
+ANA | La madre de María, esposa de Joaquín | @anne-mother-of-mary | c
+PURA | Sin mancha |  | c
+LIRIO | Flor blanca, señal de la pureza de María |  | c
+SANTA | «___ María, Madre de Dios» |  | c
+EDÉN | Jardín donde se hizo la primera promesa de un Redentor | gen 3:15 | c
+MARÍA | Concebida sin pecado, como enseña la Iglesia | @mary-mother-of-jesus | c
+DOGMA | Pío IX definió la Inmaculada Concepción como ___ en 1854 |  | c
+PÍO | El papa ___ IX proclamó el dogma |  | c
+AZUL | Color del manto de María en muchas imágenes |  | c
+ÁRBOL | Su fruto estaba prohibido en el Edén | gen 3:3 | c
+ADÁN | El primer hombre | @adam | c
+REINO | «Su ___ no tendrá fin» | luk 1:33
+DAVID | «El Señor le dará el trono de su padre ___» | luk 1:32
+HIJO | «Será llamado ___ del Altísimo» | luk 1:32
+JESÚS | «Le pondrás por nombre ___» | luk 1:31
+SEÑOR | «El ___ está contigo» | luk 1:28
+FAVOR | El ángel le dijo que había hallado ___ ante Dios | luk 1:30
+LUNA | En las imágenes de la Inmaculada, María está de pie sobre ella |
+JOSÉ | Con él estaba comprometida María | luk 1:27 | c
+FIAT | El «hágase» de María, en latín | luk 1:38 | c
+SIN | Concebida ___ pecado |  | c
+OCHO | Su fiesta es el ___ de diciembre |  | c
+TRONO | «El Señor le dará el ___ de su padre» | luk 1:32
+NADA | «Para Dios ___ es imposible» | luk 1:37
+SEXTO | Isabel estaba ya en su ___ mes | luk 1:36
+ROSA | ___ mística, título de María |
+
+[bvm_immaculate kids]
+= P##T#|U#PAN|REINA|AVE#T|#A##A
+MARÍA | La mamá de Jesús | @mary-mother-of-jesus | c
+ÁNGEL | Gabriel lo es | luk 1:26 | c
+LIRIO | Una flor blanca |  | c
+AZUL | El color del cielo |  | c
+PURA | Limpia, sin mancha |  | c
+AVE | «___ María» |  | c
+ANA | La mamá de María | @anne-mother-of-mary | c
+EVA | La primera mujer | @eve | c
+SANTA | Una mujer muy cerca de Dios |
+CIELO | Es azul en un día de sol |
+LUNA | Brilla de noche |
+ROSA | Una flor bonita |  | c
+AMOR | El gran regalo de Dios |
+REZAR | Hablar con Dios |
+REINA | Lleva corona |  | c
+FLOR | El lirio es una |
+MAMÁ | María es nuestra ___ del cielo |
+
+[easter_sunday]
+= #TRES|M#ESA|ANGEL|SOL#E|ASAR#
+TUMBA | María Magdalena la encontró vacía | jhn 20:1 | c
+VACÍO | Así estaba el sepulcro la mañana de Pascua | luk 24:3 | c
+VIVO | «¿Por qué buscan entre los muertos al que está ___?» | luk 24:5 | c
+PEDRO | Entró primero en el sepulcro, aunque el otro llegó antes | jhn 20:6 | c
+JUAN | El discípulo que corrió más que Pedro | jhn 20:4 | c
+ALBA | Al ___ del primer día de la semana | mat 28:1 | c
+DÍA | «Este es el ___ en que actuó el Señor» | psa 118:24 | c
+GOZO | Las mujeres se fueron con miedo y gran ___ | mat 28:8
+ÁNGEL | Removió la piedra y se sentó encima | mat 28:2 | c
+NIEVE | La ropa del ángel era blanca como la ___ | mat 28:3 | c
+MARÍA | ___ Magdalena, primera testigo del Resucitado | @mary-magdalene
+FUEGO | La Vigilia Pascual empieza alrededor de uno nuevo |  | c
+CIRIO | El pascual se enciende en la Vigilia |  | c
+VIDA | «Yo soy la resurrección y la ___» | jhn 11:25 | c
+LUZ | La del cirio pascual se reparte en la Vigilia |  | c
+LIRIO | Flor blanca de Pascua |  | c
+PAZ | El saludo del Resucitado | jhn 20:19 | c
+VIO | El otro discípulo entró, ___ y creyó | jhn 20:8 | c
+CREYÓ | El otro discípulo vio y ___ | jhn 20:8
+MASA | «Sean una ___ nueva» | 1co 5:7
+NUEVA | «Sean una masa ___» | 1co 5:7
+OTRO | El ___ discípulo llegó primero al sepulcro | jhn 20:4 | c
+MIEDO | Las mujeres se fueron con ___ y gran alegría | mat 28:8
+HUEVO | Señal de vida nueva en la Pascua |  | c
+TRES | Resucitó a los ___ días |  | c
+VER | «Vengan a ___ el lugar donde lo pusieron» | mat 28:6
+RAYO | El aspecto del ángel era como un ___ | mat 28:3 | c
+SOL | Muy temprano, ya salido el ___, llegaron al sepulcro | mrk 16:2
+AGUA | En la Vigilia Pascual se bendice para los bautismos |
+
+[easter_sunday kids]
+= ##S#P|#VIDA|FELIZ|ISLA#|N#A##
+HUEVO | Señal de vida nueva en Pascua |  | c
+LIRIO | Flor blanca de Pascua |  | c
+TUMBA | Jesús ya no estaba allí | luk 24:3 | c
+VIVO | ¡Jesús está ___! |  | c
+GOZO | Alegría muy grande |
+SOL | Sale por la mañana |
+ALBA | Muy temprano, cuando sale el sol |  | c
+ÁNGEL | Se sentó sobre la piedra | mat 28:2 | c
+PEDRO | Corrió a la tumba | jhn 20:4 | c
+MARÍA | ___ Magdalena vio a Jesús resucitado | @mary-magdalene
+VIDA | Jesús nos da ___ nueva |
+LUZ | La vela da ___ |  | c
+FELIZ | Muy contento |
+FLOR | El lirio es una |  | c
+NIDO | La casa de un pájaro |  | c
+CANTO | Cantamos «Aleluya»: es un ___ de alegría |
+VELA | Se enciende en la Vigilia |  | c
+SOL | Sale por la mañana |
+AMOR | Jesús nos dio su vida por ___ |
+CANTA | Lo que hace un pájaro feliz |
+PAZ | Jesús resucitado saludó: «La ___ esté con ustedes» | jhn 20:19 | c
+TRES | Jesús resucitó al tercer día: después de ___ días |  | c
+DIA | El ___ de Pascua es domingo |
+SALE | El sol ___ temprano, como Jesús de la tumba |
+
+[pentecost]
+= ERES#|LOT#G|LLAMA|O#PAZ|#SALA
+FUEGO | «Aparecieron unas lenguas como de ___» | act 2:3 | c
+LLAMA | En los íconos, una se posa sobre cada apóstol | act 2:3 | c
+ROJO | Color de las vestiduras en Pentecostés |  | c
+DONES | Sabiduría, consejo, fortaleza y los demás |  | c
+SIETE | Número de los dones del Espíritu |  | c
+MEDOS | Oyeron a los apóstoles en su lengua, junto con los partos | act 2:9 | c
+CRETA | Isla cuyos habitantes oyeron a los apóstoles en su lengua | act 2:11 | c
+AMOR | «El ___ de Dios ha sido derramado en nuestros corazones» | rom 5:5
+GOZO | Fruto del Espíritu después del amor | gal 5:22
+PAZ | «La ___ esté con ustedes» | jhn 20:19
+PEDRO | Predicó, y unos tres mil se bautizaron | act 2:41 | c
+ABBA | El Espíritu grita: «___, Padre» | gal 4:6 | c
+VIDA | «Señor y dador de ___» (el Credo) |
+RUIDO | «De repente vino del cielo un ___» | act 2:2 | c
+CASA | El viento llenó toda la ___ donde estaban | act 2:2
+SALA | Los apóstoles se reunían en la ___ de arriba | act 1:13 | c
+MANOS | El Resucitado les mostró las ___ y el costado | jhn 20:20
+ASIA | Una de las tierras nombradas en Hechos 2 | act 2:9 | c
+ROMA | Había forasteros de ___ en Jerusalén | act 2:10 | c
+LIBIA | Su región de Cirene se nombra en Hechos 2 | act 2:10 | c
+SOPLO | Jesús lo dio sobre ellos: «Reciban el Espíritu Santo» | jhn 20:22 | c
+TEMOR | ___ de Dios, don del Espíritu | isa 11:2
+AIRE | Lo que movió el viento en la casa |  | c
+HABLA | Cada uno oía a los apóstoles en su propia ___ | act 2:6 | c
+VOZ | Pedro alzó la ___ y habló a la multitud | act 2:14 | c
+ARDE | Lo que hace el fuego |  | c
+SANTO | Espíritu ___ |
+MIEDO | Los discípulos estaban encerrados por ___ | jhn 20:19 | c
+ENVÍA | «Como el Padre me ___ a mí, así los envío yo» | jhn 20:21
+UNO | Todos estaban reunidos en un mismo lugar, como ___ solo | act 2:1
+
+[pentecost kids]
+= #L#D#|#AMOR|#PAN#|AIRE#|#Z#S#
+FUEGO | Caliente y brillante |  | c
+LLAMA | La parte que brilla de una vela |  | c
+ROJO | El color del fuego |  | c
+PEDRO | Habló a la multitud ese día | act 2:14
+AMOR | Un don del Espíritu Santo | gal 5:22
+GOZO | Alegría, fruto del Espíritu | gal 5:22
+PAZ | Calma, sin peleas |
+SIETE | El Espíritu Santo tiene ___ dones |  | c
+AIRE | Lo respiramos |  | c
+RUIDO | Un sonido fuerte |  | c
+TORTA | ¡Pentecostés es el cumpleaños de la Iglesia: hay ___! |  | c
+REZAR | Hablar con Dios |
+AYUDA | Lo que das cuando echas una mano |
+CALOR | Lo que da el fuego |  | c
+VELA | Tiene una llama |  | c
+SOPLO | Un poco de aire que sale de tu boca |  | c
+DONES | Regalos del Espíritu Santo |  | c
+LUZ | La llama da ___ |
+VOZ | Con ella hablas y cantas |
+ARDE | Lo que hace el fuego |  | c
+
+[assumption]
+= R##A#|O#ERA|SEÑAL|AVE#M|#A##A
+REINA | María, ___ del cielo |  | c
+ARCA | «Apareció el ___ de su alianza en su templo» | rev 11:19 | c
+SEÑAL | «Una gran ___ apareció en el cielo» | rev 12:1 | c
+ALMA | «Mi ___ glorifica al Señor» | luk 1:46 | c
+SANTO | «___ es su nombre» | luk 1:49
+RICOS | «A los ___ los despide vacíos» | luk 1:53 | c
+PRISA | María fue a la montaña con ___ | luk 1:39
+PÍO | El papa ___ XII definió el dogma en 1950 |  | c
+DOGMA | Pío XII lo definió en 1950 |  | c
+ADÁN | «Así como en ___ todos mueren, en Cristo todos volverán a la vida» | 1co 15:22
+LUNA | La mujer del Apocalipsis la tiene bajo sus pies | rev 12:1 | c
+SOL | La mujer del Apocalipsis está vestida de él | rev 12:1 | c
+MARÍA | Fue llevada al cielo en cuerpo y alma | @mary-mother-of-jesus | c
+CIELO | María fue llevada a él en cuerpo y alma |  | c
+DIOS | «Mi espíritu se alegra en ___, mi Salvador» | luk 1:47
+BRAZO | «Desplegó la fuerza de su ___» | luk 1:51
+CASA | María se quedó unos tres meses y volvió a su ___ | luk 1:56
+AVE | «___, Reina de los cielos» |  | c
+ROSA | ___ mística, título de María |  | c
+GOZO | El niño saltó de ___ en el seno de Isabel | luk 1:44
+TRONO | Silla de un rey o una reina |  | c
+NUBE | En las pinturas de la Asunción, María sube sobre una |  | c
+ÁNGEL | En las pinturas de la Asunción, más de uno la acompaña |  | c
+DOCE | Las estrellas de la corona de la mujer del Apocalipsis | rev 12:1 | c
+PIES | La luna está bajo sus ___ | rev 12:1 | c
+VIDA | En Cristo todos volverán a la ___ | 1co 15:22
+
+[assumption kids]
+= #C#F#|PAPEL|#SOL#|MARIA|#S#Z#
+REINA | María, ___ del cielo |  | c
+MARÍA | La mamá de Jesús | @mary-mother-of-jesus | c
+CIELO | Arriba de las nubes |  | c
+SOL | Brilla de día |  | c
+LUNA | Brilla de noche |  | c
+NUBE | Cosa blanca y esponjosa en el cielo |  | c
+ÁNGEL | Mensajero de Dios |  | c
+ALMA | La parte de ti que vive para siempre |  | c
+ORO | Metal amarillo que brilla |
+ROSA | Una flor bonita |  | c
+AMOR | Lo que da una mamá |
+MAMÁ | María es nuestra ___ del cielo |  | c
+AVE | «___ María» |  | c
+FELIZ | Muy contento |
+REZAR | Hablar con Dios |
+DIOS | María es la Madre del Hijo de ___ |
+CANTO | Lo que hacemos con la voz para alabar a Dios |
+
+[all_saints]
+= ROSA#|OLE#L|PALMA|A#LUZ|#HOYO
+SANTO | Alguien que ya está con Dios en el cielo |  | c
+PALMA | Los santos la llevan en la mano | rev 7:9 | c
+SELLO | El ángel tenía el ___ del Dios vivo | rev 7:2 | c
+PAZ | «Bienaventurados los que trabajan por la ___» | mat 5:9
+NUBE | «Una ___ tan grande de testigos» | heb 12:1 | c
+AMÉN | La alabanza ante el trono empieza y termina con él | rev 7:12 | c
+TRIBU | Doce mil fueron marcados de cada ___ de Israel | rev 7:5 | c
+AMOR | «Miren qué ___ tan grande nos ha tenido el Padre» | 1jn 3:1
+MAR | «No dañen la tierra ni el ___ ni los árboles» | rev 7:3
+NOCHE | Le sirven día y ___ en su templo | rev 7:15
+VERÁN | «Bienaventurados los limpios de corazón, porque ___ a Dios» | mat 5:8
+DIOS | «Ahora somos hijos de ___» | 1jn 3:2
+HIJOS | «Ahora somos ___ de Dios» | 1jn 3:2
+REZAR | Los santos interceden: es decir, ___ por nosotros |
+CIELO | «Su recompensa será grande en el ___» | mat 5:12 | c
+TRONO | Los santos están de pie ante él y ante el Cordero | rev 7:9 | c
+VIDA | La corona de la ___ | rev 2:10
+ROPA | La lavaron en la sangre del Cordero: la ___ blanca | rev 7:14 | c
+SED | «Ya no pasarán hambre ni ___» | rev 7:16 | c
+SOL | «No los herirá el ___» | rev 7:16
+OJOS | «Dios secará toda lágrima de sus ___» | rev 7:17 | c
+AGUA | El Cordero los guiará a fuentes de ___ viva | rev 7:17
+LUZ | Los santos la reflejan, como una vela |
+GOZO | «Alégrense y llénense de ___» | mat 5:12
+HALO | Círculo de luz en las estampas de los santos |  | c
+VELA | Se enciende ante la imagen de un santo |  | c
+SANTA | Teresa, Rosa o Clara, por ejemplo |  | c
+TODOS | El 1 de noviembre se celebra a ___ |  | c
+
+[all_saints kids]
+= #P#R#|#AMEN|#PAZ#|VELA#|#L#R#
+SANTO | Una persona que ya está con Dios en el cielo |  | c
+SANTA | Una mujer que ya está con Dios en el cielo |  | c
+CIELO | Donde están los santos con Dios |  | c
+AMOR | Los santos tenían mucho ___ |
+REZAR | Hablar con Dios |
+BUENO | Lo contrario de malo |
+PALMA | Hoja grande que llevan los santos en la mano | rev 7:9 | c
+AMÉN | La palabra que termina una oración |  | c
+LUZ | Una vela da ___ |  | c
+FELIZ | Muy contento |
+GOZO | Alegría grande |
+PAZ | Calma, sin peleas |
+DIOS | Los santos están con ___ en el cielo |
+AYUDA | Los santos nos dan su ___ con sus oraciones |
+ORO | Metal amarillo que brilla |
+ROSA | Santa ___ de Lima |  | c
+HALO | Círculo de luz sobre la cabeza de un santo |  | c
+VELA | Tiene una llama |  | c
