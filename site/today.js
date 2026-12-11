@@ -13,7 +13,28 @@
   let CAL = null, READ = null, JOURNEYS = null, SAINTS = null, JES = null, BYDATE = null;
   const X = (en, es) => (window.I18N?.lang === "es" ? es : en);
   // Spanish overlay for journeys (titles, blurbs, step titles and reflections)
-  const jx = (j) => { const o = window.I18N?.lang === "es" && JES?.[j.id]; return o ? { ...j, title: o.title || j.title, blurb: o.blurb || j.blurb, steps: j.steps.map((s, i) => ({ ...s, ...(o.steps?.[i] || {}) })) } : j; };
+  const jx = (j) => { const o = window.I18N?.lang === "es" && JES?.[j.id]; return o ? { ...j, title: o.title || j.title, blurb: o.blurb || j.blurb, pace: o.pace || j.pace, steps: j.steps.map((s, i) => ({ ...s, ...(o.steps?.[i] || {}) })) } : j; };
+  // the plans and their Spanish overlay are fetched once and shared (Today draws twice while the names index loads);
+  // a failed fetch is forgotten so the next visit tries again
+  let jP = null, jesP = null;
+  async function loadJourneys() {
+    jP ??= C().getJSON("data/journeys.json").catch((e) => { jP = null; throw e; });
+    JOURNEYS ??= await jP;
+    if (window.I18N?.lang === "es") JES ??= await (jesP ??= C().getJSON("data/journeys_es.json").catch(() => { jesP = null; return null; }));
+    return JOURNEYS;
+  }
+  // "Start the year with Scripture": from December 26 to January 31 the new-year plans are offered on Today and lead
+  // the list of plans. Returns the year being started (December counts toward the next one), or null outside the window.
+  const nyYear = (d = new Date()) => (d.getMonth() === 11 && d.getDate() >= 26 ? d.getFullYear() + 1 : d.getMonth() === 0 ? d.getFullYear() : null);
+  const isNY = (j) => j.season === "newyear";
+  // starting a plan: an empty list of steps done makes it the plan in progress (step 1 first, whatever the date)
+  function startPlan(id) {
+    const ctx = C(), prog = ctx.store.get("bpm.journeys", {});
+    if (prog[id]) return;
+    prog[id] = [];
+    ctx.store.set("bpm.journeys", prog);
+    try { window.BPM_COUNT?.event(`plan/${id}/started`); } catch { /* counting is optional */ }
+  }
 
   /* feasts: "October 18" / "June 29 (Sts Peter and Paul); February 22 (...)" → people by month-day */
   function feastIndex() {
@@ -171,6 +192,7 @@
           <p class="gfoot">${esc(T("readingsNote"))}</p>
         </div></details>` : ""}
 
+      <section class="tcard nycard" id="nyplans" hidden></section>
       <section class="tcard moretoday">
         <h2>${X("More today", "Más para hoy")}</h2>
         <button class="rowlink" data-id="${potd.id}"><span class="ricon">${svg("person")}</span><span><b>${esc(potd.name)}</b><span class="s">${esc(T("personOfDay"))} · ${esc(potd.role)}</span></span><span class="chev" aria-hidden="true">›</span></button>
@@ -205,10 +227,11 @@
     syncReminders().catch(() => {});
     if (resume) { resume = false; openRitual(); }
     try {
-      JOURNEYS ??= await ctx.getJSON("data/journeys.json");
-      if (window.I18N?.lang === "es") JES ??= await ctx.getJSON("data/journeys_es.json").catch(() => null);
-      const prog = ctx.store.get("bpm.journeys", {});
-      const active = JOURNEYS.map(jx).find((j) => prog[j.id] && prog[j.id].length < j.steps.length);
+      await loadJourneys();
+      const prog = ctx.store.get("bpm.journeys", {}), year = nyYear(now);
+      if (year) drawNewYear($("#nyplans", root), year, prog);
+      // the plan in progress (one already on the new-year card is not repeated here)
+      const active = JOURNEYS.map(jx).find((j) => prog[j.id] && prog[j.id].length < j.steps.length && !(year && isNY(j)));
       const el = $("#jcont", root);
       if (el && active) {
         const n = prog[active.id].length;
@@ -218,6 +241,25 @@
       }
     } catch { /* journeys not available yet */ }
     renderInbox($("#inbox", root));
+  }
+  // the new-year card: each plan with one tap to start it (or continue it), then straight into the plan
+  function drawNewYear(el, year, prog) {
+    const plans = JOURNEYS.filter(isNY).map(jx);
+    if (!el || !plans.length) return;
+    const early = new Date().getMonth() === 11;
+    el.hidden = false;
+    el.innerHTML = `<span class="eyebrow">${X("New Year", "Año Nuevo")} · ${year}</span>
+      <h2>${X(`Start ${year} with Scripture`, `Empieza el ${year} con la Escritura`)}</h2>
+      <p class="nylede">${early ? X("Begin now or on New Year's Day: every plan starts at step 1, and a missed day simply waits for you.", "Empieza ahora o el día de Año Nuevo: cada plan comienza en el paso 1, y si un día no puedes, te espera.")
+        : X("A few minutes a day. There are no dates to keep: a missed day simply waits for you.", "Unos minutos al día. No hay fechas que cumplir: si un día no puedes, el plan te espera.")}</p>
+      ${plans.map((j) => {
+        const d = prog[j.id], n = d ? d.length : -1, fin = d && n >= j.steps.length;
+        const pill = fin ? X("✓ Finished", "✓ Terminado") : d ? `${n + 1}/${j.steps.length}` : X("Start", "Empezar");
+        return `<button class="rowlink nyplan" data-journey="${j.id}" data-nystart="${j.id}"><span class="ricon">${svg("path")}</span>
+          <span><b>${esc(j.title)}</b><span class="s">${d && !fin ? `${X("Continue", "Continúa")} · ${esc(j.steps[n].title)}` : esc(j.pace || "")}</span></span>
+          <span class="playpill${fin ? " done" : d ? " on" : ""}">${pill}</span></button>`;
+      }).join("")}`;
+    el.querySelectorAll("[data-nystart]").forEach((b) => b.addEventListener("click", () => startPlan(b.dataset.nystart)));
   }
   // the saint in one line: a portrait (or their initial in the day's colour), the name and one sentence; tap for the story
   function saintLine({ id, s, also: isAlso }) {
@@ -500,35 +542,41 @@
   async function renderJourneys(root, openId) {
     const ctx = C();
     root.innerHTML = `<div class="skel" aria-busy="true"><i></i><i></i><i class="tall"></i></div>`;
-    try {
-      JOURNEYS ??= await ctx.getJSON("data/journeys.json");
-      if (window.I18N?.lang === "es") JES ??= await ctx.getJSON("data/journeys_es.json").catch(() => null);
-    } catch { root.innerHTML = `<h1>${X("Reading plans", "Planes de lectura")}</h1><p class="loading">…</p>`; return; }
+    try { await loadJourneys(); } catch { root.innerHTML = `<h1>${X("Reading plans", "Planes de lectura")}</h1><p class="loading">…</p>`; return; }
     await ctx.loadBible();
     const prog = ctx.store.get("bpm.journeys", {});
     openId ??= ctx.store.get("bpm.journeyOpen", null);
     const jl = JOURNEYS.map(jx);
     const j = jl.find((x) => x.id === openId);
     if (!j) {
+      const card = (x, feat) => {
+        const done = (prog[x.id] || []).length;
+        return `<button class="gcard${feat ? " featured" : ""}" data-journey="${x.id}"><span class="gname">${esc(x.title)}</span><span class="gdesc">${esc(x.blurb)}</span>
+            <span class="gstat">${x.steps.length} ${X("steps", "pasos")}${done ? ` · ${done} ${X("done", "hechos")}` : prog[x.id] ? ` · ${X("started", "empezado")}` : ""}</span><span class="pbar"><i style="width:${(done / x.steps.length) * 100}%"></i></span></button>`;
+      };
+      // from December 26 to January 31 the new-year plans come first, highlighted
+      const year = nyYear(), ny = year ? jl.filter(isNY) : [];
       root.innerHTML = `<div class="hub"><div class="ghead"><h1>${X("Reading plans", "Planes de lectura")}</h1></div>
-        <p class="lede">${X("Guided paths through Scripture, one person a day, with a short reading and a question to reflect on. Good for families, classrooms, OCIA and Bible studies.", "Caminos guiados por la Escritura, una persona al día, con una lectura breve y una pregunta para reflexionar. Para familias, clases, OCIA y grupos bíblicos.")}</p>
-        <div class="gcards">${jl.map((x) => {
-          const done = (prog[x.id] || []).length;
-          return `<button class="gcard" data-journey="${x.id}"><span class="gname">${esc(x.title)}</span><span class="gdesc">${esc(x.blurb)}</span>
-            <span class="gstat">${x.steps.length} ${X("steps", "pasos")}${done ? ` · ${done} ${X("done", "hechos")}` : ""}</span><span class="pbar"><i style="width:${(done / x.steps.length) * 100}%"></i></span></button>`;
-        }).join("")}</div></div>`;
+        <p class="lede">${X("Guided paths through Scripture, one step a day, with a short reading and a question to reflect on. Good for families, classrooms, OCIA and Bible studies.", "Caminos guiados por la Escritura, un paso al día, con una lectura breve y una pregunta para reflexionar. Para familias, clases, OCIA y grupos bíblicos.")}</p>
+        ${ny.length ? `<section class="nyplans"><span class="eyebrow">${X(`Start ${year} with Scripture`, `Empieza el ${year} con la Escritura`)}</span><div class="gcards">${ny.map((x) => card(x, true)).join("")}</div></section>` : ""}
+        <div class="gcards">${jl.filter((x) => !ny.includes(x)).map((x) => card(x)).join("")}</div></div>`;
       return;
     }
     ctx.store.set("bpm.journeyOpen", j.id);
+    // a passage's text is set when its step is opened (a year-long plan would otherwise put whole Gospels on the page)
+    const text = (r) => ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ");
     const done = new Set(prog[j.id] || []);
     const next = j.steps.findIndex((_, i) => !done.has(i));
+    // a new-year plan can be started with one tap (an empty list of steps done); then it says where you are, with no dates to keep
+    const ny = isNY(j) ? (prog[j.id] ? `<p class="nyat">${next < 0 ? X("✓ Finished. Well done!", "✓ Terminado. ¡Bien hecho!") : `${X("Step", "Paso")} ${next + 1} ${X("of", "de")} ${j.steps.length} · ${next ? X("Missed a day? Just carry on from here.", "¿Te saltaste un día? Sigue desde aquí.") : X("No dates to keep: go at your own pace.", "No hay fechas que cumplir: ve a tu ritmo.")}`}</p>`
+      : `<button class="qnext nygo" data-nygo>${X("Start this plan", "Empezar este plan")}</button>`) : "";
     root.innerHTML = `<div class="journey"><div class="ghead"><button class="back" data-journey="">‹ ${X("All reading plans", "Todos los planes")}</button><h1>${esc(j.title)}</h1></div>
-      <p class="lede">${esc(j.blurb)}</p><span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>
+      <p class="lede">${esc(j.blurb)}</p><span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>${ny}
       <ol class="steps">${j.steps.map((s, i) => {
-        const r = ctx.parseRef(s.read), open = i === (next < 0 ? -1 : next);
+        const r = ctx.parseRef(s.read), open = i === next;
         return `<li class="step${done.has(i) ? " done" : ""}"><details ${open ? "open" : ""}><summary><span class="sn">${i + 1}</span><b>${esc(s.title)}</b>${ctx.P[s.person] ? `<span class="qmeta">${esc(ctx.P[s.person].name)}</span>` : ""}</summary>
           <div class="stepbody">${ctx.chip(s.person)}
-            <div class="passage"><h4>${esc(ctx.refLabel(s.read))}</h4><p>${r ? ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : ""}</p><button class="ghost small" data-speak-ref="${esc(s.read)}">${window.I18N.T("listen")}</button></div>
+            <div class="passage"><h4>${esc(ctx.refLabel(s.read))}</h4><p data-ref="${esc(s.read)}">${open && r ? text(r) : ""}</p><button class="ghost small" data-speak-ref="${esc(s.read)}">${window.I18N.T("listen")}</button></div>
             <p class="reflect"><span class="eyebrow">${X("Reflect", "Reflexiona")}</span>${esc(s.reflect)}</p>
             <button class="qnext" data-step="${i}">${done.has(i) ? X("Mark not done", "Marcar como pendiente") : X("Mark done", "Marcar como hecho")}</button></div></details></li>`;
       }).join("")}</ol></div>`;
@@ -539,6 +587,14 @@
       ctx.store.set("bpm.journeys", prog);
       renderJourneys(root, j.id);
     });
+    root.querySelectorAll(".step details").forEach((d) => d.addEventListener("toggle", () => {
+      const p = d.open && d.querySelector(".passage p[data-ref]"), r = p && !p.innerHTML && ctx.parseRef(p.dataset.ref);
+      if (r) p.innerHTML = text(r);
+    }));
+    $("[data-nygo]", root)?.addEventListener("click", () => { startPlan(j.id); renderJourneys(root, j.id); });
+    // in a long plan, the step to read next is brought into view
+    const cur = next > 0 && root.querySelectorAll(".step")[next];
+    if (cur) requestAnimationFrame(() => { if (!cur.isConnected || root.hidden) return; const t = cur.getBoundingClientRect().top; if (t < 70 || t > innerHeight - 160) cur.scrollIntoView({ block: "start" }); });
   }
 
   /* Spanish names for Sundays and weekdays (proper feasts come from saints.json) */
@@ -662,5 +718,5 @@
     } catch { /* not readable */ }
   }
 
-  window.BPM_TODAY = { storyData, shareDay, renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
+  window.BPM_TODAY = { storyData, shareDay, renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, _nyYear: nyYear, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
 })();
