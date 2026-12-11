@@ -128,13 +128,13 @@
     if (md >= "12-03" && md <= "12-12") out.push("guadalupe");
     if (md >= "12-16" && md <= "12-24") out.push("posadas");
     if (md >= "12-24" ? md <= "12-31" : i.christmas) out.push("creche");
-    if (i.advent) out.push("wreath");
+    if (i.advent) out.push("wreath", "jesse");
     if (md >= "11-30" && md <= "12-24") out.push("andrew");
     if (md === "12-12") out.unshift(out.splice(out.indexOf("guadalupe"), 1)[0]);
     return out;
   }
   const KINDS = { oant: ["O Antiphon", "Antífona «Oh»"], andrew: ["St. Andrew novena", "Novena de San Andrés"], guadalupe: ["Guadalupe", "Guadalupe"],
-    posadas: ["Las Posadas", "Las Posadas"], wreath: ["Advent wreath", "Corona de Adviento"], creche: ["Christmas blessing", "Bendición de Navidad"] };
+    posadas: ["Las Posadas", "Las Posadas"], wreath: ["Advent wreath", "Corona de Adviento"], creche: ["Christmas blessing", "Bendición de Navidad"], jesse: ["Jesse Tree", "Árbol de Jesé"] };
   const has = (k) => Object.hasOwn(KINDS, k);
   const kindName = (k) => (has(k) ? X(...KINDS[k]) : "");
   const md2 = (i) => new Date(i.date + "T12:00").toLocaleDateString(window.I18N?.locale?.() || "en-US", { month: "long", day: "numeric" });
@@ -176,10 +176,13 @@
       ] };
     }
     if (name === "posadas") {
-      const night = Math.min(9, Math.max(1, novenaDay(i, "12-16")));
+      const night = Math.min(9, Math.max(1, novenaDay(i, "12-16"))), NW = D.nights?.[night - 1];
       let no = 0;
       return { ...base, set: `n${night}`, notes: [L(D.versions)], steps: () => (no = 0, [
-        { eyebrow: { en: `Night ${night} of 9`, es: `Noche ${night} de 9` }, title: { en: "No room at the inn", es: "No había lugar en la posada" }, ref: D.ref,
+        // tonight's word on the road to Bethlehem: the verse in English (the app has no Spanish Bible: in Spanish, the reference)
+        ...(NW ? [{ eyebrow: { en: `Night ${night} of 9 · Tonight's word`, es: `Noche ${night} de 9 · La Palabra de esta noche` }, title: NW.title, ref: NW.ref,
+          html: `${window.I18N?.lang === "es" ? "" : `<p class="say">“${esc(NW.line.en)}”</p>`}<p class="medit">${esc(L(NW.reflect))}</p>`, bead: "large" }] : []),
+        { eyebrow: NW ? { en: "The Gospel story", es: "El relato del Evangelio" } : { en: `Night ${night} of 9`, es: `Noche ${night} de 9` }, title: { en: "No room at the inn", es: "No había lugar en la posada" }, ref: D.ref,
           body: { en: "Joseph went up from Nazareth to Bethlehem with Mary, who was expecting a child. While they were there she gave birth to her firstborn son and laid him in a manger, because there was no room for them in the inn.", es: "José subió de Nazaret a Belén con María, que estaba esperando un hijo. Mientras estaban allí, ella dio a luz a su hijo primogénito y lo acostó en un pesebre, porque no había lugar para ellos en la posada." }, bead: "large" },
         ...D.verses.map((v) => ({ eyebrow: { en: `${OUT[v.who][0]}${v.who === "out" ? ` · ${++no}` : ""}`, es: `${OUT[v.who][1]}${v.who === "out" ? ` · ${no}` : ""}` }, text: { en: v.es, es: v.es }, after: { en: v.en, es: "" }, bead: "small" })),
         { title: { en: "¡Entren, santos peregrinos!", es: "¡Entren, santos peregrinos!" }, body: D.after, pray: "hail-mary", bead: "large" },
@@ -195,6 +198,7 @@
           { ...P("our-father"), bead: "small" }, { ...P(set === "tree" ? "glory-be" : "hail-mary"), bead: "small" }, WORD, P("sign-of-the-cross")];
       } };
     }
+    if (name === "jesse") return window.BPM_JESSE?.devotion(i, D, base) || null;
     if (name === "wreath") {
       const wk = Math.min(4, Math.max(1, i.advent?.week || 1)), W = D.weeks[wk - 1];
       return { ...base, intro: `${L(D.explain)} ${L(D.family)}`, set: `w${wk}`, steps: () => [
@@ -252,7 +256,7 @@
       C.sheet(`<div class="sheet seasonsheet"><div class="sbig">${wreathSvg(4, true, 120)}</div>
         <span class="eyebrow">${esc(X("Christmas", "Navidad"))}</span><h2>${esc(X("The Christ candle", "La vela de Cristo"))}</h2>
         <p>${esc(L(D.christmas))}</p>
-        <div class="gbtns"><button class="qnext" data-seasondev="creche">${esc(X("Bless your Nativity scene or tree", "Bendice tu nacimiento o tu árbol"))}</button></div></div>`);
+        <div class="gbtns">${window.BPM_JESSE?.christmasButton() || ""}<button class="qnext" data-seasondev="creche">${esc(X("Bless your Nativity scene or tree", "Bendice tu nacimiento o tu árbol"))}</button></div></div>`);
       return;
     }
     if (!i.advent) return;
@@ -332,11 +336,12 @@
     if (!DATA || !i.devotions.length) return "";
     const AR = window.BPM_ART;
     const tile = (k) => {
+      if (k === "jesse") return window.BPM_JESSE?.tile(i, DATA.jesse) || ""; // jesse.js: the tree is its picture
       const D = DATA[k] || {}, done = prayed.includes(k);
       let why = "", name = L(D.title), desc = L(D.desc), mins = 5;
       if (k === "oant") { const it = D.items[i.oAntiphon]; why = `${md2(i)} · ${it.latinTitle}`; desc = `${L(it.name)}. ${L(D.desc)}`; mins = 3; }
       if (k === "guadalupe") { const n = novenaDay(i, "12-03"); if (n >= 10) { why = X("Today is her feast", "Hoy es su fiesta"); name = L(D.feastTitle); desc = L(D.feastDesc); } else why = X(`Novena · Day ${n} of 9`, `Novena · Día ${n} de 9`); }
-      if (k === "posadas") { why = X(`Night ${novenaDay(i, "12-16")} of 9`, `Noche ${novenaDay(i, "12-16")} de 9`); mins = 10; }
+      if (k === "posadas") { const n = novenaDay(i, "12-16"), nw = D.nights?.[n - 1]; why = X(`Night ${n} of 9`, `Noche ${n} de 9`) + (nw ? ` · ${L(nw.title)}` : ""); mins = 10; }
       if (k === "andrew") { why = X(`Day ${novenaDay(i, "11-30")} of 25`, `Día ${novenaDay(i, "11-30")} de 25`); }
       if (k === "wreath") { why = X(`Advent · Week ${i.advent.week}`, `Adviento · Semana ${i.advent.week}`); name = X("Advent wreath blessing", "Bendición de la corona de Adviento"); desc = X("This week's candles and prayer, for families at home.", "Las velas y la oración de esta semana, para las familias en casa."); mins = 3; }
       if (k === "creche") { why = X("Christmas", "Navidad"); }
@@ -355,7 +360,7 @@
 
   const api = {
     ready, info, today: (d) => info(d || new Date()), obligationOn, devotion, has, kindName, badge, banner, notice, ritualNote, label, isFeastId, personFor,
-    praySection, openSheet, wreathSvg, kindOf, get loaded() { return !!CAL; },
+    praySection, openSheet, wreathSvg, kindOf, data: (k) => DATA?.[k] || null, get loaded() { return !!CAL; },
   };
   window.BPM_SEASON = api;
   ready();

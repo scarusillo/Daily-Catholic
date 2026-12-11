@@ -245,12 +245,13 @@
     const p = st.step ? P(st.step) : null, also = st.pray ? P(st.pray) : null;
     const eyebrow = st.eyebrow ? esc(L(st.eyebrow)) : st.mys ? (st.of ? esc(L(st.mys)) : `${esc(T("decade"))} ${st.decadeNo} · ${esc(L(st.mys))}`) : st.decadeNo ? `${esc(T("decade"))} ${st.decadeNo}` : "";
     const title = st.title ? L(st.title) : p ? L(p).title : st.step || "";
-    return `<div class="beadcard">${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ""}
+    return `<div class="beadcard">${st.art ? `<div class="stepart">${st.art}</div>` : ""}${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ""}
       ${title ? `<h2>${esc(title)}${st.n > 1 ? ` <span class="cnt">${st.i} ${esc(T("of"))} ${st.n}</span>` : ""}</h2>` : ""}
       ${st.intention ? `<p class="qmeta">${esc(L(st.intention))}</p>` : ""}
       ${(st.vr || []).length ? `<div class="vr">${st.vr.map((x) => `<p><abbr title="${esc(X("Leader", "Guía"))}">V.</abbr> ${esc(L(x.v))}</p><p class="resp"><abbr title="${esc(X("All respond", "Todos responden"))}">R.</abbr> ${esc(L(x.r))}</p>`).join("")}</div>` : ""}
       ${st.ref ? `<div class="stref">${refBtn(st.ref)}</div>` : ""}${st.note ? `<p class="qmeta">${esc(L(st.note))}</p>` : ""}
       ${st.body ? `<p class="medit">${esc(L(st.body))}</p>` : ""}
+      ${st.html || ""}
       ${st.say ? `<p class="say">${esc(L(st.say))}</p>` : ""}
       ${also ? `<div class="ptext"><span class="eyebrow">${esc(L(also).title)}</span>${lines(L(also).text)}</div>` : ""}
       ${st.lead ? `<p class="qmeta">${esc(L(st.lead))}</p>` : ""}

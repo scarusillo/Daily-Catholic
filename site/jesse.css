@@ -1,0 +1,69 @@
+/* The Jesse Tree (jesse.js): the ornaments, the tree of Jesse, its tile on Pray and its row on Today. */
+:root { --jt-leaf: color-mix(in srgb, #3c7a4a 16%, var(--surface)); --jt-stem: #4f8a52; --jt-stump: #8a5a2b; --jt-cut: #d6b07a; --jt-ring: #a87b45; --jt-bud: color-mix(in srgb, #4f8a52 45%, var(--surface)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --jt-leaf: color-mix(in srgb, #5fa36e 18%, var(--surface)); --jt-stem: #6fae73; --jt-stump: #7a5230; --jt-cut: #b8925e; --jt-ring: #8a6438; --jt-bud: color-mix(in srgb, #6fae73 45%, var(--surface)); }
+}
+:root[data-theme="dark"] { --jt-leaf: color-mix(in srgb, #5fa36e 18%, var(--surface)); --jt-stem: #6fae73; --jt-stump: #7a5230; --jt-cut: #b8925e; --jt-ring: #8a6438; --jt-bud: color-mix(in srgb, #6fae73 45%, var(--surface)); }
+
+svg.jorn { display: block; flex: none; }
+.rowlink .ricon svg.jorn, .chip svg.jorn { fill: initial; stroke: none; }
+.jrow .ricon.jic { background: none; width: 36px; height: 36px; }
+.rowlink .ricon.jic svg.jorn { width: 34px; height: 34px; }
+
+/* the tree */
+.jtree { position: relative; width: 100%; max-width: 340px; aspect-ratio: 300 / 340; margin: var(--s3) auto; }
+.jtree.sm { max-width: 230px; margin: 0 auto 4px; }
+.jtree-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.jt-leaf { fill: var(--jt-leaf); stroke: color-mix(in srgb, var(--jt-stem) 35%, transparent); stroke-width: 1; }
+.jt-stem, .jt-branch { fill: none; stroke: var(--jt-stem); stroke-linecap: round; }
+.jt-stem { stroke-width: 4; }
+.jt-branch { stroke-width: 2; opacity: .8; }
+.jt-sprout { fill: var(--jt-stem); }
+.jt-stump { fill: var(--jt-stump); }
+.jt-cut { fill: var(--jt-cut); }
+.jt-ring { fill: none; stroke: var(--jt-ring); stroke-width: 1.4; }
+.jt-bark { stroke: color-mix(in srgb, #000 30%, var(--jt-stump)); stroke-width: 2; stroke-linecap: round; }
+.jt-glow { fill: color-mix(in srgb, var(--gold-bright) 30%, transparent); }
+
+.jspot { position: absolute; width: 12.2%; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; margin: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; }
+.jspot svg.jorn { width: 100%; height: 100%; }
+button.jspot { cursor: pointer; transition: transform .15s var(--ease); }
+button.jspot:hover { transform: translate(-50%, -50%) scale(1.08); }
+button.jspot:active { transform: translate(-50%, -50%) scale(.95); }
+button.jspot:focus-visible { outline: 3px solid var(--lapis); outline-offset: 2px; }
+.jspot.hung svg.jorn { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .28)); }
+.jspot.later { width: 3.2%; background: var(--jt-bud); }
+/* gentle: a dashed ring and a faint ornament, never a red mark */
+.jspot.miss { border: 1.5px dashed color-mix(in srgb, var(--gold) 75%, transparent); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.jspot.miss svg.jorn { opacity: .38; filter: saturate(.4); width: 84%; height: 84%; }
+.jspot.now { box-shadow: 0 0 0 3px var(--gold-bright), 0 0 14px 4px color-mix(in srgb, var(--gold-bright) 55%, transparent); animation: jpulse 2.4s ease-in-out infinite; }
+.jspot.now svg.jorn { opacity: .55; }
+@keyframes jpulse { 0%, 100% { box-shadow: 0 0 0 3px var(--gold-bright), 0 0 10px 2px color-mix(in srgb, var(--gold-bright) 45%, transparent); } 50% { box-shadow: 0 0 0 3px var(--gold-bright), 0 0 18px 6px color-mix(in srgb, var(--gold-bright) 60%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .jspot.now { animation: none; } }
+
+/* the sheet */
+.jsheet .jtree { max-width: 360px; }
+.jsheet h3 { margin-top: var(--s4); }
+.jlegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 0 0 var(--s3); font-family: var(--font-ui); font-size: .88rem; color: var(--muted); }
+.jlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.jlegend .lg { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.jlegend .lg.hung { background: #fbf5e6; border: 1.5px solid #c99a2e; }
+.jlegend .lg.now { background: #fbf5e6; box-shadow: 0 0 0 2px var(--gold-bright); }
+.jlegend .lg.miss { border: 1.5px dashed var(--gold); }
+.jtoday { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.jtoday > span { display: grid; gap: 2px; min-width: 0; }
+.jtoday b { font-family: var(--font-body); font-size: 1.1rem; line-height: 1.25; }
+.jtoday .qmeta { margin: 0; }
+.jcatch .chip { display: inline-flex; align-items: center; gap: 6px; }
+
+/* inside the step-by-step devotion */
+.beadcard .stepart { display: grid; place-items: center; margin: 0 0 4px; }
+.beadcard .jqs { display: grid; gap: 12px; }
+.beadcard .jqs p { margin: 0; font-size: 1.08rem; line-height: 1.55; }
+.beadcard .jqs .eyebrow { display: block; margin-bottom: 2px; }
+
+/* the tile on Pray: the tree at night */
+.seasonsec .jart { aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 70%, #35523f, #15211a 78%); --jt-leaf: #2c4a35; --jt-stem: #6fae73; --jt-bud: rgb(111 174 115 / .5); }
+.seasonsec .jart .jtree { height: 92%; width: auto; max-width: none; margin: 0; }
+.seasonsec .jart .jspot.miss { background: rgb(0 0 0 / .15); }
