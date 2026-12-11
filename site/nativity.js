@@ -361,9 +361,13 @@
     const ref = window.BPM?.refLabel?.(K.ref) || K.ref;
     g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
     // the scene, full width (square: a little of the sky above the star is left out)
-    const artH = sq ? 600 : 660;
+    // (Story: the whole scene, with more night sky above it)
+    const artH = sq ? 600 : 880;
+    g.fillStyle = "#0d1533"; g.fillRect(0, 0, W, artH);
+    if (!sq) [[90, 60, 2.4], [260, 150, 1.8], [420, 40, 2], [610, 120, 2.6], [760, 50, 1.8], [940, 140, 2.2], [1010, 30, 1.6], [170, 200, 1.6], [520, 190, 1.8], [860, 210, 1.6]]
+      .forEach(([x, y, r], i) => { g.globalAlpha = i % 2 ? 0.55 : 0.85; g.fillStyle = "#fff8e0"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; });
     if (im) {
-      const k = Math.max(W / 360, artH / 220), dw = 360 * k, dh = 220 * k;
+      const k = sq ? Math.max(W / 360, artH / 220) : W / 360, dw = 360 * k, dh = 220 * k;
       g.save(); g.beginPath(); g.rect(0, 0, W, artH); g.clip(); g.imageSmoothingQuality = "high";
       g.drawImage(im, (W - dw) / 2, artH - dh, dw, dh); g.restore();
     } else { g.fillStyle = "#1c2d66"; g.fillRect(0, 0, W, artH); }
