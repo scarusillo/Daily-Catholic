@@ -1,0 +1,522 @@
+{
+ "about": {
+  "en": "One figure arrives in the Nativity scene each day, from Christmas Eve to the Baptism of the Lord. Days you missed are filled in: tap any figure to read it.",
+  "es": "Cada día llega una figura al nacimiento, desde Nochebuena hasta el Bautismo del Señor. Los días que te perdiste se completan solos: toca cualquier figura para leerla."
+ },
+ "source": {
+  "en": "Written for this app as a family devotion; the Scripture is from the World English Bible, Catholic Edition.",
+  "es": "Escrito para esta app como devoción familiar."
+ },
+ "fixed": {
+  "12-24": "eve",
+  "12-25": "child",
+  "12-26": "angel",
+  "12-27": "shepherds",
+  "12-28": "sheep",
+  "12-29": "magi",
+  "12-30": "animals",
+  "12-31": "town",
+  "01-01": "lantern"
+ },
+ "before": [
+  "palms",
+  "stars",
+  "beam",
+  "path",
+  "flowers",
+  "lamb"
+ ],
+ "epiphany": "epiphany",
+ "after": [
+  "gold",
+  "incense",
+  "myrrh",
+  "home",
+  "olive",
+  "river"
+ ],
+ "last": "baptism",
+ "feasts": {
+  "nativity": {
+   "en": "The Nativity of the Lord",
+   "es": "La Natividad del Señor"
+  },
+  "stephen": {
+   "en": "Saint Stephen, the first martyr",
+   "es": "San Esteban, el primer mártir"
+  },
+  "john_evangelist": {
+   "en": "Saint John, Apostle and Evangelist",
+   "es": "San Juan, apóstol y evangelista"
+  },
+  "innocents": {
+   "en": "The Holy Innocents",
+   "es": "Los Santos Inocentes"
+  },
+  "holy_family": {
+   "en": "The Holy Family of Jesus, Mary and Joseph",
+   "es": "La Sagrada Familia de Jesús, María y José"
+  },
+  "mother_of_god": {
+   "en": "Mary, the Holy Mother of God",
+   "es": "Santa María, Madre de Dios"
+  },
+  "epiphany": {
+   "en": "The Epiphany of the Lord",
+   "es": "La Epifanía del Señor"
+  },
+  "baptism_of_lord": {
+   "en": "The Baptism of the Lord",
+   "es": "El Bautismo del Señor"
+  }
+ },
+ "cards": {
+  "christmas": {
+   "head": {
+    "en": "Merry Christmas",
+    "es": "¡Feliz Navidad!"
+   },
+   "ref": "luk 2:11",
+   "greet": {
+    "es": "Que la paz del Niño Jesús llene tu hogar."
+   }
+  },
+  "newyear": {
+   "head": {
+    "en": "Happy New Year",
+    "es": "¡Feliz Año Nuevo!"
+   },
+   "ref": "num 6:24-25",
+   "greet": {
+    "es": "Que Dios bendiga a tu familia en este año nuevo."
+   }
+  },
+  "epiphany": {
+   "head": {
+    "en": "A Blessed Epiphany",
+    "es": "¡Feliz Día de Reyes!"
+   },
+   "ref": "mat 2:10",
+   "greet": {
+    "es": "Que la luz de la estrella guíe a tu familia hasta Jesús."
+   }
+  }
+ },
+ "arrivals": {
+  "eve": {
+   "el": [
+    "holyfamily"
+   ],
+   "ref": "luk 2:4-5",
+   "title": {
+    "en": "Mary and Joseph arrive",
+    "es": "Llegan María y José"
+   },
+   "text": {
+    "en": "After a long road from Nazareth, Mary and Joseph reach Bethlehem. The town is full, and the only place left for them is a stable. God chose a humble, quiet place to come to us.",
+    "es": "Después de un largo camino desde Nazaret, María y José llegan a Belén. El pueblo está lleno, y el único lugar que queda para ellos es un establo. Dios escogió un lugar humilde y sencillo para venir a nosotros."
+   },
+   "ask": {
+    "en": "How can your family make room for Jesus tonight?",
+    "es": "¿Cómo puede tu familia hacerle lugar a Jesús esta noche?"
+   }
+  },
+  "child": {
+   "el": [
+    "star",
+    "manger"
+   ],
+   "ref": "luk 2:6-7",
+   "title": {
+    "en": "Jesus is born",
+    "es": "Nace Jesús"
+   },
+   "text": {
+    "en": "In the night, Mary gives birth to her Son and lays him in a manger, where the animals eat. The Son of God comes as a tiny baby, so that no one would be afraid to come close. Above the stable, a bright star shines.",
+    "es": "En la noche, María da a luz a su Hijo y lo acuesta en un pesebre, donde comen los animales. El Hijo de Dios viene como un bebé pequeñito, para que nadie tenga miedo de acercarse. Sobre el establo brilla una estrella."
+   },
+   "ask": {
+    "en": "Why do you think God chose to come to us as a baby?",
+    "es": "¿Por qué crees que Dios quiso venir a nosotros como un bebé?"
+   }
+  },
+  "angel": {
+   "el": [
+    "angel"
+   ],
+   "ref": "luk 2:13-14",
+   "title": {
+    "en": "The angels sing",
+    "es": "Los ángeles cantan"
+   },
+   "text": {
+    "en": "The sky fills with angels praising God: Glory to God in the highest, and peace on earth! We still sing their song at Mass, in the Gloria. Heaven and earth are glad together.",
+    "es": "El cielo se llena de ángeles que alaban a Dios: ¡Gloria a Dios en el cielo, y en la tierra paz! Todavía cantamos su canto en la Misa, en el Gloria. El cielo y la tierra se alegran juntos."
+   },
+   "ask": {
+    "en": "Can you sing or say the first words of the Gloria together?",
+    "es": "¿Pueden cantar o decir juntos las primeras palabras del Gloria?"
+   }
+  },
+  "shepherds": {
+   "el": [
+    "shepherds"
+   ],
+   "ref": "luk 2:15-16",
+   "title": {
+    "en": "The shepherds hurry in",
+    "es": "Llegan de prisa los pastores"
+   },
+   "text": {
+    "en": "The shepherds were simple, hardworking people, out in the cold fields at night. They were the first to hear the good news, and they hurried to see the Child. Jesus welcomes everyone who comes to him.",
+    "es": "Los pastores eran gente sencilla y trabajadora, que pasaba la noche en el campo frío. Fueron los primeros en oír la buena noticia, y corrieron a ver al Niño. Jesús recibe a todos los que se acercan a él."
+   },
+   "ask": {
+    "en": "If you had been a shepherd, what would you have brought to Jesus?",
+    "es": "Si hubieras sido pastor, ¿qué le habrías llevado a Jesús?"
+   }
+  },
+  "sheep": {
+   "el": [
+    "sheep"
+   ],
+   "ref": "isa 40:11",
+   "title": {
+    "en": "The sheep come too",
+    "es": "También vienen las ovejas"
+   },
+   "text": {
+    "en": "The flock follows the shepherds to the stable. The prophet Isaiah said that God gathers his lambs in his arms and carries them close to his heart. Jesus, the Good Shepherd, holds every little one close.",
+    "es": "El rebaño sigue a los pastores hasta el establo. El profeta Isaías dijo que Dios reúne a sus corderos en sus brazos y los lleva junto a su corazón. Jesús, el Buen Pastor, cuida de cerca a cada pequeño."
+   },
+   "ask": {
+    "en": "Who are the little ones you can help take care of?",
+    "es": "¿A qué pequeños puedes ayudar a cuidar tú?"
+   }
+  },
+  "magi": {
+   "el": [
+    "magi"
+   ],
+   "ref": "mat 2:1-2",
+   "title": {
+    "en": "Wise Men set out",
+    "es": "Los Magos se ponen en camino"
+   },
+   "text": {
+    "en": "Far away in the East, wise men see a new star rising and know that a great King has been born. They pack their gifts and begin a long journey. Look for them each day: they are coming closer!",
+    "es": "Muy lejos, en Oriente, unos sabios ven salir una estrella nueva y saben que ha nacido un gran Rey. Preparan sus regalos y comienzan un largo viaje. Búscalos cada día: ¡se van acercando!"
+   },
+   "ask": {
+    "en": "What do you think it was like to follow a star for many nights?",
+    "es": "¿Cómo crees que fue seguir una estrella durante muchas noches?"
+   }
+  },
+  "animals": {
+   "el": [
+    "oxdonkey"
+   ],
+   "ref": "isa 1:3",
+   "title": {
+    "en": "The ox and the donkey",
+    "es": "El buey y el burro"
+   },
+   "text": {
+    "en": "The ox and the donkey keep the stable warm with their breath. Long ago Isaiah said that the ox knows its owner, and the donkey its master's manger. Saint Francis of Assisi made sure they were there when he set up a living Nativity scene at Greccio.",
+    "es": "El buey y el burro mantienen tibio el establo con su aliento. Hace mucho tiempo Isaías dijo que el buey conoce a su dueño, y el burro el pesebre de su amo. San Francisco de Asís se aseguró de que estuvieran cuando preparó un nacimiento viviente en Greccio."
+   },
+   "ask": {
+    "en": "How can you help make your home warm and peaceful for everyone?",
+    "es": "¿Cómo puedes ayudar a que tu casa sea un lugar cálido y en paz para todos?"
+   }
+  },
+  "town": {
+   "el": [
+    "town"
+   ],
+   "ref": "mic 5:2",
+   "title": {
+    "en": "Little Bethlehem",
+    "es": "El pequeño Belén"
+   },
+   "text": {
+    "en": "Bethlehem was a small town, not important to the great cities of the world. But the prophet Micah said a ruler would come from there, and he did. God loves to do great things in small places.",
+    "es": "Belén era un pueblo pequeño, sin importancia para las grandes ciudades del mundo. Pero el profeta Miqueas dijo que de allí saldría un gobernante, y así fue. A Dios le encanta hacer cosas grandes en lugares pequeños."
+   },
+   "ask": {
+    "en": "What small thing could you do this week to make someone happy?",
+    "es": "¿Qué cosa pequeña podrías hacer esta semana para alegrar a alguien?"
+   }
+  },
+  "lantern": {
+   "el": [
+    "lantern"
+   ],
+   "ref": "num 6:24-26",
+   "title": {
+    "en": "A light for the new year",
+    "es": "Una luz para el año nuevo"
+   },
+   "text": {
+    "en": "Today the Church honors Mary, the Holy Mother of God, who kept all these things in her heart. On the first day of the year we hear the blessing God gave his people: may the Lord let his face shine on you. A little lantern glows at the stable door.",
+    "es": "Hoy la Iglesia honra a María, la Santa Madre de Dios, que guardaba todas estas cosas en su corazón. El primer día del año escuchamos la bendición que Dios dio a su pueblo: que el Señor haga brillar su rostro sobre ti. Un farolito brilla en la puerta del establo."
+   },
+   "ask": {
+    "en": "Who would you like to ask God to bless this year?",
+    "es": "¿A quién te gustaría pedirle a Dios que bendiga este año?"
+   }
+  },
+  "palms": {
+   "el": [
+    "palms"
+   ],
+   "ref": "psa 72:10-11",
+   "title": {
+    "en": "Across the desert",
+    "es": "Por el desierto"
+   },
+   "text": {
+    "en": "The Wise Men ride past palm trees and sand, day after day. A psalm sang of kings from faraway lands bringing gifts to God's chosen King. They are on their way!",
+    "es": "Los Magos pasan junto a palmeras y arena, día tras día. Un salmo cantaba que reyes de tierras lejanas le traerían regalos al Rey elegido por Dios. ¡Ya vienen en camino!"
+   },
+   "ask": {
+    "en": "What is the longest trip you have ever taken? What helped you keep going?",
+    "es": "¿Cuál es el viaje más largo que has hecho? ¿Qué te ayudó a seguir adelante?"
+   }
+  },
+  "stars": {
+   "el": [
+    "stars"
+   ],
+   "ref": "gen 15:5",
+   "title": {
+    "en": "A sky full of stars",
+    "es": "Un cielo lleno de estrellas"
+   },
+   "text": {
+    "en": "God once told Abraham to look up and count the stars, because his family would be just as many. The Wise Men come from faraway nations, and they belong to that family too. In Jesus, God gathers people from every land.",
+    "es": "Una vez Dios le dijo a Abrahán que mirara al cielo y contara las estrellas, porque su familia sería así de numerosa. Los Magos vienen de naciones lejanas, y también forman parte de esa familia. En Jesús, Dios reúne a gente de todos los pueblos."
+   },
+   "ask": {
+    "en": "Can you count the stars in the picture? Who belongs to God's big family?",
+    "es": "¿Puedes contar las estrellas del dibujo? ¿Quiénes forman parte de la gran familia de Dios?"
+   }
+  },
+  "beam": {
+   "el": [
+    "beam"
+   ],
+   "ref": "isa 60:1-3",
+   "title": {
+    "en": "Arise, shine!",
+    "es": "¡Levántate, brilla!"
+   },
+   "text": {
+    "en": "Isaiah promised that nations would come to God's light, and kings to the brightness of his rising. The star shines brighter now, pointing the way to the stable. Jesus is the light that no darkness can put out.",
+    "es": "Isaías prometió que las naciones vendrían a la luz de Dios, y los reyes al resplandor de su amanecer. Ahora la estrella brilla más y señala el camino al establo. Jesús es la luz que ninguna oscuridad puede apagar."
+   },
+   "ask": {
+    "en": "Where can you be a little light for someone today?",
+    "es": "¿Dónde puedes ser una lucecita para alguien hoy?"
+   }
+  },
+  "path": {
+   "el": [
+    "path"
+   ],
+   "ref": "mat 2:9",
+   "title": {
+    "en": "The star leads the way",
+    "es": "La estrella guía el camino"
+   },
+   "text": {
+    "en": "The star goes ahead of the Wise Men until it stops right over the place where the Child is. They don't know every turn of the road, but they keep following. God guides us one step at a time too.",
+    "es": "La estrella va delante de los Magos hasta detenerse justo sobre el lugar donde está el Niño. No conocen cada vuelta del camino, pero siguen adelante. Dios también nos guía paso a paso."
+   },
+   "ask": {
+    "en": "Who helps you find your way to Jesus?",
+    "es": "¿Quién te ayuda a encontrar el camino hacia Jesús?"
+   }
+  },
+  "flowers": {
+   "el": [
+    "flowers"
+   ],
+   "ref": "isa 35:1",
+   "title": {
+    "en": "The desert blooms",
+    "es": "El desierto florece"
+   },
+   "text": {
+    "en": "Isaiah said that when God comes, even the dry desert will burst into bloom. Wherever Jesus is, life and joy grow. Little flowers spring up along the road.",
+    "es": "Isaías dijo que cuando Dios venga, hasta el desierto seco se llenará de flores. Donde está Jesús, crecen la vida y la alegría. Florecitas brotan a lo largo del camino."
+   },
+   "ask": {
+    "en": "What fills your family with joy?",
+    "es": "¿Qué llena de alegría a tu familia?"
+   }
+  },
+  "lamb": {
+   "el": [
+    "lamb"
+   ],
+   "ref": "isa 11:6",
+   "title": {
+    "en": "A little lamb",
+    "es": "Un corderito"
+   },
+   "text": {
+    "en": "Isaiah dreamed of a kingdom of peace, where the wolf lives with the lamb and a little child leads them. That Child is lying in the manger. A small lamb curls up close to Mary.",
+    "es": "Isaías soñó con un reino de paz, donde el lobo vive con el cordero y un niño pequeño los guía. Ese Niño está acostado en el pesebre. Un corderito se acurruca junto a María."
+   },
+   "ask": {
+    "en": "How can you be a peacemaker at home?",
+    "es": "¿Cómo puedes llevar la paz a tu casa?"
+   }
+  },
+  "epiphany": {
+   "el": [
+    "magi"
+   ],
+   "ref": "mat 2:10-11",
+   "title": {
+    "en": "The Wise Men arrive",
+    "es": "Llegan los Magos"
+   },
+   "text": {
+    "en": "At last! The Wise Men see the star stop over the place where Jesus is, and they are filled with joy. They kneel to worship the Child and open their treasures. Today we celebrate that Jesus came for all the peoples of the world.",
+    "es": "¡Por fin! Los Magos ven que la estrella se detiene sobre el lugar donde está Jesús, y se llenan de alegría. Se arrodillan para adorar al Niño y abren sus tesoros. Hoy celebramos que Jesús vino para todos los pueblos del mundo."
+   },
+   "ask": {
+    "en": "If you could give Jesus any gift, what would it be?",
+    "es": "Si pudieras darle a Jesús cualquier regalo, ¿cuál sería?"
+   }
+  },
+  "gold": {
+   "el": [
+    "gold"
+   ],
+   "ref": "mat 2:11",
+   "title": {
+    "en": "Gold for a King",
+    "es": "Oro para un Rey"
+   },
+   "text": {
+    "en": "Gold is a gift for a king. The Wise Men knew that this tiny Child was a King, and his kingdom is made of love. We give him our hearts, which matter more to him than any treasure.",
+    "es": "El oro es un regalo para un rey. Los Magos sabían que este Niño tan pequeño era un Rey, y su reino está hecho de amor. Nosotros le damos nuestro corazón, que vale más para él que cualquier tesoro."
+   },
+   "ask": {
+    "en": "What does it mean that Jesus is the King of your heart?",
+    "es": "¿Qué quiere decir que Jesús es el Rey de tu corazón?"
+   }
+  },
+  "incense": {
+   "el": [
+    "incense"
+   ],
+   "ref": "psa 141:2",
+   "title": {
+    "en": "Frankincense for God",
+    "es": "Incienso para Dios"
+   },
+   "text": {
+    "en": "Frankincense is burned in worship, and its sweet smoke rises toward heaven. It shows that this Child is God. Like the smoke, our prayers rise up to him.",
+    "es": "El incienso se quema para adorar a Dios, y su humo perfumado sube hacia el cielo. Muestra que este Niño es Dios. Como el humo, nuestras oraciones suben hasta él."
+   },
+   "ask": {
+    "en": "Have you seen incense at Mass? What prayer would you like to send up today?",
+    "es": "¿Has visto el incienso en la Misa? ¿Qué oración te gustaría elevar hoy?"
+   }
+  },
+  "myrrh": {
+   "el": [
+    "myrrh"
+   ],
+   "ref": "jhn 19:39",
+   "title": {
+    "en": "Myrrh, a gift of love",
+    "es": "Mirra, un regalo de amor"
+   },
+   "text": {
+    "en": "Myrrh is a fragrant ointment people used to care for the body. It reminds us that Jesus is truly one of us, and that one day he would give his life out of love for us. Even at Christmas, the Child is already our Savior.",
+    "es": "La mirra es un ungüento perfumado que se usaba para cuidar el cuerpo. Nos recuerda que Jesús es de verdad uno de nosotros, y que un día daría su vida por amor a nosotros. Aun en Navidad, el Niño ya es nuestro Salvador."
+   },
+   "ask": {
+    "en": "How can you show love to someone who is sick or sad?",
+    "es": "¿Cómo puedes mostrarle amor a alguien que está enfermo o triste?"
+   }
+  },
+  "home": {
+   "el": [
+    "home"
+   ],
+   "ref": "mat 2:12",
+   "title": {
+    "en": "Home by another way",
+    "es": "De regreso por otro camino"
+   },
+   "text": {
+    "en": "Warned in a dream, the Wise Men go home by a different road. When we meet Jesus, we are never quite the same, and we walk on in a new way. They carry the good news back to their own lands.",
+    "es": "Avisados en un sueño, los Magos regresan a su tierra por otro camino. Cuando nos encontramos con Jesús, ya no somos los mismos, y seguimos caminando de una manera nueva. Llevan la buena noticia a sus tierras."
+   },
+   "ask": {
+    "en": "What is one new thing you want to do now that Christmas has come?",
+    "es": "¿Qué cosa nueva quieres hacer ahora que llegó la Navidad?"
+   }
+  },
+  "olive": {
+   "el": [
+    "olive"
+   ],
+   "ref": "luk 2:40",
+   "title": {
+    "en": "Growing strong",
+    "es": "Creciendo fuerte"
+   },
+   "text": {
+    "en": "Jesus grew up just like you, in a family, learning and playing and praying. He became strong and wise, and God's grace was upon him. A young olive tree grows beside the stable.",
+    "es": "Jesús creció igual que tú, en una familia, aprendiendo, jugando y rezando. Se hizo fuerte y sabio, y la gracia de Dios estaba con él. Un olivo joven crece junto al establo."
+   },
+   "ask": {
+    "en": "What is something new you are learning this year?",
+    "es": "¿Qué cosa nueva estás aprendiendo este año?"
+   }
+  },
+  "river": {
+   "el": [
+    "river"
+   ],
+   "ref": "mat 3:13",
+   "title": {
+    "en": "Toward the Jordan",
+    "es": "Hacia el Jordán"
+   },
+   "text": {
+    "en": "Many years from now, Jesus will walk to the river Jordan to be baptized by his cousin John. Christmas is almost over, and his story is just beginning. Far away in the hills, a river shines.",
+    "es": "Muchos años después, Jesús caminará hasta el río Jordán para que su primo Juan lo bautice. La Navidad ya casi termina, y su historia apenas comienza. A lo lejos, entre los cerros, brilla un río."
+   },
+   "ask": {
+    "en": "Do you know the day you were baptized? Ask your family!",
+    "es": "¿Sabes qué día te bautizaron? ¡Pregúntale a tu familia!"
+   }
+  },
+  "baptism": {
+   "el": [
+    "dove"
+   ],
+   "ref": "mat 3:16-17",
+   "title": {
+    "en": "The Baptism of the Lord",
+    "es": "El Bautismo del Señor"
+   },
+   "text": {
+    "en": "As Jesus comes up out of the water, the Holy Spirit comes down like a dove, and the Father says: This is my beloved Son. At our own Baptism, God called each of us his beloved child too. Christmas ends today, but Jesus stays with us every day.",
+    "es": "Cuando Jesús sale del agua, el Espíritu Santo baja como una paloma, y el Padre dice: Este es mi Hijo amado. En nuestro Bautismo, Dios también nos llamó a cada uno su hijo amado. Hoy termina la Navidad, pero Jesús se queda con nosotros todos los días."
+   },
+   "ask": {
+    "en": "How does it feel to know that you are God's beloved child?",
+    "es": "¿Cómo te sientes al saber que eres hijo amado de Dios?"
+   }
+  }
+ }
+}

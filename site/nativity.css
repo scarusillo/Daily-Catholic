@@ -1,0 +1,48 @@
+/* Christmas, day by day (nativity.js): the Nativity scene card on Today, its day sheet, and the card maker. */
+.nativ { gap: var(--s2); }
+.nativ h2 { font-size: 1.3rem; }
+.nfeast { margin: -2px 0 0; font-family: var(--font-ui); font-size: .92rem; color: var(--muted); }
+.nfeast::before { content: "✦ "; color: var(--gold-bright); }
+.nscene { position: relative; border-radius: 14px; overflow: hidden; line-height: 0; background: #1c2d66;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-bright) 30%, transparent); margin: 2px 0; }
+.nscene .nsvg { display: block; width: 100%; height: auto; }
+.nscene .nel { cursor: pointer; transition: opacity .3s var(--ease), filter .3s var(--ease); }
+.nscene .nel:hover { filter: brightness(1.12) drop-shadow(0 0 3px rgb(255 226 150 / .55)); }
+.nscene.isnew .nel.fresh { animation: narrive 1.4s var(--ease) .25s both; }
+@keyframes narrive { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.nscene .nsvg[data-focus] .nel:not(.focus) { opacity: .5; }
+.nscene .nsvg[data-focus] .nel.focus { filter: drop-shadow(0 0 4px rgb(255 226 150 / .7)); }
+@media (prefers-reduced-motion: reduce) { .nscene.isnew .nel.fresh { animation: none; } }
+.nlead { margin: 0; color: var(--fg); }
+.nativ .gbtns .ghost, .nativ .gbtns .qnext { min-height: 44px; }
+
+/* the days so far: small round dates, then quiet dots for the days still to come */
+.nwrap { display: grid; gap: 6px; margin-top: 2px; }
+.nwrap .qmeta { font-size: .82rem; }
+.ndays { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ndays li { display: block; }
+.nday { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); background: var(--surface);
+  font-family: var(--font-ui); font-size: .86rem; font-weight: 700; color: var(--gold); cursor: pointer; font-variant-numeric: tabular-nums; }
+.nday:hover { border-color: var(--gold-bright); }
+.nday.on { background: var(--gold-bright); border-color: var(--gold-bright); color: #1f1b16; }
+.nfut span { display: block; width: 7px; height: 7px; margin: 0 4px; border-radius: 50%; background: var(--line); }
+
+/* the day's sheet */
+.natsheet .nscene.big { margin: 0 0 var(--s3); }
+.natsheet h2 { margin-bottom: 4px; }
+.natsheet .nref { margin-top: var(--s3); }
+.natsheet .nverse { margin: 6px 0 var(--s3); padding-left: 12px; border-left: 3px solid var(--gold); font-style: italic; font-size: 1.06rem; line-height: 1.5; }
+.natsheet .ntext { font-size: 1.1rem; line-height: 1.55; }
+.nask { margin: var(--s3) 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--gold-bright) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold-bright) 35%, var(--line)); }
+.nask p { margin: 4px 0 0; font-size: 1.08rem; }
+.natsheet .gbtns { margin: var(--s2) 0; }
+.natsheet .nnav { justify-content: space-between; }
+
+/* the card maker */
+.natcard { display: grid; gap: var(--s3); }
+.natcard h2 { margin: 0; }
+.natcard p { margin: 0; }
+.natcard .nkind { justify-self: start; }
+.natcard .nfrom { font-style: italic; color: var(--gold); }
+.natcard .nfrom:empty { display: none; }
+.natcard .nkind { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
