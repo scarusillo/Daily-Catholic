@@ -518,3 +518,8 @@
 .xwlist .chips { margin-top: 2px; }
 .sqrow i.xb { visibility: hidden; }
 .demo-row.xwdemo { gap: 4px; } .xwdemo .xc, .xwdemo .xb { width: 42px; font-size: 1.3rem; cursor: default; }
+
+/* the badge a game wears on a great feast: "Christmas puzzle", "Juego de Navidad" */
+.game .gfeast { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 .72rem/1.2 var(--font-ui); letter-spacing: .07em; text-transform: uppercase; color: color-mix(in srgb, var(--gold) 76%, var(--fg)); }
+.game .gfeast .gfi, :where(#view-play) .hub .gname em.gfe .gfi { width: 14px; height: 14px; flex: none; fill: currentColor; stroke: none; }
+:where(#view-play) .hub .gname em.gfe { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--gold) 16%, var(--surface)); }
