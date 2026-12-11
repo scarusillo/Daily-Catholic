@@ -1,0 +1,81 @@
+/* Your Year in Faith (recap.js): the story over the page, its card on Today and its row on Me. */
+:root { --yr-sky: color-mix(in srgb, #27448f 10%, var(--surface)); --yr-sun: #c99a2e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --yr-sky: color-mix(in srgb, #9db2f2 10%, var(--surface)); --yr-sun: #e2c072; } }
+:root[data-theme="dark"] { --yr-sky: color-mix(in srgb, #9db2f2 10%, var(--surface)); --yr-sun: #e2c072; }
+
+.yrdawn { display: block; color: var(--yr-sun); flex: none; }
+
+/* on Today: a small card, put away with × */
+.yrtoday { position: relative; padding: 0; overflow: hidden; background: linear-gradient(135deg, var(--yr-sky), var(--surface) 70%); }
+.yrgo { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 14px 48px 14px var(--s4); border: 0; background: none; text-align: left; cursor: pointer; color: var(--fg); }
+.yrgo b { display: block; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.2; }
+.yrgo .s { display: block; color: var(--muted); font-family: var(--font-ui); font-size: .9rem; line-height: 1.35; }
+.yrgo .chev { color: var(--muted); font-size: 1.3rem; }
+.yric.sm { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--yr-sun) 14%, var(--surface)); }
+.yrx { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.yrx:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+
+/* on Me */
+.yrme { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.yrme.on { background: linear-gradient(135deg, var(--yr-sky), var(--surface) 70%); border-color: color-mix(in srgb, var(--yr-sun) 45%, var(--line)); }
+.yrme .ricon { background: color-mix(in srgb, var(--yr-sun) 14%, var(--surface)); }
+.yrme .ricon svg.yrdawn { width: 26px; height: 17px; }
+
+/* the story */
+html.yrf-on { overflow: hidden; }
+.yrf { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: grid; justify-items: center; padding-top: env(safe-area-inset-top, 0px); }
+.yrf-in { width: min(100%, 560px); height: 100%; min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.yrf .rtop .eyebrow { color: color-mix(in srgb, var(--gold) 72%, var(--fg)); }
+.yrpos { font-family: var(--font-ui); font-size: .85rem; color: var(--muted); }
+.yrcard { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: center; padding: 24px 20px; border-radius: 20px; cursor: pointer; outline: none;
+  background: linear-gradient(180deg, var(--yr-sky), var(--surface) 55%); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.yrcard:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.yrbody { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.yrbody p { margin: 0; }
+.yrcard.fwd .yrbody { animation: yrin .32s var(--ease) both; }
+.yrcard.bwd .yrbody { animation: yrback .32s var(--ease) both; }
+@keyframes yrin { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes yrback { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .yrcard .yrbody { animation: none !important; } }
+
+.yrhead { display: grid; gap: 8px; justify-items: center; }
+.yrhead h2 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.3rem); }
+.yrlead { font-size: 1.15rem; line-height: 1.5; max-width: 34ch; }
+.yrpriv { max-width: 34ch; }
+.yric { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: var(--gold); background: color-mix(in srgb, var(--yr-sun) 14%, var(--surface)); }
+.yric svg { width: 34px; height: 34px; }
+.yric.yrflame svg { width: 38px; height: 38px; }
+.yrbig { display: grid; gap: 2px; justify-items: center; }
+.yrbig b { font-family: var(--font-display); font-size: clamp(3.2rem, 2.6rem + 3vw, 4.4rem); line-height: 1; color: var(--fg); }
+.yrbig span { font-family: var(--font-ui); font-size: 1.05rem; color: var(--muted); max-width: 30ch; }
+.yrsoft { font-style: italic; color: var(--muted); max-width: 34ch; }
+.yrsub { font-family: var(--font-ui); color: var(--muted); }
+.yrfav { font-family: var(--font-ui); font-weight: 700; }
+.yrlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-family: var(--font-ui); font-size: 1.02rem; }
+.yrlist li::before { content: "✦ "; color: var(--gold); }
+.yrchips { justify-content: center; }
+.yrchip { cursor: default; }
+.yrchip:hover { border-color: var(--line); color: inherit; }
+.yrsaints { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.yrsaints .sg { overflow-wrap: anywhere; }
+.yrorns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 320px; }
+.yrverse { margin: 0; font-style: italic; font-size: 1.2rem; line-height: 1.55; max-width: 32ch; }
+.yrref { font-family: var(--font-ui); color: var(--muted); }
+.yracts { justify-content: center; }
+.yracts .qnext, .yracts .ghost { min-height: 44px; }
+
+/* days by month: one hue, thin bars from the baseline */
+.yrmonths { margin: 0; width: 100%; max-width: 340px; display: grid; gap: 6px; }
+.yrbars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; height: 92px; align-items: end; }
+.yrb { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; gap: 4px; justify-items: center; }
+.yrb i { align-self: end; width: min(14px, 100%); border-radius: 4px 4px 1px 1px; background: color-mix(in srgb, var(--yr-sun) 55%, var(--surface)); }
+.yrb.top i { background: var(--yr-sun); }
+.yrb small { font-family: var(--font-ui); font-size: .7rem; color: var(--muted); }
+
+.yrf .rnav .qnext { flex: 1; }
+@media print { .yrf, .yrtoday { display: none; } }
+.yryear { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: .2em; color: var(--gold); line-height: 1; margin-top: 4px; }
+.y-open .yrhead h2 { font-size: clamp(2rem, 1.5rem + 2.4vw, 2.6rem); }
+.yric svg.gico { width: 34px; height: 34px; padding: 0; border-radius: 0; background: none; color: inherit; }
+@media (min-height: 860px) and (min-width: 700px) { .yrf { align-items: center; } .yrf-in { height: min(100%, 760px); } }

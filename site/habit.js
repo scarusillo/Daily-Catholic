@@ -460,6 +460,7 @@
           <details class="gfoot"><summary>${X("How days are counted", "Cómo se cuentan los días")}</summary><p>${esc(restText(s))}</p></details>
         </section>
 
+        ${window.BPM_RECAP?.meRow() || ""}
         <div id="acctinvite" hidden></div>
 
         <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div>

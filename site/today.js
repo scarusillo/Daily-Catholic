@@ -144,6 +144,7 @@
       ${window.BPM_SEASON?.banner(SI) || ""}
       <section class="start" id="start"></section>
       </div><div class="tcol">
+      ${window.BPM_RECAP?.todayCard() || ""}
       ${window.BPM_NATIVITY?.slot() || ""}
       ${feat ? `<section class="tcard" aria-label="${esc(X("Today's game", "El juego de hoy"))}">
         <span class="eyebrow">${X("Today's game", "El juego de hoy")}</span>
