@@ -2162,9 +2162,9 @@
     crossword: () => X("A little crossword of Bible and Church words, new each day.", "Un pequeño crucigrama de palabras de la Biblia y de la Iglesia, nuevo cada día."),
   };
   const GAMES = ALL.map((id) => ({ id, lead: MAIN.includes(id), get name() { return NAMES[id](); }, get desc() { return DESC[id](); } }));
-  // One of the three lead games is the day's headline, in turn through the week, so there is one clear thing to play.
-  // Decided by the date alone: the same for everyone.
-  const WEEK = ["pilgrim", "loaves", "links", "loaves", "pilgrim", "links", "loaves"];
+  // One game is the day's headline, in turn through the week (Sunday first), so there is one clear thing to play.
+  // The crossword leads on Monday (easy grid) and Friday (medium), never on the hard Saturday. Same for everyone.
+  const WEEK = ["pilgrim", "crossword", "links", "loaves", "picture", "crossword", "loaves"];
   const featured = (dk = dayKey()) => GAMES.find((g) => g.id === WEEK[DOW(dk)]);
   // today's result in two or three words, for the game's card
   function resultLine(id) {
