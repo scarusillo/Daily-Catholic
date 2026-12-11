@@ -2,6 +2,8 @@
 
   python3 scripts/crossword/build.py            build public/data/crossword.json and crossword_es.json
   python3 scripts/crossword/build.py --check    only check the word lists (links, quotes)
+  python3 scripts/crossword/build.py --propose en nativity [kids]
+                                                the best grids for one feast, to choose one and pin it
 
 Word lists (scripts/crossword/*.txt), one clue per line:  WORD | clue | link | flags
   link   a Bible reference ("mat 5:13") or a person ("@peter"); checked against public/data
@@ -82,10 +84,13 @@ def board(word):
 QUOTE = re.compile(r"(?:^|(?<=[\s(]))'(.+?)'(?=[\s),.:;!?]|$)")
 
 
-def load(name, lang):
-    """word -> {"shown", "clues": [[clue, link]], "hard", "kids"}; problems are collected, not raised."""
+def load(name, lang, lines=None):
+    """word -> {"shown", "clues": [[clue, link]], "hard", "kids"}; problems are collected, not raised.
+    lines: [(line number, text)] when the words are one section of a file (the feast lists), else the whole file."""
     words, problems = {}, []
-    for n, line in enumerate((HERE / name).read_text(encoding="utf-8").splitlines(), 1):
+    if lines is None:
+        lines = list(enumerate((HERE / name).read_text(encoding="utf-8").splitlines(), 1))
+    for n, line in lines:
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         parts = [p.strip() for p in line.split("|")]
@@ -124,6 +129,8 @@ def load(name, lang):
         e["clues"].append([clue, link])
         e["hard"] |= "h" in flags
         e["kids"] |= "k" in flags
+        if "c" in flags:  # a feast's core word (feasts_<lang>.txt): the ones that make the grid read as that feast's
+            e["core"] = True
     return words, problems
 
 
@@ -350,8 +357,15 @@ def acceptable(rows, words):
     return True
 
 
-def choose_clues(rows, words, salt):
-    """One clue for each answer; where a word has several, the choice keeps two clues from quoting one verse."""
+def mentions(clue, w):
+    """Whether a clue names the answer w (or a plural or longer form of it), as the word lists' own check reads it."""
+    a = norm(w)
+    return any(cw in (a, a + "s", a + "es") or (len(a) >= 4 and cw.startswith(a)) for cw in norm(clue.replace("___", " ")).split())
+
+
+def choose_clues(rows, words, salt, strict=False):
+    """One clue for each answer; where a word has several, the choice keeps two clues from quoting one verse.
+    strict (the feast grids): no clue may name another answer of the same grid either."""
     es = entries(rows)
     R = random.Random(salt)
     for _ in range(30):
@@ -363,6 +377,8 @@ def choose_clues(rows, words, salt):
             for c in opts:
                 ref = c[1]
                 if ref and not ref.startswith("@") and ref in refs:
+                    continue
+                if strict and any(mentions(c[0], o) for o in es if o != w):
                     continue
                 got = c
                 break
@@ -451,8 +467,227 @@ def pack(words, pools):
 
 KIDS_WANT = 380
 
+# ---------- the great feasts ----------
+# On these days (the calendar's ids: public/data/calendar.json decides the dates, every year) the game shows a grid
+# of its own, built from the feast's theme words (feasts_<lang>.txt) and filled out with the everyday list.
+FEASTS = ("nativity", "holy_family", "mother_of_god", "epiphany", "baptism_of_lord", "bvm_guadalupe", "bvm_immaculate",
+          "easter_sunday", "pentecost", "assumption", "all_saints")
+FEAST_MIN = {"": 4, "kids": 3}  # at least this many theme answers in a found grid (3 in one chosen by hand)
+
+
+PINNED = {}  # (file, feast, kind) -> the grid chosen by hand from the proposals (a line "= ROWS" in the section)
+
+
+def pinned_grid(rows, theme, fill, seed):
+    """A grid chosen by hand: every answer must be a theme or everyday word, and the clues are chosen as for the others."""
+    words = {w: v for w, v in fill.items() if not v["hard"]}
+    for w, v in theme.items():
+        words[w] = {**v, "theme": True}
+    shape = tuple("".join("#" if ch == "#" else "." for ch in r) for r in rows)
+    if shape not in [tuple(s.split()) for s in OPEN_SHAPES + OPEN8_SHAPES + KIDS_SHAPES] and shape not in variants(OPEN_SHAPES + OPEN8_SHAPES + KIDS_SHAPES):
+        return None, "not one of the open shapes"
+    missing = [w for w in entries(rows) if w not in words]
+    if missing:
+        return None, f"not in the word lists: {missing}"
+    if not acceptable(rows, words):
+        return None, "an answer twice, or inside another"
+    clues = choose_clues(rows, words, seed, strict=True)
+    if not clues:
+        return None, "no clues that keep clear of each other"
+    es = entries(rows)
+    return {"g": "|".join(rows), "a": [[words[w]["shown"], *clues[w]] for w in es]}, sum(1 for w in es if words[w].get("theme"))
+
+
+def load_feasts(lang):
+    """feasts_<lang>.txt: sections [feast] and [feast kids] -> {(feast, "" | "kids"): words}, problems."""
+    name = f"feasts_{lang}.txt"
+    path = HERE / name
+    if not path.exists():
+        return {}, []
+    sections, cur = {}, None
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        m = re.match(r"^\[(\w+)(?: (kids))?\]$", line.strip())
+        if m:
+            cur = (m.group(1), m.group(2) or "")
+            sections.setdefault(cur, [])
+        elif cur and line.startswith("="):
+            PINNED[(path.name, *cur)] = tuple(line[1:].strip().split("|"))
+        elif cur:
+            sections[cur].append((n, line))
+    out, problems = {}, []
+    for key, lines in sections.items():
+        if key[0] not in FEASTS:
+            problems.append(f"{name}: unknown feast [{key[0]}]")
+            continue
+        out[key], p = load(name, lang, lines)
+        problems += p
+    return out, problems
+
+
+def feast_grid(theme, fill, shape_list, seed, budget=1500, keep=0):
+    """The feast's grid: theme words are placed first, as many as fit (a small search over each shape that keeps
+    every other slot fillable), then the rest is filled from the everyday list. Theme clues win over the everyday
+    ones. Returns ({"g": rows, "a": [[shown, clue, link], ...]} with the answers in build order, theme count)."""
+    words = {w: v for w, v in fill.items() if not v["hard"]}
+    for w, v in theme.items():
+        words[w] = {**v, "theme": True}
+    R = random.Random(seed)
+    F = Filler(sorted(words))
+    weight = lambda w: 60.0 if words[w].get("theme") else (0.2 if words[w].get("verse") else 1.0)
+    by_len = defaultdict(list)
+    for w in sorted(theme):
+        by_len[len(w)].append(w)
+    best, best_score = None, None
+    found, seen = [], set()
+    for si, shape in enumerate(shape_list):
+        sl = sorted(slots(shape), key=lambda s: -len(s))
+        grid, used, nodes = {}, [], [0]
+        pool = {k: sorted(v, key=lambda w: (not theme[w].get("core"), R.random())) for k, v in by_len.items()}
+
+        def open_ok():
+            for s in sl:
+                if all(rc in grid for rc in s):
+                    continue
+                if not any(w not in used for w in F.candidates(s, grid)):
+                    return False
+            return True
+
+        def finish(count):
+            nonlocal best, best_score
+            if best_score and count < best_score[0] and not keep:
+                return  # count: theme words placed, the core ones counted twice
+            for _ in range(3):
+                rows = F.fill(shape, R, weight, budget=3000, branch=40, pre=dict(grid))
+                if rows and acceptable(rows, words):
+                    break
+            else:
+                return
+            es = entries(rows)
+            clues = choose_clues(rows, words, f"{seed}:{si}:{nodes[0]}", strict=True)
+            if not clues:
+                return
+            n = sum(1 for w in es if words[w].get("theme"))
+            core = sum(1 for w in es if words[w].get("core"))
+            score = (n + core, n * 10 // len(es), -sum(1 for w in es if words[w].get("verse")))
+            if keep and rows not in seen:
+                seen.add(rows)
+                found.append((score, rows, clues))
+            if core < 2:
+                return
+            if best_score is None or score > best_score:
+                best, best_score = (rows, clues), score
+
+        def go(i, count):
+            nodes[0] += 1
+            if nodes[0] > budget or (best_score and not keep and count + 2 * (len(sl) - i) < best_score[0]):
+                return
+            if i == len(sl):
+                finish(count)
+                return
+            s = sl[i]
+            if all(rc in grid for rc in s):
+                w = "".join(grid[rc] for rc in s)
+                return go(i + 1, count + (1 + bool(theme[w].get("core")) if w in theme else 0))
+            for w in pool.get(len(s), ()):
+                if w in used or any(w in u or u in w for u in used) or any(grid.get(rc, ch) != ch for rc, ch in zip(s, w)):
+                    continue
+                placed = [rc for rc in s if rc not in grid]
+                for rc, ch in zip(s, w):
+                    grid[rc] = ch
+                used.append(w)
+                if open_ok():
+                    go(i + 1, count + 1 + bool(theme[w].get("core")))
+                used.pop()
+                for rc in placed:
+                    del grid[rc]
+            go(i + 1, count)
+
+        # each choice for the longest slot gets a search of its own, so that one choice cannot use up the budget
+        for w in [*pool.get(len(sl[0]), ()), None]:
+            nodes[0] = 0
+            if w is None:
+                go(1, 0)
+                continue
+            for rc, ch in zip(sl[0], w):
+                grid[rc] = ch
+            used.append(w)
+            if open_ok():
+                go(1, 1 + bool(theme[w].get("core")))
+            used.pop()
+            grid.clear()
+    if keep:
+        found.sort(key=lambda x: x[0], reverse=True)
+        return [(s, r, c) for s, r, c in found[:keep]]
+    if not best:
+        return None, 0
+    rows, clues = best
+    n = sum(1 for w in entries(rows) if words[w].get("theme"))
+    return {"g": "|".join(rows), "a": [[words[w]["shown"], *clues[w]] for w in entries(rows)]}, n
+
+
+def feast_pools(lang, main_words, kid_words):
+    """{"f": {feast: grid}, "fk": {feast: Kids grid}} for one language."""
+    lists, problems = load_feasts(lang)
+    for p in problems:
+        print("  ", p)
+    if problems:
+        sys.exit(1)
+    out = {"f": {}, "fk": {}}
+    failed = False
+    for (feast, kind), theme in sorted(lists.items()):
+        kids = kind == "kids"
+        fill = kid_words if kids else main_words
+        # every open shape, the Kids ones too: the more shapes, the more theme words fit together
+        shape_list = variants(OPEN_SHAPES) + variants(OPEN8_SHAPES) + variants(KIDS_SHAPES)
+        seed = f"feast-{lang}-{feast}-{kind or 'std'}"
+        pin = PINNED.get((f"feasts_{lang}.txt", feast, kind))
+        if pin:
+            grid, n = pinned_grid(pin, theme, fill, seed)
+            if not grid:
+                print(f"   {lang} {feast} {kind}: the chosen grid {'|'.join(pin)}: {n}")
+                failed = True
+                continue
+        else:
+            grid, n = feast_grid(theme, fill, shape_list, seed)
+        need = 3 if pin else FEAST_MIN[kind]
+        if not grid or n < need:
+            print(f"   {lang} {feast} {kind}: no grid with {need} theme answers (best {n})")
+            failed = True
+            continue
+        out["fk" if kids else "f"][feast] = grid
+        print(f"{lang} {feast:16} {kind or 'std':4} {n} theme  {grid['g']}")
+    if failed:
+        sys.exit(1)
+    return out
+
+
+def propose(lang, feast, kind):
+    """Prints the best grids the search finds for one feast, for a person to choose one and pin it ("= ROWS")."""
+    main_words, _ = load(f"{lang}.txt", lang)
+    if (HERE / f"verses_{lang}.txt").exists():
+        for k, v in load(f"verses_{lang}.txt", lang)[0].items():
+            v["verse"] = True
+            main_words.setdefault(k, v)
+    kid_words = load(f"kids_{lang}.txt", lang)[0]
+    theme = load_feasts(lang)[0][(feast, kind)]
+    fill = kid_words if kind else main_words
+    shapes_ = variants(OPEN_SHAPES) + variants(OPEN8_SHAPES) + variants(KIDS_SHAPES)
+    shown = set()
+    for score, rows, clues in feast_grid(theme, fill, shapes_, f"feast-{lang}-{feast}-{kind or 'std'}", keep=4000):
+        key = frozenset(w for w in entries(rows) if w in theme)
+        if key in shown or len(shown) >= 12:
+            continue
+        shown.add(key)
+        print(f"\n= {'|'.join(rows)}   score {score}")
+        for w in entries(rows):
+            mark = "**" if theme.get(w, {}).get("core") else "* " if w in theme else "  "
+            print(f"   {mark} {w:6} {clues[w][0]}  [{clues[w][1]}]")
+
 
 def main():
+    if "--propose" in sys.argv:  # --propose en nativity [kids]
+        a = sys.argv[sys.argv.index("--propose") + 1:]
+        return propose(a[0], a[1], "kids" if "kids" in a[2:] else "")
     check_only = "--check" in sys.argv
     report = []
     bad = False
@@ -476,6 +711,12 @@ def main():
                 print("  ", p)
             bad |= bool(problems)
             report.append(f"{name}: {len(w)} words")
+        fl, fp = load_feasts(lang)
+        for p in fp:
+            print("  ", p)
+        bad |= bool(fp)
+        if fl:
+            report.append(f"feasts_{lang}.txt: {len(fl)} lists, {sum(len(v) for v in fl.values())} words")
     print("\n".join(report))
     if bad:
         print("word list problems above")
@@ -516,6 +757,7 @@ def main():
             out["k"] = ["|".join(r) + "/" + ci for r, ci in pools["k"]]
         else:
             out = pack(words, pools)
+        out.update(feast_pools(lang, lists[(lang, "")], lists.get((lang, "kids_"), {})))
         (DATA / ("crossword.json" if lang == "en" else "crossword_es.json")).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         top = sorted(uses.items(), key=lambda x: -x[1])[:12]
         print(f"{lang}: {len(out['words'])} words used; most used {top}")

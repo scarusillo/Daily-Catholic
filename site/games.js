@@ -132,7 +132,7 @@
   const cardSub = (dk) => `#${dayIndex(dk) + 1} · ${new Date(dk + "T12:00").toLocaleDateString(window.I18N?.locale(), { month: "long", day: "numeric", year: "numeric" })}`;
 
   /* ---------- data ---------- */
-  let THEMES = null, THEMES_ES = null, PLACES = null, PLACES_ES = null, GEO = null, CUR = null, FAME = null, threadsAbort = null;
+  let THEMES = null, THEMES_ES = null, PLACES = null, PLACES_ES = null, GEO = null, CUR = null, FAME = null, FEAST = null, threadsAbort = null;
   // Spanish place names, notes and questions (places_es.json) are laid over the English data for display only,
   // field by field; which place and which event is picked never depends on the language
   const esPlace = (pl) => { const o = ES() && PLACES_ES?.[pl.id]; return o ? { ...pl, name: o.name || pl.name, note: o.note || pl.note } : pl; };
@@ -143,13 +143,37 @@
   function ready() {
     return (readying ??= (async () => {
       const J = C().getJSON;
-      [CUR, THEMES, THEMES_ES, PLACES, GEO, PLACES_ES] = await Promise.all([
+      [CUR, THEMES, THEMES_ES, PLACES, GEO, PLACES_ES, FEAST] = await Promise.all([
         J("data/games.json").catch(() => ({ people: { a: [], b: [] }, short: {}, places: { a: [], b: [] }, labels: { near: [], wide: [] }, loaves: {}, kids: {}, pictures: {}, accents: {} })),
         J("data/themes.json"), J("data/themes_es.json").catch(() => ({})), J("data/places.json"), J("data/geo.json"), J("data/places_es.json").catch(() => ({})),
+        // the great feasts (feasts.json), and the calendar that says which day is one
+        J("data/feasts.json").catch(() => ({})), Promise.resolve(window.BPM_SEASON?.ready?.()).catch(() => null),
       ]);
       FAME = new Map([...CUR.people.b.map((id) => [id, 2]), ...CUR.people.a.map((id) => [id, 1])]);
     })().catch((e) => { readying = null; throw e; }));
   }
+  /* The great feasts (Christmas, Epiphany, Easter, Our Lady's feasts...): the calendar says which day is one, every
+     year, and on it Scripture Squares shows the feast's own grid and Five Loaves draws the feast's word (feasts.json).
+     The same for everyone that day. The other games stay as they are, so no other day's puzzles move. */
+  const feasts = new Map();
+  function feastOf(dk) {
+    if (!FEAST) return null;
+    if (!feasts.has(dk)) { let id = null; try { id = window.BPM_SEASON?.info(dk)?.feast?.id || null; } catch { /* no calendar */ } feasts.set(dk, id && FEAST[id] ? id : null); }
+    return feasts.get(dk);
+  }
+  // the badge a game wears on a feast when its puzzle is the feast's: "Christmas puzzle", "Juego de Navidad"
+  function feastFor(id, dk) {
+    const f = feastOf(dk); if (!f) return null;
+    const kids = kidsOn(), F = FEAST[f];
+    let on = false;
+    try {
+      if (id === "crossword") { const D = ES() ? XW_ES || XW : XW; on = !D || !!D[kids ? "fk" : "f"]?.[f]; }
+      else if (id === "loaves") on = !!F[kids ? "kloaves" : "loaves"]?.[lang()]?.length;
+    } catch { on = false; }
+    return on ? X(F.label.en, F.label.es) : null;
+  }
+  const FEAST_ICON = '<path d="M12 3.500l2.200 5.300 5.300 2.200-5.300 2.200L12 18.500l-2.200-5.300L4.500 11l5.300-2.200z"/>';
+  const feastBadge = (id, dk) => { const t = feastFor(id, dk); return t ? `<p class="gfeast">${svg(FEAST_ICON, "gfi")}<span>${esc(t)}</span></p>` : ""; };
   // 1 = known to almost anyone, 2 = known to most churchgoers, 3 = everyone else
   const fame = (id) => FAME?.get(id) || 3;
   const placeFame = (id) => (CUR.places.a.includes(id) ? 1 : CUR.places.b.includes(id) ? 2 : 3);
@@ -306,8 +330,8 @@
     if (onScreen?.root?.isConnected) mount(onScreen.view, onScreen.root);
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-tier]"); if (b) { e.preventDefault(); setTier(b.dataset.tier === "kids"); } });
-  // the header every game shares: back, name, number and difficulty, stats and help
-  const head = (id, dk = dayKey()) => `<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="gbk" aria-hidden="true">‹</span><span class="gbkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
+  // the header every game shares: back, name, number and difficulty, stats and help (on a great feast, its badge above)
+  const head = (id, dk = dayKey()) => `${feastBadge(id, dk)}<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="gbk" aria-hidden="true">‹</span><span class="gbkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
     <span class="gnum"><span class="gno">#${dayIndex(dk) + 1} · </span><button class="glvl ${kidsOn() ? "lk" : `l${levelOf(dk)}`}" data-act="level" aria-label="${esc(X(`Level: ${tierName(dk)}. Change level`, `Nivel: ${tierName(dk)}. Cambiar nivel`))}">${esc(tierName(dk))}<span class="gcaret" aria-hidden="true">▾</span></button></span>
     ${TALLY[id] ? `<button class="gbtn" data-act="stats" aria-label="${X("Statistics", "Estadísticas")}">${svg(ICON.stats)}</button>` : ""}${RULES[id] ? `<button class="gbtn" data-act="help" aria-label="${X("How to play", "Cómo se juega")}">${svg(ICON.help)}</button>` : ""}</div>`;
   // wires the header buttons; shows the rules once, the first time a game is opened unplayed
@@ -1295,6 +1319,14 @@
   /* The word of the day. Only words chosen by hand may be the answer (no plurals, no verb forms, nothing odd), in three
      lists by difficulty; each list is walked in its own fixed shuffled order. A word another of today's games hides is passed over. */
   function loavesAnswer(W, l, dk) {
+    /* On a great feast the word is the feast's: its own short list (feasts.json), one word a year, so the feast does not
+       repeat its word in the years nearby; a word the day's other games hide, or the feast's crossword at this level holds, is passed over. */
+    const f = feastOf(dk), fl = f && FEAST[f][kidsOn() ? "kloaves" : "loaves"]?.[l];
+    if (fl?.length) {
+      const avoid = dayWords(dk), D = l === "es" ? XW_ES : XW, y = +dk.slice(0, 4);
+      for (const g of [D?.[kidsOn() ? "fk" : "f"]?.[f]]) if (g) for (const w of xwSlots(g.g.split("|"))) avoid.add(w.cells.map((x) => g.g.replace(/\|/g, "")[x]).join(""));
+      for (let i = 0; i < fl.length; i++) { const x = fl[mod(y + i, fl.length)]; if (W.valid.includes(x.w) && !avoid.has(x.w)) return { ...x, shown: x.shown || x.w, person: null, feast: f }; }
+    }
     if (kidsOn()) {
       // the Kids word: a short list of words a child knows, each with its own clue; the accents come from the word list
       const kids = (CUR.kids?.loaves?.[l] || []).filter((x) => W.valid.includes(x.w));
@@ -1320,6 +1352,7 @@
     let W;
     if (es) { WORDLE_ES ??= await C().getJSON("data/wordle_es.json").catch(() => null); W = WORDLE_ES; }
     if (!W) { WORDLE ??= await C().getJSON("data/wordle.json"); W = WORDLE; }
+    if (feastOf(dayKey())) await xwData(es).catch(() => null); // a feast's word keeps clear of the feast's crossword
     if (mine !== mountId) return; // another view was opened while the words loaded
     const spanish = W === WORDLE_ES;
     const VALID = new Set(W.valid);
@@ -1893,6 +1926,14 @@
   // the day's puzzle for a level: Kids walks its own pool day by day; the other levels each walk theirs
   function buildCrossword(dk, D, kids) {
     if (!D) return null;
+    // a great feast has its own grid (and a Kids one), the clues written in with it
+    const f = feastOf(dk), fx = f && D[kids ? "fk" : "f"]?.[f];
+    if (fx) {
+      const rows = fx.g.split("|"), n = rows.length, slots = xwSlots(rows);
+      slots.forEach((s, i) => { const [shown, clue, link] = fx.a[i] || []; s.ans = s.cells.map((x) => rows[Math.floor(x / n)][x % n]).join(""); s.clue = clue || ""; s.link = link || ""; s.shown = shown || s.ans; });
+      slots.sort((a, b) => (a.dir === b.dir ? a.num - b.num : a.dir === "a" ? -1 : 1));
+      return { dk, n, rows, sol: rows.join(""), slots, id: `${kids ? "fk" : "f"}.${f}`, feast: f };
+    }
     const pool = D[kids ? "k" : `l${levelOf(dk)}`] || [];
     if (!pool.length) return null;
     const at = kids ? mod(dayIndex(dk), pool.length) : mod(turn(dk), pool.length);
@@ -2185,9 +2226,10 @@
     const doneN = LEAD.filter(playedToday).length, allFive = ALL.every(playedToday);
     const card = (g) => {
       const done = playedToday(g.id), s = streak(g.id);
+      let fe;
       return `<button class="gcard g-${g.id}${g.lead ? " lead" : ""}${done ? " done" : ""}${g === feat && !done ? " featured" : ""}" data-go="${g.id}" aria-label="${esc(g.name)}. ${done ? esc(resultLine(g.id)) : X("Ready to play", "Listo para jugar")}">
         <span class="gbadge">${svg(GAME_ICONS[g.id])}${done ? `<i class="gtick">${svg(ICON.check)}</i>` : ""}</span>
-        <span class="gtext"><span class="gname">${esc(g.name)}${g === feat && !done ? `<em>${X("Today's pick", "El de hoy")}</em>` : ""}</span><span class="gdesc">${done ? esc(resultLine(g.id)) : esc(g.desc)}</span>${s >= 2 ? `<span class="gstreak">${X(`${s} days in a row`, `${s} días seguidos`)}</span>` : ""}</span>
+        <span class="gtext"><span class="gname">${esc(g.name)}${g === feat && !done ? `<em>${X("Today's pick", "El de hoy")}</em>` : ""}${(fe = feastFor(g.id, dk)) ? `<em class="gfe">${svg(FEAST_ICON, "gfi")}${esc(fe)}</em>` : ""}</span><span class="gdesc">${done ? esc(resultLine(g.id)) : esc(g.desc)}</span>${s >= 2 ? `<span class="gstreak">${X(`${s} days in a row`, `${s} días seguidos`)}</span>` : ""}</span>
         <span class="ggo" aria-hidden="true">${done ? "" : "›"}</span></button>`;
     };
     const weekday = new Date().toLocaleDateString(window.I18N?.locale(), { weekday: "long" });
@@ -2215,7 +2257,12 @@
     threadsAbort?.abort(); loavesAbort?.abort(); xwAbort?.abort(); root.onclick = null; closeSheet();
     for (const ro of watched.splice(0)) ro.disconnect();
     try {
-      if (view === "play") return renderHub(root);
+      if (view === "play") {
+        renderHub(root);
+        // the feast badges need the shared data; the hub is drawn again once it is in
+        if (!FEAST) ready().then(() => { if (mine === mountId && FEAST && feastOf(dayKey())) renderHub(root); }).catch(() => {});
+        return;
+      }
       const render = { threads: renderThreads, links: renderLinks, loaves: renderLoaves, pilgrim: renderPilgrimage, tap: renderTap, picture: renderPicture, crossword: renderCrossword }[view];
       if (!render) return;
       if (!CUR || (view === "pilgrim")) root.innerHTML = skeleton(view === "tap" || view === "picture" ? "map" : view === "loaves" || view === "crossword" ? "grid" : "tiles");
@@ -2234,8 +2281,9 @@
   const loaded = (f) => (...a) => (CUR && THEMES && PLACES ? f(...a) : null);
   window.BPM_GAMES = { mount, playedToday, streak, GAMES, dayKey, featured, icon: (id) => svg(GAME_ICONS[id] || "", "gico"), onMap: (p) => inBox(p, EXTENTS.wide.box),
     _score: scoreGuess, _pilgrim: loaded((d) => pickPilgrim(d)), _build: { threads: loaded(buildThreads), links: loaded(buildLinks), tap: loaded(buildTap), picture: loaded(buildPicture) },
-    _crossword: async (dk, l = "en", kids = false) => { const D = await C().getJSON(l === "es" ? "data/crossword_es.json" : "data/crossword.json"); const p = buildCrossword(dk, D, kids); return p && { id: p.id, rows: p.rows, slots: p.slots.map(({ num, dir, ans, clue, link }) => ({ num, dir, ans, clue, link })) }; },
+    _feast: async (dk) => { await ready(); return feastOf(dk); },
+    _crossword: async (dk, l = "en", kids = false) => { await ready(); const D = await C().getJSON(l === "es" ? "data/crossword_es.json" : "data/crossword.json"); const p = buildCrossword(dk, D, kids); return p && { id: p.id, rows: p.rows, slots: p.slots.map(({ num, dir, ans, clue, link }) => ({ num, dir, ans, clue, link })) }; },
     _tapScore: tapScore, _kids: kidsOn, _picName: (k) => picName(k),
     _ready: ready, _level: levelOf, _fame: (id) => fame(id), _names: loaded(allNames), _spot: loaded(pilgrimSpot), _dayWords: loaded(dayWords),
-    _loaves: async (dk, l) => { await ready(); const W = await C().getJSON(l === "es" ? "data/wordle_es.json" : "data/wordle.json"); return loavesAnswer(W, l, dk); } };
+    _loaves: async (dk, l) => { await ready(); await xwData(l === "es").catch(() => null); const W = await C().getJSON(l === "es" ? "data/wordle_es.json" : "data/wordle.json"); return loavesAnswer(W, l, dk); } };
 })();
