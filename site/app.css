@@ -1138,3 +1138,18 @@ main > #view-map, main > #view-canon { max-width: 1180px; }
 .welcomex figcaption { display: none; }
 a.stamp { text-decoration: none; color: var(--fg); }
 .allbooks summary { cursor: pointer; margin: 4px 0 8px; }
+
+/* ---------- Start the year with Scripture (Dec 26 to Jan 31): a card on Today, highlighted plans ---------- */
+.nycard { gap: 0; padding: var(--s3) 0 4px; border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); background: color-mix(in srgb, var(--gold) 5%, var(--surface)); }
+.nycard > .eyebrow, .nycard > h2, .nycard > .nylede { padding-inline: var(--s4); }
+.nycard > .eyebrow { color: color-mix(in srgb, var(--gold) 72%, var(--fg)); }
+.nycard > h2 { font-size: 1.15rem; margin: 2px 0 4px; }
+.nycard > .nylede { margin: 0 0 8px; color: var(--muted); font-family: var(--font-ui); font-size: .9rem; line-height: 1.4; }
+.nycard .rowlink { padding-block: 10px; }
+.nycard .playpill { padding: 6px 14px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-family: var(--font-ui); font-weight: 700; font-size: .88rem; white-space: nowrap; }
+.nycard .playpill.on { background: color-mix(in srgb, var(--gold) 16%, var(--surface)); color: color-mix(in srgb, var(--gold) 72%, var(--fg)); }
+.nycard .playpill.done { background: color-mix(in srgb, var(--good) 15%, var(--surface)); color: var(--good); }
+.nyplans { display: grid; gap: 8px; }
+.journey .nyat { margin: 0; color: var(--muted); font-family: var(--font-ui); font-size: .92rem; }
+.journey .nygo { justify-self: start; }
+.journey .step { scroll-margin-top: 112px; }
