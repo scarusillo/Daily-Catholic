@@ -8,7 +8,7 @@ square in an answer; all white squares connected; no answer twice, none inside a
 word lists (scripts/crossword/*.txt) and in the file's own words, with a clue and a valid link; the same grid
 never twice in a pool. The feast grids (keys f and fk, one per feast id) the same way, their answers from the
 feast's own list or the everyday one, each with its clue and link inline, no verse quoted twice in a grid, and
-no clue naming another answer of its grid. Exits 1 on any problem.
+no clue naming another answer of its grid, none the same as an everyday grid. Exits 1 on any problem.
 """
 import json
 import re
@@ -113,6 +113,7 @@ def main():
                 for e in errs:
                     print(f"{where}: {e}")
                 problems += len(errs)
+        everyday = {item.partition("/")[0] for pool in ("l1", "l2", "l3", "k") for item in d.get(pool, [])}
         for pool, kind in (("f", ""), ("fk", "kids")):
             fd = d.get(pool, {})
             counts[pool] = len(fd)
@@ -123,6 +124,8 @@ def main():
                     errs.append("not one of the feasts")
                 rows = item.get("g", "").split("|")
                 errs += check_grid(rows, lang)
+                if item.get("g") in everyday:
+                    errs.append("the same grid as an everyday puzzle")
                 if not errs:
                     es = B.entries(tuple(rows))
                     theme = feasts.get((feast, kind), {})
