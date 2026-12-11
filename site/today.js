@@ -144,7 +144,7 @@
       ${window.BPM_SEASON?.banner(SI) || ""}
       <section class="start" id="start"></section>
       </div><div class="tcol">
-
+      ${window.BPM_NATIVITY?.slot() || ""}
       ${feat ? `<section class="tcard" aria-label="${esc(X("Today's game", "El juego de hoy"))}">
         <span class="eyebrow">${X("Today's game", "El juego de hoy")}</span>
         <button class="featgame" data-go="${feat.id}" style="--gc:${GCOL[feat.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(feat.id)}</span>
@@ -182,6 +182,7 @@
       <section class="tsec" id="inbox" hidden></section>
     </div></div>`;
     drawStart($("#start", root));
+    window.BPM_NATIVITY?.mount(root);
     $("#hshare", root)?.addEventListener("click", () => shareDay());
     if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
     root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));

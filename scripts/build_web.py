@@ -37,7 +37,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "data").mkdir(parents=True)
-    for f in ("favicon.svg", "og.png", "app.js", "app.css", "games.css", "share.css", "account.css", "season.css", "jesse.css", "config.js", "count.js", "i18n.js", "habit.js", "season.js", "jesse.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js"):
+    for f in ("favicon.svg", "og.png", "app.js", "app.css", "games.css", "share.css", "account.css", "season.css", "jesse.css", "nativity.css", "config.js", "count.js", "i18n.js", "habit.js", "season.js", "jesse.js", "share.js", "nativity.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js"):
         shutil.copy(SITE / f, DIST / f)
     shutil.copytree(DATA, DIST / "data", dirs_exist_ok=True)
     # Optional accounts: until infra/accounts.tf is applied, "api/config" is this placeholder, so the app quietly
@@ -103,7 +103,7 @@ def main():
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
     }, indent=1), encoding="utf-8")
-    files = ["./", "index.html", "app.js", "app.css", "games.css", "share.css", "account.css", "season.css", "jesse.css", "config.js", "count.js", "i18n.js", "habit.js", "season.js", "jesse.js", "share.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js", "manifest.webmanifest", "icon-192.png", "favicon.svg"] + \
+    files = ["./", "index.html", "app.js", "app.css", "games.css", "share.css", "account.css", "season.css", "jesse.css", "nativity.css", "config.js", "count.js", "i18n.js", "habit.js", "season.js", "jesse.js", "share.js", "nativity.js", "games.js", "today.js", "parish.js", "pray.js", "about.js", "account.js", "manifest.webmanifest", "icon-192.png", "favicon.svg"] + \
             [f"data/{f.relative_to(DATA).as_posix()}" for f in DATA.rglob("*.json") if f.relative_to(DATA).parts[0] != "churches"] + ["vendor/d3.min.js"] + [f"vendor/fonts/{f.name}" for f in sorted((SITE / "vendor/fonts").iterdir())]
     version = str(int(max(p.stat().st_mtime for p in DIST.rglob("*") if p.is_file())))
     (DIST / "sw.js").write_text(f"""// Offline support: cache the app shell and data; refresh in the background.
