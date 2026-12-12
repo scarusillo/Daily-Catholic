@@ -466,9 +466,9 @@
         <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div>
           <p class="callegend"><span><i class="k" aria-hidden="true"></i>${X("Day kept", "Día cumplido")}</span><span><i class="gr" aria-hidden="true"></i>${X("Covered by grace", "Cubierto por la gracia")}</span></p></section>
 
-        <section class="tcard"><h2>${X("Saints met", "Santos conocidos")}</h2>
+        ${window.BPM_CARDS?.meSection() || `<section class="tcard"><h2>${X("Saints met", "Santos conocidos")}</h2>
           ${met.length ? `<div class="saintgrid">${met.slice(0, 24).map((id) => { const a = window.BPM_ART?.portrait(id); return `<button class="sg chip" style="border:0;background:none;padding:0" data-saintsheet="${esc(id)}"><span class="portrait">${a ? `<img src="${esc(a.src)}" alt="" loading="lazy">` : esc(ini(sname(id)))}</span>${esc(sname(id))}</button>`; }).join("")}</div>${met.length > 24 ? `<p class="qmeta">${X(`and ${met.length - 24} more`, `y ${met.length - 24} más`)}</p>` : ""}`
-            : `<p class="empty">${X("Meet your first saint in today's Start today, or open the saint of the day on Today.", "Conoce a tu primer santo en «Empezar hoy» o abre el santo del día en Hoy.")}</p>`}</section>
+            : `<p class="empty">${X("Meet your first saint in today's Start today, or open the saint of the day on Today.", "Conoce a tu primer santo en «Empezar hoy» o abre el santo del día en Hoy.")}</p>`}</section>`}
 
         <section class="tcard"><h2>${X("Books of the Bible heard", "Libros de la Biblia escuchados")}</h2>
           ${heard.length ? `<p class="qmeta">${X(`${heard.length} of ${books.length}`, `${heard.length} de ${books.length}`)}</p><span class="pbar wide"><i style="width:${(heard.length / books.length) * 100}%"></i></span><div class="chips">${heard.map((b) => `<a class="stamp" href="#read/${b.id}">${esc(bname(b))}</a>`).join("")}</div>

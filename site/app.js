@@ -108,14 +108,14 @@
   }
 
   /* ---------- routing ---------- */
-  const VIEWS = ["today", "pray", "map", "canon", "people", "journeys", "play", "music", "sacraments", "mass", "about", "me", "read"];
+  const VIEWS = ["today", "pray", "map", "canon", "people", "journeys", "play", "music", "sacraments", "mass", "about", "me", "read", "cards"];
   const PRAY_VIEWS = ["pray", "rosary", "chaplet", "confession", "massguide", "decade", "angelus", "examen", "stations"];
   const GAME_VIEWS = ["pilgrim", "loaves", "threads", "links", "tap", "picture", "crossword"];
   // games that were retired (the daily quiz, the hidden-name acrostic): old links and bookmarks land on the Play hub
   const RETIRED_GAMES = ["quiz", "acrostic"];
   const BIBLE_SECTIONS = ["read", "journeys", "people", "map", "canon"];
   // which tab of the five lights up for each page
-  const TAB_OF = { map: "bible", canon: "bible", people: "bible", read: "bible", journeys: "bible", music: "pray", sacraments: "pray", mass: "pray", about: "me", me: "me" };
+  const TAB_OF = { map: "bible", canon: "bible", people: "bible", read: "bible", journeys: "bible", music: "pray", sacraments: "pray", mass: "pray", about: "me", me: "me", cards: "me" };
   const rendered = {};
   let routedDay = null, lastSection = null;
   function route() {
@@ -144,7 +144,7 @@
     document.querySelectorAll(".tabs a, .dock a").forEach((a) => { const on = a.dataset.view === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const bh = $("#biblehead");
     bh.hidden = !BIBLE_SECTIONS.includes(section);
-    const crumb = ["music", "sacraments", "mass"].includes(section) ? "pray" : section === "about" ? "me" : null, cb = $("#prayback");
+    const crumb = ["music", "sacraments", "mass"].includes(section) ? "pray" : section === "about" || section === "cards" ? "me" : null, cb = $("#prayback");
     cb.hidden = !crumb;
     if (crumb) { cb.querySelector("a").href = "#" + crumb; const t = cb.querySelector("[data-t]"); t.dataset.t = crumb; t.textContent = window.I18N.T(crumb); }
     document.querySelectorAll(".subnav a[data-sub]").forEach((a) => a.classList.toggle("on", a.dataset.sub === section));
@@ -166,6 +166,7 @@
     else if (section === "sacraments") window.BPM_PARISH.renderSacraments(el, subReq);
     else if (section === "about") { window.BPM_ABOUT.renderAbout(el); if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView(), 0); }
     else if (section === "me") { window.BPM_HABIT.renderCollection(el).then(() => { if (anchor) document.getElementById(anchor)?.scrollIntoView(); }); if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView(), 0); }
+    else if (section === "cards") window.BPM_CARDS?.render(el);
     else if (section === "read") renderRead(el, readPath);
     else if (view === "myparish") { rendered.mass = "parish"; window.BPM_ABOUT.renderParish(el); }
     else if (section === "mass") {

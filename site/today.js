@@ -285,6 +285,7 @@
       ${who.length ? `<div class="chips">${who.map((x) => ctx.chip(x)).join("")}</div>` : ""}
       ${a ? `<p class="gfoot">${esc(A().credit(a))}</p>` : ""}</div>`);
     if (collectable(id, s)) H()?.collect("saints", id);
+    window.BPM_CARDS?.sheet(id); // a feast's holy card on its day; "Share card" for cards met (cards.js)
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-saintsheet]"); if (b) openSaint(b.dataset.saintsheet); });
 
@@ -413,6 +414,7 @@
         if (esES()) $(".enpass", el)?.addEventListener("toggle", fill, { once: true }); else fill();
       }
       if (id === "witness" && saint && collectable(saint.id, saint.s)) got("saint", saint.id);
+      if (id === "witness" && saint) window.BPM_CARDS?.witness($(".rin", el), saint, r.dk); // holy cards (cards.js)
       $("#rnext", el).focus({ preventScroll: true });
     }
     function stepArt(id) {
