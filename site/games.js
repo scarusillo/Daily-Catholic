@@ -315,7 +315,8 @@
   // the level chooser: the day's own level, or the Kids level; the choice is remembered on this device
   function showLevels() {
     const dk = dayKey(), k = kidsOn();
-    openSheet(`<span class="eyebrow">${X("Level", "Nivel")}</span><h2>${X("Who is playing?", "¿Quién juega?")}</h2>
+    const who = window.BPM_FAMILY?.on() && window.BPM_FAMILY.active();
+    openSheet(`<span class="eyebrow">${X("Level", "Nivel")}</span><h2>${who ? esc(X(`${who.name}'s level`, `Nivel de ${who.name}`)) : X("Who is playing?", "¿Quién juega?")}</h2>
       <div class="glevels">
         <button class="glevel${k ? "" : " on"}" data-tier="std" aria-pressed="${!k}"><b>${X("Today's level", "Nivel del día")} · <span class="glvl l${levelOf(dk)}">${esc(levelName(levelOf(dk)))}</span></b><span>${X("Changes with the day of the week: gentle early in the week, hard on Saturday.", "Cambia según el día: suave al principio de la semana, difícil el sábado.")}</span></button>
         <button class="glevel${k ? " on" : ""}" data-tier="kids" aria-pressed="${k}"><b>${X("Kids", "Niños")}</b><span>${X("For children and families: famous names, plain words, bigger hints and kind scoring.", "Para niños y familias: nombres conocidos, palabras sencillas, más pistas y puntuación generosa.")}</span></button>
@@ -331,7 +332,7 @@
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-tier]"); if (b) { e.preventDefault(); setTier(b.dataset.tier === "kids"); } });
   // the header every game shares: back, name, number and difficulty, stats and help (on a great feast, its badge above)
-  const head = (id, dk = dayKey()) => `${feastBadge(id, dk)}<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="gbk" aria-hidden="true">‹</span><span class="gbkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
+  const head = (id, dk = dayKey()) => `${feastBadge(id, dk)}${window.BPM_FAMILY?.chip() || ""}<div class="ghead"><button class="back" data-go="play" aria-label="${X("Back to games", "Volver a los juegos")}"><span class="gbk" aria-hidden="true">‹</span><span class="gbkt">${X("Games", "Juegos")}</span></button><h1>${esc(NAMES[id]())}</h1>
     <span class="gnum"><span class="gno">#${dayIndex(dk) + 1} · </span><button class="glvl ${kidsOn() ? "lk" : `l${levelOf(dk)}`}" data-act="level" aria-label="${esc(X(`Level: ${tierName(dk)}. Change level`, `Nivel: ${tierName(dk)}. Cambiar nivel`))}">${esc(tierName(dk))}<span class="gcaret" aria-hidden="true">▾</span></button></span>
     ${TALLY[id] ? `<button class="gbtn" data-act="stats" aria-label="${X("Statistics", "Estadísticas")}">${svg(ICON.stats)}</button>` : ""}${RULES[id] ? `<button class="gbtn" data-act="help" aria-label="${X("How to play", "Cómo se juega")}">${svg(ICON.help)}</button>` : ""}</div>`;
   // wires the header buttons; shows the rules once, the first time a game is opened unplayed
@@ -388,6 +389,7 @@
     const el = openSheet(`<div class="rhead ${o.tone}"><span class="eyebrow">${esc(o.eyebrow)}</span><h2>${esc(o.title)}</h2>${o.sub ? `<p class="rsub">${esc(o.sub)}</p>` : ""}${o.grid ? `<div class="rgrid" aria-hidden="true">${o.grid}</div>` : ""}</div>
       <div class="gshares${canImg ? "" : " one"}"><button class="qnext big gshare" data-share>${svg(ICON.share)}${X("Share", "Compartir")}</button>${canImg ? `<button class="ghost big" data-shareimg>${svg(IMG_ICON)}${X("Share image", "Compartir imagen")}</button>` : ""}
         ${canCh ? `<button class="ghost gchal" data-challenge aria-expanded="false">${svg(VS_ICON)}${X("Challenge a friend", "Reta a un amigo")}</button><div class="chpanel" hidden></div>` : ""}</div>
+      ${window.BPM_FAMILY?.result(o.id) || ""}
       ${canCh ? window.BPM_SHARE.vsHtml(o.id, o.chal) : ""}
       ${o.body ? `<div class="rbody">${o.body}</div>` : ""}${statsHtml(o.id)}${nextHtml(o.id)}`, `result ${o.tone}`);
     el.querySelector("[data-share]").onclick = (e) => share(o.text, e.currentTarget);
@@ -400,6 +402,7 @@
     return `<div class="qcard gdone ${o.tone}"><span class="eyebrow">${esc(o.eyebrow)}</span><h2>${esc(o.title)}</h2>${o.body || ""}
       ${window.BPM_SHARE && o.chal ? window.BPM_SHARE.vsHtml(o.id, o.chal) : ""}
       <div class="gbtns"><button class="qnext" data-act="results">${svg(ICON.stats)}${X("See results", "Ver resultados")}</button><button class="ghost" data-share2>${svg(ICON.share)}${X("Share", "Compartir")}</button>${window.BPM_SHARE && o.card ? `<button class="ghost" data-shareimg2>${svg(IMG_ICON)}${X("Share image", "Compartir imagen")}</button>` : ""}</div>
+      ${window.BPM_FAMILY?.result(o.id) || ""}
       <p class="gcount">${X("Next puzzle in", "Próximo juego en")} <b data-countdown>${countdown()}</b></p></div>`;
   }
   // a game has just ended (fresh) or was already over when opened: leave the card; after a fresh finish, celebrate and raise the sheet
@@ -2222,8 +2225,7 @@
   const WEEK = ["pilgrim", "crossword", "links", "loaves", "picture", "crossword", "loaves"];
   const featured = (dk = dayKey()) => GAMES.find((g) => g.id === WEEK[DOW(dk)]);
   // today's result in two or three words, for the game's card
-  function resultLine(id) {
-    const r = stats(id).days[dayKey()];
+  function resultLine(id, r = stats(id).days[dayKey()]) {
     if (!r) return "";
     if (id === "loaves") return r.won ? X(`Solved in ${r.tries}`, `Resuelto en ${r.tries}`) : X("Played", "Jugado");
     if (id === "links") return r.won ? (r.mistakes ? X(`Solved · ${r.mistakes} ${r.mistakes > 1 ? "mistakes" : "mistake"}`, `Resuelto · ${r.mistakes} ${r.mistakes > 1 ? "errores" : "error"}`) : X("Perfect", "Perfecto")) : X("Played", "Jugado");
@@ -2252,6 +2254,7 @@
         <div class="hdots" role="img" aria-label="${X(`${doneN} of today's three played`, `${doneN} de los tres de hoy jugados`)}">${LEAD.map((id) => `<i class="g-${id}${playedToday(id) ? " on" : ""}"></i>`).join("")}</div></div>
       <p class="hubline">${kidsOn() ? X("Kids level: famous names, plain words and extra help.", "Nivel Niños: nombres conocidos, palabras sencillas y más ayuda.") : [X(`${weekday[0].toUpperCase() + weekday.slice(1)}'s puzzles are gentle: well-known names only.`, `Los juegos de hoy son suaves: solo nombres conocidos.`), X("Today's puzzles go a step further.", "Los juegos de hoy van un paso más allá."), X("Saturday: the tough ones.", "Sábado: los difíciles.")][L - 1]}</p>
       <div class="hubtier" role="group" aria-label="${X("Level", "Nivel")}"><button data-tier="std" aria-pressed="${!kidsOn()}"${kidsOn() ? "" : ' class="on"'}>${X("Today's level", "Nivel del día")} · ${esc(levelName(L))}</button><button data-tier="kids" aria-pressed="${kidsOn()}"${kidsOn() ? ' class="on"' : ""}>${X("Kids", "Niños")}</button></div>
+      ${window.BPM_FAMILY?.hub() || ""}
       <div class="gcards leads">${GAMES.filter((g) => g.lead).map(card).join("")}</div>
       <h2>${X("More games", "Más juegos")}</h2>
       <div class="gcards mores">${GAMES.filter((g) => !g.lead).map(card).join("")}</div>
@@ -2293,7 +2296,7 @@
   }
   // the test hooks build the same puzzles the screens show; they answer null until the shared data has loaded (_ready)
   const loaded = (f) => (...a) => (CUR && THEMES && PLACES ? f(...a) : null);
-  window.BPM_GAMES = { mount, playedToday, streak, GAMES, dayKey, featured, icon: (id) => svg(GAME_ICONS[id] || "", "gico"), onMap: (p) => inBox(p, EXTENTS.wide.box),
+  window.BPM_GAMES = { mount, playedToday, streak, GAMES, dayKey, featured, resultLine, sheet: openSheet, closeSheet, icon: (id) => svg(GAME_ICONS[id] || "", "gico"), onMap: (p) => inBox(p, EXTENTS.wide.box),
     _score: scoreGuess, _pilgrim: loaded((d) => pickPilgrim(d)), _build: { threads: loaded(buildThreads), links: loaded(buildLinks), tap: loaded(buildTap), picture: loaded(buildPicture) },
     _feast: async (dk) => { await ready(); return feastOf(dk); },
     _crossword: async (dk, l = "en", kids = false) => { await ready(); const D = await C().getJSON(l === "es" ? "data/crossword_es.json" : "data/crossword.json"); const p = buildCrossword(dk, D, kids); return p && { id: p.id, rows: p.rows, slots: p.slots.map(({ num, dir, ans, clue, link }) => ({ num, dir, ans, clue, link })) }; },
