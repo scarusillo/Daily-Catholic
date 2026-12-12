@@ -25,7 +25,7 @@
 
   /* ---------- data: the calendar, the saints, the paintings ---------- */
   let CAL = null, SAINTS = null, BYDATE = null, BYID = null, ART = null, RANK = null, PLACE = null, readyP = null;
-  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const get = (u) => (window.BPM?.getJSON ? window.BPM.getJSON(u) : fetch(u).then((r) => (r.ok ? r.json() : null))).catch(() => null);
   function ready() {
     return (readyP ??= Promise.all([get("data/calendar.json"), get("data/saints.json"), get("data/saints_by_date.json"), get("data/art.json"), A()?.ready?.(), S()?.ready?.()])
       .then(([c, s, b, a]) => {

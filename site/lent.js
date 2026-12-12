@@ -235,7 +235,7 @@
       else if (w.thu) note = `<div class="lnote"><b>${esc(X("The last day of Lent", "El último día de la Cuaresma"))}</b><p>${esc(X("Lent ends this evening with the Mass of the Lord's Supper, and the Easter Triduum begins.", "La Cuaresma termina esta tarde con la Misa de la Cena del Señor, y comienza el Triduo Pascual."))}</p></div>`;
       const checks = m.picks.length ? checksHtml(w, m) : `<p>${esc(X("Choose up to three simple practices of prayer, fasting and almsgiving, and check in each day.", "Elige hasta tres prácticas sencillas de oración, ayuno y limosna, y márcalas cada día."))}</p>`;
       body = `${head(w.ash ? "ashes" : w.friday ? "shoulder" : w.sunday ? "risen" : "ashes", eyebrow, title)}${prog}${note}${checks}
-        <div class="gbtns">${w.friday ? stationsBtn(true) : ""}${m.picks.length ? open : choose}</div>`;
+        <div class="gbtns">${w.friday && !w.solemnity ? stationsBtn(true) : ""}${m.picks.length ? open : choose}</div>`;
       return section(w, body);
     }
     if (w.phase === "triduum") {
@@ -438,11 +438,12 @@
         m.picks.length ? (on ? X(`✓ ${on} of ${m.picks.length} today`, `✓ ${on} de ${m.picks.length} hoy`) : X("Check in today", "Marca lo de hoy")) : X("about 2 min", "unos 2 min"), m.picks.length > 0 && on === m.picks.length));
     }
     const done = prayed.includes("stations");
-    const staWhy = w.phase === "triduum" ? (w.day === "fri" ? X("Good Friday", "Viernes Santo") : w.day === "sat" ? X("Holy Saturday", "Sábado Santo") : X("Holy Thursday", "Jueves Santo")) : w.friday ? X("Friday of Lent", "Viernes de Cuaresma") : X("Lent", "Cuaresma");
-    const sta = w.phase === "teaser" ? "" : `<button class="gcard pcard feat lstile${done ? " done" : ""}" data-dev="stations"><div class="art lart sta" aria-hidden="true">${["shoulder", "veil", "calvary"].map((k) => stationSvg(k, 64)).join("")}</div>
-      <span class="pin"><span class="eyebrow">${esc(staWhy)}</span><span class="gname">${esc(X("Stations of the Cross", "Vía Crucis"))}</span><span class="gdesc">${esc(X("Fourteen stations, each with a picture, Scripture and a short meditation.", "Catorce estaciones, cada una con una imagen, la Escritura y una breve meditación."))}</span>
+    const staWhy = w.phase === "triduum" ? (w.day === "fri" ? X("Good Friday", "Viernes Santo") : w.day === "sat" ? X("Holy Saturday", "Sábado Santo") : X("Holy Thursday", "Jueves Santo")) : w.friday && !w.solemnity ? X("Friday of Lent", "Viernes de Cuaresma") : X("Lent", "Cuaresma");
+    const solFri = w.friday && w.solemnity;
+    const sta = w.phase === "teaser" ? "" : `<button class="gcard pcard${solFri ? "" : " feat"} lstile${done ? " done" : ""}" data-dev="stations"><div class="art lart sta" aria-hidden="true">${["shoulder", "veil", "calvary"].map((k) => stationSvg(k, 64)).join("")}</div>
+      <span class="pin">${solFri ? "" : `<span class="eyebrow">${esc(staWhy)}</span>`}<span class="gname">${esc(X("Stations of the Cross", "Vía Crucis"))}</span><span class="gdesc">${esc(X("Fourteen stations, each with a picture, Scripture and a short meditation.", "Catorce estaciones, cada una con una imagen, la Escritura y una breve meditación."))}</span>
       <span class="gstat">${done ? `✓ ${esc(X("Prayed today", "Rezado hoy"))}` : esc(X("about 20 min", "unos 20 min"))}</span></span></button>`;
-    if (sta) { if (w.friday || w.phase === "triduum") tiles.unshift(sta); else tiles.push(sta); }
+    if (sta) { if ((w.friday && !w.solemnity) || w.phase === "triduum") tiles.unshift(sta); else tiles.push(sta); }
     return `<section class="tsec seasonsec lentsec"><h2>${esc(X("This season", "En este tiempo"))}</h2><div class="gcards two">${tiles.join("")}</div></section>`;
   }
 
