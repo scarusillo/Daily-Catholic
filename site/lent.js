@@ -255,7 +255,7 @@
     // Easter: the hand-off
     const kept = daysKept(m);
     body = `${head("risen", X("Easter", "Pascua"), X("He is risen!", "¡Ha resucitado!"))}
-      <p>${esc(kept ? X(`You checked in on ${kept} ${kept === 1 ? "day" : "days"} of Lent. Every one was a step toward this morning.`, `Marcaste ${kept} ${kept === 1 ? "día" : "días"} de Cuaresma. Cada uno fue un paso hacia esta mañana.`) : X("Lent is over, and Christ is risen. Alleluia!", "La Cuaresma terminó, y Cristo ha resucitado. ¡Aleluya!"))}</p>
+      <p>${esc(kept ? X(`You checked in on ${kept} ${kept === 1 ? "day" : "days"} of Lent. Every one was a step toward Easter.`, `Marcaste ${kept} ${kept === 1 ? "día" : "días"} de Cuaresma. Cada uno fue un paso hacia la Pascua.`) : X("Lent is over, and Christ is risen. Alleluia!", "La Cuaresma terminó, y Cristo ha resucitado. ¡Aleluya!"))}</p>
       <p class="qmeta">${esc(X("Your Lenten practices can rest now. Keep any that brought you closer to God: Easter lasts fifty days.", "Tus prácticas de Cuaresma pueden descansar. Conserva las que te acercaron a Dios: la Pascua dura cincuenta días."))}</p>
       ${m.picks.length || kept ? `<div class="gbtns"><button class="ghost" data-lentsheet>${esc(X("See your Lent", "Ver tu Cuaresma"))}</button></div>` : ""}`;
     return section(w, body);
