@@ -186,7 +186,7 @@
       out.push({ id: "games", html: `<span class="yric">${G?.icon(d.fav?.[0] || d.top || "loaves") || ""}</span><span class="eyebrow">${esc(X("Bible games", "Juegos bíblicos"))}</span>
         ${big(d.played, plural(d.played, "daily puzzle played", "daily puzzles played", "juego diario jugado", "juegos diarios jugados"))}
         ${d.solved && d.solved < d.played ? `<p>${esc(X(`${num(d.solved)} of them solved.`, `Resolviste ${num(d.solved)}.`))}</p>` : ""}
-        ${d.fav ? `<p class="yrfav">${esc(X(`Your favourite: ${name(d.fav[0])}, ${num(d.fav[1])} times`, `Tu favorito: ${name(d.fav[0])}, ${num(d.fav[1])} veces`))}</p>` : ""}
+        ${d.fav ? `<p class="yrfav">${esc(X(`Your favorite: ${name(d.fav[0])}, ${num(d.fav[1])} times`, `Tu favorito: ${name(d.fav[0])}, ${num(d.fav[1])} veces`))}</p>` : ""}
         <p class="yrsoft">${esc(X("Learning the story of salvation, one puzzle at a time.", "Aprendiendo la historia de la salvación, un juego a la vez."))}</p>` });
     }
     // 7. the Jesse Tree
@@ -219,8 +219,9 @@
     const p = period();
     open = { pending: true };
     const back = document.activeElement;
-    await loadNames();
-    const d = gather(p), list = cards(d), ac = new AbortController();
+    let d, list;
+    try { await loadNames(); d = gather(p); list = cards(d); } catch (e) { open = null; throw e; }
+    const ac = new AbortController();
     let pos = 0, sx = null, sy = 0, swiped = 0, finished = false;
     const el = document.createElement("div");
     const title = p.season ? X(`Your Year in Faith ${p.y}`, `Tu año en la fe ${p.y}`) : X("Your year so far", "Tu año hasta ahora");

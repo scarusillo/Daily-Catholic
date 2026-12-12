@@ -317,7 +317,7 @@ ORO | Metal precioso, de color dorado |
 RAYOS | Los dorados rodean a la Virgen en su imagen |  | c
 PRISA | María fue a ver a Isabel con ___ | luk 1:39
 GOZO | El niño de Isabel saltó de ___ al oír a María | luk 1:44
-SANTA | La Virgen de Guadalupe, Madre ___ de Dios |
+SANTA | «___ María, Madre de Dios» |
 AMOR | La Virgen vino a mostrar el de Dios a su pueblo |
 CINTA | La que lleva la Virgen en la cintura, señal de que espera un hijo |  | c
 FRÍO | Diciembre en el cerro, y aun así había rosas |  | c
@@ -433,7 +433,7 @@ NUEVA | «Sean una masa ___» | 1co 5:7
 OTRO | El ___ discípulo llegó primero al sepulcro | jhn 20:4 | c
 MIEDO | Las mujeres se fueron con ___ y gran alegría | mat 28:8
 HUEVO | Señal de vida nueva en la Pascua |  | c
-TRES | Resucitó a los ___ días |  | c
+TRES | Viernes, sábado y domingo: ___ días, y resucitó al tercero |  | c
 VER | «Vengan a ___ el lugar donde lo pusieron» | mat 28:6
 RAYO | El aspecto del ángel era como un ___ | mat 28:3 | c
 SOL | Muy temprano, ya salido el ___, llegaron al sepulcro | mrk 16:2
@@ -462,8 +462,8 @@ SOL | Sale por la mañana |
 AMOR | Jesús nos dio su vida por ___ |
 CANTA | Lo que hace un pájaro feliz |
 PAZ | Jesús resucitado saludó: «La ___ esté con ustedes» | jhn 20:19 | c
-TRES | Jesús resucitó al tercer día: después de ___ días |  | c
-DIA | El ___ de Pascua es domingo |
+TRES | Jesús resucitó al tercer día: uno, dos, ___ |  | c
+DÍA | El ___ de Pascua es domingo |
 SALE | El sol ___ temprano, como Jesús de la tumba |
 
 [pentecost]
@@ -505,7 +505,7 @@ FUEGO | Caliente y brillante |  | c
 LLAMA | La parte que brilla de una vela |  | c
 ROJO | El color del fuego |  | c
 PEDRO | Habló a la multitud ese día | act 2:14
-AMOR | Un don del Espíritu Santo | gal 5:22
+AMOR | El primer fruto del Espíritu Santo | gal 5:22
 GOZO | Alegría, fruto del Espíritu | gal 5:22
 PAZ | Calma, sin peleas |
 SIETE | El Espíritu Santo tiene ___ dones |  | c

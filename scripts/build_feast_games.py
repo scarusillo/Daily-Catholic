@@ -141,7 +141,7 @@ FEASTS = {
             "en": [K("GRACE", "God's life in us; Mary was full of it.", "The angel called Mary full of grace: God kept her free from all sin.", "luk 1:28"),
                    K("ANGEL", "Gabriel was one.", "The angel Gabriel greeted Mary with the words of the Hail Mary.", "luk 1:28")],
             "es": [K("LLENA", "Dios te salve, María, ___ eres de gracia.", "El ángel Gabriel saludó a María como la llena de gracia.", "luk 1:28"),
-                   K("REINA", "La esposa del rey; María es la del cielo.", "María es Reina del cielo y Madre nuestra.")],
+                   K("REINA", "Lleva corona; María es la ___ del cielo.", "María es Reina del cielo y Madre nuestra.")],
         },
     },
     "easter_sunday": {
@@ -185,7 +185,7 @@ FEASTS = {
             "en": [L("QUEEN", "The psalm sees the queen standing at the king's right hand, in gold: the Church sings it of Mary.", "psa 45:9"),
                    L("CROWN", "A woman clothed with the sun, the moon under her feet, and on her head a crown of twelve stars.", "rev 12:1"),
                    L("GLORY", "Mary was taken body and soul into the glory of heaven, the first to share fully in her Son's rising.")],
-            "es": [L("REINA", "El salmo canta a la reina de pie a la derecha del rey, vestida de oro: la Iglesia lo canta de María.", "psa 45:10"),
+            "es": [L("REINA", "El salmo canta a la reina de pie a la derecha del rey, vestida de oro: la Iglesia lo canta de María.", "psa 45:9"),
                    L("SEÑAL", "Una gran señal apareció en el cielo: una mujer vestida de sol, con la luna bajo sus pies.", "rev 12:1")],
         },
         "kloaves": {
