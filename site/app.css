@@ -1149,6 +1149,13 @@ a.stamp { text-decoration: none; color: var(--fg); }
 .nycard .playpill { padding: 6px 14px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-family: var(--font-ui); font-weight: 700; font-size: .88rem; white-space: nowrap; }
 .nycard .playpill.on { background: color-mix(in srgb, var(--gold) 16%, var(--surface)); color: color-mix(in srgb, var(--gold) 72%, var(--fg)); }
 .nycard .playpill.done { background: color-mix(in srgb, var(--good) 15%, var(--surface)); color: var(--good); }
+.nycard > .nyall { padding: 8px var(--s4) 10px; font-family: var(--font-ui); font-weight: 700; font-size: .9rem; color: var(--lapis); text-decoration: none; }
+.today > .tcol.tflow { position: static; }
+.tcard .saintday { background: color-mix(in srgb, var(--lit) 10%, var(--surface)); }
+.tcard .saintday svg { width: 56px; height: 56px; }
+.step .enpass { border: 0; background: none; padding: 0; justify-self: stretch; }
+.step .esref { margin: 0; font-family: var(--font-ui); font-size: .85rem; color: var(--gold); }
+.tcard .oantrow { margin: 12px calc(-1 * var(--s4)) -4px; width: calc(100% + 2 * var(--s4)); padding-block: 10px; }
 .nyplans { display: grid; gap: 8px; }
 .journey .nyat { margin: 0; color: var(--muted); font-family: var(--font-ui); font-size: .92rem; }
 .journey .nygo { justify-self: start; }

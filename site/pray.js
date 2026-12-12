@@ -116,7 +116,10 @@
     const order = ["essential", "daily", "marian", "eucharist", "mercy", "saints", "seasons", "sorrow"];
     const prayed = prayedToday(), sea = season(), friday = new Date().getDay() === 5;
     const mys = todaysMystery();
-    const stationsWhy = sea === "lent" ? X("A devotion for Lent", "Devoción de Cuaresma") : friday ? X("A Friday devotion", "Devoción de los viernes") : "";
+    // never the Passion on a feast day: not in the Christmas or Easter seasons, nor on a solemnity (Fridays that are
+    // solemnities are not days of penance, CIC 1251); the calendar's rank decides, the date when it has not loaded
+    const SI = window.BPM_SEASON?.info(), feastday = ["christmas", "easter"].includes(sea || SI?.season) || SI?.rank === "solemnity" || !!(SI?.feast && SI.rank === "Primary liturgical days");
+    const stationsWhy = feastday ? "" : sea === "lent" ? X("A devotion for Lent", "Devoción de Cuaresma") : friday ? X("A Friday devotion", "Devoción de los viernes") : "";
     const AR = window.BPM_ART;
     const ART_OF = { rosary: AR?.devotion("rosary"), decade: AR?.mystery(mys.set) || AR?.devotion("decade") };
     const tile = (kind, attrs, name, desc, mins, why = "") => { const a = ART_OF[kind] || AR?.devotion(kind); return `<button class="gcard pcard${why ? " feat" : ""}${prayed.includes(kind) ? " done" : ""}" ${attrs}>
@@ -175,9 +178,14 @@
   });
 
   /* ---------- guided prayer: the steps of each devotion ---------- */
+  // the weekday's mysteries; in Christmas, the Joyful (a common custom): every day of the Octave (Dec 25 to Jan 1), and
+  // in place of the Sorrowful for the rest of the season, which keeps the Luminous and Glorious on their days
   function todaysSet() {
-    const wd = new Date().toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
-    return Object.keys(PR.rosary.mysteries).find((k) => PR.rosary.mysteries[k].days.includes(wd)) || "joyful";
+    const now = new Date(), wd = now.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+    const set = Object.keys(PR.rosary.mysteries).find((k) => PR.rosary.mysteries[k].days.includes(wd)) || "joyful";
+    let xmas = false, octave = false;
+    try { const i = window.BPM_SEASON?.info(now), md = i?.date.slice(5); xmas = i?.season === "christmas"; octave = xmas && (md >= "12-25" || md <= "01-01"); } catch { /* the weekday's */ }
+    return octave || (xmas && set === "sorrowful") ? "joyful" : set;
   }
   // One decade: today's set of mysteries, moving through its five by day of the year.
   function todaysMystery() {
