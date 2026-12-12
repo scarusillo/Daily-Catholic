@@ -22,7 +22,8 @@
   // Kept on this device only, never in the cloud copy: sign-in tokens and this module's own notes, the first name typed
   // for challenges (the challenge panel promises it stays on the phone), the ZIP code and church searches (location),
   // the reminder time (scheduled on this device), and the language and last page open (this device's own choices).
-  const DEVICE_ONLY = [/^bpm\.acct/, /^bpm\.myname$/, /^bpm\.finder$/, /^bpm\.churches\./, /^bpm\.remind$/, /^bpm\.lang$/, /^bpm\.view$/, /^bpm\.readPath$/];
+  const DEVICE_ONLY = [/^bpm\.acct/, /^bpm\.myname$/, /^bpm\.finder$/, /^bpm\.churches\./, /^bpm\.remind$/, /^bpm\.lang$/, /^bpm\.view$/, /^bpm\.readPath$/,
+    /^bpm\.gratitude$/, /^bpm\.intentions$/, /^bpm\.rosaryRemind$/]; // what you are grateful for and who you pray for (evening.js) never leave this device
   const deviceOnly = (k) => DEVICE_ONLY.some((r) => r.test(k));
   const MAX = 340 * 1024;
   const ls = {
@@ -483,5 +484,5 @@
   window.addEventListener("online", () => { if (acct && cfg && !merged) sync({ pull: true }).catch(() => {}); });
   if (document.readyState === "complete") setTimeout(boot, 0); else window.addEventListener("load", () => setTimeout(boot, 0), { once: true });
 
-  window.BPM_ACCOUNT = { paint, signedIn: () => !!(cfg && acct), _sync: sync, _state: () => ({ cfg, acct, merged }) };
+  window.BPM_ACCOUNT = { paint, signedIn: () => !!(cfg && acct), _sync: sync, _state: () => ({ cfg, acct, merged }), _cloudCopy: cloudCopy };
 })();

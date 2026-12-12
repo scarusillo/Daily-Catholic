@@ -129,7 +129,8 @@
       ["angelus", sea === "easter"
         ? tile("angelus", `data-dev="angelus"`, L(PR.reginaCaeli.title), X("The Easter greeting to Mary, prayed in place of the Angelus until Pentecost.", "El saludo pascual a María, que se reza en lugar del Ángelus hasta Pentecostés."), 1, X("Easter season", "Tiempo de Pascua"))
         : tile("angelus", `data-dev="angelus"`, L(PR.angelus.title), X("Morning, noon and evening: the Word was made flesh.", "Mañana, mediodía y tarde: el Verbo se hizo carne."), 2)],
-      ["examen", tile("examen", `data-dev="examen"`, L(PR.examen.title), X("Look back over your day with God, in five short steps.", "Repasa tu día junto a Dios, en cinco pasos breves."), 5)],
+      ["examen", window.BPM_EVENING ? tile("examen", `data-dev="examen"`, window.BPM_EVENING.examenTitle(), X("End the day with God: look back with him, in five short steps.", "Termina el día con Dios: repasa tu jornada junto a él, en cinco pasos breves."), 3)
+        : tile("examen", `data-dev="examen"`, L(PR.examen.title), X("Look back over your day with God, in five short steps.", "Repasa tu día junto a Dios, en cinco pasos breves."), 5)],
       ["stations", tile("stations", `data-dev="stations"`, L(PR.stations.title), X("Walk with Jesus from Pilate's court to the tomb, in fourteen stations.", "Acompaña a Jesús desde el pretorio hasta el sepulcro, en catorce estaciones."), 20, stationsWhy)],
     ];
     if (stationsWhy) tiles.unshift(tiles.pop());
@@ -154,7 +155,8 @@
   }
 
   // a prayer opens in a sheet over the list: its words, Listen, and the guided version where there is one
-  function openPrayer(id) {
+  async function openPrayer(id) {
+    if (!PR) PR = await C().getJSON("data/prayers.json").catch(() => null);
     const p = PR && P(id); if (!p) return;
     const g = p.guided ? p.guided.split(":") : null;
     C().sheet(`<div class="sheet"><span class="eyebrow">${esc(T("group." + p.group))}</span><h2>${esc(L(p).title)}</h2><div class="ptext">${lines(L(p).text)}</div>
@@ -220,7 +222,7 @@
       notes: [L(PR.angelus.note)], sets: [{ id: "angelus", label: X("Angelus", "Ángelus") }, { id: "regina", label: "Regina Caeli" }], setsLabel: X("Choose the prayer", "Elegir la oración"),
       set: season() === "easter" ? "regina" : "angelus",
       steps: (set) => (set === "regina" ? PR.reginaCaeli : PR.angelus).steps }),
-    examen: () => ({ kind: "examen", nav: "pray", back: true, title: L(PR.examen.title), intro: L(PR.examen.intro), set: null,
+    examen: () => window.BPM_EVENING?.examen({ X, P }) || ({ kind: "examen", nav: "pray", back: true, title: L(PR.examen.title), intro: L(PR.examen.intro), set: null,
       steps: () => [...PR.examen.steps.map((s, i, a) => ({ ...s, bead: "large", eyebrow: X(`Step ${i + 1} of ${a.length}`, `Paso ${i + 1} de ${a.length}`) })), { step: PR.examen.close }] }),
     stations: () => ({ kind: "stations", nav: "pray", back: true, title: L(PR.stations.title), intro: L(PR.stations.intro), notes: [L(PR.stations.note)], set: null,
       steps: () => {
@@ -240,7 +242,7 @@
     if (st.step === "announce-mystery" && st.mys) {
       const ma = window.BPM_ART?.mystery(CUR_SET);
       return `<div class="beadcard">${ma ? window.BPM_ART.figure(ma, { cls: "mart" }) : ""}<span class="eyebrow">${st.of ? `${esc(st.of)} · ${esc(T("mystery"))} ${st.decadeNo}` : `${esc(T("decade"))} ${st.decadeNo} · ${esc(T("mystery"))}`}</span><h2>${esc(L(st.mys))}</h2>
-        ${st.mys.meditation ? `<p>${esc(L(st.mys.meditation))}</p>` : ""}${st.mys.fruit ? `<p class="qmeta">${esc(T("fruit"))}: ${esc(L(st.mys.fruit))}</p>` : ""}${refBtn(st.mys.ref)}</div>`;
+        ${window.BPM_EVENING?.forLine(st.decadeNo, CUR_NAME) || ""}${st.mys.meditation ? `<p>${esc(L(st.mys.meditation))}</p>` : ""}${st.mys.fruit ? `<p class="qmeta">${esc(T("fruit"))}: ${esc(L(st.mys.fruit))}</p>` : ""}${refBtn(st.mys.ref)}</div>`;
     }
     const p = st.step ? P(st.step) : null, also = st.pray ? P(st.pray) : null;
     const eyebrow = st.eyebrow ? esc(L(st.eyebrow)) : st.mys ? (st.of ? esc(L(st.mys)) : `${esc(T("decade"))} ${st.decadeNo} · ${esc(L(st.mys))}`) : st.decadeNo ? `${esc(T("decade"))} ${st.decadeNo}` : "";
@@ -260,7 +262,7 @@
 
   /* ---------- guided prayer: one engine for every devotion ----------
      Position is kept per devotion in "bpm.<kind>" as { day, set, pos } and resumes for the rest of that day. */
-  let CUR_SET = null;
+  let CUR_SET = null, CUR_NAME = null;
   function renderGuided(root, name) {
     const ctx = C(), dev = DEV[name] ? DEV[name]() : window.BPM_SEASON.devotion(name), key = `bpm.${name}`;
     const saved = ctx.store.get(key, {}) || {};
@@ -272,20 +274,20 @@
     const save = () => ctx.store.set(key, { day: new Date().toDateString(), set: setId, pos });
     const pick = (v) => (typeof v === "function" ? v(setId) : v);
     function draw(focus) {
-      CUR_SET = String(setId || "").split(":")[0];
-      const done = pos >= steps.length;
+      CUR_SET = String(setId || "").split(":")[0]; CUR_NAME = name;
+      const done = pos >= steps.length, EV = window.BPM_EVENING, beadsDev = EV && (name === "rosary" || name === "decade"), quiet = beadsDev && EV.mode() === "quiet";
       const body = done
         ? `<div class="beadcard amen" role="status"><span class="amenmark" aria-hidden="true">✓</span><h2>${esc(X("Amen — prayed today", "Amén — rezado hoy"))}</h2>
             <p class="qmeta">${esc(pick(dev.title))} · ${esc(new Date().toLocaleDateString(window.I18N.locale(), { weekday: "long", month: "long", day: "numeric" }))}</p>
             <div class="gbtns"><button class="qnext" data-dev="">${esc(X("Back to prayers", "Volver a las oraciones"))}</button><button class="ghost" id="brestart">${esc(X("Pray it again", "Rezar otra vez"))}</button></div></div>`
-        : stepCard(steps[pos]);
+        : quiet ? EV.quietCard(steps[pos], { name, P, stepCard }) : stepCard(steps[pos]);
       const beads = steps.map((s, i) => (s.bead ? `<i class="bd ${s.bead}${i < pos ? " past" : ""}${i === pos ? " now" : ""}"></i>` : "")).join("");
-      root.innerHTML = `${subnav(dev.nav)}<div class="game beads">
+      root.innerHTML = `${subnav(dev.nav)}<div class="game beads${quiet ? " quiet" : ""}">
         <div class="ghead">${dev.back ? `<button class="back" data-dev="">‹ ${esc(T("prayers"))}</button>` : ""}<h1>${esc(pick(dev.title))}</h1>${!done ? `<span class="qmeta">${pos + 1} / ${steps.length}</span>` : ""}</div>
         ${dev.sets ? `<div class="levels" role="group" aria-label="${esc(dev.setsLabel)}">${dev.sets.map((s) => `<button data-set="${s.id}" class="${s.id === setId ? "on" : ""}"${s.id === setId ? ` aria-pressed="true"` : ""}>${esc(s.label)}</button>`).join("")}</div>` : ""}
-        ${dev.source ? `<p class="qmeta">${esc(dev.source)}</p>` : ""}
+        ${beadsDev && !done ? EV.modeToggle() : ""}${dev.source ? `<p class="qmeta">${esc(dev.source)}</p>` : ""}
         ${pos === 0 ? `<p class="lede">${esc(pick(dev.intro))}</p>${(dev.notes || []).map((n) => `<p class="qmeta">${esc(n)}</p>`).join("")}
-          ${dev.more ? `<button class="ref morelink" data-${dev.more[2] || "dev"}="${dev.more[0]}">${esc(dev.more[1])}</button>` : ""}` : ""}
+          ${dev.more ? `<button class="ref morelink" data-${dev.more[2] || "dev"}="${dev.more[0]}">${esc(dev.more[1])}</button>` : ""}${beadsDev ? EV.rosaryTools(name) : ""}` : ""}
         ${beads ? `<div class="beadstrip" aria-hidden="true">${beads}</div>` : ""}
         <div class="stepwrap" tabindex="-1">${body}</div>
         ${!done ? `<div class="gbtns"><button class="ghost" id="bprev" ${pos === 0 ? "disabled" : ""}>${esc(T("prev"))}</button><button class="qnext" id="bnext">${esc(pos === steps.length - 1 ? X("Amen", "Amén") : T("next"))}</button></div><p class="gfoot">${esc(T("tapToContinue"))}</p>` : ""}
@@ -293,6 +295,7 @@
       $("#bnext", root)?.addEventListener("click", () => { pos++; save(); if (pos >= steps.length) recordPrayed(dev.kind); draw(true); });
       $("#bprev", root)?.addEventListener("click", () => { pos = Math.max(0, pos - 1); save(); draw(true); });
       $("#brestart", root)?.addEventListener("click", () => { pos = 0; save(); draw(true); });
+      root.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => { EV.setMode(b.dataset.rmode); draw(); }));
       root.querySelectorAll(".levels [data-set]").forEach((b) => b.addEventListener("click", () => { setId = b.dataset.set; steps = dev.steps(setId); pos = 0; save(); draw(); }));
       if (focus) { const w = $(".stepwrap", root); if (w && w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" }); }
     }

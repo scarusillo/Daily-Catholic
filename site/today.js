@@ -148,7 +148,8 @@
     const readList = rd ? [["firstReading", rd.first], ["psalm", rd.psalm], ["secondReading", rd.second], ["gospel", rd.gospel], ...(rd.extra || []).map((x) => [x.label, x.ref])].filter(([, r]) => r) : [];
     const shortRef = (ref) => ctx.refLabel(ref).replace(esES() ? /, .*$/ : /:.*$/, "");
     const bsaints = saints.filter((id) => !sotd.some(({ s }) => (s.people || []).includes(id)));
-    root.innerHTML = `<div class="today"><div class="tcol">
+    root.innerHTML = `<div class="today${window.BPM_EVENING?.isTonight() ? " tonight" : ""}"><div class="tcol">
+      ${window.BPM_EVENING?.todayCard() || ""}
       <section class="hero" style="--lit:${colour}">
         ${art ? A().figure(art, { eager: true, about: true }) : ""}
         <div class="band"></div>
@@ -206,6 +207,7 @@
     </div></div>`;
     drawStart($("#start", root));
     window.BPM_NATIVITY?.mount(root);
+    window.BPM_EVENING?.mount(root);
     $("#hshare", root)?.addEventListener("click", () => shareDay());
     if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
     root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));
@@ -656,7 +658,6 @@
   // switches the reminder on at this time and says, in the person's language, what happened
   async function setReminder(time) {
     const T = (k) => window.I18N.T(k), ctx = C(), LN = notifier();
-    const [h, m] = time.split(":").map(Number);
     if (LN) {
       ctx.store.set("bpm.remind", { time, on: true });
       try {
@@ -668,19 +669,23 @@
       }
     }
     ctx.store.set("bpm.remind", { ...ctx.store.get("bpm.remind", {}), time });
-    const title = window.I18N.lang === "es" ? "The Daily Catholic: lecturas y juegos de hoy" : "The Daily Catholic: today's readings and games";
-    const url = SITE() + "#today";
+    downloadIcs({ time, title: window.I18N.lang === "es" ? "The Daily Catholic: lecturas y juegos de hoy" : "The Daily Catholic: today's readings and games" });
+    return T("reminderIcs");
+  }
+  // a repeating daily calendar event (.ics) at this time, opening this address; also used by the Rosary's evening reminder
+  function downloadIcs({ time, title, hash = "today", uid = "daily-catholic-reminder", file = "daily-catholic-reminder.ics" }) {
+    const [h, m] = String(time || "08:00").split(":").map(Number);
+    const url = SITE() + "#" + hash;
     const d = new Date(); d.setHours(h, m, 0, 0);
     const pad = (n) => String(n).padStart(2, "0");
     const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(h)}${pad(m)}00`;
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Daily Catholic//EN", "BEGIN:VEVENT", `UID:daily-catholic-reminder@scarusillo.github.io`,
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Daily Catholic//EN", "BEGIN:VEVENT", `UID:${uid}@scarusillo.github.io`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, `DTSTART:${stamp}`, "DURATION:PT10M", "RRULE:FREQ=DAILY",
       `SUMMARY:${title}`, `DESCRIPTION:${url}`, `URL:${url}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-    a.download = "daily-catholic-reminder.ics";
+    a.download = file;
     document.body.append(a); a.click(); a.remove();
-    return T("reminderIcs");
   }
   function renderReminder(el) {
     if (!el) return;
@@ -719,5 +724,5 @@
     } catch { /* not readable */ }
   }
 
-  window.BPM_TODAY = { storyData, shareDay, renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, _nyYear: nyYear, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
+  window.BPM_TODAY = { storyData, shareDay, renderToday, renderReminder, renderWelcome, renderJourneys, openRitual, downloadIcs, _nyYear: nyYear, _reminderPlan: reminderPlan, _syncReminders: syncReminders };
 })();

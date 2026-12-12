@@ -1,0 +1,85 @@
+/* Evening (evening.js): Tonight on Today, the Examen's gratitude note, and the Rosary companion
+   (Quiet mode, people to pray for, the evening reminder). */
+
+/* ---------- Tonight: a dimmer, warmer Today after 7 p.m. (only on Today, and not a theme) ---------- */
+html.tonight body.on-today { --bg: #ece3d3; --surface: #f8f2e6; --raised: #faf5ea; --sunk: #e4dac6; --line: #dccfb7; background: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  html.tonight:not([data-theme="light"]) body.on-today { --bg: #12110f; --surface: #1c1a17; --raised: #23201c; --sunk: #0d0c0a; --line: #2f2b25; --fg: #e6ded0; }
+}
+html.tonight[data-theme="dark"] body.on-today { --bg: #12110f; --surface: #1c1a17; --raised: #23201c; --sunk: #0d0c0a; --line: #2f2b25; --fg: #e6ded0; }
+.today.tonight .hero .art img { filter: brightness(.86) saturate(.82) sepia(.1); }
+/* the morning's steps, already done, step back */
+.today.tonight .startcard.done { background: var(--surface); border-color: var(--line); box-shadow: none; padding: var(--s3) var(--s4); }
+.today.tonight .startcard.done .dflame { width: 40px; height: 40px; }
+.today.tonight .startcard.done .dflame svg { width: 22px; height: 22px; }
+.today.tonight .startcard.done b.big { font-size: 1.15rem; }
+.today.tonight .startcard.done .teaser, .today.tonight .startcard.done .gbtns { display: none; }
+
+.evecard { padding: 4px 0; gap: 0; overflow: hidden; border-color: color-mix(in srgb, var(--lapis) 22%, var(--line));
+  background: linear-gradient(170deg, color-mix(in srgb, var(--lapis) 10%, var(--surface)), var(--surface) 70%); }
+.evecard .evehead { display: flex; gap: 12px; align-items: center; padding: var(--s3) var(--s4) var(--s2); }
+.evecard .evemoon { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--gold-bright);
+  background: #22336e; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-bright) 35%, transparent); }
+.evecard .evemoon svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.evecard .eyebrow { display: block; }
+.evecard h2 { font-size: 1.2rem; }
+.evecard .rowlink { text-decoration: none; color: var(--fg); text-align: left; cursor: pointer; }
+.evecard .rowlink .ricon { background: color-mix(in srgb, var(--lapis) 12%, var(--surface)); color: var(--lapis); }
+.evecard .evehead + .rowlink { border-top-color: color-mix(in srgb, var(--lapis) 14%, var(--line)); }
+
+/* ---------- the Examen's gratitude note ---------- */
+.gratbox { display: grid; gap: 6px; margin-top: 4px; padding: 12px; border-radius: var(--r-sm); background: var(--sunk); font-family: var(--font-ui); }
+.gratbox label { font-weight: 700; font-size: .95rem; }
+.gratbox label .qmeta { font-weight: 400; }
+.gratbox input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); font-family: var(--font-body); font-size: 1.02rem; }
+.gratbox .gratsaved { margin: 0; min-height: 1.2em; font-size: .85rem; }
+.gratpast summary { cursor: pointer; color: var(--lapis); font-size: .92rem; }
+.gratpast ul { margin: 6px 0; padding: 0; list-style: none; display: grid; gap: 4px; font-family: var(--font-body); }
+.gratpast li { overflow-wrap: anywhere; }
+.gratpast li .qmeta { font-family: var(--font-ui); margin-right: 6px; }
+
+/* ---------- the Rosary companion ---------- */
+.rmodes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--font-ui); }
+.rmodes button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; min-height: 40px; cursor: pointer; }
+.rmodes button.on { background: var(--lapis); border-color: var(--lapis); color: var(--surface); }
+.rmodes .rmhint { flex: 1 1 14em; color: var(--muted); font-size: .88rem; }
+
+.fordec { margin: 0; font-family: var(--font-ui); color: var(--gold); font-size: .98rem; }
+.fordec b { color: var(--fg); }
+
+.beads.quiet .qcard { cursor: pointer; justify-items: center; text-align: center; align-content: center; min-height: 300px; gap: 12px; }
+.beads.quiet .qcard h2 { font-size: 1.5rem; }
+.beads.quiet .qcard .qmys { font-size: 1.7rem; }
+.qcount { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 320px; }
+.qcount i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--gold) 55%, var(--line)); background: transparent; transition: background .2s var(--ease); }
+.qcount i.on { background: var(--gold); border-color: var(--gold); }
+.qcount i.now { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+.qnum { margin: 0; font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--fg); }
+.qnum span { font-size: 1rem; color: var(--faint); }
+.qwords { justify-self: stretch; text-align: left; font-family: var(--font-ui); }
+.qwords summary { cursor: pointer; color: var(--lapis); font-size: .92rem; text-align: center; }
+.qwords .ptext { margin-top: 8px; font-family: var(--font-body); }
+@media (prefers-reduced-motion: reduce) { .qcount i { transition: none; } }
+
+.rtools { display: grid; gap: 8px; }
+.rtool { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.rtool > summary { display: flex; align-items: center; gap: 10px; padding: 8px 12px; cursor: pointer; font-family: var(--font-ui); font-weight: 700; min-height: 44px; list-style: none; }
+.rtool > summary::-webkit-details-marker { display: none; }
+.rtool > summary::after { content: "›"; margin-left: auto; color: var(--faint); font-size: 1.3rem; transition: transform .2s var(--ease); }
+.rtool[open] > summary::after { transform: rotate(90deg); }
+.rtool .ricon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--sunk); color: var(--gold); flex: none; }
+.rtool .ricon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rtool .rtn { color: var(--muted); font-weight: 400; }
+.rtbody { display: grid; gap: 8px; padding: 0 12px 12px; font-family: var(--font-ui); }
+.rtbody .qmeta { margin: 0; }
+.intlist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.intlist li { display: inline-flex; align-items: center; gap: 2px; padding: 2px 2px 2px 12px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); max-width: 100%; }
+.intlist li span { overflow-wrap: anywhere; }
+.intdel { border: 0; background: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: var(--muted); font-size: 1.2rem; line-height: 1; flex: none; }
+.intform { display: flex; gap: 8px; }
+.intform input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.intform button { min-height: 44px; flex: none; }
+.intper { display: flex; gap: 8px; align-items: center; font-size: .95rem; cursor: pointer; }
+.intper input { width: 20px; height: 20px; accent-color: var(--lapis); flex: none; }
+.intper:has(input:disabled) { color: var(--faint); cursor: default; }
+.rtbody .findform input { width: auto; }
