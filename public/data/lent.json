@@ -1,0 +1,377 @@
+{
+ "_note": "Lent (site/lent.js). The Stations meditations and the tracker texts are original to this app and are awaiting review by a priest (review: pending). Fasting and abstinence follow the US norms (USCCB; canons 1250-1253).",
+ "review": "pending",
+ "title": {
+  "en": "Your Lent",
+  "es": "Tu Cuaresma"
+ },
+ "intro": {
+  "en": "Prayer, fasting and almsgiving: the three practices Jesus names in the Ash Wednesday Gospel. Choose up to three simple ones and check in each day. Missed days are never marked against you; Lent is about coming back, not keeping score.",
+  "es": "Oración, ayuno y limosna: las tres prácticas que Jesús nombra en el Evangelio del Miércoles de Ceniza. Elige hasta tres sencillas y márcalas cada día. Los días que se te pasen nunca cuentan en tu contra: la Cuaresma se trata de volver, no de llevar la cuenta."
+ },
+ "cats": {
+  "prayer": {
+   "en": "Prayer",
+   "es": "Oración",
+   "ref": "mat 6:6"
+  },
+  "fasting": {
+   "en": "Fasting",
+   "es": "Ayuno",
+   "ref": "mat 6:16-18"
+  },
+  "almsgiving": {
+   "en": "Almsgiving",
+   "es": "Limosna",
+   "ref": "mat 6:3-4"
+  }
+ },
+ "suggest": {
+  "prayer": [
+   {
+    "id": "gospel",
+    "en": "Read the day's Gospel",
+    "es": "Leer el Evangelio del día"
+   },
+   {
+    "id": "stations",
+    "en": "Pray the Stations on Fridays",
+    "es": "Rezar el Vía Crucis los viernes"
+   },
+   {
+    "id": "decade",
+    "en": "Pray a decade of the Rosary",
+    "es": "Rezar un misterio del Rosario"
+   },
+   {
+    "id": "silence",
+    "en": "Ten quiet minutes with God",
+    "es": "Diez minutos en silencio con Dios"
+   },
+   {
+    "id": "mass",
+    "en": "One weekday Mass a week",
+    "es": "Una Misa entre semana cada semana"
+   },
+   {
+    "id": "examen",
+    "en": "An examen before bed",
+    "es": "Un examen antes de dormir"
+   }
+  ],
+  "fasting": [
+   {
+    "id": "sweets",
+    "en": "Give up sweets",
+    "es": "Dejar los dulces"
+   },
+   {
+    "id": "snacks",
+    "en": "No snacking between meals",
+    "es": "No picar entre comidas"
+   },
+   {
+    "id": "phone",
+    "en": "Phone away at meals and in bed",
+    "es": "El celular lejos en las comidas y en la cama"
+   },
+   {
+    "id": "social",
+    "en": "Less social media",
+    "es": "Menos redes sociales"
+   },
+   {
+    "id": "drink",
+    "en": "Give up a favorite drink",
+    "es": "Dejar una bebida favorita"
+   },
+   {
+    "id": "complain",
+    "en": "No complaining",
+    "es": "No quejarme"
+   }
+  ],
+  "almsgiving": [
+   {
+    "id": "jar",
+    "en": "Set aside money for the poor each day",
+    "es": "Apartar dinero para los pobres cada día"
+   },
+   {
+    "id": "pantry",
+    "en": "Give to a food pantry",
+    "es": "Donar a un banco de alimentos"
+   },
+   {
+    "id": "call",
+    "en": "Call or visit someone who is alone",
+    "es": "Llamar o visitar a alguien que está solo"
+   },
+   {
+    "id": "kind",
+    "en": "One hidden kindness a day",
+    "es": "Un bien escondido cada día"
+   },
+   {
+    "id": "closet",
+    "en": "Give away what I don't use",
+    "es": "Regalar lo que no uso"
+   },
+   {
+    "id": "time",
+    "en": "Give an hour of my time",
+    "es": "Regalar una hora de mi tiempo"
+   }
+  ]
+ },
+ "notes": {
+  "sunday": {
+   "en": "Sundays are not counted among the forty days: every Sunday is a little Easter, and never a fast day. Whether you keep your Lenten practices on Sundays is up to you.",
+   "es": "Los domingos no se cuentan entre los cuarenta días: cada domingo es una pequeña Pascua, y nunca es día de ayuno. Si mantienes tus prácticas de Cuaresma los domingos, lo decides tú."
+  },
+  "missed": {
+   "en": "Missed a day? That's all right. Lent is about coming back, and today is a good day to begin again.",
+   "es": "¿Se te pasó un día? No pasa nada. La Cuaresma se trata de volver, y hoy es un buen día para empezar de nuevo."
+  },
+  "device": {
+   "en": "Your choices and check-ins stay on this device only.",
+   "es": "Lo que elijas y lo que marques se guarda solo en este dispositivo."
+  }
+ },
+ "norms": {
+  "fast": {
+   "en": "The Church asks Catholics from age 18 until age 59 to fast: one full meal, and two smaller meals that together don't equal a full one, with nothing to eat in between.",
+   "es": "La Iglesia pide a los católicos de los 18 a los 59 años que ayunen: una comida completa y dos comidas más pequeñas que juntas no igualen una completa, sin comer nada entre horas."
+  },
+  "abstain": {
+   "en": "Everyone 14 and older is asked to abstain from meat. Fish, eggs and dairy are fine.",
+   "es": "A todos, desde los 14 años, se les pide abstenerse de carne. El pescado, los huevos y los lácteos sí se permiten."
+  },
+  "fridays": {
+   "en": "On the Fridays of Lent the Church asks everyone 14 and older to abstain from meat. Fish, eggs and dairy are fine.",
+   "es": "Los viernes de Cuaresma la Iglesia pide a todos, desde los 14 años, abstenerse de carne. El pescado, los huevos y los lácteos sí se permiten."
+  },
+  "solemnity": {
+   "en": "Today is a solemnity, so the Friday abstinence does not apply today (canon 1251). Some keep it anyway; either is fine.",
+   "es": "Hoy es solemnidad, así que la abstinencia del viernes no se aplica hoy (canon 1251). Hay quienes la guardan de todos modos; las dos cosas están bien."
+  },
+  "paschal": {
+   "en": "Many keep the paschal fast until the Easter Vigil, as the Church encourages. It isn't required.",
+   "es": "Muchos guardan el ayuno pascual hasta la Vigilia Pascual, como la Iglesia recomienda. No es obligatorio."
+  },
+  "excuse": {
+   "en": "If you are ill, pregnant or nursing, have a medical condition, or do heavy physical work, these norms may not apply to you. If you're unsure, or need a dispensation, ask a priest. The point is to turn your heart to God, never to harm your health.",
+   "es": "Si tienes una enfermedad, estás embarazada o amamantando, tienes alguna condición médica o haces trabajo físico pesado, puede que estas normas no se apliquen a ti. Si tienes dudas o necesitas una dispensa, pregúntale a un sacerdote. Se trata de volver el corazón a Dios, nunca de dañar tu salud."
+  },
+  "ashes": {
+   "en": "Ash Wednesday is not a holy day of obligation, but many go to Mass or a prayer service to receive ashes.",
+   "es": "El Miércoles de Ceniza no es día de precepto, pero muchos van a Misa o a una celebración para recibir la ceniza."
+  },
+  "source": {
+   "en": "United States norms (USCCB). Other countries may differ.",
+   "es": "Normas de los Estados Unidos (USCCB). En otros países pueden ser distintas."
+  },
+  "ask": {
+   "en": "If you're unsure, or need a dispensation, ask a priest.",
+   "es": "Si tienes dudas o necesitas una dispensa, pregúntale a un sacerdote."
+  }
+ },
+ "stations": {
+  "intro": {
+   "en": "Walk with Jesus from Pilate's court to the tomb, in fourteen stations: a picture, a passage of Scripture where the Gospels tell it, and a short meditation at each one. Catholics pray them especially on the Fridays of Lent. About 20 minutes.",
+   "es": "Acompaña a Jesús desde el pretorio de Pilato hasta el sepulcro, en catorce estaciones: una imagen, un pasaje de la Escritura donde los Evangelios lo narran y una breve meditación en cada una. Los católicos lo rezamos especialmente los viernes de Cuaresma. Unos 20 minutos."
+  },
+  "tradition": {
+   "en": "The Gospels don't record this station; it comes to us from the Church's long tradition of walking the Way of the Cross in Jerusalem. A passage to pray with:",
+   "es": "Los Evangelios no narran esta estación; nos llega por la larga tradición de la Iglesia de recorrer el Vía Crucis en Jerusalén. Un pasaje para orar:"
+  },
+  "kneel": {
+   "en": "Many kneel in silence for a moment here.",
+   "es": "Muchos se arrodillan aquí un momento en silencio."
+  },
+  "review": {
+   "en": "The meditations are original to this app and are being reviewed by a priest.",
+   "es": "Las meditaciones son propias de esta app y están en revisión por un sacerdote."
+  },
+  "items": [
+   {
+    "icon": "basin",
+    "ref": "mat 27:22-26",
+    "title": {
+     "en": "Jesus is condemned to death",
+     "es": "Jesús es condenado a muerte"
+    },
+    "meditation": {
+     "en": "Pilate washes his hands, as if water could make him innocent. Jesus stands silent, condemned so that we might go free. Lord, when it is easier to go along with the crowd, give me the courage to stand with you.",
+     "es": "Pilato se lava las manos, como si el agua pudiera hacerlo inocente. Jesús guarda silencio, condenado para que nosotros quedemos libres. Señor, cuando sea más fácil seguir a la multitud, dame valor para quedarme contigo."
+    }
+   },
+   {
+    "icon": "shoulder",
+    "ref": "jhn 19:16-17",
+    "title": {
+     "en": "Jesus takes up his Cross",
+     "es": "Jesús carga con la cruz"
+    },
+    "meditation": {
+     "en": "Jesus does not wait for the cross to be forced on him; he takes it up. Whatever we carry this Lent, small or great, can be carried with him. Lord, help me embrace the cross of today, not the one I would have chosen.",
+     "es": "Jesús no espera a que le impongan la cruz: la toma él mismo. Lo que cargamos en esta Cuaresma, pequeño o grande, podemos llevarlo con él. Señor, ayúdame a abrazar la cruz de hoy, y no la que yo habría elegido."
+    }
+   },
+   {
+    "icon": "fall1",
+    "ref": null,
+    "echo": "isa 53:4-5",
+    "title": {
+     "en": "Jesus falls the first time",
+     "es": "Jesús cae por primera vez"
+    },
+    "meditation": {
+     "en": "The wood is heavy and the road is rough, and Jesus goes down. He knows our weakness from the inside. Lord, when my good resolutions give way, let me find you beside me, and rise again.",
+     "es": "El madero pesa y el camino es áspero, y Jesús cae. Él conoce nuestra debilidad desde dentro. Señor, cuando mis buenos propósitos fallen, que te encuentre a mi lado y me levante otra vez."
+    }
+   },
+   {
+    "icon": "mother",
+    "ref": null,
+    "echo": "luk 2:34-35",
+    "title": {
+     "en": "Jesus meets his Mother",
+     "es": "Jesús encuentra a su Madre"
+    },
+    "meditation": {
+     "en": "Mary cannot lift the cross, but she will not look away. Simeon told her a sword would pierce her soul; here it does. Mother of sorrows, stay near everyone who must watch someone they love suffer.",
+     "es": "María no puede quitarle la cruz, pero no aparta la mirada. Simeón le dijo que una espada le atravesaría el alma; aquí se cumple. Madre dolorosa, quédate cerca de todos los que ven sufrir a alguien que aman."
+    }
+   },
+   {
+    "icon": "simon",
+    "ref": "luk 23:26",
+    "title": {
+     "en": "Simon of Cyrene helps Jesus carry the Cross",
+     "es": "Simón de Cirene ayuda a Jesús a llevar la cruz"
+    },
+    "meditation": {
+     "en": "Simon was only passing through, coming in from the fields. He did not ask for this burden, and it brought him closer to Christ than anyone that day. Lord, when someone's need interrupts my plans, let me see your face in it.",
+     "es": "Simón solo iba de paso, de vuelta del campo. No pidió esa carga, y ella lo acercó a Cristo más que a nadie ese día. Señor, cuando la necesidad de alguien interrumpa mis planes, que vea en ella tu rostro."
+    }
+   },
+   {
+    "icon": "veil",
+    "ref": null,
+    "echo": "psa 27:8",
+    "title": {
+     "en": "Veronica wipes the face of Jesus",
+     "es": "La Verónica limpia el rostro de Jesús"
+    },
+    "meditation": {
+     "en": "A woman pushes past the soldiers with a cloth and wipes his face. It changes nothing about the road ahead, and still it is not wasted. Lord, show me the one small kindness I can do today, and give me the nerve to do it.",
+     "es": "Una mujer se abre paso entre los soldados con un paño y le limpia el rostro. No cambia nada del camino que falta, y aun así no es en vano. Señor, muéstrame el pequeño bien que puedo hacer hoy, y dame el valor de hacerlo."
+    }
+   },
+   {
+    "icon": "fall2",
+    "ref": null,
+    "echo": "heb 4:15",
+    "title": {
+     "en": "Jesus falls the second time",
+     "es": "Jesús cae por segunda vez"
+    },
+    "meditation": {
+     "en": "Down again, and the crowd mocks. Falling twice is harder than falling once, and Jesus rises anyway. Lord, when I fall into the same sin again, keep me from discouragement, and lead me back to your mercy in Confession.",
+     "es": "Otra vez en el suelo, y la gente se burla. Caer dos veces es más duro que caer una, y aun así Jesús se levanta. Señor, cuando vuelva a caer en el mismo pecado, líbrame del desánimo y llévame de nuevo a tu misericordia en la Confesión."
+    }
+   },
+   {
+    "icon": "women",
+    "ref": "luk 23:27-28",
+    "title": {
+     "en": "Jesus meets the women of Jerusalem",
+     "es": "Jesús consuela a las mujeres de Jerusalén"
+    },
+    "meditation": {
+     "en": "The women weep for him, and he turns to them, worn out as he is, and speaks of their children. Even on this road his heart goes out to others. Lord, turn my tears for you into a changed life.",
+     "es": "Las mujeres lloran por él, y él, agotado como está, se vuelve hacia ellas y les habla de sus hijos. Aun en este camino su corazón sale al encuentro de los demás. Señor, que mis lágrimas por ti se conviertan en una vida nueva."
+    }
+   },
+   {
+    "icon": "fall3",
+    "ref": null,
+    "echo": "php 2:7-8",
+    "title": {
+     "en": "Jesus falls the third time",
+     "es": "Jesús cae por tercera vez"
+    },
+    "meditation": {
+     "en": "The hill is almost climbed, and he falls a third time with nothing left. He gets up because the Father's will is not yet done. Lord, when Lent feels long and I can't go on, give me your strength for the last stretch.",
+     "es": "Ya casi llega a la cima, y cae por tercera vez, sin fuerzas. Se levanta porque la voluntad del Padre aún no se ha cumplido. Señor, cuando la Cuaresma se me haga larga y ya no pueda más, dame tu fuerza para el último tramo."
+    }
+   },
+   {
+    "icon": "tunic",
+    "ref": "jhn 19:23-24",
+    "title": {
+     "en": "Jesus is stripped of his garments",
+     "es": "Jesús es despojado de sus vestiduras"
+    },
+    "meditation": {
+     "en": "They take his clothes and cast lots for the seamless tunic. The one who clothes the lilies of the field is left with nothing. Lord, loosen my grip on what I own, so my hands are free to give.",
+     "es": "Le quitan la ropa y echan suertes sobre la túnica sin costura. Aquel que viste a los lirios del campo se queda sin nada. Señor, afloja mi apego a lo que tengo, para que mis manos queden libres para dar."
+    }
+   },
+   {
+    "icon": "nails",
+    "ref": "luk 23:33-34",
+    "title": {
+     "en": "Jesus is nailed to the Cross",
+     "es": "Jesús es clavado en la cruz"
+    },
+    "meditation": {
+     "en": "The hammer falls, and Jesus answers with a prayer: “Father, forgive them, for they don't know what they are doing.” Lord, bring to mind the person I find hardest to forgive, and teach me to pray for them.",
+     "es": "Cae el martillo, y Jesús responde con una oración: «Padre, perdónalos, porque no saben lo que hacen». Señor, trae a mi memoria a quien más me cuesta perdonar, y enséñame a rezar por esa persona."
+    }
+   },
+   {
+    "icon": "calvary",
+    "ref": "jhn 19:28-30",
+    "kneel": true,
+    "title": {
+     "en": "Jesus dies on the Cross",
+     "es": "Jesús muere en la cruz"
+    },
+    "meditation": {
+     "en": "“It is finished.” He bows his head and gives up his spirit. Here, at the center of everything, be still for a moment. Lord Jesus, you loved me to the end. Thank you.",
+     "es": "«Todo está cumplido». Inclina la cabeza y entrega el espíritu. Aquí, en el centro de todo, quédate un momento en silencio. Señor Jesús, me amaste hasta el extremo. Gracias."
+    }
+   },
+   {
+    "icon": "ladder",
+    "ref": "jhn 19:38",
+    "title": {
+     "en": "Jesus is taken down from the Cross",
+     "es": "Jesús es bajado de la cruz"
+    },
+    "note": {
+     "en": "The Gospels tell of the taking down; that his body was laid in his Mother's arms comes to us from tradition.",
+     "es": "Los Evangelios narran que lo bajaron de la cruz; que su cuerpo fuera puesto en brazos de su Madre nos llega por la tradición."
+    },
+    "meditation": {
+     "en": "Joseph of Arimathea, a disciple in secret until now, boldly asks for the body. Tradition gives Mary her Son once more, as she held him at Bethlehem. Mary, hold in your arms all who are grieving today.",
+     "es": "José de Arimatea, discípulo en secreto hasta ahora, se atreve a pedir el cuerpo. La tradición pone de nuevo a su Hijo en brazos de María, como en Belén. María, sostén en tus brazos a todos los que hoy están de luto."
+    }
+   },
+   {
+    "icon": "tomb",
+    "ref": "mat 27:59-61",
+    "title": {
+     "en": "Jesus is laid in the tomb",
+     "es": "Jesús es colocado en el sepulcro"
+    },
+    "meditation": {
+     "en": "The body is wrapped in clean linen and a great stone is rolled across the door. The women sit opposite the tomb and wait. Lord, in every silence that feels like an ending, teach me to wait with them for Easter.",
+     "es": "Envuelven el cuerpo en una sábana limpia y hacen rodar una gran piedra a la entrada. Las mujeres se sientan frente al sepulcro y esperan. Señor, en cada silencio que parece un final, enséñame a esperar con ellas la Pascua."
+    }
+   }
+  ]
+ }
+}
