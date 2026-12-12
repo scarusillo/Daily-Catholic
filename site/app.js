@@ -49,7 +49,9 @@
   // "gen 3:9-15, 20" / "eph 1:3-6, 11-12" / "isa 7:10-14, 8:10": the Lectionary skips verses, so a reference may have
   // several comma-separated pieces (a verse range in the same chapter, or a new chapter:verse). c1..v2 is the whole span;
   // segs (only when there is more than one piece) are the verses actually read.
+  // A Lectionary half-verse ("isa 7:10-14a", "luk 1:5b-17") reads as the whole verse: the label keeps the "a"/"b".
   function parseRef(s) {
+    s = String(s || "").replace(/(\d)[abc](?=$|[-,])/g, "$1");
     const m = /^([1-3]?[a-z]{2,3}) (\d+)(?::(\d+))?(?:-(?:(\d+):)?(\d+))?((?:, ?(?:\d+:)?\d+(?:-(?:\d+:)?\d+)?)*)$/.exec(s || "");
     if (!m) return null;
     const [, b, c1, v1, c2, v2, more] = m;
@@ -93,7 +95,8 @@
       const ch = chs[c - 1];
       const lo = c === r.c1 ? r.v1 : 1, hi = c === r.c2 ? Math.min(r.v2, ch.length) : ch.length;
       if (lo === 1 && HEADINGS[r.b]?.[c]) out.push({ c, v: "", t: HEADINGS[r.b][c] });
-      for (let v = lo; v <= hi; v++) out.push({ c, v, t: ch[v - 1] });
+      // verses the text leaves out (Luke 17:36, Acts 8:37 …) are skipped, as the Lectionary skips them
+      for (let v = lo; v <= hi; v++) if (ch[v - 1]) out.push({ c, v, t: ch[v - 1] });
     }
     return out;
   }

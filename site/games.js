@@ -1535,6 +1535,17 @@
         if (text.includes("_____")) verse = { ref: `${vv.b} ${vv.c}:${vv.v}`, text, raw: vv.t, ans, opts: shuffle(R, [ans, ...decoys.map((d) => (up ? d[0].toUpperCase() + d.slice(1) : d))]) };
       }
     }
+    // in Spanish there is no Spanish Bible text to quote, so the station asks for the book of the same passage (reference
+    // only): the wrong books are ones that belong to other eras, so the era from the Word station is a fair way in
+    if (verse && ES()) {
+      const Rb = rng(seedOf("pilgrimbook" + dk));
+      const booksOf = (xs) => new Set(xs.flatMap((x) => (x.keyPassages || []).map((ref) => C().parseRef(ref)?.b)).filter(Boolean));
+      const own = booksOf([p]), sameEra = booksOf(C().PEOPLE.filter((x) => x.era === p.era));
+      const away = [...booksOf(C().PEOPLE.filter((x) => x.era !== p.era))].filter((b) => !own.has(b)).sort();
+      const far = away.filter((b) => !sameEra.has(b));
+      const wrongB = [...shuffle(Rb, far), ...shuffle(Rb, away.filter((b) => !far.includes(b)))].slice(0, 3);
+      if (wrongB.length === 3) verse = { ref: verse.ref, es: true, ans: vv.b, opts: shuffle(Rb, [vv.b, ...wrongB]) };
+    }
     // Family station
     R = rng(seedOf("pilgrimfamily" + dk));
     const fam = rel(p);
@@ -1571,7 +1582,7 @@
     const STATIONS = [
       { id: "word", icon: ICON.word, name: X("The Word", "La Palabra"), hint: X(`Unscramble this ${g.word.length}-letter word from their story.`, `Ordena esta palabra de ${g.word.length} letras de su historia.`) },
       { id: "place", icon: ICON.place, name: X("The Place", "El Lugar"), hint: X("Find on the map where part of their story happened.", "Encuentra en el mapa dónde ocurrió parte de su historia.") },
-      { id: "verse", icon: ICON.verse, name: X("The Verse", "El Versículo"), hint: X("Choose the word missing from a verse that speaks of them.", "Elige la palabra que falta en un versículo que habla de esta persona (el texto bíblico está en inglés).") },
+      { id: "verse", icon: ICON.verse, name: X("The Verse", "El Pasaje"), hint: g.verse?.es ? "¿En qué libro de la Biblia está este pasaje sobre esta persona? Su época te puede orientar." : X("Choose the word missing from a verse that speaks of them.", "Elige la palabra que falta en un versículo que habla de esta persona.") },
       { id: "family", icon: ICON.family, name: X("The Family", "La Familia"), hint: X("Pick out their relatives.", "Elige a sus familiares.") },
     ].filter((x) => (x.id !== "verse" || g.verse) && (x.id !== "place" || g.pl) && (x.id !== "family" || g.family));
     const MAX_WRONG = 3;
@@ -1592,9 +1603,9 @@
     const hid = (t) => (over() ? t : g.mask(t));
     const quoted = (t) => (/[“”]/.test(t) ? t.trim() : `“${t.trim()}”`);
     const clue = (id) => ({
-      word: `${X("Role", "Función")}: ${hid(g.p.role)} · ${X("Era", "Época")}: ${g.p.era}`,
+      word: `${X("Role", "Función")}: ${hid(g.p.role)} · ${X("Era", "Época")}: ${C().eraName(g.p.era)}`,
       place: g.pl ? `${hid(g.ev.q)} ${X("Answer", "Respuesta")}: ${g.pl.name}.` : "",
-      verse: g.verse ? `${quoted(over() ? g.verse.raw : g.verse.text.replace("_____", g.verse.ans))} (${C().refLabel(g.verse.ref)})` : "",
+      verse: !g.verse ? "" : g.verse.es ? `Se habla de esta persona en ${C().refLabel(g.verse.ref)}.` : `${quoted(over() ? g.verse.raw : g.verse.text.replace("_____", g.verse.ans))} (${C().refLabel(g.verse.ref)})`,
       family: g.family ? `${X("Relatives", "Familiares")}: ${g.family.right.map((id) => g.family.label[id]).join(", ")}` : "",
     }[id]);
     root.innerHTML = `<div class="game pilgrim">
@@ -1683,7 +1694,10 @@
           setTimeout(() => { if (here()) finishStation("place", good); else if (!st.done.place && !over()) { st.done.place = true; st.good.place = good; save(); } }, calm() ? 500 : 1300);
         };
       } else if (id === "verse") {
-        el.innerHTML = `<p class="vq">${rich(quoted(g.verse.text.replace("_____", GAP)))} <span class="qmeta">${esc(C().refLabel(g.verse.ref))}</span></p><div class="vopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        const vref = C().parseRef(g.verse.ref);
+        el.innerHTML = g.verse.es
+          ? `<p class="vq">Capítulo ${vref.c1}, versículo ${vref.v1} de…</p><div class="vopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(C().bookLabel(o))}</button>`).join("")}</div>`
+          : `<p class="vq">${rich(quoted(g.verse.text.replace("_____", GAP)))} <span class="qmeta">${esc(C().refLabel(g.verse.ref))}</span></p><div class="vopts">${g.verse.opts.map((o) => `<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
         let picked = false;
         el.querySelectorAll("[data-o]").forEach((b) => b.onclick = async () => {
           if (picked) return; picked = true;
