@@ -167,6 +167,7 @@
       </div><div class="tcol">
       ${window.BPM_RECAP?.todayCard() || ""}
       ${window.BPM_NATIVITY?.slot() || ""}
+      ${window.BPM_FAMILY?.todaySlot() || ""}
       ${feat ? `<section class="tcard" aria-label="${esc(X("Today's game", "El juego de hoy"))}">
         <span class="eyebrow">${X("Today's game", "El juego de hoy")}</span>
         <button class="featgame" data-go="${feat.id}" style="--gc:${GCOL[feat.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(feat.id)}</span>
@@ -206,6 +207,7 @@
     </div></div>`;
     drawStart($("#start", root));
     window.BPM_NATIVITY?.mount(root);
+    window.BPM_FAMILY?.mount(root);
     $("#hshare", root)?.addEventListener("click", () => shareDay());
     if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
     root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));

@@ -1,0 +1,102 @@
+/* Family mode (family.js): faces, the "Who's playing?" chip, the hand-over, today's family board, the Me list,
+   and the dinner-table question on Today. Colours come from the app's tokens, so light and dark both follow. */
+:root {
+  --fam1: #27448f; --fam2: #8a6212; --fam3: #a3413a; --fam4: #2f7d4a; --fam5: #6f4aa8; --fam6: #1f6f78;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --fam1: #4062c2; --fam2: #9a7424; --fam3: #b04d45; --fam4: #2f7d4a; --fam5: #7a55b5; --fam6: #23727c; }
+}
+:root[data-theme="dark"] { --fam1: #4062c2; --fam2: #9a7424; --fam3: #b04d45; --fam4: #2f7d4a; --fam5: #7a55b5; --fam6: #23727c; }
+
+/* a face: an emoji, or the first letter on a colour of its own */
+.fav { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; font: 700 .9rem/1 var(--font-ui); color: #fff; background: var(--fam1); user-select: none; }
+.fav.c1 { background: var(--fam2); } .fav.c2 { background: var(--fam3); } .fav.c3 { background: var(--fam4); } .fav.c4 { background: var(--fam5); } .fav.c5 { background: var(--fam6); }
+.fav.emo { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); font-size: 1rem; }
+.fav.big { width: 40px; height: 40px; font-size: 1.15rem; }
+.fav.big.emo { font-size: 1.35rem; }
+
+/* "Who's playing?" over a game and on the games list */
+.fwhorow { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0 0 6px; font-family: var(--font-ui); min-width: 0; }
+.fwl { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.fwho { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; max-width: 70%; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 700 .95rem var(--font-ui); cursor: pointer; }
+.fwho:hover { border-color: var(--lapis); }
+.fwho .fwn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.fwho .gcaret { color: var(--muted); font-size: .8rem; }
+
+/* the family card on the games list */
+.fhub { display: grid; gap: 8px; margin: 4px 0 14px; padding: 12px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.fhub .fwhorow { justify-content: space-between; margin: 0; }
+.fday { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fday li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; font-family: var(--font-ui); }
+.fday .fdn { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fday .fdc { color: var(--muted); font-size: .85rem; min-width: 3.2em; text-align: right; }
+.fdots { display: flex; gap: 5px; }
+.fdots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.fdots i.on { background: var(--gk-near, var(--gold)); border-color: var(--gk-near, var(--gold)); }
+.fcheer { margin: 0; color: color-mix(in srgb, var(--gold) 80%, var(--fg)); font: 700 .95rem var(--font-ui); text-align: center; }
+
+/* under a finished game: the hand-over and today's family results */
+.ffam { display: grid; gap: 10px; }
+.game .ffam { margin-top: 12px; }
+.gsheet .fpass, .game .fpass { justify-self: center; width: min(100%, 320px); }
+.fpass .fav { width: 30px; height: 30px; margin-left: -6px; }
+.fpass span:not(.fav) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fboard { display: grid; gap: 6px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--lapis) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--lapis) 20%, var(--line)); }
+.fboard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fboard li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 10px; align-items: center; font-family: var(--font-ui); }
+.fboard li b { font-weight: 700; }
+.fboard li span:last-child { color: var(--muted); text-align: right; overflow-wrap: anywhere; }
+.fboard li.done span:last-child { color: var(--fg); }
+.fboard li.me b::after { content: " •"; color: var(--gold); }
+
+/* the picker and the hand-over sheets */
+.fpick { display: grid; gap: 8px; }
+.fpp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.fpp.on { border: 2px solid var(--lapis); background: color-mix(in srgb, var(--lapis) 7%, var(--surface)); }
+.fpp b { display: block; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fpp small { color: var(--muted); font-size: .88rem; }
+.fcheck { font-style: normal; font-weight: 700; color: var(--lapis); }
+.fhand { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 6px 10px 4px; }
+.fhand .fav.big { width: 72px; height: 72px; font-size: 2rem; }
+.fhand .fav.big.emo { font-size: 2.4rem; }
+.fhand h2 { justify-content: center; }
+.fhand .qnext { width: min(100%, 300px); }
+
+/* Me: the family list */
+.fam .famrow { border-top: 0; padding: 0; }
+.fam .fico svg { width: 22px; height: 22px; }
+.fam h2 { margin: 0; }
+.fpeople { list-style: none; margin: 0; padding: 0; display: grid; }
+.fpeople li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.fpeople li:first-child { border-top: 0; }
+.fpn { display: grid; min-width: 0; }
+.fpn b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fpn small { color: var(--muted); font-family: var(--font-ui); }
+.fdel { min-width: 44px; min-height: 40px; font-size: 1.1rem; }
+.fdel.sure { color: var(--rubric); border-color: var(--rubric); font-size: .9rem; }
+.fadd { display: grid; gap: 10px; padding-top: 6px; }
+.fadd .fl { display: grid; gap: 4px; font-family: var(--font-ui); font-weight: 600; }
+.fadd input[name=n] { font: 1rem var(--font-ui); padding: 10px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; }
+.fadd input[name=n]:focus { border-color: var(--lapis); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--lapis) 22%, transparent); }
+.favs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.favs legend { padding: 0; margin-bottom: 4px; font: 600 1rem var(--font-ui); }
+.favopt { position: relative; cursor: pointer; }
+.favopt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.favopt .fav { width: 40px; height: 40px; font-size: 1.15rem; border: 2px solid transparent; box-sizing: border-box; }
+.favopt input:checked + .fav { border-color: var(--lapis); box-shadow: 0 0 0 2px color-mix(in srgb, var(--lapis) 30%, transparent); }
+.favopt input:focus-visible + .fav { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fkid { display: flex; gap: 10px; align-items: center; font-family: var(--font-ui); min-height: 40px; cursor: pointer; }
+.fkid input { width: 20px; height: 20px; accent-color: var(--lapis); flex: none; }
+.ferr { margin: 0; color: var(--rubric); font-family: var(--font-ui); }
+.fhint { margin: 0; font-family: var(--font-ui); font-weight: 600; color: color-mix(in srgb, var(--gold) 80%, var(--fg)); }
+.fpriv { margin: 0; color: var(--muted); font: .88rem var(--font-ui); }
+.fclear { justify-self: start; border: 0; background: none; padding: 6px 0; min-height: 40px; color: var(--muted); font: .92rem var(--font-ui); text-decoration: underline; cursor: pointer; }
+.fclear.sure { color: var(--rubric); }
+
+/* Today: the dinner-table question */
+.fdinner { background: color-mix(in srgb, var(--gold) 6%, var(--surface)); border-color: color-mix(in srgb, var(--gold) 26%, var(--line)); }
+.fdinner .fq { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 1.2rem; line-height: 1.4; overflow-wrap: anywhere; }
+.fdinner .fq.kid { font-size: 1.28rem; }
+.fqfoot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.fsrc { color: var(--muted); font: .88rem var(--font-ui); min-width: 0; overflow-wrap: anywhere; }
+.fdinner .fkidq { min-height: 40px; padding: 6px 14px; border-radius: 999px; font: 600 .92rem var(--font-ui); cursor: pointer; }

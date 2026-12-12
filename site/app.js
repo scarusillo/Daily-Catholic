@@ -15,9 +15,10 @@
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const store = {
-    get(k, d) { try { const v = localStorage.getItem(k); return (v ? JSON.parse(v) : d) ?? d; } catch { return d; } },
+    // family mode (family.js) may give a game key its own place for whoever is playing; otherwise k is used as it is
+    get(k, d) { k = window.BPM_FAMILY?.key(k) ?? k; try { const v = localStorage.getItem(k); return (v ? JSON.parse(v) : d) ?? d; } catch { return d; } },
     // progress changed: the phone app's mirror and the optional account save a copy (debounced there)
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } if (k !== "bpm.view" && k !== "bpm.readPath") window.BPM_HABIT?.saved?.(); },
+    set(k, v) { k = window.BPM_FAMILY?.key(k) ?? k; try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } if (k !== "bpm.view" && k !== "bpm.readPath") window.BPM_HABIT?.saved?.(); },
   };
 
   let HEADINGS = {}, BOOKS = [], BOOK = {}, PEOPLE = [], P = {}, MENTIONS = null, BIBLE = null, biblePromise = null;

@@ -1,0 +1,1087 @@
+{
+"about": "Dinner-table questions for families: original, written for The Daily Catholic. s = seasons (none = any day), t = theme, refs = Gospel passages it fits, f = feast days it fits, k = the kids version [en, es].",
+"gospel": {
+"en": "Today's Gospel is {ref}. What is one word or moment from it that stayed with you?",
+"es": "El Evangelio de hoy es {ref}. ¿Qué palabra o qué momento se te quedó grabado?",
+"k": [
+"In today's Gospel ({ref}), who would you most like to be in the story, and why?",
+"En el Evangelio de hoy ({ref}), ¿a quién te gustaría ser en la historia, y por qué?"
+]
+},
+"saint": {
+"en": "Today we remember {saint}. What is one thing about this saint you would like to imitate?",
+"es": "Hoy recordamos a {saint}. ¿Qué te gustaría imitar de su vida?",
+"k": [
+"Today we celebrate {saint}! If you could talk with this friend of God, what would you ask?",
+"¡Hoy celebramos a {saint}! Si pudieras platicar con este amigo de Dios, ¿qué le preguntarías?"
+]
+},
+"q": [
+{
+"id": "adv-wait",
+"t": "waiting",
+"en": "What is the hardest thing you have ever had to wait for? What helped you wait?",
+"es": "¿Qué es lo más difícil que has tenido que esperar? ¿Qué te ayudó a esperar?",
+"k": [
+"What is hard to wait for? What can we do while we wait?",
+"¿Qué te cuesta esperar? ¿Qué podemos hacer mientras esperamos?"
+],
+"s": [
+"advent"
+]
+},
+{
+"id": "adv-room",
+"t": "waiting",
+"en": "If Jesus were coming to stay with us this week, what would we get ready first?",
+"es": "Si Jesús viniera a quedarse con nosotros esta semana, ¿qué prepararíamos primero?",
+"k": [
+"If Jesus came to our house tonight, what would you show him first?",
+"Si Jesús viniera a nuestra casa esta noche, ¿qué le enseñarías primero?"
+],
+"s": [
+"advent"
+]
+},
+{
+"id": "adv-light",
+"t": "light",
+"en": "Each week of Advent we light one more candle. Where did you see a little light in someone this week?",
+"es": "Cada semana de Adviento encendemos una vela más. ¿Dónde viste una pequeña luz en alguien esta semana?",
+"k": [
+"Who was a little light for you today? What did they do?",
+"¿Quién fue una lucecita para ti hoy? ¿Qué hizo?"
+],
+"s": [
+"advent"
+]
+},
+{
+"id": "adv-prepare",
+"t": "waiting",
+"en": "John the Baptist said, \"Prepare the way of the Lord.\" What is one thing in your heart you would like to tidy up before Christmas?",
+"es": "Juan el Bautista dijo: «Preparen el camino del Señor». ¿Qué te gustaría ordenar en tu corazón antes de Navidad?",
+"k": [
+"John the Baptist told people to get ready for Jesus. How can you get your heart ready?",
+"Juan el Bautista dijo a la gente que se preparara para Jesús. ¿Cómo puedes preparar tu corazón?"
+],
+"s": [
+"advent"
+],
+"refs": [
+"mrk 1:1-8",
+"mat 3:1-12",
+"luk 3:1-6"
+]
+},
+{
+"id": "adv-witness",
+"t": "witness",
+"en": "John said he was not the light, only a witness to it. How can our family point others toward Jesus?",
+"es": "Juan dijo que él no era la luz, sino testigo de la luz. ¿Cómo puede nuestra familia señalar a otros hacia Jesús?",
+"k": [
+"John was like a big arrow pointing to Jesus. How can you point to Jesus?",
+"Juan era como una flecha grande que señalaba a Jesús. ¿Cómo puedes señalar tú a Jesús?"
+],
+"s": [
+"advent"
+],
+"refs": [
+"jhn 1:6-8",
+"jhn 1:19-28"
+]
+},
+{
+"id": "adv-annunciation",
+"t": "mary",
+"en": "Mary said yes to God without knowing everything that would happen. When is it hard for you to say yes to God?",
+"es": "María le dijo sí a Dios sin saber todo lo que iba a pasar. ¿Cuándo te cuesta decirle sí a Dios?",
+"k": [
+"An angel visited Mary with big news. What would you say if an angel visited you?",
+"Un ángel visitó a María con una gran noticia. ¿Qué dirías si un ángel te visitara?"
+],
+"refs": [
+"luk 1:26-38"
+],
+"f": [
+"annunciation"
+]
+},
+{
+"id": "adv-visitation",
+"t": "mary",
+"en": "Mary hurried to help her cousin Elizabeth. Who in our family or neighborhood could use a visit?",
+"es": "María fue de prisa a ayudar a su prima Isabel. ¿Quién en nuestra familia o vecindario necesita una visita?",
+"k": [
+"Mary went to help her cousin. Who could we help this week?",
+"María fue a ayudar a su prima. ¿A quién podríamos ayudar esta semana?"
+],
+"refs": [
+"luk 1:39-56"
+],
+"f": [
+"visitation"
+]
+},
+{
+"id": "adv-joseph",
+"t": "joseph",
+"en": "Joseph listened to God in a dream and acted right away. How do you know when God is asking something of you?",
+"es": "José escuchó a Dios en un sueño y actuó enseguida. ¿Cómo sabes cuándo Dios te pide algo?",
+"k": [
+"Saint Joseph took good care of Mary and Jesus. Who takes care of you?",
+"San José cuidó muy bien a María y a Jesús. ¿Quién te cuida a ti?"
+],
+"s": [
+"advent"
+],
+"refs": [
+"mat 1:18-25"
+],
+"f": [
+"joseph"
+]
+},
+{
+"id": "adv-gift",
+"t": "gift",
+"en": "What is a gift you could give this Christmas that costs no money at all?",
+"es": "¿Qué regalo podrías dar esta Navidad que no cueste nada de dinero?",
+"k": [
+"What is a gift you can give that you can't buy in a store?",
+"¿Qué regalo puedes dar que no se compra en una tienda?"
+],
+"s": [
+"advent"
+]
+},
+{
+"id": "adv-guadalupe",
+"t": "mary",
+"en": "Our Lady of Guadalupe spoke to Juan Diego with great tenderness: \"Am I not here, I who am your mother?\" When have you felt cared for like that?",
+"es": "La Virgen de Guadalupe le habló a Juan Diego con gran ternura: «¿No estoy yo aquí, que soy tu madre?». ¿Cuándo te has sentido cuidado así?",
+"k": [
+"Mary filled Juan Diego's cloak with roses. What is your favorite flower to give someone you love?",
+"María llenó la tilma de Juan Diego de rosas. ¿Qué flor te gustaría regalarle a alguien que quieres?"
+],
+"s": [
+"advent"
+],
+"f": [
+"bvm_guadalupe"
+]
+},
+{
+"id": "adv-immaculate",
+"t": "mary",
+"en": "God prepared Mary from the very beginning to be the mother of Jesus. What do you think God has been preparing you for?",
+"es": "Dios preparó a María desde el principio para ser la madre de Jesús. ¿Para qué crees que Dios te ha estado preparando?",
+"k": [
+"God made Mary's heart all clean and ready for Jesus. What makes your heart happy and clean?",
+"Dios hizo el corazón de María limpio y listo para Jesús. ¿Qué hace que tu corazón esté feliz y limpio?"
+],
+"s": [
+"advent"
+],
+"f": [
+"bvm_immaculate"
+]
+},
+{
+"id": "chr-manger",
+"t": "gift",
+"en": "Jesus was born in a stable, not a palace. Why do you think God chose such a simple place?",
+"es": "Jesús nació en un establo, no en un palacio. ¿Por qué crees que Dios eligió un lugar tan sencillo?",
+"k": [
+"Baby Jesus slept in a manger where animals ate. Which animal would you want to be in the stable?",
+"El Niño Jesús durmió en un pesebre donde comían los animales. ¿Qué animal te gustaría ser en el establo?"
+],
+"s": [
+"christmas"
+],
+"refs": [
+"luk 2:1-14"
+],
+"f": [
+"nativity"
+]
+},
+{
+"id": "chr-shepherds",
+"t": "joy",
+"en": "The shepherds ran to tell everyone what they had seen. What good news would you run to tell someone?",
+"es": "Los pastores corrieron a contarle a todos lo que habían visto. ¿Qué buena noticia correrías a contarle a alguien?",
+"k": [
+"The shepherds saw angels singing in the sky! What song would you sing to baby Jesus?",
+"¡Los pastores vieron ángeles cantando en el cielo! ¿Qué canción le cantarías al Niño Jesús?"
+],
+"s": [
+"christmas"
+],
+"refs": [
+"luk 2:15-20"
+]
+},
+{
+"id": "chr-magi",
+"t": "gift",
+"en": "The Magi followed a star a very long way. What helps you find your way to Jesus?",
+"es": "Los Reyes Magos siguieron una estrella desde muy lejos. ¿Qué te ayuda a encontrar el camino hacia Jesús?",
+"k": [
+"The Wise Men brought gifts to Jesus. If you could bring him one gift, what would it be?",
+"Los Reyes Magos le llevaron regalos a Jesús. Si pudieras llevarle un regalo, ¿cuál sería?"
+],
+"s": [
+"christmas"
+],
+"refs": [
+"mat 2:1-12"
+],
+"f": [
+"epiphany"
+]
+},
+{
+"id": "chr-holyfamily",
+"t": "family",
+"en": "What is one thing the Holy Family could teach our family?",
+"es": "¿Qué podría enseñarle la Sagrada Familia a nuestra familia?",
+"k": [
+"What do you think Jesus liked to do with Mary and Joseph at home?",
+"¿Qué crees que le gustaba hacer a Jesús con María y José en casa?"
+],
+"s": [
+"christmas"
+],
+"refs": [
+"luk 2:41-52",
+"luk 2:22-40",
+"mat 2:13-15",
+"mat 2:19-23"
+],
+"f": [
+"holy_family"
+]
+},
+{
+"id": "chr-mothergod",
+"t": "mary",
+"en": "Mary treasured all these things in her heart. What memory from this past year do you want to treasure?",
+"es": "María guardaba todas estas cosas en su corazón. ¿Qué recuerdo de este año quieres guardar en tu corazón?",
+"k": [
+"What was the happiest day you had this year?",
+"¿Cuál fue el día más feliz que tuviste este año?"
+],
+"s": [
+"christmas"
+],
+"f": [
+"mother_of_god"
+]
+},
+{
+"id": "chr-word",
+"t": "light",
+"en": "\"The Word became flesh and dwelt among us.\" What does it mean to you that God became one of us?",
+"es": "«El Verbo se hizo carne y habitó entre nosotros». ¿Qué significa para ti que Dios se hiciera uno de nosotros?",
+"k": [
+"God became a little baby. Why do you think he wanted to be small like us?",
+"Dios se hizo un bebé pequeñito. ¿Por qué crees que quiso ser pequeño como nosotros?"
+],
+"s": [
+"christmas"
+],
+"refs": [
+"jhn 1:1-18"
+]
+},
+{
+"id": "chr-baptism",
+"t": "baptism",
+"en": "At his baptism the Father said, \"You are my beloved Son.\" What would it feel like to hear God say that to you?",
+"es": "En su bautismo el Padre dijo: «Tú eres mi Hijo amado». ¿Cómo te sentirías si Dios te dijera eso a ti?",
+"k": [
+"Do you know the day you were baptized? What do you think happened that day?",
+"¿Sabes qué día te bautizaron? ¿Qué crees que pasó ese día?"
+],
+"s": [
+"christmas"
+],
+"refs": [
+"mrk 1:7-11",
+"mat 3:13-17",
+"luk 3:15-16",
+"luk 3:21-22"
+],
+"f": [
+"baptism_of_lord"
+]
+},
+{
+"id": "chr-thanks",
+"t": "gratitude",
+"en": "Which gift this Christmas, big or small, made you most grateful?",
+"es": "¿Qué regalo de esta Navidad, grande o pequeño, te hizo sentir más agradecido?",
+"k": [
+"What is one present you want to say thank you for tonight?",
+"¿Por qué regalo quieres dar gracias esta noche?"
+],
+"s": [
+"christmas"
+]
+},
+{
+"id": "len-desert",
+"t": "sacrifice",
+"en": "Jesus spent forty days in the desert. What is one thing that makes it hard for you to stay close to God?",
+"es": "Jesús pasó cuarenta días en el desierto. ¿Qué te hace difícil estar cerca de Dios?",
+"k": [
+"Jesus said no to the devil's tricks. What is something hard to say no to?",
+"Jesús le dijo no a las trampas del diablo. ¿A qué te cuesta decir que no?"
+],
+"s": [
+"lent"
+],
+"refs": [
+"mrk 1:12-15",
+"mat 4:1-11",
+"luk 4:1-13"
+]
+},
+{
+"id": "len-give",
+"t": "service",
+"en": "What could our family give up or give away this Lent to make room for others?",
+"es": "¿Qué podría dejar o regalar nuestra familia esta Cuaresma para hacer espacio a los demás?",
+"k": [
+"What could you share with someone who has less than you?",
+"¿Qué podrías compartir con alguien que tiene menos que tú?"
+],
+"s": [
+"lent"
+],
+"f": [
+"ash_wednesday"
+]
+},
+{
+"id": "len-prodigal",
+"t": "forgiveness",
+"en": "In the story of the prodigal son, the father runs to meet his son. Who is someone you could welcome back?",
+"es": "En la parábola del hijo pródigo, el padre corre a abrazar a su hijo. ¿A quién podrías recibir de nuevo con los brazos abiertos?",
+"k": [
+"The dad in the story ran to hug his son. When did someone give you a big hug when you said sorry?",
+"El papá de la historia corrió a abrazar a su hijo. ¿Cuándo te abrazaron fuerte después de pedir perdón?"
+],
+"refs": [
+"luk 15:11-32"
+]
+},
+{
+"id": "len-sorry",
+"t": "forgiveness",
+"en": "Why do you think it can be hard to say \"I'm sorry\"? And why is it worth it?",
+"es": "¿Por qué crees que a veces cuesta decir «lo siento»? ¿Y por qué vale la pena?",
+"k": [
+"How do you feel after you say sorry and someone forgives you?",
+"¿Cómo te sientes cuando pides perdón y alguien te perdona?"
+],
+"s": [
+"lent"
+]
+},
+{
+"id": "len-well",
+"t": "prayer",
+"en": "Jesus asked the woman at the well for a drink. What are you thirsty for in your life right now?",
+"es": "Jesús le pidió agua a la mujer junto al pozo. ¿De qué tienes sed en tu vida ahora mismo?",
+"k": [
+"Jesus talked with a woman at a well. If you met Jesus at a park, what would you talk about?",
+"Jesús platicó con una mujer junto a un pozo. Si te encontraras con Jesús en un parque, ¿de qué hablarían?"
+],
+"s": [
+"lent"
+],
+"refs": [
+"jhn 4:5-42"
+]
+},
+{
+"id": "len-blind",
+"t": "light",
+"en": "Jesus healed a blind man. What is something you have started to see differently this year?",
+"es": "Jesús sanó a un ciego. ¿Qué cosa has empezado a ver de otra manera este año?",
+"k": [
+"If you couldn't see for a day, what would you miss seeing the most?",
+"Si no pudieras ver por un día, ¿qué extrañarías ver más?"
+],
+"refs": [
+"jhn 9:1-41",
+"mrk 10:46-52"
+]
+},
+{
+"id": "len-palms",
+"t": "joy",
+"en": "The crowd shouted \"Hosanna!\" and days later shouted \"Crucify him.\" How can we stay faithful when it is not popular?",
+"es": "La multitud gritó «¡Hosanna!» y días después gritó «¡Crucifícalo!». ¿Cómo podemos ser fieles cuando no está de moda?",
+"k": [
+"People waved palm branches for Jesus. How would you welcome Jesus to our town?",
+"La gente agitó ramos de palma para Jesús. ¿Cómo recibirías a Jesús en nuestro pueblo?"
+],
+"s": [
+"lent"
+],
+"f": [
+"palm_sunday"
+]
+},
+{
+"id": "len-feet",
+"t": "service",
+"en": "Jesus washed his friends' feet. What is a humble job at home you could do for someone this week without being asked?",
+"es": "Jesús les lavó los pies a sus amigos. ¿Qué tarea humilde en casa podrías hacer por alguien esta semana sin que te lo pidan?",
+"k": [
+"Jesus washed his friends' feet to show love. What is a helping job you can do tomorrow?",
+"Jesús lavó los pies de sus amigos para mostrar su amor. ¿Qué tarea puedes hacer mañana para ayudar?"
+],
+"s": [
+"lent"
+],
+"refs": [
+"jhn 13:1-15"
+],
+"f": [
+"holy_thursday"
+]
+},
+{
+"id": "len-cross",
+"t": "sacrifice",
+"en": "Jesus carried his cross out of love for us. What is a cross, big or small, that you are carrying right now?",
+"es": "Jesús cargó su cruz por amor a nosotros. ¿Qué cruz, grande o pequeña, estás cargando ahora?",
+"k": [
+"Simon helped Jesus carry his cross. When did someone help you carry something heavy?",
+"Simón ayudó a Jesús a cargar la cruz. ¿Cuándo te ayudó alguien a cargar algo pesado?"
+],
+"s": [
+"lent"
+],
+"f": [
+"good_friday",
+"cross"
+]
+},
+{
+"id": "eas-tomb",
+"t": "joy",
+"en": "The women found the tomb empty and ran with the news. What does Easter change for you?",
+"es": "Las mujeres encontraron el sepulcro vacío y corrieron con la noticia. ¿Qué cambia para ti la Pascua?",
+"k": [
+"Jesus is alive! How do you want to celebrate that today?",
+"¡Jesús está vivo! ¿Cómo quieres celebrarlo hoy?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"jhn 20:1-9",
+"mat 28:1-10",
+"mrk 16:1-8",
+"luk 24:1-12"
+],
+"f": [
+"easter_sunday"
+]
+},
+{
+"id": "eas-emmaus",
+"t": "scripture",
+"en": "The disciples on the road to Emmaus recognized Jesus in the breaking of the bread. Where do you recognize Jesus?",
+"es": "Los discípulos de Emaús reconocieron a Jesús al partir el pan. ¿Dónde reconoces tú a Jesús?",
+"k": [
+"Two friends walked with Jesus and didn't know it was him! Who do you like to go on walks with?",
+"¡Dos amigos caminaron con Jesús y no sabían que era él! ¿Con quién te gusta salir a caminar?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"luk 24:13-35"
+]
+},
+{
+"id": "eas-thomas",
+"t": "faith",
+"en": "Thomas needed to see before he believed. What helps your faith when you have doubts?",
+"es": "Tomás necesitaba ver para creer. ¿Qué ayuda a tu fe cuando tienes dudas?",
+"k": [
+"Thomas wanted to see Jesus with his own eyes. What question would you ask Jesus?",
+"Tomás quería ver a Jesús con sus propios ojos. ¿Qué pregunta le harías a Jesús?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"jhn 20:19-31"
+],
+"f": [
+"thomas_apostle"
+]
+},
+{
+"id": "eas-shepherd",
+"t": "care",
+"en": "Jesus calls himself the Good Shepherd who knows each sheep by name. When have you felt known and loved?",
+"es": "Jesús dice que es el Buen Pastor que conoce a cada oveja por su nombre. ¿Cuándo te has sentido conocido y amado?",
+"k": [
+"The Good Shepherd looks for the one lost sheep. Have you ever been lost? How did it feel to be found?",
+"El Buen Pastor busca a la oveja perdida. ¿Alguna vez te perdiste? ¿Cómo te sentiste cuando te encontraron?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"jhn 10:1-18",
+"jhn 10:27-30",
+"luk 15:1-7"
+]
+},
+{
+"id": "eas-vine",
+"t": "prayer",
+"en": "Jesus is the vine and we are the branches. What keeps you connected to him during a busy week?",
+"es": "Jesús es la vid y nosotros los sarmientos. ¿Qué te mantiene unido a él en una semana ocupada?",
+"k": [
+"A branch needs the tree to grow fruit. What helps you grow?",
+"Una rama necesita el árbol para dar fruto. ¿Qué te ayuda a crecer a ti?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"jhn 15:1-8"
+]
+},
+{
+"id": "eas-love",
+"t": "kindness",
+"en": "Jesus said, \"Love one another as I have loved you.\" Who showed you that kind of love this week?",
+"es": "Jesús dijo: «Ámense los unos a los otros como yo los he amado». ¿Quién te mostró ese amor esta semana?",
+"k": [
+"How can you show someone in our family that you love them tomorrow?",
+"¿Cómo puedes mostrarle mañana a alguien de la familia que lo quieres?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"jhn 15:9-17",
+"jhn 13:31-35"
+]
+},
+{
+"id": "eas-ascension",
+"t": "mission",
+"en": "Before going to heaven, Jesus sent his friends out to the whole world. Where is Jesus sending you this week?",
+"es": "Antes de subir al cielo, Jesús envió a sus amigos a todo el mundo. ¿A dónde te envía Jesús esta semana?",
+"k": [
+"If you could tell the whole world one thing about Jesus, what would you say?",
+"Si pudieras decirle al mundo entero una cosa sobre Jesús, ¿qué dirías?"
+],
+"s": [
+"easter"
+],
+"f": [
+"ascension"
+]
+},
+{
+"id": "eas-pentecost",
+"t": "spirit",
+"en": "The Holy Spirit gave the apostles courage. Where do you need a little courage right now?",
+"es": "El Espíritu Santo les dio valor a los apóstoles. ¿Dónde necesitas un poco de valor ahora mismo?",
+"k": [
+"The Holy Spirit came like wind and fire! When do you need God to help you be brave?",
+"¡El Espíritu Santo llegó como viento y fuego! ¿Cuándo necesitas que Dios te ayude a ser valiente?"
+],
+"s": [
+"easter"
+],
+"f": [
+"pentecost"
+]
+},
+{
+"id": "eas-breakfast",
+"t": "friendship",
+"en": "The risen Jesus made breakfast for his friends on the beach. What does that tell you about him?",
+"es": "Jesús resucitado les preparó el desayuno a sus amigos en la playa. ¿Qué te dice eso de él?",
+"k": [
+"Jesus cooked fish for his friends. What would you cook for Jesus?",
+"Jesús les cocinó pescado a sus amigos. ¿Qué cocinarías tú para Jesús?"
+],
+"s": [
+"easter"
+],
+"refs": [
+"jhn 21:1-19"
+]
+},
+{
+"id": "any-storm",
+"t": "faith",
+"en": "Jesus calmed the storm while his friends were afraid. What is a storm in your life you could hand over to him?",
+"es": "Jesús calmó la tormenta mientras sus amigos tenían miedo. ¿Qué tormenta de tu vida podrías dejar en sus manos?",
+"k": [
+"What makes you scared? What can you say to Jesus when you feel scared?",
+"¿Qué te da miedo? ¿Qué le puedes decir a Jesús cuando tienes miedo?"
+],
+"refs": [
+"mrk 4:35-41",
+"mat 8:23-27",
+"luk 8:22-25"
+]
+},
+{
+"id": "any-loaves",
+"t": "sharing",
+"en": "A boy shared five loaves and two fish, and Jesus fed thousands. What small thing could you offer God?",
+"es": "Un muchacho compartió cinco panes y dos peces, y Jesús alimentó a miles. ¿Qué cosa pequeña podrías ofrecerle a Dios?",
+"k": [
+"A boy shared his lunch and Jesus made it enough for everyone! What would you share from your lunch?",
+"¡Un niño compartió su almuerzo y Jesús hizo que alcanzara para todos! ¿Qué compartirías de tu almuerzo?"
+],
+"refs": [
+"mrk 6:30-44",
+"jhn 6:1-15",
+"mat 14:13-21",
+"luk 9:10-17"
+]
+},
+{
+"id": "any-samaritan",
+"t": "kindness",
+"en": "The Good Samaritan stopped for a stranger. Who is someone we tend to walk past?",
+"es": "El buen samaritano se detuvo por un desconocido. ¿A quién solemos pasar de largo?",
+"k": [
+"The Good Samaritan helped a hurt man on the road. Have you ever helped someone who was hurt?",
+"El buen samaritano ayudó a un hombre herido en el camino. ¿Has ayudado alguna vez a alguien que estaba lastimado?"
+],
+"refs": [
+"luk 10:25-37"
+]
+},
+{
+"id": "any-martha",
+"t": "prayer",
+"en": "Martha was busy and Mary sat and listened. Which one are you more like, and what would help you find a quiet moment?",
+"es": "Marta estaba muy ocupada y María se sentó a escuchar. ¿A cuál te pareces más, y qué te ayudaría a encontrar un momento de calma?",
+"k": [
+"Mary sat quietly to listen to Jesus. Can we all be quiet together for ten seconds and listen?",
+"María se sentó en silencio a escuchar a Jesús. ¿Podemos quedarnos todos en silencio diez segundos y escuchar?"
+],
+"refs": [
+"luk 10:38-42"
+]
+},
+{
+"id": "any-zacchaeus",
+"t": "change",
+"en": "Zacchaeus climbed a tree to see Jesus, and his whole life changed. What would you climb to see Jesus?",
+"es": "Zaqueo se subió a un árbol para ver a Jesús, y su vida cambió por completo. ¿A dónde te subirías tú para ver a Jesús?",
+"k": [
+"Zacchaeus was short so he climbed a tree! What is the highest place you have ever climbed?",
+"¡Zaqueo era bajito y se subió a un árbol! ¿Cuál es el lugar más alto al que te has subido?"
+],
+"refs": [
+"luk 19:1-10"
+]
+},
+{
+"id": "any-sower",
+"t": "scripture",
+"en": "In the parable of the sower, some seed falls on good soil. What helps God's word grow in you?",
+"es": "En la parábola del sembrador, parte de la semilla cae en tierra buena. ¿Qué ayuda a que la palabra de Dios crezca en ti?",
+"k": [
+"If you planted a seed, what would you want to grow?",
+"Si plantaras una semilla, ¿qué te gustaría que creciera?"
+],
+"refs": [
+"mat 13:1-23",
+"mrk 4:1-20",
+"luk 8:4-15"
+]
+},
+{
+"id": "any-mustard",
+"t": "faith",
+"en": "The mustard seed is tiny but grows huge. What small habit could grow into something big for our family?",
+"es": "La semilla de mostaza es pequeñita pero crece muchísimo. ¿Qué pequeño hábito podría crecer y ser algo grande para nuestra familia?",
+"k": [
+"Jesus said a tiny seed becomes a big tree where birds live. What is something small that you love?",
+"Jesús dijo que una semilla pequeñita se hace un árbol grande donde viven los pájaros. ¿Qué cosa pequeña te encanta?"
+],
+"refs": [
+"mrk 4:26-34",
+"mat 13:31-32",
+"luk 13:18-19"
+]
+},
+{
+"id": "any-children",
+"t": "family",
+"en": "Jesus said the kingdom belongs to those who are like children. What can grown-ups learn from children?",
+"es": "Jesús dijo que el Reino es de quienes son como niños. ¿Qué pueden aprender los adultos de los niños?",
+"k": [
+"Jesus loved to have children come to him. What would you want to tell Jesus about your day?",
+"A Jesús le encantaba que los niños se acercaran a él. ¿Qué le contarías a Jesús sobre tu día?"
+],
+"refs": [
+"mrk 10:13-16",
+"mat 19:13-15",
+"luk 18:15-17"
+]
+},
+{
+"id": "any-beatitudes",
+"t": "joy",
+"en": "In the Beatitudes Jesus calls the peacemakers blessed. Where could you make peace this week?",
+"es": "En las Bienaventuranzas Jesús llama dichosos a los que trabajan por la paz. ¿Dónde podrías poner paz esta semana?",
+"k": [
+"Jesus says peacemakers are happy. How can you help two people stop fighting?",
+"Jesús dice que los que traen paz son felices. ¿Cómo puedes ayudar a que dos personas dejen de pelear?"
+],
+"refs": [
+"mat 5:1-12",
+"luk 6:20-26"
+],
+"f": [
+"all_saints"
+]
+},
+{
+"id": "any-salt",
+"t": "witness",
+"en": "Jesus says we are the salt of the earth and the light of the world. What flavor or light do you bring to others?",
+"es": "Jesús dice que somos la sal de la tierra y la luz del mundo. ¿Qué sabor o qué luz llevas a los demás?",
+"k": [
+"Jesus says you are a light! How can you shine at school or at home tomorrow?",
+"¡Jesús dice que eres luz! ¿Cómo puedes brillar mañana en la escuela o en casa?"
+],
+"refs": [
+"mat 5:13-16"
+]
+},
+{
+"id": "any-ourfather",
+"t": "prayer",
+"en": "Which line of the Our Father means the most to you right now, and why?",
+"es": "¿Qué frase del Padre Nuestro significa más para ti ahora, y por qué?",
+"k": [
+"Can we pray the Our Father together? Which part is your favorite?",
+"¿Rezamos juntos el Padre Nuestro? ¿Qué parte te gusta más?"
+],
+"refs": [
+"mat 6:7-15",
+"luk 11:1-13"
+]
+},
+{
+"id": "any-worry",
+"t": "trust",
+"en": "Jesus says to look at the birds and not to worry. What worry could you give to God tonight?",
+"es": "Jesús dice que miremos los pájaros y no nos preocupemos. ¿Qué preocupación le podrías dar a Dios esta noche?",
+"k": [
+"God takes care of the birds and the flowers. What is your favorite bird or flower God made?",
+"Dios cuida a los pájaros y a las flores. ¿Cuál es tu pájaro o tu flor favorita que Dios hizo?"
+],
+"refs": [
+"mat 6:24-34",
+"luk 12:22-31"
+]
+},
+{
+"id": "any-water",
+"t": "faith",
+"en": "Peter walked on water until he looked at the waves. What helps you keep your eyes on Jesus?",
+"es": "Pedro caminó sobre el agua hasta que miró las olas. ¿Qué te ayuda a mantener los ojos en Jesús?",
+"k": [
+"Peter walked on the water with Jesus! What would it feel like to walk on water?",
+"¡Pedro caminó sobre el agua con Jesús! ¿Cómo se sentiría caminar sobre el agua?"
+],
+"refs": [
+"mat 14:22-33"
+]
+},
+{
+"id": "any-widow",
+"t": "generosity",
+"en": "The poor widow gave two small coins, all she had. What does real generosity look like?",
+"es": "La viuda pobre dio dos moneditas, todo lo que tenía. ¿Cómo se ve la generosidad de verdad?",
+"k": [
+"A lady gave God just two little coins, but it was everything she had. What could you give to God?",
+"Una señora le dio a Dios solo dos moneditas, pero era todo lo que tenía. ¿Qué le podrías dar tú a Dios?"
+],
+"refs": [
+"mrk 12:38-44",
+"luk 21:1-4"
+]
+},
+{
+"id": "any-least",
+"t": "service",
+"en": "Jesus said whatever we do for the least of his brothers and sisters, we do for him. Who is Jesus asking us to care for?",
+"es": "Jesús dijo que lo que hacemos por el más pequeño de sus hermanos, lo hacemos por él. ¿A quién nos pide Jesús que cuidemos?",
+"k": [
+"When we help someone who is hungry or sad, we help Jesus. Who could we help?",
+"Cuando ayudamos a alguien que tiene hambre o está triste, ayudamos a Jesús. ¿A quién podríamos ayudar?"
+],
+"refs": [
+"mat 25:31-46"
+],
+"f": [
+"christ_king"
+]
+},
+{
+"id": "any-talents",
+"t": "gift",
+"en": "God gives each of us gifts to use, not bury. What gift do you see in the person sitting next to you?",
+"es": "Dios nos da a cada uno dones para usarlos, no para esconderlos. ¿Qué don ves en la persona que está sentada a tu lado?",
+"k": [
+"What is something you are really good at? How could you use it to help someone?",
+"¿En qué eres muy bueno? ¿Cómo podrías usarlo para ayudar a alguien?"
+],
+"refs": [
+"mat 25:14-30",
+"luk 19:11-28"
+]
+},
+{
+"id": "any-cana",
+"t": "mary",
+"en": "At Cana Mary told the servants, \"Do whatever he tells you.\" What do you think Jesus is telling you lately?",
+"es": "En Caná, María les dijo a los sirvientes: «Hagan lo que él les diga». ¿Qué crees que Jesús te está diciendo últimamente?",
+"k": [
+"Jesus' first miracle was at a wedding party! What is the best party you have been to?",
+"¡El primer milagro de Jesús fue en una boda! ¿Cuál es la mejor fiesta a la que has ido?"
+],
+"refs": [
+"jhn 2:1-11"
+]
+},
+{
+"id": "any-bread",
+"t": "mass",
+"en": "Jesus said, \"I am the bread of life.\" What do you notice or feel when you receive or see the Eucharist?",
+"es": "Jesús dijo: «Yo soy el pan de vida». ¿Qué notas o sientes cuando recibes o ves la Eucaristía?",
+"k": [
+"At Mass, the bread becomes Jesus. What is your favorite part of Mass?",
+"En la Misa, el pan se convierte en Jesús. ¿Cuál es tu parte favorita de la Misa?"
+],
+"refs": [
+"jhn 6:22-69"
+],
+"f": [
+"corpus_christi"
+]
+},
+{
+"id": "any-lost",
+"t": "forgiveness",
+"en": "The woman searched her whole house for one lost coin. What does that tell us about how God looks for us?",
+"es": "La mujer buscó en toda su casa una sola moneda perdida. ¿Qué nos dice eso de cómo Dios nos busca?",
+"k": [
+"What is something you lost and were so happy to find again?",
+"¿Qué cosa perdiste y te dio mucha alegría encontrar otra vez?"
+],
+"refs": [
+"luk 15:1-10"
+]
+},
+{
+"id": "any-transfig",
+"t": "prayer",
+"en": "On the mountain Peter said, \"It is good that we are here.\" Where is a place you feel close to God?",
+"es": "En el monte Pedro dijo: «¡Qué bueno es estar aquí!». ¿En qué lugar te sientes cerca de Dios?",
+"k": [
+"Jesus shone bright as the sun on a mountain. Where is your favorite place to pray?",
+"Jesús brilló como el sol en un monte. ¿Cuál es tu lugar favorito para rezar?"
+],
+"refs": [
+"mrk 9:2-10",
+"mat 17:1-9",
+"luk 9:28-36"
+],
+"f": [
+"transfiguration"
+]
+},
+{
+"id": "any-forgive70",
+"t": "forgiveness",
+"en": "Jesus told Peter to forgive seventy-seven times. Why do you think Jesus asks us to keep forgiving?",
+"es": "Jesús le dijo a Pedro que perdonara setenta veces siete. ¿Por qué crees que Jesús nos pide perdonar siempre?",
+"k": [
+"Is there someone you need to forgive today? How could you show them?",
+"¿Hay alguien a quien necesitas perdonar hoy? ¿Cómo se lo podrías mostrar?"
+],
+"refs": [
+"mat 18:21-35"
+]
+},
+{
+"id": "any-grateful",
+"t": "gratitude",
+"en": "What are three things you are grateful to God for today?",
+"es": "¿Cuáles son tres cosas por las que hoy le das gracias a Dios?",
+"k": [
+"What made you smile today?",
+"¿Qué te hizo sonreír hoy?"
+]
+},
+{
+"id": "any-kindness",
+"t": "kindness",
+"en": "Did someone do something kind for you today? Did you get a chance to be kind?",
+"es": "¿Alguien fue amable contigo hoy? ¿Tuviste oportunidad de ser amable con alguien?",
+"k": [
+"What kind thing did you do today? What kind thing did someone do for you?",
+"¿Qué cosa amable hiciste hoy? ¿Qué cosa amable hicieron por ti?"
+]
+},
+{
+"id": "any-pray-for",
+"t": "prayer",
+"en": "Who would you like our family to pray for tonight, and why?",
+"es": "¿Por quién te gustaría que nuestra familia rezara esta noche, y por qué?",
+"k": [
+"Who should we pray for tonight?",
+"¿Por quién rezamos esta noche?"
+]
+},
+{
+"id": "any-saint",
+"t": "saints",
+"en": "If you could have dinner with any saint, who would it be and what would you ask?",
+"es": "Si pudieras cenar con cualquier santo, ¿quién sería y qué le preguntarías?",
+"k": [
+"Which saint would you like to be friends with?",
+"¿Con qué santo te gustaría ser amigo?"
+]
+},
+{
+"id": "any-creation",
+"t": "creation",
+"en": "What is something in creation that makes you think of how great God is?",
+"es": "¿Qué parte de la creación te hace pensar en lo grande que es Dios?",
+"k": [
+"What is the most amazing animal God made?",
+"¿Cuál es el animal más increíble que hizo Dios?"
+]
+},
+{
+"id": "any-guardian",
+"t": "angels",
+"en": "Every one of us has a guardian angel. When do you think yours was busy helping you?",
+"es": "Cada uno de nosotros tiene un ángel de la guarda. ¿Cuándo crees que el tuyo estuvo ocupado ayudándote?",
+"k": [
+"What name would you give your guardian angel?",
+"¿Qué nombre le pondrías a tu ángel de la guarda?"
+],
+"f": [
+"archangels"
+]
+},
+{
+"id": "any-hard-day",
+"t": "trust",
+"en": "What was the hardest part of your day? How might God have been with you in it?",
+"es": "¿Qué fue lo más difícil de tu día? ¿Cómo pudo haber estado Dios contigo en ese momento?",
+"k": [
+"What was the best part and the hardest part of your day?",
+"¿Qué fue lo mejor y lo más difícil de tu día?"
+]
+},
+{
+"id": "any-church",
+"t": "church",
+"en": "What makes our parish feel like home? What could we do to make someone new feel welcome there?",
+"es": "¿Qué hace que nuestra parroquia se sienta como un hogar? ¿Qué podríamos hacer para que alguien nuevo se sienta bienvenido?",
+"k": [
+"What do you like to look at when we are in church?",
+"¿Qué te gusta mirar cuando estamos en la iglesia?"
+],
+"f": [
+"lateran_basilica"
+]
+},
+{
+"id": "any-heaven",
+"t": "hope",
+"en": "Who is someone we miss who has died? What do you remember most about them?",
+"es": "¿A quién extrañamos que ya murió? ¿Qué es lo que más recuerdas de esa persona?",
+"k": [
+"What do you think heaven is like?",
+"¿Cómo crees que es el cielo?"
+],
+"f": [
+"all_souls"
+]
+},
+{
+"id": "any-trinity",
+"t": "god",
+"en": "God is Father, Son and Holy Spirit, a family of love. What does that say about how we should love each other?",
+"es": "Dios es Padre, Hijo y Espíritu Santo, una familia de amor. ¿Qué nos dice eso sobre cómo debemos querernos?",
+"k": [
+"When we make the Sign of the Cross, who are we talking about?",
+"Cuando hacemos la señal de la cruz, ¿de quién estamos hablando?"
+],
+"f": [
+"holy_trinity"
+]
+},
+{
+"id": "any-heart",
+"t": "love",
+"en": "Jesus' heart is full of love for every person. Whose heart could use some love from us this week?",
+"es": "El corazón de Jesús está lleno de amor por cada persona. ¿Qué corazón necesita un poco de nuestro cariño esta semana?",
+"k": [
+"Can you draw a heart in the air for someone you love? Who is it for?",
+"¿Puedes dibujar un corazón en el aire para alguien que quieres? ¿Para quién es?"
+],
+"f": [
+"sacred_heart"
+]
+},
+{
+"id": "any-assumption",
+"t": "mary",
+"en": "Mary was taken body and soul into heaven. What do you most look forward to about heaven?",
+"es": "María fue llevada en cuerpo y alma al cielo. ¿Qué es lo que más esperas del cielo?",
+"k": [
+"If you could give Mary a hug, what would you say to her?",
+"Si pudieras darle un abrazo a María, ¿qué le dirías?"
+],
+"f": [
+"assumption"
+]
+},
+{
+"id": "any-peterpaul",
+"t": "church",
+"en": "Peter and Paul were very different, yet both gave everything for Jesus. How can people who are different work together for God?",
+"es": "Pedro y Pablo eran muy diferentes, pero los dos lo dieron todo por Jesús. ¿Cómo pueden trabajar juntas por Dios personas muy distintas?",
+"k": [
+"Peter was a fisherman. If Jesus called you to follow him, what job would you bring along?",
+"Pedro era pescador. Si Jesús te llamara a seguirlo, ¿qué trabajo llevarías contigo?"
+],
+"f": [
+"peter_paul",
+"chair_of_peter"
+]
+}
+]
+}

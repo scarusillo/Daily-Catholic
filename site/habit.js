@@ -461,6 +461,7 @@
         </section>
 
         ${window.BPM_RECAP?.meRow() || ""}
+        ${window.BPM_FAMILY?.meCard() || ""}
         <div id="acctinvite" hidden></div>
 
         <section class="tcard"><h2>${esc(new Date().toLocaleDateString(window.I18N.locale(), { month: "long", year: "numeric" }))}</h2><div class="monthcal">${cal}</div>
