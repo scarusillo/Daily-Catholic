@@ -166,6 +166,7 @@
       <section class="start" id="start"></section>
       </div><div class="tcol">
       ${window.BPM_RECAP?.todayCard() || ""}
+      ${window.BPM_LENT?.slot() || ""}
       ${window.BPM_NATIVITY?.slot() || ""}
       ${feat ? `<section class="tcard" aria-label="${esc(X("Today's game", "El juego de hoy"))}">
         <span class="eyebrow">${X("Today's game", "El juego de hoy")}</span>
@@ -205,6 +206,7 @@
       <section class="tsec" id="inbox" hidden></section>
     </div></div>`;
     drawStart($("#start", root));
+    window.BPM_LENT?.mount(root);
     window.BPM_NATIVITY?.mount(root);
     $("#hshare", root)?.addEventListener("click", () => shareDay());
     if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();

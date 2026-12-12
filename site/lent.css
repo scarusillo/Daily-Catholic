@@ -1,0 +1,115 @@
+/* Lent (lent.js): the card on Today, the sheet (the forty days, the check-in, choosing practices, fasting notes, the
+   Fridays reminder), the tiles in "This season" on Pray, and the station drawings inside the step-by-step Stations. */
+:root { --lv: #6b3fa0; --lv-soft: color-mix(in srgb, #6b3fa0 11%, var(--surface)); --lv-line: color-mix(in srgb, #6b3fa0 40%, var(--line)); --lv-ink: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --lv: #b996dc; --lv-soft: color-mix(in srgb, #b996dc 13%, var(--surface)); --lv-line: color-mix(in srgb, #b996dc 40%, var(--line)); --lv-ink: #1b1524; }
+}
+:root[data-theme="dark"] { --lv: #b996dc; --lv-soft: color-mix(in srgb, #b996dc 13%, var(--surface)); --lv-line: color-mix(in srgb, #b996dc 40%, var(--line)); --lv-ink: #1b1524; }
+
+svg.lsta { display: block; flex: none; }
+
+/* the card on Today */
+.lentcard { gap: var(--s3); border-color: var(--lv-line); }
+.lentcard.easter { border-color: color-mix(in srgb, var(--gold-bright) 55%, var(--line)); }
+.lentcard p { margin: 0; }
+.lentcard .eyebrow { color: var(--lv); }
+.lentcard.easter .eyebrow { color: var(--gold); }
+.lhead { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.lhead > span { min-width: 0; }
+.lhead h2 { font-size: 1.3rem; }
+.lmark { display: block; line-height: 0; }
+.lcount { display: grid; justify-items: center; min-width: 54px; padding: 6px 8px; border-radius: 12px; background: var(--lv-soft); border: 1px solid var(--lv-line); font-family: var(--font-ui); line-height: 1.1; }
+.lcount b { font-size: 1.6rem; color: var(--lv); font-variant-numeric: tabular-nums; }
+.lcount small { font-size: .78rem; color: var(--muted); }
+.lprog { display: grid; gap: 4px; }
+.lprog .qmeta { margin: 0; font-size: .9rem; }
+.lbar { display: block; height: 6px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.lbar i { display: block; height: 100%; border-radius: inherit; background: var(--lv); }
+.lnote { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--lv-soft); border: 1px solid var(--lv-line); }
+.lnote > b { font-family: var(--font-ui); font-size: .95rem; }
+.lnote p { font-size: 1rem; line-height: 1.45; }
+.lnote .qmeta { font-size: .9rem; }
+.lentcard .gbtns .qnext, .lentcard .gbtns .ghost, .lsheet .gbtns .qnext, .lsheet .gbtns .ghost { min-height: 44px; }
+.lstbtn { display: inline-flex; align-items: center; gap: 8px; }
+.lstbtn svg.lsta { width: 26px; height: 26px; margin-left: -6px; }
+.qnext.lstbtn { background: var(--lv); color: var(--lv-ink); }
+
+/* the check-in: one wide button per practice */
+.lchecks { display: grid; gap: 8px; }
+.lcheck { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 10px 12px; min-height: 52px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--fg); }
+.lcheck:hover { border-color: var(--lv-line); }
+.lcheck .lbox { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--lv-line); display: grid; place-items: center; font-weight: 700; color: var(--lv-ink); }
+.lcheck.on { background: var(--lv-soft); border-color: var(--lv-line); }
+.lcheck.on .lbox { background: var(--lv); border-color: var(--lv); }
+.lcheck .ltx { display: grid; gap: 1px; min-width: 0; }
+.lcheck small { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.lcheck b { font-family: var(--font-body); font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+svg.lcic { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the forty days */
+.lpath { margin: var(--s3) 0 var(--s2); }
+.lgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 380px; margin: 0 auto; }
+.lwk { text-align: center; font-family: var(--font-ui); font-size: .75rem; font-weight: 700; color: var(--muted); }
+.lday { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-ui); font-size: .85rem; color: var(--fg);
+  border: 1px solid var(--line); background: var(--surface); font-variant-numeric: tabular-nums; min-width: 0; }
+.lday.pad { visibility: hidden; }
+.lday b { font-weight: 600; }
+.lday svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.lday.later { color: var(--faint); border-style: dashed; background: none; }
+.lday.sun { border-radius: 10px; border: 0; background: color-mix(in srgb, var(--gold-bright) 16%, transparent); color: var(--gold); }
+.lday.sun.later { background: color-mix(in srgb, var(--gold-bright) 8%, transparent); }
+.lday.kept { background: var(--lv); border-color: var(--lv); color: var(--lv-ink); }
+.lday.sun.kept { box-shadow: inset 0 0 0 2px var(--lv); background: color-mix(in srgb, var(--gold-bright) 16%, transparent); color: var(--gold); }
+.lday.now { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--lv); }
+.lday.gf { color: var(--rubric); }
+.lday.gf.kept { color: var(--lv-ink); }
+.lday.easter { border-radius: 10px; border: 0; background: color-mix(in srgb, var(--gold-bright) 28%, transparent); color: var(--gold); }
+.lday.easter svg { fill: currentColor; stroke: none; }
+.llegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 8px 0 0; font-family: var(--font-ui); font-size: .84rem; color: var(--muted); }
+.llegend span { display: inline-flex; align-items: center; gap: 6px; }
+.llegend .lg { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+.llegend .lg.kept { background: var(--lv); }
+.llegend .lg.sun { border-radius: 4px; background: color-mix(in srgb, var(--gold-bright) 30%, transparent); }
+.llegend .lg.now { box-shadow: inset 0 0 0 2px var(--lv); }
+
+/* the sheet */
+.lsheet h3 { margin-top: var(--s4); margin-bottom: var(--s2); }
+.lsheet > .qmeta { margin: 6px 0; }
+.ltoday .lchecks { margin-top: 4px; }
+.lpicked { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.lpicked li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "c x" "b x"; column-gap: 8px; align-items: center; padding: 8px 6px 8px 12px; border-radius: 12px; background: var(--lv-soft); border: 1px solid var(--lv-line); }
+.lpicked .lcat { grid-area: c; display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-ui); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; color: var(--lv); }
+.lpicked b { grid-area: b; font-family: var(--font-body); overflow-wrap: anywhere; }
+.lx { grid-area: x; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--muted); }
+.lx:hover { color: var(--fg); background: var(--sunk); }
+.lcatgrp { margin-top: var(--s3); }
+.lcatgrp h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-family: var(--font-ui); font-size: .95rem; color: var(--lv); }
+.lcatgrp h4 .ref { font-weight: 500; }
+.lcatgrp .praychips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.lsug { min-height: 36px; padding: 5px 12px; }
+.chip.lsug.on { background: var(--lv); border-color: var(--lv); color: var(--lv-ink); }
+.chip.lsug:disabled { opacity: .45; cursor: default; }
+.lcustom { margin-top: var(--s4); display: grid; gap: 6px; }
+.lcustom label { font-family: var(--font-ui); font-weight: 700; font-size: .95rem; }
+.lrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
+.lrow select, .lrow input { min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.lrow .ghost { min-height: 44px; }
+@media (max-width: 420px) { .lrow { grid-template-columns: minmax(0, 1fr) auto; } .lrow select { grid-column: 1 / -1; } }
+.lnorms { margin-top: var(--s4); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+.lnorms summary { cursor: pointer; font-family: var(--font-ui); font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.lnorms ul { margin: 8px 0; }
+.lnorms li { margin: 6px 0; line-height: 1.45; }
+.lstrow { margin-top: var(--s4); }
+.lics { margin-top: var(--s2); }
+.lics .findform input { min-height: 44px; }
+
+/* the tiles in "This season" on Pray */
+.seasonsec .lart { aspect-ratio: 16 / 9; display: flex; gap: 6%; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 60%, #5a4682, #231a33 78%); }
+.seasonsec .lart svg.lsta { width: auto; height: 62%; max-height: 104px; }
+.seasonsec .lart.sta svg.lsta { height: 46%; }
+
+/* inside the step-by-step Stations */
+.beadcard .stepart svg.lsta { width: 104px; height: 104px; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .18)); }
+.beadcard .ltrad { margin: 10px 0 0; }
+@media (max-width: 640px) { .seasonsec .lart.sta svg.lsta:not(:nth-child(2)) { display: none; } .seasonsec .lart.sta svg.lsta { height: 62%; } }

@@ -96,7 +96,7 @@
       }
       if (view === "massguide") { MASSG ??= await C().getJSON("data/mass.json"); return renderMassGuide(root); }
       PR ??= await C().getJSON("data/prayers.json");
-      await window.BPM_SEASON?.ready().catch(() => {}); // the seasonal devotions (season.js)
+      await Promise.all([window.BPM_SEASON?.ready().catch(() => {}), window.BPM_LENT?.ready().catch(() => {})]); // the seasonal devotions (season.js, lent.js)
       if (view === "rosary" || view === "chaplet") return renderGuided(root, view);
       if (DEVOTIONS.includes(view)) sub = view; // ready for direct routes, should the app add them
       if (sub && !DEVOTIONS.includes(sub) && !window.BPM_SEASON?.has(sub)) sub = null;
@@ -132,7 +132,8 @@
       ["examen", tile("examen", `data-dev="examen"`, L(PR.examen.title), X("Look back over your day with God, in five short steps.", "Repasa tu día junto a Dios, en cinco pasos breves."), 5)],
       ["stations", tile("stations", `data-dev="stations"`, L(PR.stations.title), X("Walk with Jesus from Pilate's court to the tomb, in fourteen stations.", "Acompaña a Jesús desde el pretorio hasta el sepulcro, en catorce estaciones."), 20, stationsWhy)],
     ];
-    if (stationsWhy) tiles.unshift(tiles.pop());
+    if (window.BPM_LENT?.ownsStations()) tiles.pop(); // in Lent and the Triduum the Stations are under "This season" (lent.js)
+    else if (stationsWhy) tiles.unshift(tiles.pop());
     const ic = (d) => `<span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
     const LIB = [
       ["#mass", X("Find a Church", "Buscar Iglesia"), X("Mass and Confession times near you", "Horarios de Misa y Confesión cerca de ti"), '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 6.5v6M9.5 8.5h5"/>'],
@@ -144,7 +145,7 @@
     root.innerHTML = `<div class="hub prayhome">
       <div class="ghead"><h1>${esc(T("pray"))}</h1></div><p class="lede">${esc(X("Guided prayer, one step at a time, and every prayer a Catholic knows.", "Oración guiada, paso a paso, y todas las oraciones que un católico conoce."))}</p>
       ${prayed.length ? `<p class="prayedtoday" role="status"><b>✓ ${esc(X("Prayed today", "Rezado hoy"))}:</b> ${prayed.filter((k) => KIND[k] || window.BPM_SEASON?.kindName(k)).map((k) => esc(KIND[k] ? X(...KIND[k]) : window.BPM_SEASON.kindName(k))).join(" · ")}</p>` : ""}
-      ${window.BPM_SEASON?.praySection(prayed) || ""}
+      ${window.BPM_SEASON?.praySection(prayed) || ""}${window.BPM_LENT?.praySection(prayed) || ""}
       <section class="tsec"><h2>${esc(X("Guided prayer", "Oración guiada"))}</h2><div class="gcards two">${tiles.map((t) => t[1]).join("")}</div></section>
       <section class="tsec"><h2>${esc(X("Mass and the sacraments", "La Misa y los sacramentos"))}</h2><div class="librow">${LIB.map(([h, n, d, i]) => `<a class="rowlink" href="${h}">${ic(i)}<span><b>${esc(n)}</b><span class="s">${esc(d)}</span></span><span class="chev" aria-hidden="true">›</span></a>`).join("")}</div></section>
       <section class="tsec"><h2>${esc(X("Prayers", "Oraciones"))}</h2>
@@ -222,7 +223,8 @@
       steps: (set) => (set === "regina" ? PR.reginaCaeli : PR.angelus).steps }),
     examen: () => ({ kind: "examen", nav: "pray", back: true, title: L(PR.examen.title), intro: L(PR.examen.intro), set: null,
       steps: () => [...PR.examen.steps.map((s, i, a) => ({ ...s, bead: "large", eyebrow: X(`Step ${i + 1} of ${a.length}`, `Paso ${i + 1} de ${a.length}`) })), { step: PR.examen.close }] }),
-    stations: () => ({ kind: "stations", nav: "pray", back: true, title: L(PR.stations.title), intro: L(PR.stations.intro), notes: [L(PR.stations.note)], set: null,
+    // illustrated, with Scripture and a meditation at each station (lent.js); the plain version if that has not loaded
+    stations: () => window.BPM_LENT?.stations(PR.stations) || ({ kind: "stations", nav: "pray", back: true, title: L(PR.stations.title), intro: L(PR.stations.intro), notes: [L(PR.stations.note)], set: null,
       steps: () => {
         const S = PR.stations, n = S.items.length;
         return [{ step: "sign-of-the-cross" }, { ...S.opening },
