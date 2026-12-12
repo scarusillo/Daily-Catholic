@@ -17,7 +17,10 @@
 
   /* ---------- data ---------- */
   let CAL = null, DATA = null, readyP = null, RANKS = null;
-  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // the same request as BPM.getJSON (app.js): Today, Pray and the games ask for the calendar too, and share this one
+  const J = (window.BPM_JSON ??= {});
+  const get = (u) => (J[u] ??= fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); })
+    .catch((e) => { delete J[u]; throw e; })).catch(() => null);
   function ready() {
     return (readyP ??= Promise.all([get("data/calendar.json"), get("data/seasonal.json")]).then(([c, d]) => {
       CAL = c || {}; DATA = d || {};
@@ -128,7 +131,8 @@
     if (md >= "12-03" && md <= "12-12") out.push("guadalupe");
     if (md >= "12-16" && md <= "12-24") out.push("posadas");
     if (md >= "12-24" ? md <= "12-31" : i.christmas) out.push("creche");
-    if (i.advent) out.push("wreath", "jesse");
+    // from 4 p.m. on Christmas Eve the Advent wreath gives way to Christmas; the Jesse Tree keeps its last ornament, the Child
+    if (i.advent) out.push(...(i.look === "christmas" ? ["jesse"] : ["wreath", "jesse"]));
     if (md >= "11-30" && md <= "12-24") out.push("andrew");
     if (md === "12-12") out.unshift(out.splice(out.indexOf("guadalupe"), 1)[0]);
     return out;
@@ -294,7 +298,8 @@
       if (o.why === "moved") return { head: X("The Immaculate Conception is kept today", "Hoy se celebra la Inmaculada Concepción"), sub: X("December 8 fell on a Sunday, so the solemnity moved to today. This year it is not a holy day of obligation in the US.", "El 8 de diciembre cayó en domingo, así que la solemnidad pasó a hoy. Este año no es día de precepto en los Estados Unidos.") };
       return { head: name(o), sub: X(`Because it falls on a ${WHY[o.why][0]} this year, it is not a holy day of obligation in the US. Mass is still a beautiful way to keep the day.`, `Como este año cae en ${WHY[o.why][1]}, no es día de precepto en los Estados Unidos. Ir a Misa sigue siendo una hermosa manera de vivir el día.`) };
     }
-    if (i.eve && i.hour >= 15) {
+    // Christmas and Mary, Mother of God: from the morning, so families can plan the evening's Mass (other vigils from 3 p.m.)
+    if (i.eve && (i.hour >= 15 || i.eve.id === "nativity" || i.eve.id === "mother_of_god")) {
       return i.eve.id === "nativity"
         ? { head: X("Christmas Vigil Masses begin this evening", "Las Misas de Nochebuena comienzan esta tarde"), sub: X("Christmas is a holy day of obligation.", "La Navidad es día de precepto.") }
         : { head: X("Vigil Masses for tomorrow's holy day begin this evening", "Las Misas de vigilia de la fiesta de mañana comienzan esta tarde"), sub: X(`${name(i.eve)} is a holy day of obligation.`, `${name(i.eve)[0].toUpperCase()}${name(i.eve).slice(1)} es día de precepto.`) };

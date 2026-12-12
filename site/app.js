@@ -24,8 +24,10 @@
   let HEADINGS = {}, BOOKS = [], BOOK = {}, PEOPLE = [], P = {}, MENTIONS = null, BIBLE = null, biblePromise = null;
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const eraIdx = (e) => { const i = ERAS.indexOf(e); return i < 0 ? 5 : i; };
-  let eraColor = () => "#888";
+  const noEra = () => "#888";
+  let eraColor = noEra;
   function buildEraColors() {
+    if (!window.d3) return;
     const a = cssVar("--gold"), b = cssVar("--lapis");
     const mid = cssVar("--rubric");
     const s = d3.scaleLinear().domain([0, 5, 10]).range([a, mid, b]).interpolate(d3.interpolateLab);
@@ -33,10 +35,25 @@
   }
 
   /* ---------- data ---------- */
-  async function getJSON(u) {
-    const r = await fetch(u);
-    if (!r.ok) throw new Error(`${u}: ${r.status}`);
-    return r.json();
+  // one request per file: callers that ask at the same time (or later) share it; a failed one is forgotten so the next
+  // ask tries again. The map is shared with season.js, which reads the calendar before this file has loaded.
+  const JSONS = (window.BPM_JSON ??= {});
+  function getJSON(u) {
+    return (JSONS[u] ??= fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); })
+      .catch((e) => { delete JSONS[u]; throw e; }));
+  }
+  // d3 (about 90 KB) is only for the map, the canon chart, the people pages and the two map games: it is fetched the
+  // first time one of them opens, never on Today
+  let d3P = null;
+  function loadD3() {
+    if (window.d3) { if (eraColor === noEra) buildEraColors(); return Promise.resolve(); }
+    return (d3P ??= new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "vendor/d3.min.js";
+      s.onload = () => { buildEraColors(); res(); };
+      s.onerror = () => { d3P = null; s.remove(); rej(new Error("d3 did not load")); };
+      document.head.append(s);
+    }));
   }
   function loadBible() {
     biblePromise ??= getJSON("data/bible.json").then((d) => {
@@ -178,7 +195,7 @@
       if (rendered.mass !== mode) { rendered.mass = mode; window.BPM_PARISH.renderFinder(el, mode); }
     }
     else if (section === "play") window.BPM_GAMES.mount(view, el);
-    else if (!rendered[view]) { rendered[view] = true; ({ map: renderMap, canon: renderCanon, people: renderPeople })[view](); }
+    else if (!rendered[view]) { rendered[view] = true; loadD3().then(() => { ({ map: renderMap, canon: renderCanon, people: renderPeople })[view](); }).catch(() => { rendered[view] = false; }); }
     window.BPM_COUNT?.page(view === "read" && readPath ? "read/" + String(readPath).split("/")[0] : view);
     journeyReq = undefined; subReq = undefined;
     if (view === "map") resizeMap();
@@ -518,7 +535,7 @@
     const cw = 7, h = 90, base = 70, W = BOOKS.length * cw + 8;
     const idx = BOOKS.map((b) => b.id);
     const present = idx.map((id, i) => [i, p.books[id]]).filter(([, n]) => n !== undefined);
-    const max = d3.max(present, (d) => d[1]) || 1;
+    const max = Math.max(0, ...present.map((d) => d[1])) || 1;
     let svg = `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img" aria-label="Books ${esc(p.name)} appears in">`;
     // arcs weave each appearance to the next one in canonical order
     for (let k = 1; k < present.length; k++) {
@@ -542,6 +559,7 @@
   async function openPerson(id, push = true) {
     const p = P[id];
     if (!p) return;
+    if (!window.d3) await loadD3().catch(() => {}); // the book strip is drawn in the era colours
     current = id;
     const seen = store.get("bpm.seen", {});
     if (!seen[id]) { seen[id] = 1; store.set("bpm.seen", seen); }
@@ -743,7 +761,10 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    buildEraColors();
+    // Today's own files start now, alongside the people index, instead of after it
+    const first = location.hash.slice(1);
+    if (!first || first === "today") for (const u of ["data/calendar.json", "data/saints.json", "data/readings.json"]) getJSON(u).catch(() => {});
+    if (window.I18N?.lang === "es") getJSON("data/people_es.json").catch(() => {});
     try {
       const d = await getJSON("data/people.json");
       BOOKS = d.books; BOOK = Object.fromEntries(BOOKS.map((b) => [b.id, b]));
@@ -753,7 +774,7 @@
       return;
     }
     window.BPM = {
-      store, getJSON, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user,
+      store, getJSON, loadD3, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user,
       get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS, textReady: () => !!BIBLE,
     };
     if (window.BPM_CONFIG?.donateUrl) { const g = document.getElementById("givelink"); if (g) g.hidden = false; }

@@ -79,6 +79,12 @@
   // a solemnity or feast of the Lord or of Our Lady (season.js) is "Today's feast", and is not collected as a saint met
   const feastLbl = (id, s) => window.BPM_SEASON?.label(id, s?.kind) || null;
   const collectable = (id, s) => isSaint(s) && !window.BPM_SEASON?.isFeastId(id, s?.kind);
+  // a day of the season rather than a person (December 17 to 24, the Christmas Octave) and the Christmas Vigil: their own
+  // label, and the wreath in place of a portrait
+  const seasonDay = (id, s) => id === "nativity_vigil" || (s?.kind === "other" && /^(advent|christmas)_/.test(id || ""));
+  const dayLbl = (id, s) => (!seasonDay(id, s) ? null : id === "nativity_vigil" ? X("Christmas Eve", "Nochebuena")
+    : /^advent_/.test(id) ? X("Today in Advent", "Hoy en Adviento") : X("Today in the Christmas Octave", "Hoy en la Octava de Navidad"));
+  const saintLbl = (id, s) => dayLbl(id, s) || feastLbl(id, s) || window.I18N.T("saintOfDay");
   // drawn icons, one stroke weight, used for the four steps and the rows on Today
   const ICON = {
     word: '<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/>',
@@ -128,6 +134,8 @@
     const G = window.BPM_GAMES;
     // saint of the day: today's memorials/feasts with a write-up
     const sotd = cel.map((c) => c[3] && SAINTS[c[3]] ? { id: c[3], s: SAINTS[c[3]] } : null).filter(Boolean);
+    // from 4 p.m. on Christmas Eve the day is the Vigil of Christmas, not the last Advent weekday
+    if (SI?.look === "christmas" && dk.endsWith("12-24")) sotd.sort((a, b) => (b.id === "nativity_vigil") - (a.id === "nativity_vigil"));
     const dateStr = now.toLocaleDateString(loc, { weekday: "long", month: "long", day: "numeric" });
     const celTitle = (c, dayRow = null) => (c[3] && SAINTS[c[3]] ? L(SAINTS[c[3]]).title || c[0] : esTitle(c[0], dayRow) || c[0]);
     let also = null;
@@ -142,7 +150,7 @@
       saint: () => (sotd.find(({ s }) => isSaint(s)) || sotd[0] || (also ? { id: also.id, s: also, also: true } : null)),
       teaser: `${X("Tomorrow", "Mañana")}: ${[tc && celTitle(tc, trow), G.featured(tk)?.name].filter(Boolean).join(" · ")}` };
     const colName = litc ? (T("colours." + litc) !== "colours." + litc ? T("colours." + litc) : litc) : "";
-    const seasonLine = day ? `${esc(T("season." + day[0]))}${day[1] ? ` · ${esc(X("Week", "Semana"))} ${day[1]}` : ""}${colName ? ` · <span class="cname">${esc(colName[0].toUpperCase() + colName.slice(1))}</span>` : ""}` : "";
+    const seasonLine = day ? `${esc(T("season." + day[0]))}${day[1] && day[0] !== "christmas" ? ` · ${esc(X("Week", "Semana"))} ${day[1]}` : ""}${colName ? ` · <span class="cname">${esc(colName[0].toUpperCase() + colName.slice(1))}</span>` : ""}` : "";
     const lead = leadGames(G), others = lead.filter((g) => g !== feat).slice(0, 2);
     const fplayed = feat && G.playedToday(feat.id);
     const readList = rd ? [["firstReading", rd.first], ["psalm", rd.psalm], ["secondReading", rd.second], ["gospel", rd.gospel], ...(rd.extra || []).map((x) => [x.label, x.ref])].filter(([, r]) => r) : [];
@@ -207,6 +215,7 @@
       </section>
       <section class="tsec" id="inbox" hidden></section>
     </div></div>`;
+    arrange(root, dk);
     drawStart($("#start", root));
     window.BPM_LENT?.mount(root);
     window.BPM_NATIVITY?.mount(root);
@@ -234,49 +243,72 @@
     syncReminders().catch(() => {});
     if (resume) { resume = false; openRitual(); }
     try {
+      const prog = ctx.store.get("bpm.journeys", {}), year = nyYear(now), el = $("#jcont", root);
+      // no plan started and not the new-year season: the row needs no file
+      if (!year && !JOURNEYS && !Object.keys(prog).length) { if (el) el.innerHTML = plansRow(); return renderInbox($("#inbox", root)); }
       await loadJourneys();
-      const prog = ctx.store.get("bpm.journeys", {}), year = nyYear(now);
-      if (year) drawNewYear($("#nyplans", root), year, prog);
+      const shown = year && drawNewYear($("#nyplans", root), year, prog);
       // the plan in progress (one already on the new-year card is not repeated here)
       const active = JOURNEYS.map(jx).find((j) => prog[j.id] && prog[j.id].length < j.steps.length && !(year && isNY(j)));
-      const el = $("#jcont", root);
       if (el && active) {
         const n = prog[active.id].length;
         el.innerHTML = `<button class="rowlink" data-journey="${active.id}"><span class="ricon">${svg("path")}</span><span><b>${esc(active.steps[n].title)}</b><span class="s">${X("Continue your reading plan", "Continúa tu plan de lectura")} · ${esc(active.title)} · ${n + 1}/${active.steps.length}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
-      } else if (el) {
-        el.innerHTML = `<a class="rowlink" href="#journeys"><span class="ricon">${svg("path")}</span><span><b>${X("Reading plans", "Planes de lectura")}</b><span class="s">${X("Short guided paths through Scripture, one step a day", "Caminos breves por la Escritura, un paso al día")}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
-      }
+      } else if (el && !shown) el.innerHTML = plansRow(); // (the new-year card already leads to the plans)
     } catch { /* journeys not available yet */ }
     renderInbox($("#inbox", root));
   }
-  // the new-year card: each plan with one tap to start it (or continue it), then straight into the plan
+  const plansRow = () => `<a class="rowlink" href="#journeys"><span class="ricon">${svg("path")}</span><span><b>${X("Reading plans", "Planes de lectura")}</b><span class="s">${X("Short guided paths through Scripture, one step a day", "Caminos breves por la Escritura, un paso al día")}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
+  // the new-year card: each plan with one tap to start it (or continue it), then straight into the plan. Once one is
+  // started, the card keeps to that plan and one line to the others.
   function drawNewYear(el, year, prog) {
-    const plans = JOURNEYS.filter(isNY).map(jx);
-    if (!el || !plans.length) return;
+    const all = JOURNEYS.filter(isNY).map(jx), mine = all.filter((j) => prog[j.id]), plans = mine.length ? mine : all;
+    if (!el || !plans.length) return false;
     const early = new Date().getMonth() === 11;
     el.hidden = false;
     el.innerHTML = `<span class="eyebrow">${X("New Year", "Año Nuevo")} · ${year}</span>
       <h2>${X(`Start ${year} with Scripture`, `Empieza el ${year} con la Escritura`)}</h2>
-      <p class="nylede">${early ? X("Begin now or on New Year's Day: every plan starts at step 1, and a missed day simply waits for you.", "Empieza ahora o el día de Año Nuevo: cada plan comienza en el paso 1, y si un día no puedes, te espera.")
-        : X("A few minutes a day. There are no dates to keep: a missed day simply waits for you.", "Unos minutos al día. No hay fechas que cumplir: si un día no puedes, el plan te espera.")}</p>
+      ${mine.length ? "" : `<p class="nylede">${early ? X("Begin now or on New Year's Day: every plan starts at step 1, and a missed day simply waits for you.", "Empieza ahora o el día de Año Nuevo: cada plan comienza en el paso 1, y si un día no puedes, te espera.")
+        : X("A few minutes a day. There are no dates to keep: a missed day simply waits for you.", "Unos minutos al día. No hay fechas que cumplir: si un día no puedes, el plan te espera.")}</p>`}
       ${plans.map((j) => {
         const d = prog[j.id], n = d ? d.length : -1, fin = d && n >= j.steps.length;
         const pill = fin ? X("✓ Finished", "✓ Terminado") : d ? `${n + 1}/${j.steps.length}` : X("Start", "Empezar");
         return `<button class="rowlink nyplan" data-journey="${j.id}" data-nystart="${j.id}"><span class="ricon">${svg("path")}</span>
           <span><b>${esc(j.title)}</b><span class="s">${d && !fin ? `${X("Continue", "Continúa")} · ${esc(j.steps[n].title)}` : esc(j.pace || "")}</span></span>
           <span class="playpill${fin ? " done" : d ? " on" : ""}">${pill}</span></button>`;
-      }).join("")}`;
+      }).join("")}${mine.length && mine.length < all.length ? `<a class="nyall" href="#journeys">${X("The other plans", "Los otros planes")} ›</a>` : ""}`;
     el.querySelectorAll("[data-nystart]").forEach((b) => b.addEventListener("click", () => startPlan(b.dataset.nystart)));
+    return true;
+  }
+  /* From Christmas Eve to mid-January the seasonal cards take turns near the top, so the one that matters on the day
+     leads and Today stays a few cards long. Phone: one column, in order. Desktop: the cards that lead go under Start in
+     the left column, so neither column runs on alone. (Moves the drawn sections; the template keeps its order.) */
+  function arrange(root, dk) {
+    const md = dk.slice(5), q = (x) => root.querySelector(x), [c1, c2] = root.querySelectorAll(".today > .tcol");
+    const start = q("#start"), more = q(".moretoday"), nat = q(".natslot"), yr = q(".yrtoday"), ny = q("#nyplans"), game = q(".featgame")?.closest(".tcard"), read = q(".readrow");
+    if (!c1 || !c2 || !start || !more) return;
+    if (yr) { if (md >= "12-24" && md <= "12-26") yr.remove(); else more.before(yr); } // a look back: never above the day itself
+    let left = false;
+    if (md === "12-24" || md === "12-25") { // the Nativity leads, then Start (side by side on a wide screen)
+      if (read) c2.prepend(read);
+      if (nat) { start.before(nat); left = true; if (matchMedia("(min-width: 1000px)").matches) c2.prepend(start); }
+    }
+    else if (md >= "12-26") { if (nat) { start.after(nat); left = true; } if (ny) more.before(ny); } // Start, then the Nativity
+    else if (md <= "01-06") { if (ny) { start.after(ny); left = true; } if (nat) c2.prepend(nat); } // the New Year plans, then the Nativity
+    else if (md <= "01-31") { if (nat) { start.after(nat); left = true; } if (ny) (game || c2.firstElementChild)?.after(ny); }
+    c1.classList.toggle("tflow", left); // a taller left column scrolls with the page
   }
   // the saint in one line: a portrait (or their initial in the day's colour), the name and one sentence; tap for the story
   function saintLine({ id, s, also: isAlso }) {
     const L = (o) => window.I18N.L(o), name = L(s).title || s.name;
-    return `<span class="eyebrow">${isAlso ? X("Also remembered today", "También recordamos hoy") : esc(feastLbl(id, s) || window.I18N.T("saintOfDay"))}</span>
-      <button class="saintline" data-saintsheet="${esc(id)}">${portrait(id, name)}
-        <span><b>${esc(name)}</b><span class="one">${esc(firstSentence(L(s).bio))}</span><span class="more">${X("Read more", "Leer más")} ›</span></span></button>`;
+    const SE = window.BPM_SEASON, i = SE?.info(), O = i?.oAntiphon != null && SE.data("oant")?.items?.[i.oAntiphon];
+    return `<span class="eyebrow">${isAlso ? X("Also remembered today", "También recordamos hoy") : esc(saintLbl(id, s))}</span>
+      <button class="saintline" data-saintsheet="${esc(id)}">${portrait(id, name, s)}
+        <span><b>${esc(name)}</b><span class="one">${esc(firstSentence(L(s).bio))}</span><span class="more">${X("Read more", "Leer más")} ›</span></span></button>
+      ${O ? `<button class="rowlink oantrow" data-seasondev="oant"><span class="ricon">${svg("star")}</span><span><b>${esc(O.latinTitle)} · ${esc(L(O.name))}</b><span class="s">${X("Tonight's O Antiphon, at evening prayer", "La antífona «Oh» de esta tarde, en las vísperas")}</span></span><span class="chev" aria-hidden="true">›</span></button>` : ""}`;
   }
-  function portrait(id, name) {
-    const a = A()?.portrait(id);
+  function portrait(id, name, s) {
+    const a = A()?.portrait(id), SE = window.BPM_SEASON;
+    if (!a && SE?.wreathSvg && (seasonDay(id, s) || (s?.kind === "lord" && SE.info().look === "christmas"))) { const i = SE.info(); return `<span class="portrait saintday" aria-hidden="true">${i.advent && i.look === "advent" ? SE.wreathSvg(i.advent.candles, false, 56) : SE.wreathSvg(4, true, 56)}</span>`; }
     const ini = String(name || "?").replace(/^(Saints?|Sts?\.?|San(ta|to)?|Santos|Blessed|Beato|Our Lady of|Nuestra Señora de)\s+/i, "").trim()[0] || "✦";
     return `<span class="portrait" aria-hidden="true">${a ? `<img src="${esc(a.src)}" alt="" loading="lazy">` : esc(ini)}</span>`;
   }
@@ -286,7 +318,7 @@
     if (!s) return;
     const L = (o) => window.I18N.L(o), a = A()?.portrait(id), ctx = C(), who = (s.people || []).filter((x) => ctx.P[x]);
     ctx.sheet(`<div class="sheet">${a ? `<div class="sheetart art">${A().img(a)}</div>` : ""}
-      <span class="eyebrow">${esc(feastLbl(id, s) || window.I18N.T("saintOfDay"))}${s.years ? ` · ${esc(s.years)}` : ""}</span><h2>${esc(L(s).title || s.name)}</h2>
+      <span class="eyebrow">${esc(saintLbl(id, s))}${s.years ? ` · ${esc(s.years)}` : ""}</span><h2>${esc(L(s).title || s.name)}</h2>
       <p>${esc(L(s).bio)}</p>${L(s).quote ? `<blockquote class="say">${esc(L(s).quote)}</blockquote>` : ""}${patronOf(s) ? `<p class="qmeta">${esc(patronOf(s))}</p>` : ""}
       ${who.length ? `<div class="chips">${who.map((x) => ctx.chip(x)).join("")}</div>` : ""}
       ${a ? `<p class="gfoot">${esc(A().credit(a))}</p>` : ""}</div>`);
@@ -309,6 +341,19 @@
     { t: ["Lord, make me an instrument of your peace: where there is hatred, let me sow love; where there is injury, pardon. Amen.", "Señor, hazme un instrumento de tu paz: donde haya odio, que yo ponga amor; donde haya ofensa, perdón. Amén."], by: ["Prayer of Saint Francis", "Oración de San Francisco"] },
     { t: ["Into your hands, Lord, I commend my spirit. Watch over me this day and keep me in your peace. Amen.", "En tus manos, Señor, encomiendo mi espíritu. Cuídame este día y guárdame en tu paz. Amén."], by: ["After Psalm 31", "Según el Salmo 31"] },
   ];
+  // the great days have their own: Christmas (from the Vigil), and Mary, Mother of God with the oldest prayer to Our Lady
+  const CLOSING_DAY = {
+    christmas: { t: ["Lord Jesus, born for us in Bethlehem, be born again in our hearts today. Bring your peace to our home and to the whole world. Amen.", "Señor Jesús, nacido por nosotros en Belén, nace hoy de nuevo en nuestro corazón. Trae tu paz a nuestro hogar y al mundo entero. Amén."] },
+    mother_of_god: { t: ["We fly to your protection, O holy Mother of God. Despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin. Amen.", "Bajo tu amparo nos acogemos, santa Madre de Dios; no desprecies las súplicas que te dirigimos en nuestras necesidades, antes bien, líbranos siempre de todo peligro, oh Virgen gloriosa y bendita. Amén."], by: ["Sub tuum praesidium, the oldest known prayer to Mary", "Sub tuum praesidium, la oración a María más antigua que se conoce"] },
+  };
+  function closingFor(dk) {
+    const i = window.BPM_SEASON?.info(), md = dk.slice(5);
+    if (md === "12-25" || (md === "12-24" && i?.look === "christmas")) return CLOSING_DAY.christmas;
+    if (i?.celebrations?.some((c) => c.id === "mother_of_god")) return CLOSING_DAY.mother_of_god;
+    let k = Math.floor(Date.parse(dk + "T12:00") / 864e5) % CLOSING.length;
+    if (k === CLOSING.length - 1 && new Date().getHours() < 17) k = 0; // "Into your hands… I commend my spirit" is a night prayer
+    return CLOSING[k];
+  }
   const STEPS = ["word", "witness", "play", "amen"];
   function drawStart(el) {
     const h = H(), r = RIT;
@@ -380,13 +425,13 @@
         ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">${r.gospelDay === r.dk ? "Leer el Evangelio de hoy en español" : "Leer el Evangelio del domingo en español"} ↗</a></div>` : ""}
         ${enOnly(`<div class="passage"><p id="rverses">${vhtml(r.gospel)}</p></div>
         <div class="gbtns"><button class="ghost" data-speak-ref="${esc(r.gospel)}">${esc(T("listen"))}</button>${esES() ? "" : `<a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a>`}</div>`)}`,
-      witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(feastLbl(saint.id, saint.s) || T("saintOfDay"))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
+      witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(saintLbl(saint.id, saint.s))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
           ${saint.s.years ? `<p class="qmeta">${esc(saint.s.years)}</p>` : ""}<p>${esc(L(saint.s).bio)}</p>${L(saint.s).quote ? `<blockquote>${esc(L(saint.s).quote)}</blockquote>` : ""}${patronOf(saint.s) ? `<p class="qmeta">${esc(patronOf(saint.s))}</p>` : ""}`
         : `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(ctx.eraName(r.potd.era))}</p><p>${esc(r.potd.summary)}</p>`),
       play: () => `<span class="eyebrow">${X("Today's featured game", "El juego destacado de hoy")}</span><div class="rgame" style="--gc:${GCOL[r.game.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(r.game.id)}</span><h2>${esc(r.game.name)}</h2><p>${esc(r.game.desc)}</p></div>
         ${G.playedToday(r.game.id) ? `<p class="rok">${X("✓ Played today", "✓ Jugado hoy")}</p>`
           : `<button class="qnext big" id="rplay">${X("Play now", "Jugar ahora")}</button><p class="qmeta">${X("You'll come back here when you finish. Or tap Next and leave the game for later.", "Volverás aquí al terminar. O toca Siguiente y deja el juego para después.")}</p>`}`,
-      amen: () => { const pr = CLOSING[Math.floor(Date.parse(r.dk + "T12:00") / 864e5) % CLOSING.length]; return `<span class="eyebrow">${X("A closing prayer", "Oración final")}</span>
+      amen: () => { const pr = closingFor(r.dk); return `<span class="eyebrow">${X("A closing prayer", "Oración final")}</span>
         <blockquote class="rprayer">${X(...pr.t)}</blockquote>${pr.by ? `<p class="qmeta">${X(...pr.by)}</p>` : ""}
         <p class="qmeta">${X("Tap Amen to finish.", "Toca Amén para terminar.")}</p>`; },
     };
@@ -580,12 +625,12 @@
     const ny = isNY(j) ? (prog[j.id] ? `<p class="nyat">${next < 0 ? X("✓ Finished. Well done!", "✓ Terminado. ¡Bien hecho!") : `${X("Step", "Paso")} ${next + 1} ${X("of", "de")} ${j.steps.length} · ${next ? X("Missed a day? Just carry on from here.", "¿Te saltaste un día? Sigue desde aquí.") : X("No dates to keep: go at your own pace.", "No hay fechas que cumplir: ve a tu ritmo.")}`}</p>`
       : `<button class="qnext nygo" data-nygo>${X("Start this plan", "Empezar este plan")}</button>`) : "";
     root.innerHTML = `<div class="journey"><div class="ghead"><button class="back" data-journey="">‹ ${X("All reading plans", "Todos los planes")}</button><h1>${esc(j.title)}</h1></div>
-      <p class="lede">${esc(j.blurb)}</p><span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>${ny}
+      <p class="lede">${esc(j.blurb)}</p>${esES() ? `<div class="esread"><p>${esc(window.I18N.T("scriptureEnglish"))} Lee cada pasaje en español en la Biblia de los obispos de EE. UU.; el texto en inglés está en «Ver en inglés».</p><a class="qnext usccb" href="https://bible.usccb.org/es/bible" target="_blank" rel="noopener">Biblia en español (USCCB) ↗</a></div>` : ""}<span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>${ny}
       <ol class="steps">${j.steps.map((s, i) => {
         const r = ctx.parseRef(s.read), open = i === next;
         return `<li class="step${done.has(i) ? " done" : ""}"><details ${open ? "open" : ""}><summary><span class="sn">${i + 1}</span><b>${esc(s.title)}</b>${ctx.P[s.person] ? `<span class="qmeta">${esc(ctx.P[s.person].name)}</span>` : ""}</summary>
           <div class="stepbody">${ctx.chip(s.person)}
-            <div class="passage"><h4>${esc(ctx.refLabel(s.read))}</h4><p data-ref="${esc(s.read)}">${open && r ? text(r) : ""}</p><button class="ghost small" data-speak-ref="${esc(s.read)}">${window.I18N.T("listen")}</button></div>
+            ${esES() ? `<h4 class="esref">${esc(ctx.refLabel(s.read))}</h4>` : ""}${enOnly(`<div class="passage">${esES() ? "" : `<h4>${esc(ctx.refLabel(s.read))}</h4>`}<p data-ref="${esc(s.read)}">${open && r ? text(r) : ""}</p><button class="ghost small" data-speak-ref="${esc(s.read)}">${window.I18N.T("listen")}</button></div>`)}
             <p class="reflect"><span class="eyebrow">${X("Reflect", "Reflexiona")}</span>${esc(s.reflect)}</p>
             <button class="qnext" data-step="${i}">${done.has(i) ? X("Mark not done", "Marcar como pendiente") : X("Mark done", "Marcar como hecho")}</button></div></details></li>`;
       }).join("")}</ol></div>`;

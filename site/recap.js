@@ -200,10 +200,11 @@
     // 8. a blessing for the new year
     const next = sofar ? null : y + 1;
     out.push({ id: "bless", html: `<div class="yrhead">${dawn(80)}<span class="eyebrow">${esc(next ? X(`A blessing for ${next}`, `Una bendición para ${next}`) : X("A blessing for the days ahead", "Una bendición para los días que vienen"))}</span></div>
-      ${window.I18N?.lang === "es" ? "" : `<blockquote class="yrverse" data-yrverse>…</blockquote>`}
-      <p class="yrref">${esc(C().refLabel(VERSE))}</p>
+      ${window.I18N?.lang === "es" ? "" : `<blockquote class="yrverse" data-yrverse>…</blockquote>
+      <p class="yrref">${esc(C().refLabel(VERSE))}</p>`}
       <p class="yrlead">${esc(next ? X("May the Lord bless your new year, keep you close, and give you his peace. Thank you for walking with him, one day at a time.", "Que el Señor bendiga tu año nuevo, te guarde cerca de él y te dé su paz. Gracias por caminar con él, un día a la vez.")
         : X("May the Lord bless the days ahead, keep you close, and give you his peace. Thank you for walking with him, one day at a time.", "Que el Señor bendiga los días que vienen, te guarde cerca de él y te dé su paz. Gracias por caminar con él, un día a la vez."))}</p>
+      ${window.I18N?.lang === "es" ? `<p class="yrref">cf. ${esc(C().refLabel(VERSE))}</p>` : ""}
       <div class="gbtns yracts"><button class="qnext" data-yrshare="bless">${esc(X("Share this blessing", "Compartir esta bendición"))}</button>${d.days ? `<button class="ghost" data-yrshare="year">${esc(X("Share my year", "Compartir mi año"))}</button>` : ""}</div>` });
     return out;
   }
@@ -345,7 +346,7 @@
       } else {
         // Spanish: our own words and the reference, never a machine translation of Scripture
         text(X("May God bless your year.", "Que Dios bendiga tu año."), (s) => `700 ${s}px "Alegreya SC", "Alegreya", Georgia, serif`, sq ? 64 : 84, 40, 3, P.ink, 1.08, sq ? 22 : 40);
-        text(X(`A blessing from ${ref}`, `Una bendición de ${ref}`), (s) => `500 ${s}px "Alegreya Sans", sans-serif`, sq ? 30 : 38, 24, 1, P.muted, 1.2, sq ? 10 : 18);
+        text(X(`A blessing from ${ref}`, `cf. ${ref}`), (s) => `500 ${s}px "Alegreya Sans", sans-serif`, sq ? 30 : 38, 24, 1, P.muted, 1.2, sq ? 10 : 18);
       }
       if (!sq || !vt) text(X("May he walk with you every day of the year ahead.", "Que te acompañe y te dé su paz cada día del nuevo año."), (s) => `400 ${s}px "Alegreya", Georgia, serif`, sq ? 36 : 46, 28, 3, P.ink, 1.3, sq ? 22 : 40);
     } else {
@@ -383,6 +384,10 @@
   function todayCard(now = new Date()) {
     const p = period(now);
     if (!p.season || obj(ls(KEY, null)).hide === p.y) return "";
+    // on Today only for someone with a week or more of days this year (a newcomer would open an empty year; Me keeps its row)
+    let n = 0;
+    try { const st = H()._state(); n = Object.keys(st.days).filter((k) => k.startsWith(`${p.y}-`) && st.days[k]?.length).length; } catch { /* nothing saved */ }
+    if (n < 7) return "";
     return `<section class="tcard yrtoday" aria-label="${esc(X(`Your Year in Faith ${p.y}`, `Tu año en la fe ${p.y}`))}">
       <button class="yrgo" data-recap="today"><span class="yric sm">${dawn(44)}</span><span><b>${esc(X(`Your Year in Faith ${p.y}`, `Tu año en la fe ${p.y}`))}</b><span class="s">${esc(X("A look back at your days with God, made just for you", "Una mirada a tus días con Dios, hecha solo para ti"))}</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="yrx" data-recapx aria-label="${esc(X("Hide this card", "Ocultar esta tarjeta"))}">×</button></section>`;

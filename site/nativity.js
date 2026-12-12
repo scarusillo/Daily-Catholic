@@ -264,8 +264,8 @@
       ${feast ? `<p class="nfeast">${esc(feast)}</p>` : ""}
       <div class="nscene${seen ? "" : " isnew"}">${sceneSvg(have, { magi: magiAt(s, s.dk), fresh: seen ? null : today.id, label: X(`The Nativity scene on ${md(s.dk)}. Tap a figure to read its day.`, `El nacimiento el ${md(s.dk)}. Toca una figura para leer su día.`) })}</div>
       <p class="nlead">${esc(firstSentence(L(A.text)))}</p>
-      <div class="gbtns"><button class="qnext" data-natopen="${esc(s.dk)}">${esc(X("Read today's", "Leer el día de hoy"))}</button>
-        <button class="ghost" data-natcard>${esc(X("Make a Christmas card", "Hacer una tarjeta de Navidad"))}</button></div>
+      <div class="gbtns"><button class="qnext" data-natopen="${esc(s.dk)}">${esc(s.dk.endsWith("12-24") && new Date().getHours() >= 16 ? X("Read tonight's story", "Leer la historia de esta noche") : X("Read today's story", "Leer la historia de hoy"))}</button>
+        <button class="ghost" data-natcard>${esc(X("Make a card", "Hacer una tarjeta"))}</button></div>
       <div class="nwrap"><span class="qmeta">${esc(X("The days so far · tap one to read it", "Los días hasta hoy · toca uno para leerlo"))}</span><ol class="ndays">${dots}</ol></div>
     </section>`;
   }
@@ -273,6 +273,8 @@
   async function mount(root) {
     const el = root?.querySelector(".natslot");
     if (!el) return;
+    const md = dayKey(new Date()).slice(5);
+    if (md < "12-24" && md > "01-20") { el.hidden = true; el.innerHTML = ""; return; } // out of season: nothing to fetch
     await ready();
     if (!el.isConnected) return;
     const s = seasonOf(new Date());
@@ -324,7 +326,7 @@
     return k;
   }
   const cardDefault = (s) => { const k = cardKinds(s); return k.includes("epiphany") ? "epiphany" : k.includes("newyear") && s.dk < s.ep ? "newyear" : "christmas"; };
-  const cleanFamily = (v) => String(v ?? "").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’&-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 28).trim();
+  const cleanFamily = (v) => String(v ?? "").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’&-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40).trim();
   function fromLine(name) {
     const n = cleanFamily(name);
     if (!n) return "";
@@ -385,7 +387,7 @@
       fl && { gap: sq ? 10 : 18, h: fl.l.length * fl.s * 1.2, draw: (y) => { g.font = `italic 400 ${fl.s}px "Alegreya", Georgia, serif`; g.fillStyle = P.gold; fl.l.forEach((l, i) => g.fillText(l, cx, y + fl.s * 0.9 + i * fl.s * 1.2)); } },
       { gap: sq ? 22 : 40, h: 16, draw: (y) => ornamentLine(g, cx, y + 8, sq ? 220 : 300, P.goldb) },
       vl && { gap: sq ? 20 : 38, h: vl.l.length * vl.s * 1.28, draw: (y) => { g.font = `${es ? "" : "italic "}400 ${vl.s}px "Alegreya", Georgia, serif`; g.fillStyle = P.ink; vl.l.forEach((l, i) => g.fillText(l, cx, y + vl.s * 0.9 + i * vl.s * 1.28)); } },
-      { gap: vl ? (sq ? 8 : 16) : (sq ? 20 : 38), h: sq ? 34 : 42, draw: (y) => { const rs = sq ? 28 : 36; g.font = `500 ${rs}px "Alegreya Sans", sans-serif`; g.fillStyle = P.muted; g.fillText(vl && !es ? `— ${ref}` : ref, cx, y + rs); } },
+      { gap: vl ? (sq ? 8 : 16) : (sq ? 20 : 38), h: sq ? 34 : 42, draw: (y) => { const rs = sq ? 28 : 36; g.font = `500 ${rs}px "Alegreya Sans", sans-serif`; g.fillStyle = P.muted; g.fillText(vl && !es ? `— ${ref}` : es ? `cf. ${ref}` : ref, cx, y + rs); } },
     ].filter(Boolean);
     const total = parts.reduce((a, p, i) => a + p.h + (i ? p.gap || 0 : 0), 0);
     const footH = sq ? 120 : 330, top = artH + 6, room = H - footH - top;
@@ -423,7 +425,7 @@
       <p class="qmeta">${esc(X("A picture with the Nativity scene and a verse, to send to family and friends.", "Una imagen con el nacimiento y un saludo, para enviar a familiares y amigos."))}</p>
       ${kinds.length > 1 ? `<div class="shx-seg nkind" role="group" aria-label="${esc(X("Greeting", "Saludo"))}">${kinds.map((k) => `<button data-natkind="${k}" aria-pressed="${k === kind}" class="${k === kind ? "on" : ""}">${esc(X(...KIND[k]))}</button>`).join("")}</div>` : ""}
       <div class="chpanel"><label for="${fid}">${esc(X("Your family name (optional)", "El apellido de tu familia (opcional)"))}</label>
-        <div class="chrow"><input id="${fid}" type="text" maxlength="28" autocomplete="family-name" enterkeyhint="done" value="${esc(cleanFamily(local.get(FAMILY, "")))}" placeholder="${esc(X("e.g. Garcia", "p. ej. García"))}">
+        <div class="chrow"><input id="${fid}" type="text" maxlength="40" autocomplete="family-name" enterkeyhint="done" value="${esc(cleanFamily(local.get(FAMILY, "")))}" placeholder="${esc(X("e.g. Garcia", "p. ej. García"))}">
         <button class="qnext" data-natmake>${esc(X("Make the card", "Hacer la tarjeta"))}</button></div>
         <p class="qmeta nfrom" aria-live="polite"></p>
         <p class="qmeta">${esc(X("Kept on this device only. It is never sent anywhere.", "Se guarda solo en este dispositivo. Nunca se envía a ningún lado."))}</p></div></div>`);

@@ -2285,6 +2285,7 @@
       if (!CUR || (view === "pilgrim")) root.innerHTML = skeleton(view === "tap" || view === "picture" ? "map" : view === "loaves" || view === "crossword" ? "grid" : "tiles");
       await ready();
       if (view === "pilgrim") await C().loadBible();
+      if (view === "tap" || view === "pilgrim") await C().loadD3(); // the two map games draw with d3
       if (mine !== mountId) return; // another view was opened while the data loaded
       await render(root);
       // a friend's challenge from a link: what they did, over the board (nothing of the answer)
