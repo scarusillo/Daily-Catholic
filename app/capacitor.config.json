@@ -2,7 +2,17 @@
   "appId": "com.thedailycatholic.app",
   "appName": "The Daily Catholic",
   "webDir": "../dist",
+  "backgroundColor": "#f5efe3",
+  "loggingBehavior": "debug",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "allowMixedContent": false
+  },
   "plugins": {
-    "LocalNotifications": { "iconColor": "#27448f" }
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" },
+    "LocalNotifications": { "smallIcon": "ic_stat_cross", "iconColor": "#27448f", "presentationOptions": ["sound", "banner", "list"] }
   }
 }

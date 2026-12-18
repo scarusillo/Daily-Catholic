@@ -1,0 +1,27 @@
+{
+  "name": "the-daily-catholic-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "iPhone and Android wrapper for The Daily Catholic (the website in dist/, packaged with Capacitor)",
+  "scripts": {
+    "web": "cd .. && python3 scripts/build_web.py",
+    "sync": "npm run web && cap sync",
+    "check": "node check-native.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/preferences": "9.0.2",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}

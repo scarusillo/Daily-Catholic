@@ -359,7 +359,7 @@
     function save(blob) {
       const a = document.createElement("a"), u = URL.createObjectURL(blob); st.urls.push(u);
       a.href = u; a.download = fileName(); document.body.append(a); a.click(); a.remove();
-      say(X("The picture was saved to your downloads.", "La imagen se guardó en tus descargas."));
+      say(window.Capacitor?.isNativePlatform?.() ? X("Choose Save Image or Save to Files to keep the picture.", "Elige Guardar imagen o Guardar en Archivos para conservar la imagen.") : X("The picture was saved to your downloads.", "La imagen se guardó en tus descargas."));
     }
     el.addEventListener("click", async (e) => {
       const on = (s) => e.target.closest(s);

@@ -699,7 +699,9 @@
   function syncReminders(ask = false) {
     return (syncing = syncing.catch(() => {}).then(async () => {
       const LN = notifier(), st = C().store.get("bpm.remind", {});
-      if (!LN || !st.on || !CAL) return false;
+      if (!LN || !st.on) return false;
+      // set from Me before Today has loaded: the reminders name each day's saint and Gospel, so load those first
+      if (!CAL) { try { [CAL, READ, SAINTS] = await Promise.all([C().getJSON("data/calendar.json"), READ || C().getJSON("data/readings.json").catch(() => ({})), SAINTS || C().getJSON("data/saints.json").catch(() => ({}))]); } catch { return false; } }
       if (ask) { const p = await LN.requestPermissions(); if (p?.display && p.display !== "granted") throw new Error("denied"); }
       // ids 1 to 30 are ours (1 was the old repeating reminder): clear them, then set the days ahead
       await LN.cancel({ notifications: Array.from({ length: REMIND_DAYS }, (_, i) => ({ id: i + 1 })) }).catch(() => {});
