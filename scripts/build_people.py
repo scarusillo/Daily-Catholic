@@ -306,6 +306,8 @@ def main():
     meta = [{"id": b["id"], "name": b["name"], "testament": b["testament"], "section": b["section"],
              "chapters": len(b["chapters"])} for b in DATA["books"]]
     (ROOT / "public/data/people.json").write_text(json.dumps({"books": meta, "people": out_people}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # the book list alone (a few KB): Today labels its readings with it before the people file has arrived
+    (ROOT / "public/data/books.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "public/data/mentions.json").write_text(json.dumps(out_mentions, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(f"{len(out_people)} people, {sum(p['mentions'] for p in out_people)} verse mentions")

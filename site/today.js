@@ -103,18 +103,35 @@
   const firstSentence = (t) => { const m = /^(.{30,150}?[.!?])(\s|$)/.exec(String(t || "")); return m ? m[1] : String(t || "").slice(0, 130).replace(/\s\S*$/, "") + "…"; };
   const A = () => window.BPM_ART;
 
-  async function renderToday(root) {
+  // the saints' write-ups are a large file (about 130 KB compressed): Today is first drawn from their titles alone
+  // (data/saints_titles.json, made by the build), and the full file follows. SFULL: the write-ups are here.
+  let saintsP = null, SFULL = false;
+  const saintsFull = () => (saintsP ??= C().getJSON("data/saints.json").then((d) => { SAINTS = d; SFULL = true; }, () => { saintsP = null; SAINTS ||= {}; }));
+  const saintsFirst = () => (SAINTS ? null : C().getJSON("data/saints_titles.json").then((d) => { SAINTS ||= d; }, () => saintsFull()));
+  const LATE = {};
+  function later(k, p, root) {
+    if (LATE[k]) return;
+    LATE[k] = true;
+    p.then(() => { LATE[k] = false; if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root, true); }, () => { LATE[k] = false; });
+  }
+  // refresh: drawn again because more data arrived (the names index, the people), not because the page was opened
+  async function renderToday(root, refresh = false) {
     const ctx = C(), T = (k) => window.I18N.T(k), L = (o) => window.I18N.L(o), loc = window.I18N.locale();
     if (!root.querySelector(".today")) root.innerHTML = `<div class="today"><div class="skel"><i class="tall"></i><i></i><i></i></div></div>`;
     try {
-      [CAL, READ, SAINTS] = await Promise.all([CAL || ctx.getJSON("data/calendar.json"), READ || ctx.getJSON("data/readings.json").catch(() => ({})),
-        SAINTS || ctx.getJSON("data/saints.json").catch(() => ({})), A()?.ready(), window.BPM_SEASON?.ready()]);
-    } catch { CAL = CAL || {}; READ = READ || {}; SAINTS = SAINTS || {}; }
+      [CAL, READ] = await Promise.all([CAL || ctx.getJSON("data/calendar.json"), READ || ctx.getJSON("data/readings.json").catch(() => ({})),
+        saintsFirst(), A()?.ready(), window.BPM_SEASON?.ready(), ctx.booksReady?.()]);
+    } catch { CAL = CAL || {}; READ = READ || {}; }
+    SAINTS ||= {};
     // The Bible text is the largest download (about 4.7 MB): Today never waits for it, and only fetches it when a reading
     // is opened (or the Gospel step needs it). Who is named in the readings needs only the small index of names.
     const ready = !!ctx.MENTIONS(), textReady = ctx.textReady();
     const fillPassages = () => root.querySelectorAll(".passage p[data-ref]").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); });
-    if (!ready) ctx.loadMentions().then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); }).catch(() => {});
+    // what arrives after the first drawing (the names index, the saints' write-ups, the people of the Bible) draws the page
+    // again, once per file, unless the reader has a reading open
+    if (!ready) later("mentions", ctx.loadMentions(), root);
+    if (!SFULL) later("saints", saintsFull().then(() => { if (!SFULL) throw 0; }), root);
+    if (ctx.peopleReady && !ctx.peopleReady()) later("people", ctx.loadPeople(), root);
     const now = new Date(), dk = dayKey(now), day = CAL[dk], SI = window.BPM_SEASON?.info(now) || null;
     const fi = feastIndex();
     const saints = fi[dk.slice(5)] || [];
@@ -124,12 +141,16 @@
     if (!rdate) for (let i = 1; i < 8; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const k = dayKey(d); if (CAL[k]?.[5] && READ[CAL[k][5]]) { rdate = k; break; } }
     const rday = rdate && CAL[rdate], rd = rday && READ[rday[5] || rday[6]];
     const P = ctx.P;
-    const notable = ctx.PEOPLE.filter((p) => (p._en?.summary ?? p.summary).length > 120 && p.mentions >= 10);
     const cel = day?.[4] || [];
     const main = cel[0];
     // on a feast of Our Lady, Mary; on a feast of the Lord, the person it is about; otherwise one by the date
-    const feastWho = window.BPM_SEASON?.personFor(SI, main?.[3] && SAINTS[main[3]], P);
-    const potd = (feastWho && P[feastWho]) || notable[Math.floor((Date.parse(dk) / 864e5) * 7919) % notable.length];
+    // (null until the people file has arrived)
+    const potdOf = () => {
+      const notable = ctx.PEOPLE.filter((p) => (p._en?.summary ?? p.summary).length > 120 && p.mentions >= 10);
+      const feastWho = window.BPM_SEASON?.personFor(SI, main?.[3] && SAINTS[main[3]], ctx.P);
+      return (feastWho && ctx.P[feastWho]) || notable[Math.floor((Date.parse(dk) / 864e5) * 7919) % notable.length] || null;
+    };
+    const potd = potdOf();
     const litc = SI?.color === "rose" ? "rose" : main?.[1]; // rose on Gaudete and Laetare Sundays
     const G = window.BPM_GAMES;
     // saint of the day: today's memorials/feasts with a write-up
@@ -145,9 +166,9 @@
     const feat = G.featured(dk);
     const colour = COLOURS[litc] || "var(--gold)";
     const art = A()?.forDay(dk, day) || null;
-    RIT = { dk, gospel: rd?.gospel || null, gospelDay: rdate, game: feat, potd, colour, also: alsoReady, art,
+    RIT = { dk, gospel: rd?.gospel || null, gospelDay: rdate, game: feat, get potd() { return potdOf(); }, colour, also: alsoReady, art,
       title: main ? celTitle(main, day) : T("today"), dateStr, season: day ? T("season." + day[0]) : "", litKey: litc || "green",
-      saint: () => (sotd.find(({ s }) => isSaint(s)) || sotd[0] || (also ? { id: also.id, s: also, also: true } : null)),
+      saint: () => { const x = sotd.find(({ s }) => isSaint(s)) || sotd[0]; return x ? { ...x, s: SAINTS[x.id] || x.s } : also ? { id: also.id, s: also, also: true } : null; },
       teaser: `${X("Tomorrow", "Mañana")}: ${[tc && celTitle(tc, trow), G.featured(tk)?.name].filter(Boolean).join(" · ")}` };
     const colName = litc ? (T("colours." + litc) !== "colours." + litc ? T("colours." + litc) : litc) : "";
     const seasonLine = day ? `${esc(T("season." + day[0]))}${day[1] && day[0] !== "christmas" ? ` · ${esc(X("Week", "Semana"))} ${day[1]}` : ""}${colName ? ` · <span class="cname">${esc(colName[0].toUpperCase() + colName.slice(1))}</span>` : ""}` : "";
@@ -195,7 +216,7 @@
           ${rd.note ? `<p>${esc(L(rd.note))}</p>` : ""}
           ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(rdate)}" target="_blank" rel="noopener">${rdate === dk ? "Lecturas de hoy en español" : "Lecturas del domingo en español"} ↗</a></div>` : ""}
           <div class="readings">${readList.map(([lbl, ref]) => {
-            const r = ctx.parseRef(ref), who = ready ? peopleInRange(r).slice(0, 10) : [];
+            const r = ctx.parseRef(ref), who = ready ? peopleInRange(r).filter((id) => P[id]).slice(0, 10) : [];
             return `<details class="reading" data-book="${esc(r?.b || "")}"${lbl === "gospel" && rdate === dk ? " data-gospel" : ""}><summary><span class="eyebrow">${esc(typeof lbl === "string" ? T(lbl) : L(lbl))}</span> <b>${esc(ctx.refLabel(ref))}</b>${who.length ? `<span class="who">${who.slice(0, 4).map((id) => esc(P[id].name)).join(", ")}${who.length > 4 ? "…" : ""}</span>` : ""}</summary>
               ${enOnly(`<div class="passage"><p data-ref="${esc(ref)}">${!textReady ? "…" : r ? ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : ""}</p><button class="ghost small" data-speak-ref="${esc(ref)}">${esc(T("listen"))}</button></div>`)}
               ${who.length ? `<div class="chips"><span class="qmeta">${esc(T("peopleInReading"))}</span>${who.map((id) => ctx.chip(id)).join("")}</div>` : ""}</details>`;
@@ -208,7 +229,7 @@
       <section class="tcard moretoday">
         <h2>${X("More today", "Más para hoy")}</h2>
         ${window.BPM_WINTER?.todayRow(SI) || ""}
-        <button class="rowlink" data-id="${potd.id}"><span class="ricon">${svg("person")}</span><span><b>${esc(potd.name)}</b><span class="s">${esc(T("personOfDay"))} · ${esc(potd.role)}</span></span><span class="chev" aria-hidden="true">›</span></button>
+        ${potd ? `<button class="rowlink" data-id="${potd.id}"><span class="ricon">${svg("person")}</span><span><b>${esc(potd.name)}</b><span class="s">${esc(T("personOfDay"))} · ${esc(potd.role)}</span></span><span class="chev" aria-hidden="true">›</span></button>` : ""}
         ${bsaints.length ? `<div class="rowlink" role="group"><span class="ricon">${svg("star")}</span><span><b>${esc(T("biblicalSaints"))}</b><span class="chips" style="margin-top:6px">${bsaints.map((id) => ctx.chip(id)).join("")}</span></span><span></span></div>` : ""}
         ${window.BPM_JESSE?.todayRow(SI) || ""}
         <div id="jcont"></div>
@@ -223,7 +244,8 @@
     window.BPM_EVENING?.mount(root);
     window.BPM_FAMILY?.mount(root);
     $("#hshare", root)?.addEventListener("click", () => shareDay());
-    if (!ctx.store.get("bpm.welcomed", false)) renderWelcome();
+    if (!ctx.store.get("bpm.welcomed", false)) { if (!(refresh && document.querySelector(".welcomex"))) renderWelcome(); }
+    else if (document.querySelector(".welcomex")) { document.querySelector(".welcomex").remove(); document.documentElement.classList.remove("welcome-on"); } // finished elsewhere (another tab)
     root.querySelector(".featgame, .gdot") && root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (navigator.vibrate) try { navigator.vibrate(8); } catch { /* no haptics */ } }));
     // a reading that is opened lights its book in Me; today's Gospel left open for ten seconds is a day with God
     root.querySelectorAll("details.reading").forEach((d) => d.addEventListener("toggle", () => {
@@ -315,7 +337,7 @@
     return `<span class="portrait" aria-hidden="true">${a ? `<img src="${esc(a.src)}" alt="" loading="lazy">` : esc(ini)}</span>`;
   }
   async function openSaint(id) {
-    if (!SAINTS?.[id]) { SAINTS ??= await C().getJSON("data/saints.json").catch(() => ({})); if (!SAINTS[id]) BYDATE ??= await C().getJSON("data/saints_by_date.json").catch(() => ({})); }
+    if (!SFULL || !SAINTS?.[id]) { await saintsFull(); if (!SAINTS[id]) BYDATE ??= await C().getJSON("data/saints_by_date.json").catch(() => ({})); }
     const s = SAINTS?.[id] || (BYDATE && Object.values(BYDATE).find((x) => x?.id === id));
     if (!s) return;
     const L = (o) => window.I18N.L(o), a = A()?.portrait(id), ctx = C(), who = (s.people || []).filter((x) => ctx.P[x]);
@@ -411,7 +433,8 @@
     if (ritualOpen || !RIT || !H()) return;
     const ctx = C(), h = H(), r = RIT, G = window.BPM_GAMES, T = (k) => window.I18N.T(k), L = (o) => window.I18N.L(o);
     ritualOpen = true; // (taken at once, so a double tap opens one)
-    await Promise.race([r.also, new Promise((res) => setTimeout(res, 1500))]); // the date's saint, if it is still on its way
+    await Promise.race([Promise.all([r.also, saintsFull()]), new Promise((res) => setTimeout(res, SFULL ? 1500 : 4000))]); // the date's saint, if it is still on its way
+    if (!r.saint() && !r.potd) await ctx.loadPeople?.().catch(() => {}); // no saint today: the person of the day stands in
     const steps = STEPS.filter((x) => x !== "word" || r.gospel), st = h.ritual(r.dk), saint = r.saint();
     let pos = st.done ? 0 : Math.min(st.pos, steps.length - 1), fin = false, timer = 0, swiped = 0;
     const el = document.createElement("div"), back = document.activeElement, ac = new AbortController();
@@ -429,7 +452,7 @@
         <div class="gbtns"><button class="ghost" data-speak-ref="${esc(r.gospel)}">${esc(T("listen"))}</button>${esES() ? "" : `<a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a>`}</div>`)}`,
       witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(saintLbl(saint.id, saint.s))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
           ${saint.s.years ? `<p class="qmeta">${esc(saint.s.years)}</p>` : ""}<p>${esc(L(saint.s).bio)}</p>${L(saint.s).quote ? `<blockquote>${esc(L(saint.s).quote)}</blockquote>` : ""}${patronOf(saint.s) ? `<p class="qmeta">${esc(patronOf(saint.s))}</p>` : ""}`
-        : `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(ctx.eraName(r.potd.era))}</p><p>${esc(r.potd.summary)}</p>`),
+        : r.potd ? `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(ctx.eraName(r.potd.era))}</p><p>${esc(r.potd.summary)}</p>` : ""),
       play: () => `<span class="eyebrow">${X("Today's featured game", "El juego destacado de hoy")}</span><div class="rgame" style="--gc:${GCOL[r.game.id] || "var(--lapis)"}"><span class="gbadge">${G.icon(r.game.id)}</span><h2>${esc(r.game.name)}</h2><p>${esc(r.game.desc)}</p></div>
         ${G.playedToday(r.game.id) ? `<p class="rok">${X("✓ Played today", "✓ Jugado hoy")}</p>`
           : `<button class="qnext big" id="rplay">${X("Play now", "Jugar ahora")}</button><p class="qmeta">${X("You'll come back here when you finish. Or tap Next and leave the game for later.", "Volverás aquí al terminar. O toca Siguiente y deja el juego para después.")}</p>`}`,

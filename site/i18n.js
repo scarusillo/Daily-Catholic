@@ -100,5 +100,7 @@
   }
   window.I18N = I18N;
   document.addEventListener("DOMContentLoaded", apply);
-  if (document.readyState !== "loading") apply();
+  // this file loads right after the page's own markup: labelling the tabs now means a slow first visit in Spanish
+  // never shows them in English while the rest of the scripts arrive
+  apply();
 })();

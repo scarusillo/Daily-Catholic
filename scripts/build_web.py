@@ -40,6 +40,12 @@ def main():
     for f in ("favicon.svg", "og.png", "app.js", "app.css", "games.css", "share.css", "account.css", "season.css", "jesse.css", "nativity.css", "lent.css", "winter.css", "recap.css", "family.css", "evening.css", "cards.css", "native.js", "config.js", "count.js", "i18n.js", "habit.js", "winter.js", "season.js", "jesse.js", "lent.js", "share.js", "nativity.js", "family.js", "evening.js", "games.js", "recap.js", "cards.js", "today.js", "parish.js", "pray.js", "about.js", "account.js"):
         shutil.copy(SITE / f, DIST / f)
     shutil.copytree(DATA, DIST / "data", dirs_exist_ok=True)
+    # the saints' titles alone (about 10 KB compressed): Today is first drawn from these while the write-ups
+    # (saints.json, about 130 KB) arrive, so a first visit on a slow phone does not wait for every biography
+    saints = json.loads((DATA / "saints.json").read_text(encoding="utf-8"))
+    titles = {k: {"name": v.get("name"), "kind": v.get("kind"), "people": v.get("people") or [],
+                  **{l: {"title": v[l].get("title")} for l in ("en", "es") if isinstance(v.get(l), dict)}} for k, v in saints.items()}
+    (DIST / "data/saints_titles.json").write_text(json.dumps(titles, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Optional accounts: until infra/accounts.tf is applied, "api/config" is this placeholder, so the app quietly
     # keeps every account feature hidden (and no request fails). Once CloudFront sends /api/* to the account
     # service, the service answers this address instead and the placeholder is never reached.
@@ -75,7 +81,7 @@ def main():
 <meta name="apple-mobile-web-app-title" content="Daily Catholic">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>The Daily Catholic: daily readings, prayers and Bible games</title>
-<link rel="manifest" href="manifest.webmanifest">
+{PRELOAD}<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <script>if (/^[/]kit[/]?$/.test(location.pathname)) location.replace("/kit/index.html" + location.search + location.hash);</script>
@@ -88,7 +94,11 @@ def main():
 </body>
 </html>
 """
-    head = head.replace("{DESC}", desc).replace("{URL}", url)
+    # Today's own small data files start downloading with the scripts instead of after them: on a slow phone the first
+    # visit shows Today about a second sooner (the people of the Bible and the saints' write-ups come after it)
+    preload = "".join(f'<link rel="preload" href="data/{f}" as="fetch" crossorigin>\n' for f in
+                      ("calendar.json", "seasonal.json", "art.json", "readings.json", "saints_titles.json", "books.json") if (DIST / "data" / f).exists())
+    head = head.replace("{DESC}", desc).replace("{URL}", url).replace("{PRELOAD}", preload)
     body = body.replace("<title>The Daily Catholic</title>\n", "")
     body = body.replace('<meta charset="utf-8">\n', "")
     (DIST / "index.html").write_text(head + body + tail, encoding="utf-8")
@@ -96,6 +106,7 @@ def main():
         icon(n).save(DIST / f"icon-{n}.png")
     icon(512, maskable=True).save(DIST / "icon-maskable-512.png")
     (DIST / "manifest.webmanifest").write_text(json.dumps({
+        "id": "/", "scope": "/",
         "name": "The Daily Catholic", "short_name": "Daily Catholic", "start_url": "./#today", "display": "standalone",
         "description": desc, "lang": "en", "categories": ["education", "lifestyle", "books"],
         "background_color": "#f5efe3", "theme_color": "#27448f",
@@ -104,7 +115,12 @@ def main():
                   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
     }, indent=1), encoding="utf-8")
     files = ["./", "index.html", "app.js", "app.css", "games.css", "share.css", "account.css", "season.css", "jesse.css", "nativity.css", "lent.css", "winter.css", "recap.css", "family.css", "evening.css", "cards.css", "native.js", "config.js", "count.js", "i18n.js", "habit.js", "winter.js", "season.js", "jesse.js", "lent.js", "share.js", "nativity.js", "family.js", "evening.js", "games.js", "recap.js", "cards.js", "today.js", "parish.js", "pray.js", "about.js", "account.js", "manifest.webmanifest", "icon-192.png", "favicon.svg"] + \
-            [f"data/{f.relative_to(DATA).as_posix()}" for f in DATA.rglob("*.json") if f.relative_to(DATA).parts[0] != "churches"] + ["vendor/d3.min.js"] + [f"vendor/fonts/{f.name}" for f in sorted((SITE / "vendor/fonts").iterdir())]
+            [f"data/{f.relative_to(DATA).as_posix()}" for f in DATA.rglob("*.json") if f.relative_to(DATA).parts[0] != "churches"] + ["data/saints_titles.json", "vendor/d3.min.js"] + [f"vendor/fonts/{f.name}" for f in sorted((SITE / "vendor/fonts").iterdir())]
+    # for search engines: everything may be crawled; the app itself (one page, hash routes) and the parish kit are the
+    # two real addresses
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url}sitemap.xml\n", encoding="utf-8")
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + "".join(f"  <url><loc>{url}{p}</loc></url>\n" for p in ("", "kit/")) + "</urlset>\n", encoding="utf-8")
     version = str(int(max(p.stat().st_mtime for p in DIST.rglob("*") if p.is_file())))
     (DIST / "sw.js").write_text(f"""// Offline support: cache the app shell and data; refresh in the background.
 const CACHE = "bpm-{version}";
