@@ -45,7 +45,7 @@
       todayReadings: "Lecturas de la Misa de hoy", sundayReadings: "Lecturas de este domingo", firstReading: "Primera lectura", psalm: "Salmo responsorial", secondReading: "Segunda lectura", gospel: "Evangelio",
       peopleInReading: "Personas en esta lectura:", listen: "▶ Escuchar", listenEn: "▶ Escuchar en inglés", stop: "■ Detener", saintOfDay: "Santo del día", alsoToday: "También hoy:", biblicalSaints: "Santos bíblicos que se celebran hoy",
       personOfDay: "Personaje del día", todaysGames: "Juegos de hoy", played: "✓ Jugado", playNow: "Jugar", continueJourney: "Continúa tu camino",
-      readingsNote: "Las lecturas siguen el Leccionario de la Misa (EE. UU.). La numeración de versículos sigue la World English Bible y puede variar un poco respecto a tu misal.",
+      readingsNote: "Las lecturas siguen el Leccionario de la Misa (EE. UU.). Las citas usan la numeración de la Misa; la Biblia de Torres Amat numera a veces de otro modo (sobre todo los Salmos), y aquí su texto se coloca en esos mismos versículos.",
       unverified: "cita aún no verificada; revise su misal", reminders: "Recordatorio diario", reminderLede: "Recibe un recordatorio cada día para las lecturas y los juegos.",
       reminderTime: "Hora", addToCalendar: "Agregar a mi calendario", reminderSet: "Recordatorio diario a las", reminderIcs: "Se creó un archivo de calendario. Ábrelo para agregar un recordatorio diario al calendario de tu teléfono.",
       season: { ordinary: "Tiempo Ordinario", advent: "Adviento", christmas: "Navidad", lent: "Cuaresma", triduum: "Triduo Pascual", easter: "Pascua" }, week: "semana", colour: "color litúrgico",
