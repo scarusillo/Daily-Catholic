@@ -86,7 +86,7 @@
 .favopt input:checked + .fav { border-color: var(--lapis); box-shadow: 0 0 0 2px color-mix(in srgb, var(--lapis) 30%, transparent); }
 .favopt input:focus-visible + .fav { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fkid { display: flex; gap: 10px; align-items: center; font-family: var(--font-ui); min-height: 40px; cursor: pointer; }
-.fkid input { width: 20px; height: 20px; accent-color: var(--lapis); flex: none; }
+.fkid input { width: 24px; height: 24px; accent-color: var(--lapis); flex: none; }
 .ferr { margin: 0; color: var(--rubric); font-family: var(--font-ui); }
 .fhint { margin: 0; font-family: var(--font-ui); font-weight: 600; color: color-mix(in srgb, var(--gold) 80%, var(--fg)); }
 .fpriv { margin: 0; color: var(--muted); font: .88rem var(--font-ui); }

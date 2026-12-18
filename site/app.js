@@ -223,11 +223,41 @@
   /* ---------- a sheet that slides up over the page (the person panel's frame, for any content) ---------- */
   function sheet(html) {
     current = null;
+    const from = document.activeElement;
     $("#pbody").innerHTML = html;
-    $("#panel").hidden = false; $("#panel").scrollTop = 0;
+    panelShown(from);
+    $("#panel").scrollTop = 0;
     $("#panel").classList.remove("enter"); void $("#panel").offsetWidth; $("#panel").classList.add("enter");
     $("#pclose").focus({ preventScroll: true });
   }
+  /* the panel is a dialog: named by its heading, modal where it covers the page (phones), and focus goes back where it came from */
+  let panelFrom = null, panelFromSel = null;
+  function panelShown(a) {
+    const pn = $("#panel"), page = a && a !== document.body && a.isConnected && !pn.contains(a); // (a control inside the old content is gone by now)
+    if (pn.hidden || page) {
+      panelFrom = page ? a : null;
+      // the page under the panel can redraw meanwhile: remember how to find the same control again
+      const da = panelFrom && [...panelFrom.attributes].find((x) => x.name.startsWith("data-"));
+      panelFromSel = !panelFrom ? null : panelFrom.id ? "#" + CSS.escape(panelFrom.id) : da ? `${panelFrom.tagName.toLowerCase()}[${da.name}="${CSS.escape(da.value)}"]` : null;
+    }
+    pn.hidden = false;
+    const es = window.I18N.lang === "es";
+    $("#pclose").setAttribute("aria-label", es ? "Cerrar" : "Close");
+    pn.setAttribute("aria-label", ($("#pbody h2")?.textContent || $("#pbody h1")?.textContent || "").trim() || (es ? "Detalles" : "Details"));
+    if (matchMedia("(max-width: 640px)").matches) pn.setAttribute("aria-modal", "true"); else pn.removeAttribute("aria-modal");
+  }
+  // Tab stays inside the open modal that has no keyboard handling of its own (Start today, the welcome, the panel on a phone)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.defaultPrevented) return;
+    const ds = [...document.querySelectorAll('[aria-modal="true"]')].filter((d) => !d.closest("[hidden]") && d.getClientRects().length), top = ds[ds.length - 1];
+    if (!top || !top.matches(".ritual, .welcomex, #panel")) return;
+    const f = [...top.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter((x) => x.getClientRects().length && !x.closest("[hidden]") && !x.closest("details:not([open]) > :not(summary)"));
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement), first = f[0], last = f[f.length - 1];
+    if (i < 0) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && i === 0) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); first.focus(); }
+  });
 
   /* ---------- the Bible reader: books, then chapters, then the text ---------- */
   const SEC_ES = { Pentateuch: "Pentateuco", Historical: "Libros históricos", Wisdom: "Libros sapienciales", Prophets: "Profetas", Gospels: "Evangelios", Acts: "Hechos", Letters: "Cartas", Revelation: "Apocalipsis" };
@@ -561,6 +591,7 @@
     if (!p) return;
     if (!window.d3) await loadD3().catch(() => {}); // the book strip is drawn in the era colours
     current = id;
+    const from = document.activeElement;
     const seen = store.get("bpm.seen", {});
     if (!seen[id]) { seen[id] = 1; store.set("bpm.seen", seen); }
     if (push && location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
@@ -599,8 +630,9 @@
       ${p.know.length ? `<div class="p-sec"><h3>${T("panel.know")}</h3><ul class="know">${p.know.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>` : ""}
       ${p.keyPassages.length ? `<div class="p-sec"><h3>${T("panel.key")}</h3><div id="kp" class="p-sec" style="margin:0"><p class="loading">${QES() ? "Cargando la Escritura…" : "Loading Scripture…"}</p></div></div>` : ""}
       <div class="p-sec"><h3>${T("panel.every")} ${esc(p.name)}</h3><div id="allm"><p class="loading">${QES() ? "Cargando…" : "Loading…"}</p></div></div>`;
-    $("#panel").hidden = false;
+    panelShown(from);
     $("#panel").scrollTop = 0;
+    if (!$("#panel").contains(document.activeElement) || document.activeElement === document.body) $("#pclose").focus({ preventScroll: true });
     focusOnMap(id);
 
     await Promise.all([loadBible(), loadMentions()]);
@@ -667,6 +699,9 @@
   }
   function closePanel() {
     $("#panel").hidden = true; current = null;
+    let back = panelFrom; panelFrom = null;
+    if (!back?.isConnected && panelFromSel) back = [...document.querySelectorAll(panelFromSel)].find((x) => !x.closest("#panel"));
+    if (back?.isConnected && !back.closest("[hidden]")) back.focus({ preventScroll: true });
     if (G) { G.sel = null; G.draw(); }
     const v = store.get("bpm.view", "today"), rp = v === "read" && store.get("bpm.readPath", null);
     history.replaceState(null, "", "#" + (rp ? `read/${rp}` : v));

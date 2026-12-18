@@ -2,12 +2,12 @@
 :root {
   --hc-paper: #fffaf0; --hc-paper2: #f6ecd7; --hc-ink: #1f1b16; --hc-rule: color-mix(in srgb, var(--gold-bright) 55%, transparent);
   --hc-foil: linear-gradient(135deg, #a8781f 0%, #f6e3a1 24%, #c99a2e 46%, #fff2c4 68%, #b4842a 86%, #e8cc80 100%);
-  --hc-blue: #dfe6f6; --hc-red: #f4dcd6; --hc-gold: #f6ead0; --hc-sil: color-mix(in srgb, var(--faint) 30%, transparent);
+  --hc-blue: #dfe6f6; --hc-red: #f4dcd6; --hc-gold: #f6ead0; --hc-sil: color-mix(in srgb, #8a8170 30%, transparent);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --hc-paper: #23242d; --hc-paper2: #1b1c23; --hc-ink: #ece7dc; --hc-blue: #24335f; --hc-red: #4a2224; --hc-gold: #3a321f; --hc-sil: color-mix(in srgb, var(--faint) 38%, transparent); }
+  :root:not([data-theme="light"]) { --hc-paper: #23242d; --hc-paper2: #1b1c23; --hc-ink: #ece7dc; --hc-blue: #24335f; --hc-red: #4a2224; --hc-gold: #3a321f; --hc-sil: color-mix(in srgb, #7d7769 38%, transparent); }
 }
-:root[data-theme="dark"] { --hc-paper: #23242d; --hc-paper2: #1b1c23; --hc-ink: #ece7dc; --hc-blue: #24335f; --hc-red: #4a2224; --hc-gold: #3a321f; --hc-sil: color-mix(in srgb, var(--faint) 38%, transparent); }
+:root[data-theme="dark"] { --hc-paper: #23242d; --hc-paper2: #1b1c23; --hc-ink: #ece7dc; --hc-blue: #24335f; --hc-red: #4a2224; --hc-gold: #3a321f; --hc-sil: color-mix(in srgb, #7d7769 38%, transparent); }
 
 /* ---------- a card ---------- */
 .hcard { display: block; position: relative; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; text-align: center; color: var(--hc-ink); font: inherit;
@@ -85,7 +85,7 @@ button.hcard:hover .hc-paper { box-shadow: inset 0 0 0 4px var(--hc-paper), inse
 .hcsil .hc-sil { width: 78%; }
 .hcsil b { font-family: var(--font-ui); font-size: .78rem; color: var(--faint); font-weight: 600; }
 .hcsil.gold { border-color: color-mix(in srgb, var(--gold-bright) 55%, transparent); border-style: solid; color: color-mix(in srgb, var(--gold-bright) 40%, transparent); }
-.hcsil.later { opacity: .72; }
+.hcsil.later .hc-win { opacity: .72; } /* the day number keeps full contrast */
 .hcsil.tday { border: 1.5px solid var(--lapis); color: color-mix(in srgb, var(--lapis) 45%, transparent); background: color-mix(in srgb, var(--lapis) 6%, var(--surface)); }
 .hcsil.tday b { color: var(--lapis); font-weight: 700; }
 @keyframes hcin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

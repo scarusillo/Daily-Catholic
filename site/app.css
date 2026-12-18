@@ -8,13 +8,13 @@
   --sunk: #ede5d5;
   --fg: #1f1b16;
   --muted: #5d5546;
-  --faint: #8a8170;
+  --faint: #6f6757; /* 4.5:1 on --bg and --surface */
   --line: #e2d8c4;
   --lapis: #27448f;
   --lapis-ink: #ffffff;
   --primary: #27448f;
   --on-primary: #ffffff;
-  --gold: #8a6212;
+  --gold: #7f5a10; /* 4.5:1 also on the tinted hero and the Tonight card */
   --gold-bright: #c99a2e;
   --rubric: #a3262a;
   --lit: #6b3fa0;
@@ -32,13 +32,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121318; --surface: #1b1c23; --raised: #22242c; --sunk: #0d0e12; --fg: #ece7dc; --muted: #aaa293; --faint: #7d7769;
+    --bg: #121318; --surface: #1b1c23; --raised: #22242c; --sunk: #0d0e12; --fg: #ece7dc; --muted: #aaa293; --faint: #958e80;
     --line: #2e3039; --lapis: #9db2f2; --lapis-ink: #10152a; --primary: #4062c2; --on-primary: #ffffff; --gold: #dcb865; --gold-bright: #e2c072; --rubric: #f0857f; color-scheme: dark;
     --shadow-1: 0 1px 2px rgb(0 0 0 / .4); --shadow-2: 0 10px 30px rgb(0 0 0 / .45);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121318; --surface: #1b1c23; --raised: #22242c; --sunk: #0d0e12; --fg: #ece7dc; --muted: #aaa293; --faint: #7d7769;
+  --bg: #121318; --surface: #1b1c23; --raised: #22242c; --sunk: #0d0e12; --fg: #ece7dc; --muted: #aaa293; --faint: #958e80;
   --line: #2e3039; --lapis: #9db2f2; --lapis-ink: #10152a; --primary: #4062c2; --on-primary: #ffffff; --gold: #dcb865; --gold-bright: #e2c072; --rubric: #f0857f; color-scheme: dark;
   --shadow-1: 0 1px 2px rgb(0 0 0 / .4); --shadow-2: 0 10px 30px rgb(0 0 0 / .45);
 }
@@ -144,6 +144,8 @@ main { padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-lef
 .rels { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-family: var(--font-ui); font-size: .92rem; }
 .rels li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .rels .t { color: var(--muted); }
+button.ref { min-height: 24px; } /* WCAG 2.5.8 target size */
+summary { min-height: 24px; }
 .ref { font-family: var(--font-ui); font-size: .85rem; color: var(--lapis); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-variant-numeric: tabular-nums; }
 
 .strip { width: 100%; overflow-x: auto; }
@@ -997,6 +999,7 @@ html.welcome-on { overflow: hidden; }
 .monthcal .h { aspect-ratio: auto; font-weight: 700; font-size: .7rem; color: var(--faint); }
 .monthcal .k { background: var(--gold-bright); color: #1f1b16; font-weight: 700; }
 .monthcal .t { box-shadow: 0 0 0 2px var(--lapis) inset; color: var(--fg); }
+.monthcal .k.t { color: #1f1b16; } /* a kept today stays dark on gold in the dark theme */
 .monthcal .gr { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-bright) 75%, transparent) inset; background: color-mix(in srgb, var(--gold-bright) 10%, transparent); color: var(--fg); outline: 1.5px dashed color-mix(in srgb, var(--gold-bright) 70%, transparent); outline-offset: -6px; }
 .monthcal .gr.t { box-shadow: 0 0 0 2px var(--lapis) inset; }
 .callegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--s3) 0 0; font-family: var(--font-ui); font-size: .82rem; color: var(--muted); }
@@ -1075,6 +1078,7 @@ a.back { display: inline-flex; align-items: center; min-height: 40px; }
 @media print { .dock, .biblehead { display: none !important; } }
 .hero p { margin: 0; }
 .findform input[type="time"] { width: auto; min-width: 8.5ch; letter-spacing: 0; }
+.findform input[type="time"]:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; } /* its inner fields take the focus, so :focus-visible never matches the box */
 h1, h2, .hero h1, .rnum, .profile b, .counters b, .chtitle, .startcard b.big { font-variant-numeric: lining-nums; }
 body.on-me .footlinks { display: none; }
 .subnav a { padding: 8px 11px; }
