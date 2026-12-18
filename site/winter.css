@@ -1,0 +1,46 @@
+/* January to Lent (winter.js): the Week of Prayer for Christian Unity (its mark, tile on Pray and row on Today) and
+   "Something to do today" on the saint card. */
+:root { --wu-ring: color-mix(in srgb, #3c7a4a 55%, var(--line)); --wu-dot: color-mix(in srgb, #3c7a4a 22%, var(--surface)); --wu-on: var(--gold-bright); --wu-now: #3c7a4a; --wu-cross: #3c7a4a; --wu-glow: #c99a2e;
+  --wt-bg: color-mix(in srgb, #3c7a4a 7%, var(--surface)); --wt-line: color-mix(in srgb, #3c7a4a 22%, var(--line)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --wu-ring: color-mix(in srgb, #6fae73 50%, var(--line)); --wu-dot: color-mix(in srgb, #6fae73 22%, var(--surface)); --wu-now: #8cc78f; --wu-cross: #8cc78f; --wu-glow: #e2c072;
+    --wt-bg: color-mix(in srgb, #6fae73 8%, var(--surface)); --wt-line: color-mix(in srgb, #6fae73 24%, var(--line)); }
+}
+:root[data-theme="dark"] { --wu-ring: color-mix(in srgb, #6fae73 50%, var(--line)); --wu-dot: color-mix(in srgb, #6fae73 22%, var(--surface)); --wu-now: #8cc78f; --wu-cross: #8cc78f; --wu-glow: #e2c072;
+  --wt-bg: color-mix(in srgb, #6fae73 8%, var(--surface)); --wt-line: color-mix(in srgb, #6fae73 24%, var(--line)); }
+
+/* the mark: eight lights around a cross */
+svg.wunity { display: block; flex: none; }
+.wu-ring { fill: none; stroke: var(--wu-ring); stroke-width: 1.6; }
+.wu-cross { fill: none; stroke: var(--wu-cross); stroke-width: 3.2; stroke-linecap: round; }
+.wu-dot { fill: var(--wu-dot); stroke: var(--wu-ring); stroke-width: 1; }
+.wu-dot.on { fill: var(--wu-on); stroke: color-mix(in srgb, var(--wu-on) 70%, #000); }
+.wu-dot.now { fill: var(--surface); stroke: var(--wu-now); stroke-width: 2.4; }
+.wu-dot.past { opacity: .75; }
+.rowlink .ricon svg.wunity, .stepart svg.wunity { fill: initial; stroke: none; }
+.wurow .ricon.wuic { background: none; width: 36px; height: 36px; }
+.rowlink .ricon.wuic svg.wunity { width: 34px; height: 34px; }
+.stepart svg.wunity { margin: 0 auto 6px; }
+
+/* the tile on Pray: the mark on a quiet green field (Ordinary Time) */
+.seasonsec .wuart { aspect-ratio: 16 / 9; display: grid; place-items: center; background: radial-gradient(circle at 50% 55%, #2f5e3e, #12271a 78%);
+  --wu-ring: #8cc78f; --wu-dot: #2a4a33; --wu-now: #e2f0e0; --wu-cross: #e8f1e4; --surface: #1d3524; }
+.seasonsec .wuart svg.wunity { width: auto; height: 74%; max-height: 120px; }
+
+/* "Something to do today", under the saint */
+.wtodo { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: var(--s3); padding: var(--s3) var(--s3) var(--s3) 12px; border-radius: var(--r-sm); background: var(--wt-bg); border: 1px solid var(--wt-line); }
+.wtodo .wtic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--surface); color: var(--gold); }
+.wtodo .wtic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wtodo b { display: block; font-family: var(--font-body); font-weight: 800; font-size: 1.06rem; line-height: 1.25; margin-top: 1px; }
+.wtodo p { margin: 4px 0 0; color: var(--fg); font-size: .98rem; line-height: 1.45; }
+.wtodo details.wmore { margin-top: 6px; }
+.wtodo details.wmore summary { cursor: pointer; color: var(--lapis); font-family: var(--font-ui); font-weight: 700; font-size: .9rem; }
+.wtodo details.wmore p { color: var(--muted); font-size: .92rem; }
+/* the first days of Ordinary Time */
+.rowlink .ricon.wotic { color: var(--wu-now); background: var(--wt-bg); }
+.wotsheet .wotbig { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--wt-bg); color: var(--wu-now); margin-bottom: var(--s3); }
+.wotsheet .wotbig svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wtodo .wlinks { margin-top: var(--s2); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.wtodo .wlinks .ghost.small { text-decoration: none; }
+/* the step counter of a long devotion title stays on one line ("2 / 7") */
+.beads .ghead > .qmeta { white-space: nowrap; }
