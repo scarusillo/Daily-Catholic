@@ -11,6 +11,7 @@ Website first; the static site is built to be wrapped as a mobile app later.
 - `data/people/*.json` — curated people data, one file per section of the canon (schema: `data/PEOPLE_SCHEMA.md`, shared ids: `data/ANCHORS.md`)
 - `scripts/parse_bible.py` — raw text → `public/data/bible.json` (35,413 verses, validated against reference verse counts)
 - `scripts/build_people.py` — merges sections, dedupes ids, makes family links symmetric, finds every verse mentioning each person → `public/data/people.json`, `mentions.json`
+- `scripts/bible_es/build.py` — the Spanish Bible for Spanish mode: Félix Torres Amat's translation (1825, public domain; Emendatio transcription, CC0) laid out on the English verse grid → `public/data/bible_es_{ot,nt}.json`; `scripts/bible_es/check.mjs` checks every reference in the data resolves to Spanish text; `alignment.tsv` lists where the Vulgate numbering differs
 - `scripts/grep_bible.py` — search / ref-validation helper
 - `site/` — the website (vanilla JS + d3); `site/data` links to `public/data`
 

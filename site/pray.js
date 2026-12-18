@@ -308,6 +308,7 @@
       root.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => { EV.setMode(b.dataset.rmode); draw(); }));
       root.querySelectorAll(".levels [data-set]").forEach((b) => b.addEventListener("click", () => { setId = b.dataset.set; steps = dev.steps(setId); pos = 0; save(); draw(); }));
       if (focus) { const w = $(".stepwrap", root); if (w && w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" }); }
+      ctx.fillText?.($(".stepwrap", root)); // a step that quotes Scripture (Las Posadas: tonight's word)
     }
     draw();
     if (name === "angelus" && !CAL) loadSeason().then(() => { if (season() === "easter" && sub === "angelus" && pos === 0 && !(sameDay && saved.set) && $(".beads", root)) renderGuided(root, name); });

@@ -64,6 +64,68 @@
   }
   async function loadMentions() { MENTIONS ??= await getJSON("data/mentions.json"); return MENTIONS; }
 
+  // The Spanish Bible (Torres Amat, scripts/bible_es/build.py): two files, Old and New Testament, fetched only when the
+  // app is in Spanish and a passage of that testament is shown. They are laid out on the English grid (the app's
+  // references), so chapters[c-1][v-1] is the Spanish for English c:v; null there means "said in the verse before"
+  // (where Torres Amat has one verse for two), "" means Torres Amat has nothing at that place.
+  const BIBLE_ES = {}, HEADINGS_ES = {}, VULGATE = {}, esParts = {};
+  const NT = new Set("mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev".split(" "));
+  const esPart = (b) => (NT.has(b) ? "nt" : "ot");
+  function loadBibleES(b) {
+    return Promise.all((b ? [esPart(b)] : ["ot", "nt"]).map((p) => (esParts[p] ??= getJSON(`data/bible_es_${p}.json`).then((d) => {
+      for (const x of d.books) { BIBLE_ES[x.id] = x.chapters; if (x.headings) HEADINGS_ES[x.id] = x.headings; if (x.vulgate) VULGATE[x.id] = x.vulgate; }
+    }).catch((e) => { delete esParts[p]; throw e; }))));
+  }
+  function versesES(r) {
+    if (r.segs) { const seen = new Set(); return r.segs.flatMap((s) => versesES({ b: r.b, ...s })).filter((v) => !seen.has(`${v.c}:${v.v}`) && seen.add(`${v.c}:${v.v}`)); }
+    const out = [], chs = BIBLE_ES[r.b];
+    for (let c = r.c1; c <= r.c2 && c <= chs.length; c++) {
+      const ch = chs[c - 1];
+      let lo = c === r.c1 ? r.v1 : 1;
+      const hi = c === r.c2 ? Math.min(r.v2, ch.length) : ch.length;
+      if (lo === 1 && HEADINGS_ES[r.b]?.[c]) out.push({ c, v: "", t: HEADINGS_ES[r.b][c] });
+      // a passage that starts inside a verse Torres Amat joins to the one before starts at that verse
+      while (lo > 1 && ch[lo - 1] === null) lo--;
+      if (ch[lo - 1] === null && c > 1) { const pc = chs[c - 2]; let pv = pc.length; while (pv > 1 && pc[pv - 1] === null) pv--; if (pc[pv - 1]) out.push({ c: c - 1, v: pv, t: pc[pv - 1], to: pv }); }
+      for (let v = lo; v <= hi; v++) {
+        if (!ch[v - 1]) continue;
+        let to = v;
+        while (ch[to] === null) to++;
+        out.push({ c, v, t: ch[v - 1], to });
+      }
+    }
+    return out;
+  }
+  // the language Scripture is shown in: the app's, unless a block asks for the English (data-tl="en")
+  const textLang = (el) => (el?.dataset?.tl || (QES() ? "es" : "en"));
+  const hasText = (lang, b) => (lang === "es" ? !!BIBLE_ES[b] : !!BIBLE);
+  const loadText = (lang, b) => (lang === "es" ? loadBibleES(b) : loadBible());
+  const textOf = (r, lang = textLang()) => (lang === "es" ? versesES(r) : verses(r));
+  const vnum = (v) => (v.to && v.to !== v.v ? `${v.v}–${v.to}` : v.v);
+  // a passage as HTML: verse numbers and text, names marked when asked
+  const passageHTML = (r, lang, names) => textOf(r, lang).map((v) => `<sup>${vnum(v)}</sup>${names ? highlight(v.t, names) : esc(v.t)}`).join(" ");
+  // every <p data-ref> under el that is still empty (or "…") gets its text, once that testament has loaded
+  function fillText(el) {
+    for (const p of el.querySelectorAll("p[data-ref]")) {
+      // not yet what is inside something still closed ("Ver en inglés" under an opened reading)
+      if ((p.textContent && p.textContent !== "…") || p.closest("details:not([open])")) continue;
+      const r = parseRef(p.dataset.ref), lang = textLang(p);
+      if (!r) continue;
+      // a quoted line (data-plain) is the words alone, in quotation marks; a passage has its verse numbers
+      const put = () => { if (p.hasAttribute("data-plain")) p.textContent = `“${textOf(r, lang).filter((v) => v.v).map((v) => v.t).join(" ")}”`; else p.innerHTML = passageHTML(r, lang); };
+      if (hasText(lang, r.b)) { put(); continue; }
+      p.textContent = "…";
+      loadText(lang, r.b).then(() => { if (p.isConnected && p.textContent === "…") put(); })
+        .catch(() => { p.textContent = QES() ? "No se pudo cargar el texto. Revisa tu conexión." : "The text could not load. Check your connection."; });
+    }
+  }
+  // in Spanish, a passage in Spanish with its English behind "Ver en inglés" (filled when opened); in English, the passage
+  const textBlock = (ref, { listen = true, head = "" } = {}) => {
+    const sp = (tl) => (listen && "speechSynthesis" in window ? `<button class="ghost small" data-speak-ref="${esc(ref)}"${tl ? ` data-tl="${tl}"` : ""}>${esc(window.I18N.T(tl === "en" ? "listenEn" : "listen"))}</button>` : "");
+    if (!QES()) return `<div class="passage">${head}<p data-ref="${esc(ref)}"></p>${sp()}</div>`;
+    return `<div class="passage">${head}<p data-ref="${esc(ref)}" lang="es"></p>${sp()}</div><details class="enpass"><summary>Ver en inglés</summary><div class="passage"><p data-ref="${esc(ref)}" data-tl="en" lang="en"></p>${sp("en")}</div></details>`;
+  };
+
   // "gen 3:9-15, 20" / "eph 1:3-6, 11-12" / "isa 7:10-14, 8:10": the Lectionary skips verses, so a reference may have
   // several comma-separated pieces (a verse range in the same chapter, or a new chapter:verse). c1..v2 is the whole span;
   // segs (only when there is more than one piece) are the verses actually read.
@@ -244,7 +306,7 @@
       for (const b of BOOKS) { let s = secs.find((x) => x.name === b.section); if (!s) secs.push(s = { name: b.section, t: b.testament, books: [] }); s.books.push(b); }
       const lb = last && BOOK[last.b];
       root.innerHTML = `<div class="reader">
-        <div class="ghead"><h1>${X("The Bible", "La Biblia")}</h1><span class="qmeta">${X("73 books · World English Bible, Catholic Edition", "73 libros · World English Bible, edición católica (en inglés)")}</span></div>
+        <div class="ghead"><h1>${X("The Bible", "La Biblia")}</h1><span class="qmeta">${X("73 books · World English Bible, Catholic Edition", "73 libros · Traducción de Torres Amat (1825), dominio público")}</span></div>
         ${lb ? `<a class="contcard" href="#read/${lb.id}/${last.c}"><span class="eyebrow">${X("Continue reading", "Seguir leyendo")}</span><b>${esc(bookName(lb))} ${last.c}</b><span class="chev" aria-hidden="true">›</span></a>`
           : `<div class="startread"><a class="contcard" href="#read/luk/1"><span class="eyebrow">${X("New to the Bible? Start here", "¿Nuevo en la Biblia? Empieza aquí")}</span><b>${X("The Gospel of Luke", "El Evangelio de Lucas")}</b><span class="chev" aria-hidden="true">›</span></a><a class="contcard" href="#read/psa/23"><span class="eyebrow">${X("A prayer to begin", "Una oración para empezar")}</span><b>${X("Psalm 23", "Salmo 23")}</b><span class="chev" aria-hidden="true">›</span></a></div>`}
         ${["OT", "NT"].map((t) => `<section class="tsec"><h2>${t === "OT" ? X("Old Testament", "Antiguo Testamento") : X("New Testament", "Nuevo Testamento")}</h2>
@@ -260,18 +322,23 @@
     const c = Math.min(ch, bk.chapters);
     store.set("bpm.read", { b: bk.id, c });
     const head = `<div class="ghead"><a class="back" href="#read/${bk.id}">‹ ${esc(bookName(bk))}</a></div>`;
-    const ready = !!BIBLE;
-    if (!ready) root.innerHTML = `<div class="reader">${head}<div class="skel"><i></i><i></i><i></i><i></i><i></i></div></div>`;
-    try { await loadBible(); } catch { root.innerHTML = `<div class="reader">${head}<p class="loading">${X("The Bible text could not load. Check your connection and try again.", "No se pudo cargar el texto bíblico. Revisa tu conexión e inténtalo de nuevo.")}</p></div>`; return; }
+    const tl = textLang();
+    if (!hasText(tl, bk.id)) root.innerHTML = `<div class="reader">${head}<div class="skel"><i></i><i></i><i></i><i></i><i></i></div></div>`;
+    try { await loadText(tl, bk.id); } catch { root.innerHTML = `<div class="reader">${head}<p class="loading">${X("The Bible text could not load. Check your connection and try again.", "No se pudo cargar el texto bíblico. Revisa tu conexión e inténtalo de nuevo.")}</p></div>`; return; }
     if (root.hidden || store.get("bpm.readPath", "") !== `${bk.id}/${chs}`) return;
-    const vs = verses({ b: bk.id, c1: c, v1: 1, c2: c, v2: 999 });
+    const vs = textOf({ b: bk.id, c1: c, v1: 1, c2: c, v2: 999 }, tl);
+    // Torres Amat numbers the Psalms as the Greek and Latin do (Psalm 23 is its 22); Tobit and Judith follow the Vulgate's
+    // own text, which differs from the Greek the English follows, so verse numbers there only roughly match
+    const vul = es && bk.id === "psa" ? +(VULGATE.psa?.[c] || c) : c;
+    const esNote = !es ? "" : `<p class="qmeta esbible">Traducción de Torres Amat (1825), dominio público. ${vul !== c ? `En esa Biblia ${c === 116 ? "son los Salmos 114 y 115" : c === 147 ? "son los Salmos 146 y 147" : `es el Salmo ${vul}`}; aquí se usa la numeración de la Misa. ` : ""}${bk.id === "tob" || bk.id === "jdt" ? "En este libro sigue el texto de la Vulgata, distinto del griego: la numeración de los versículos es aproximada. " : ""}</p>`;
     const ref = `${bk.id} ${c}`, prev = c > 1 ? `${bk.id}/${c - 1}` : null, next = c < bk.chapters ? `${bk.id}/${c + 1}` : null;
     window.BPM_HABIT?.collect("books", bk.id);
     root.innerHTML = `<article class="reader chapter">${head}
       <h1 class="chtitle">${esc(bookName(bk))} <span>${c}</span></h1>
-      <div class="gbtns">${"speechSynthesis" in window ? `<button class="ghost small" data-speak-ref="${esc(ref)}">${esc(window.I18N.T("listen"))}</button>` : ""}${es ? `<a class="ghost small" href="https://bible.usccb.org/es/bible" target="_blank" rel="noopener">Biblia en español (USCCB) ↗</a>` : ""}</div>
-      ${es ? `<p class="qmeta">${esc(window.I18N.T("scriptureEnglish"))}</p>` : ""}
-      <div class="chtext">${vs.map((v) => (v.v === "" ? `<h4 class="chhead">${esc(v.t)}</h4>` : `<span class="vs"><sup>${v.v}</sup>${esc(v.t)} </span>`)).join("")}</div>
+      <div class="gbtns">${"speechSynthesis" in window ? `<button class="ghost small" data-speak-ref="${esc(ref)}">${esc(window.I18N.T("listen"))}</button>` : ""}</div>
+      ${esNote}
+      <div class="chtext"${es ? ' lang="es"' : ""}>${vs.map((v) => (v.v === "" ? `<h4 class="chhead">${esc(v.t)}</h4>` : `<span class="vs"><sup>${vnum(v)}</sup>${esc(v.t)} </span>`)).join("")}</div>
+      ${es ? `<details class="enpass"><summary>Ver en inglés</summary><div class="passage"><p data-ref="${esc(ref)}" data-tl="en" lang="en"></p></div></details>` : ""}
       <nav class="chnav">${prev ? `<a class="ghost" href="#read/${prev}">‹ ${X("Chapter", "Capítulo")} ${c - 1}</a>` : "<span></span>"}${next ? `<a class="qnext" href="#read/${next}">${X("Chapter", "Capítulo")} ${c + 1} ›</a>` : `<a class="qnext" href="#read">${X("All books", "Todos los libros")}</a>`}</nav>
     </article>`;
   }
@@ -603,12 +670,13 @@
     $("#panel").scrollTop = 0;
     focusOnMap(id);
 
-    await Promise.all([loadBible(), loadMentions()]);
+    const tl = textLang();
+    await Promise.all([tl === "es" ? loadBibleES() : loadBible(), loadMentions()]);
     if (current !== id) return;
     const kp = $("#kp");
     if (kp) kp.innerHTML = p.keyPassages.map((ref) => {
       const r = parseRef(ref);
-      return `<div class="passage"><h4>${esc(refLabel(ref))}</h4><p>${verses(r).map((v) => `<sup>${v.v}</sup>${highlight(v.t, names)}`).join(" ")}</p></div>`;
+      return `<div class="passage"><h4>${esc(refLabel(ref))}</h4><p${tl === "es" ? ' lang="es"' : ""}>${passageHTML(r, tl, names)}</p></div>`;
     }).join("");
     const m = MENTIONS[id] || {};
     const bks = Object.keys(m);
@@ -622,13 +690,16 @@
       const b = d.dataset.b;
       box.innerHTML = m[b].split(" ").map((cv) => {
         const [c, v] = cv.split(":").map(Number);
-        const t = v === 0 ? HEADINGS[b]?.[c] : BIBLE[b][c - 1][v - 1];
+        // in Spanish the verse's Spanish (or the Spanish verse it is part of)
+        const t = v === 0 ? (tl === "es" ? HEADINGS_ES : HEADINGS)[b]?.[c] : tl === "es" ? versesES({ b, c1: c, v1: v, c2: c, v2: v })[0]?.t : BIBLE[b][c - 1][v - 1];
         return `<p><b>${v === 0 ? `${c}, ${QES() ? "título" : "title"}` : `${c}:${v}`}</b>${highlight(t || "", names)}</p>`;
       }).join("");
     }));
   }
   function setupPanel() {
     $("#pclose").onclick = closePanel;
+    // a passage inside something that opens (a reading, "Ver en inglés", a plan's step) gets its text when it opens
+    document.addEventListener("toggle", (e) => { if (e.target.open && e.target.querySelector?.("p[data-ref]")) fillText(e.target); }, true);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#panel").hidden) closePanel(); });
     $("#pbody").addEventListener("submit", sendCorrection);
     document.addEventListener("click", async (e) => {
@@ -650,17 +721,17 @@
       const sp = e.target.closest("[data-speak-person]");
       if (sp) { const p = P[sp.dataset.speakPerson]; return speak(`${p.name}. ${p.summary} ${p.catholic}`, sp); }
       const sr = e.target.closest("[data-speak-ref]");
-      if (sr) { await loadBible(); return speak(verses(parseRef(sr.dataset.speakRef)).map((v) => v.t).join(" "), sr); }
+      if (sr) { const r = parseRef(sr.dataset.speakRef), tl = textLang(sr); await loadText(tl, r.b); return speak(textOf(r, tl).map((v) => v.t).join(" "), sr); }
       if (e.target.closest("#fixbtn")) { $("#fixform").hidden = false; $("#fixtext").focus(); return; }
       if (e.target.closest("#fixcancel")) { $("#fixform").hidden = true; return; }
       const r = e.target.closest(".ref[data-ref]");
       if (r) {
-        await loadBible();
-        const ref = parseRef(r.dataset.ref);
+        const ref = parseRef(r.dataset.ref), tl = textLang();
+        await loadText(tl, ref.b);
         if (r.nextElementSibling?.classList.contains("passage")) { r.nextElementSibling.remove(); return; }
         const div = document.createElement("div");
         div.className = "passage"; div.style.flexBasis = "100%";
-        div.innerHTML = `<p>${verses(ref).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ")}</p>`;
+        div.innerHTML = `<p${tl === "es" ? ' lang="es"' : ""}>${passageHTML(ref, tl)}</p>`;
         r.after(div);
       }
     });
@@ -684,7 +755,7 @@
     ss.cancel();
     if (speaking) speaking.textContent = L0;
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = btn.dataset.speakRef || btn.dataset.speakPerson ? "en-US" : window.I18N.locale();
+    u.lang = btn.dataset.speakPerson || (btn.dataset.speakRef && textLang(btn) === "en") ? "en-US" : window.I18N.locale();
     u.rate = 0.95;
     u.onend = () => { if (speaking === btn) { btn.textContent = L0; speaking = null; } };
     speaking = btn; btn.textContent = S0;
@@ -774,7 +845,8 @@
       return;
     }
     window.BPM = {
-      store, getJSON, loadD3, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions, openPerson, explored, badges, db, user,
+      store, getJSON, loadD3, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions,
+      versesES, loadBibleES, textLang, hasText, loadText, textOf, passageHTML, fillText, textBlock, openPerson, explored, badges, db, user,
       get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS, textReady: () => !!BIBLE,
     };
     if (window.BPM_CONFIG?.donateUrl) { const g = document.getElementById("givelink"); if (g) g.hidden = false; }
