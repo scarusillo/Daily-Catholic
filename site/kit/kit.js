@@ -15,6 +15,8 @@
     ["ocia", "OCIA (formerly RCIA)", "OICA / RICA"],
     ["school", "Parish school and religious education", "Escuela parroquial y catequesis"],
     ["qr", "Anything else", "Cualquier otro lugar"],
+    ["christmas", "Christmas flyer and bulletin insert", "Volante y media hoja de Navidad"],
+    ["christmas-social", "Christmas posts on social media", "Publicaciones de Navidad en redes"],
   ];
   const $$ = (s) => [...document.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -28,6 +30,11 @@
         <span><a href="qr/qr-${t}.png" download>PNG</a> · <a href="qr/qr-${t}.svg" download>SVG</a>${es ? "" : ` · <a href="qr/qr-${tag}-es.png" download title="Spanish">ES</a>`}</span></figcaption></figure>`;
     }).join("");
   }
+
+  // the Christmas set comes first from November 1 to January 11, when parishes plan and print it; the rest of the
+  // year it waits at the end of the page (its section and its link in the contents)
+  const md = ((d) => `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)(new Date());
+  if (!(md >= "11-01" || md <= "01-11")) for (const n of $$("[data-xmas]")) n.parentElement.append(n);
 
   // copy a text to the clipboard; the button says it worked
   async function copy(text) {

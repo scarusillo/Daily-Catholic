@@ -1,0 +1,136 @@
+/* The Christmas set of the parish kit (christmas-*.html, made by scripts/kit/build_kit.py): the app's own Nativity
+   scene with its lapis and gold, a Christmas red for the greeting. Printed pieces (flyer: one Letter page; insert: two
+   half-page inserts on one Letter page) and pictures for social media (square 1080, Story 1080 x 1920), drawn to
+   PDF / PNG by scripts/kit/render.js. */
+@page { size: Letter; margin: 0; }
+:root { --ink: #1f1b16; --muted: #4f483c; --red: #9e2a2b; --gold: #8a6212; --goldb: #c99a2e; --lapis: #27448f; --cream: #fbf6ec; }
+* { box-sizing: border-box; }
+html { background: #e9e4d8; }
+body { margin: 0; color: var(--ink); font-family: "Alegreya", Georgia, serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; margin: 24px auto; background: #fff; overflow: hidden; box-shadow: 0 4px 24px rgb(0 0 0 / .18); }
+@media print { html { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+ul { list-style: none; margin: 0; padding: 0; }
+p, h1, figure { margin: 0; }
+
+.scene { position: relative; line-height: 0; border-radius: .14in; overflow: hidden; background: #1c2d66; }
+.scene::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgb(201 154 46 / .6); }
+.scene img { display: block; width: 100%; height: auto; }
+.merry { font: 700 44pt/1 "Alegreya SC", "Alegreya", Georgia, serif; color: var(--red); text-align: center; letter-spacing: .01em; }
+.orn { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.orn i { display: block; width: 1.3in; height: 1.5px; background: var(--goldb); }
+.orn b { display: block; width: 9px; height: 9px; background: var(--goldb); transform: rotate(45deg); }
+.brand { display: flex; align-items: center; gap: .1in; font: 700 20pt/1 "Alegreya SC", "Alegreya", Georgia, serif; color: var(--ink); }
+.brand .mark { width: .42in; height: .42in; flex: none; }
+h1 { font: 700 24pt/1.12 "Alegreya", Georgia, serif; color: var(--lapis); text-wrap: balance; }
+.sub { font-size: 15pt; line-height: 1.3; color: var(--muted); text-wrap: balance; }
+.feats svg, .shorts svg { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feats li { display: grid; grid-template-columns: .4in 1fr; gap: .12in; align-items: start; }
+.feats svg { width: .4in; height: .4in; }
+.feats b { display: block; font: 700 14pt/1.15 "Alegreya Sans", Arial, sans-serif; }
+.feats span { display: block; font-size: 12pt; line-height: 1.28; color: var(--muted); margin-top: 1px; }
+.qrimg { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.scan { display: block; text-wrap: balance; font: 700 13pt/1.15 "Alegreya Sans", Arial, sans-serif; }
+.or { display: block; font: 400 10.5pt/1.2 "Alegreya Sans", Arial, sans-serif; color: #444; margin-top: 3px; }
+.url { display: block; font: 700 16pt/1.15 "Alegreya Sans", Arial, sans-serif; letter-spacing: -.005em; }
+.promise { font: 700 18pt/1.2 "Alegreya Sans", Arial, sans-serif; text-align: center; }
+.promise i { font-style: normal; color: var(--goldb); margin: 0 .14in; font-size: .8em; vertical-align: .08em; }
+footer { font: 400 8.5pt/1.3 "Alegreya Sans", Arial, sans-serif; color: #555; }
+
+/* ---------- the flyer: one Letter page ---------- */
+.flyer .sheet { width: 8.5in; height: 11in; padding: .5in .6in .42in; display: flex; flex-direction: column; }
+.flyer .sheet::before { content: ""; position: absolute; inset: .26in; border: 1.5px solid var(--goldb); border-radius: .12in; pointer-events: none; }
+.flyer .sheet > * { flex: none; }
+.flyer .merry { font-size: 42pt; }
+.flyer .orn { margin: .06in 0 .14in; }
+.flyer .scene { width: 5.7in; margin: 0 auto; }
+.flyer .mast { display: flex; align-items: center; justify-content: space-between; gap: .2in; margin-top: .16in; padding-bottom: .1in; border-bottom: 1.5px solid var(--ink); }
+.flyer .gift { font: 500 13pt/1.2 "Alegreya Sans", Arial, sans-serif; color: var(--gold); text-align: right; }
+.flyer h1 { margin-top: .14in; }
+.flyer .sub { margin-top: .04in; }
+.flyer .cols { display: grid; grid-template-columns: 1fr 2.2in; gap: .28in; margin-top: .18in; align-items: start; }
+.flyer .feats { display: grid; gap: .14in; padding-top: .04in; }
+.flyer .qr { padding: .1in .1in .12in; border: 2px solid var(--ink); border-radius: .14in; text-align: center; }
+.flyer .qr figcaption { margin-top: 2px; }
+.flyer .url { font-size: 15pt; }
+.flyer .promise { margin-top: auto; padding: .09in 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.flyer footer { margin-top: .1in; text-align: center; }
+
+/* ---------- the bulletin insert: half a Letter page (8.5 x 5.5 in), two to a page ---------- */
+.insert .sheet { width: 8.5in; height: 11in; }
+.half { position: relative; width: 8.5in; height: 5.5in; padding: .38in .42in .3in; display: grid; grid-template-columns: 3.72in 1fr; grid-template-rows: 1fr auto; column-gap: .3in; }
+.half::before { content: ""; position: absolute; inset: .2in; border: 1.25px solid var(--goldb); border-radius: .1in; pointer-events: none; }
+.half.two { border-top: 1px dashed #999; }
+.half.two::after { content: "✂"; position: absolute; top: -.1in; left: .3in; font: 12pt/1 Arial, sans-serif; color: #888; background: #fff; padding: 0 3px; transform: rotate(-90deg) scaleX(-1); }
+.half .left { display: flex; flex-direction: column; gap: .15in; }
+.half .feats { display: grid; gap: .1in; }
+.half .feats li { grid-template-columns: .3in 1fr; gap: .08in; }
+.half .feats svg { width: .3in; height: .3in; }
+.half .feats b { font-size: 12.5pt; }
+.half .feats span { font-size: 11pt; line-height: 1.25; }
+.half .right { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.half .merry { font-size: 31pt; }
+.half .orn { margin: .05in 0 .1in; }
+.half .orn i { width: .8in; }
+.half .orn b { width: 7px; height: 7px; }
+.half .brand { justify-content: center; font-size: 16pt; gap: .08in; }
+.half .brand .mark { width: .3in; height: .3in; }
+.half h1 { margin-top: .12in; font-size: 19pt; text-align: center; }
+.half .sub { margin-top: .05in; font-size: 12.5pt; text-align: center; }
+.half .qrrow { display: grid; grid-template-columns: 1.5in 1fr; gap: .14in; align-items: center; margin-top: auto; }
+.half .qrrow .qrimg { border: 1.5px solid var(--ink); border-radius: .06in; }
+.half .scan { font-size: 11.5pt; }
+.half .or { font-size: 9.5pt; }
+.half .url { font-size: 12pt; }
+.half .promise { margin-top: auto; font-size: 13pt; padding-top: .07in; border-top: 1px solid var(--ink); }
+.half .gift { font: 500 11pt/1.2 "Alegreya Sans", Arial, sans-serif; color: var(--gold); text-align: center; margin-bottom: .04in; }
+.half .promise i { margin: 0 .08in; }
+.half footer { grid-column: 1 / -1; margin-top: .08in; font-size: 7.6pt; text-align: center; }
+
+/* ---------- pictures for social media: a square post (1080 x 1080) and a Story (1080 x 1920) ---------- */
+.square, .story { background: #fff; }
+.square .sheet, .story .sheet { margin: 0; box-shadow: none; background: var(--cream); }
+.square .sheet > *, .story .sheet > * { flex: none; }
+.square .sheet { width: 1080px; height: 1080px; padding: 40px 60px 44px; display: flex; flex-direction: column; }
+.square .scene { width: 900px; margin: 0 auto; border-radius: 26px; }
+.square .scene::after { box-shadow: inset 0 0 0 3px rgb(201 154 46 / .65); }
+.square .txt { text-align: center; margin-top: 22px; }
+.square .merry { font-size: 66px; }
+.square h1 { font-size: 42px; margin-top: 10px; }
+.square .sub { font-size: 30px; margin-top: 6px; }
+.square .bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-top: 20px; border-top: 2px solid rgb(201 154 46 / .55); }
+.square .bottom .qrimg { width: 170px; flex: none; border-radius: 10px; }
+.square .brand { font-size: 40px; gap: 14px; }
+.square .brand .mark { width: 50px; height: 50px; }
+.square .promise { text-align: left; font-size: 27px; margin-top: 10px; }
+.square .promise i { margin: 0 12px; }
+.square .url { font-size: 32px; margin-top: 6px; color: var(--muted); font-weight: 500; }
+
+.story .sheet { width: 1080px; height: 1920px; display: flex; flex-direction: column;
+  background: linear-gradient(#0d1533 0, #0d1533 170px, var(--cream) 170px); }
+.story .sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px;
+  background: radial-gradient(circle at 9% 30%, #fff8e0 2.4px, transparent 3px), radial-gradient(circle at 24% 70%, #fff8e0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 39% 18%, #fff8e0 2px, transparent 2.6px), radial-gradient(circle at 57% 55%, #fff8e0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 71% 22%, #fff8e0 1.8px, transparent 2.4px), radial-gradient(circle at 87% 62%, #fff8e0 2.2px, transparent 2.8px),
+    radial-gradient(circle at 94% 14%, #fff8e0 1.6px, transparent 2.2px), radial-gradient(circle at 16% 88%, #fff8e0 1.6px, transparent 2.2px); opacity: .8; }
+.story .scene { margin-top: 170px; border-radius: 0; border-bottom: 8px solid var(--goldb); }
+.story .scene::after { display: none; }
+.story .txt { text-align: center; padding: 34px 70px 0; }
+.story .merry { font-size: 96px; }
+.story .orn { margin: 16px 0 26px; }
+.story .orn i { width: 160px; height: 2px; }
+.story .orn b { width: 12px; height: 12px; }
+.story h1 { font-size: 58px; }
+.story .sub { font-size: 38px; margin-top: 14px; }
+.story .shorts { display: grid; gap: 14px; justify-content: center; margin-top: 34px; }
+.story .shorts li { display: flex; align-items: center; gap: 16px; font: 700 36px/1.2 "Alegreya Sans", Arial, sans-serif; text-align: left; }
+.story .shorts svg { width: 46px; height: 46px; flex: none; stroke-width: 1.7; }
+.story .bottom { margin: auto 80px 250px; display: flex; align-items: center; gap: 36px; padding-top: 30px; border-top: 2px solid rgb(201 154 46 / .55); }
+.story .bottom .qrimg { width: 220px; flex: none; border-radius: 12px; }
+.story .brand { font-size: 46px; gap: 16px; }
+.story .brand .mark { width: 58px; height: 58px; }
+.story .promise { text-align: left; font-size: 30px; margin-top: 12px; }
+.story .promise i { margin: 0 12px; }
+.story .url { font-size: 36px; margin-top: 8px; color: var(--muted); font-weight: 500; }
+
+@media screen and (max-width: 8.6in) { .flyer .sheet, .insert .sheet { zoom: .45; margin: 8px auto; } }
+@media screen and (max-width: 1000px) { .square .sheet, .story .sheet { zoom: .34; } }

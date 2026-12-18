@@ -46,3 +46,10 @@
 .natcard .nfrom { font-style: italic; color: var(--gold); }
 .natcard .nfrom:empty { display: none; }
 .natcard .nkind { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+
+/* "Share the app": a quiet link under the day's sheet and under the card's picture */
+.nshareapp { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: center; text-align: center; }
+.nshareapp button { background: none; border: 0; padding: 8px 4px; min-height: 40px; font: 500 .92rem var(--font-ui); color: var(--lapis); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.nshareapp button:hover { color: var(--fg); }
+.nshareapp .qmeta:empty { display: none; }
+.shx-box .nshareapp { margin: 0; }

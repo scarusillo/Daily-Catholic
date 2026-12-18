@@ -22,6 +22,9 @@ posts and QR codes.
 | `ocia` | OCIA (formerly RCIA); `rcia` works too |
 | `school` | Parish school, religious education |
 | `qr` | Any other QR code |
+| `christmas` | The kit's Christmas set in print: the half-page bulletin insert, the Christmas flyer and the Christmas bulletin notice |
+| `christmas-social` | The kit's Christmas pictures for social media (square post and Story) and their suggested post |
+| `xmascard` | "Share the app" in the app itself, under a family Christmas card and on the Nativity day-by-day sheet (`xmascard-es` when the app is in Spanish) |
 
 Spanish-language material uses the same tag with `-es` at the end (`bulletin-es`, `flyer-es`, `email-es`…), so you can
 tell which language's bulletin worked. A `-es` link also opens the app in Spanish the first time (unless the visitor
@@ -53,5 +56,6 @@ the first page view (as the referrer `r=<tag>` and the campaign `q=?utm_campaign
 and removes `from` and any `utm_*` from the address with `history.replaceState`, keeping the `#page` part (and the
 challenge links' `#play/<game>?c=…`, which live in the hash) as they are.
 
-The QR codes, flyers and bulletin box are made by `scripts/kit/build_kit.py` (see its header); the outputs are
+The QR codes, flyers, bulletin box and the Christmas set (insert, flyer, square post, Story, drawn with the app's own
+Nativity scene from `site/nativity.js`) are made by `scripts/kit/build_kit.py` (see its header); the outputs are
 committed under `site/kit/`.

@@ -9,6 +9,9 @@ Makes:
   site/kit/flyer-en.html, flyer-es.html   the one-page flyers (US Letter), also printable straight from a browser
   site/kit/files/bulletin-box-en.svg/.png, -es   the bulletin ad box, 3.5 x 2 in (PNG at 300 dpi)
   site/kit/files/the-daily-catholic-flyer-en.pdf, -es.pdf, and flyer-en.png / flyer-es.png previews
+  the Christmas set (christmas-*.html → files/christmas-*): a full-page flyer and a half-page bulletin insert (two to a
+  Letter page, cut in half), each as PDF + PNG, and a square post and a Story picture, all with the app's own Nativity
+  scene (files/christmas-scene.svg, drawn by scripts/kit/scene.js from site/nativity.js)
 The PDFs and PNGs are drawn by scripts/kit/render.js with Playwright's Chromium (Node, `require("playwright")`).
 """
 import base64
@@ -24,7 +27,7 @@ KIT = ROOT / "site/kit"
 FONTS = ROOT / "site/vendor/fonts"
 SITE = "https://thedailycatholicapp.com/"
 # every channel tag; each also exists with "-es" for Spanish-language material (docs/LINKS.md)
-TAGS = ["bulletin", "flyer", "pulpit", "email", "facebook", "instagram", "whatsapp", "youth", "ocia", "rcia", "school", "qr"]
+TAGS = ["bulletin", "flyer", "pulpit", "email", "facebook", "instagram", "whatsapp", "youth", "ocia", "rcia", "school", "qr", "christmas", "christmas-social"]
 
 
 def tagged(tag):
@@ -218,6 +221,153 @@ def flyer_html(lang):
 '''
 
 
+# ---------- Christmas: flyer, half-page bulletin insert, square post, Story ----------
+XMAS = {
+    "en": {
+        "merry": "Merry Christmas!",
+        "gift": "A Christmas gift for your phone",
+        "head": "A few quiet minutes with God, every day.",
+        "sub": "Today’s Gospel, the saint, a short game, a prayer.",
+        "feats": [
+            ("The Nativity, day by day", "From Christmas Eve to the Baptism of the Lord, a new figure comes to the crèche each day, with its Scripture and a question for the kids."),
+            ("A Christmas card from your family", "Make a card with the Nativity scene and your family’s name, and send it to the people you love."),
+        ],
+        "feats_short": ["The Nativity, day by day", "A Christmas card from your family"],
+        "promise": ["Free", "No ads", "No account"],
+        "scan": "Point your phone’s camera here",
+        "or": "or type",
+        "foot": "The Daily Catholic is an independent project made by a lay Catholic. It is not an official publication of the Church.",
+        "title": "The Daily Catholic: Christmas",
+        "alt": "The Nativity scene: Mary and Joseph with the Child in the manger, the star, an angel and the shepherds",
+    },
+    "es": {
+        "merry": "¡Feliz Navidad!",
+        "gift": "Un regalo de Navidad para tu celular",
+        "head": "Unos minutos de calma con Dios, cada día.",
+        "sub": "El Evangelio de hoy, el santo, un juego corto y una oración.",
+        "feats": [
+            ("El nacimiento, día a día", "Desde la Nochebuena hasta el Bautismo del Señor, cada día llega una figura nueva al nacimiento, con su cita de la Escritura y una pregunta para los niños."),
+            ("Una tarjeta de Navidad de tu familia", "Haz una tarjeta con el nacimiento y el nombre de tu familia, y envíala a tus seres queridos."),
+        ],
+        "feats_short": ["El nacimiento, día a día", "Una tarjeta de Navidad de tu familia"],
+        "promise": ["Gratis", "Sin anuncios", "Sin registrarte"],
+        "scan": "Apunta aquí la cámara de tu celular",
+        "or": "o escribe",
+        "foot": "The Daily Catholic es un proyecto independiente hecho por un laico católico; no es una publicación oficial de la Iglesia.",
+        "title": "The Daily Catholic: Navidad",
+        "alt": "El nacimiento: María y José con el Niño en el pesebre, la estrella, un ángel y los pastores",
+    },
+}
+XICONS = [  # a crèche, and a card with a star
+    '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M8.5 20v-3.5a3.5 3.5 0 0 1 7 0V20"/><path d="M12 1.2v1.6M11.2 2h1.6"/>',
+    '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m12 8.2.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/><path d="M8 16.5h8"/>',
+]
+MARK = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#27448f"/><path d="M32 13v38M19 26h26" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>'
+ORN = '<div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>'
+
+
+def xmas_page(lang, kind, body):
+    c = XMAS[lang]
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(c["title"])}</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="christmas.css">
+</head>
+<body class="{kind}">
+{body}
+</body>
+</html>
+'''
+
+
+def xmas_bits(lang, tag):
+    c = XMAS[lang]
+    url = tagged(tag)
+    e = html.escape
+    feats = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{XICONS[i]}</svg><div><b>{e(t)}</b><span>{e(s)}</span></div></li>'
+                    for i, (t, s) in enumerate(c["feats"]))
+    promise = '<i aria-hidden="true">✦</i>'.join(f"<span>{e(p)}</span>" for p in c["promise"])
+    qr = f'<img class="qrimg" src="qr/qr-{tag}.svg" alt="QR code: {e(url)}">'
+    scene = f'<div class="scene"><img src="files/christmas-scene.svg" alt="{e(c["alt"])}"></div>'
+    brand = f'<div class="brand">{MARK}<span>The Daily Catholic</span></div>'
+    return c, e, feats, promise, qr, scene, brand
+
+
+def xmas_flyer_html(lang):
+    tag = "christmas" if lang == "en" else "christmas-es"
+    c, e, feats, promise, qr, scene, brand = xmas_bits(lang, tag)
+    return xmas_page(lang, "flyer", f'''<main class="sheet">
+  <p class="merry">{e(c["merry"])}</p>
+  {ORN}
+  {scene}
+  <header class="mast">{brand}<p class="gift">{e(c["gift"])}</p></header>
+  <h1>{e(c["head"])}</h1>
+  <p class="sub">{e(c["sub"])}</p>
+  <div class="cols">
+    <ul class="feats">{feats}</ul>
+    <figure class="qr">{qr}<figcaption><span class="scan">{e(c["scan"])}</span><span class="or">{e(c["or"])}</span><b class="url">thedailycatholicapp.com</b></figcaption></figure>
+  </div>
+  <p class="promise">{promise}</p>
+  <footer>{e(c["foot"])}</footer>
+</main>''')
+
+
+def xmas_insert_html(lang):
+    tag = "christmas" if lang == "en" else "christmas-es"
+    c, e, feats, promise, qr, scene, brand = xmas_bits(lang, tag)
+    half = f'''<section class="half">
+    <div class="left">{scene}<ul class="feats">{feats}</ul><p class="promise">{promise}</p></div>
+    <div class="right">
+      <p class="gift">{e(c["gift"])}</p>
+      <p class="merry">{e(c["merry"])}</p>
+      {ORN}
+      {brand}
+      <h1>{e(c["head"])}</h1>
+      <p class="sub">{e(c["sub"])}</p>
+      <div class="qrrow">{qr}<p><span class="scan">{e(c["scan"])}</span><span class="or">{e(c["or"])}</span><b class="url">thedailycatholicapp.com</b></p></div>
+    </div>
+    <footer>{e(c["foot"])}</footer>
+  </section>'''
+    two = half.replace('<section class="half">', '<section class="half two" aria-hidden="true">')  # the second copy, below the cut
+    return xmas_page(lang, "insert", f'<main class="sheet">\n  {half}\n  {two}\n</main>')
+
+
+def xmas_social_html(lang, kind):
+    tag = "christmas-social" if lang == "en" else "christmas-social-es"
+    c, e, feats, promise, qr, scene, brand = xmas_bits(lang, tag)
+    shorts = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{XICONS[i]}</svg>{e(t)}</li>' for i, t in enumerate(c["feats_short"]))
+    if kind == "square":
+        inner = f'''{scene}
+  <div class="txt">
+    <p class="merry">{e(c["merry"])}</p>
+    <h1>{e(c["head"])}</h1>
+    <p class="sub">{e(c["sub"])}</p>
+  </div>
+  <div class="bottom">
+    <div>{brand}<p class="promise">{promise}</p><b class="url">thedailycatholicapp.com</b></div>
+    {qr}
+  </div>'''
+    else:
+        inner = f'''{scene}
+  <div class="txt">
+    <p class="merry">{e(c["merry"])}</p>
+    {ORN}
+    <h1>{e(c["head"])}</h1>
+    <p class="sub">{e(c["sub"])}</p>
+    <ul class="shorts">{shorts}</ul>
+  </div>
+  <div class="bottom">
+    {qr}
+    <div>{brand}<p class="promise">{promise}</p><b class="url">thedailycatholicapp.com</b></div>
+  </div>'''
+    return xmas_page(lang, kind, f'<main class="sheet">\n  {inner}\n</main>')
+
+
 def main():
     (KIT / "qr").mkdir(parents=True, exist_ok=True)
     (KIT / "files").mkdir(parents=True, exist_ok=True)
@@ -228,10 +378,16 @@ def main():
     for lang in ("en", "es"):
         (KIT / f"files/bulletin-box-{lang}.svg").write_text(bulletin_svg(lang), encoding="utf-8")
         (KIT / f"flyer-{lang}.html").write_text(flyer_html(lang), encoding="utf-8")
+        (KIT / f"christmas-flyer-{lang}.html").write_text(xmas_flyer_html(lang), encoding="utf-8")
+        (KIT / f"christmas-insert-{lang}.html").write_text(xmas_insert_html(lang), encoding="utf-8")
+        for kind in ("square", "story"):
+            (KIT / f"christmas-{kind}-{lang}.html").write_text(xmas_social_html(lang, kind), encoding="utf-8")
+    subprocess.run(["node", str(ROOT / "scripts/kit/scene.js"), str(KIT / "files/christmas-scene.svg")], check=True)
     subprocess.run(["node", str(ROOT / "scripts/kit/render.js"), str(KIT)], check=True)
     for lang in ("en", "es"):  # the box PNG: say 300 dpi, so it drops into a bulletin at exactly 3.5 x 2 in
-        p = KIT / f"files/bulletin-box-{lang}.png"
-        Image.open(p).convert("RGB").save(p, dpi=(300, 300), optimize=True)
+        for f in (f"bulletin-box-{lang}.png", f"christmas-insert-{lang}.png"):  # the insert too: 8.5 x 5.5 in
+            p = KIT / "files" / f
+            Image.open(p).convert("RGB").save(p, dpi=(300, 300), optimize=True)
     print("kit built:", sum(1 for _ in KIT.rglob("*") if _.is_file()), "files")
 
 

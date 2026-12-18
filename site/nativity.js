@@ -248,6 +248,20 @@
   }
   const firstSentence = (t) => (/^(.{40,}?[.!?])(\s|$)/.exec(t)?.[1] || t); // the first sentence (two when it is short)
   const count = (e) => { try { window.BPM_COUNT?.event(e); } catch { /* counting never gets in the way */ } };
+  // "Share the app": the plain address with its tag (docs/LINKS.md: xmascard, xmascard-es), by the phone's share sheet
+  // or copied
+  const appUrl = () => `${(window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/").replace(/\/?$/, "/")}?from=xmascard${window.I18N?.lang === "es" ? "-es" : ""}`;
+  const shareAppHtml = () => `<p class="nshareapp"><button type="button" data-natapp>${esc(X("Share the app", "Compartir la app"))}</button><span class="qmeta" aria-live="polite"></span></p>`;
+  async function shareApp(btn) {
+    const url = appUrl(), say = (t) => { const m = btn.parentElement?.querySelector("span"); if (m) m.textContent = t; };
+    count("nativity/shareapp");
+    const text = X("A few quiet minutes with God every day: today’s Gospel, the saint, a short game, a prayer. Free, no ads, no account.",
+      "Unos minutos de calma con Dios cada día: el Evangelio de hoy, el santo, un juego corto y una oración. Gratis, sin anuncios y sin registrarte.");
+    if (navigator.share) {
+      try { await navigator.share({ title: "The Daily Catholic", text, url }); return; } catch (e) { if (e?.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); say(X("Link copied", "Enlace copiado")); } catch { say(url); }
+  }
 
   /* ---------- on Today ---------- */
   function cardHtml(s) {
@@ -304,7 +318,7 @@
       <div class="gbtns nnav">${prev ? `<button class="ghost" data-natopen="${esc(prev.dk)}">‹ ${esc(md(prev.dk, { month: "short", day: "numeric" }))}</button>` : ""}
         <button class="ghost" data-natcard>${esc(X("Make a Christmas card", "Hacer una tarjeta de Navidad"))}</button>
         ${next ? `<button class="ghost" data-natopen="${esc(next.dk)}">${esc(md(next.dk, { month: "short", day: "numeric" }))} ›</button>` : ""}</div>
-      <p class="gfoot">${esc(L(DATA.about))} ${esc(L(DATA.source))}</p></div>`);
+      <p class="gfoot">${esc(L(DATA.about))} ${esc(L(DATA.source))}</p>${shareAppHtml()}</div>`);
     count("nativity/day/opened");
     if (dk === s.dk && local.get(SEEN, "") !== dk) {
       local.set(SEEN, dk);
@@ -394,7 +408,7 @@
     let y = top + Math.max(sq ? 26 : 50, (room - total) / 2);
     parts.forEach((p, i) => { if (i) y += p.gap || 0; p.draw(y); y += p.h; });
     // the brand, kept above the bottom of a Story where the reply bar sits
-    const host = (window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/").replace(/^https?:\/\//, "").replace(/\/$/, "");
+    const host = (window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
     g.font = `700 ${sq ? 36 : 48}px "Alegreya SC", "Alegreya", Georgia, serif`; g.fillStyle = P.gold; g.fillText("The Daily Catholic", cx, H - (sq ? 66 : 270));
     g.font = `500 ${sq ? 26 : 34}px "Alegreya Sans", sans-serif`; g.fillStyle = P.muted; g.fillText(host, cx, H - (sq ? 30 : 222));
     return new Promise((res) => { try { cv.toBlob(res, "image/png"); } catch { res(null); } });
@@ -442,15 +456,17 @@
       const n = cleanFamily(input.value); input.value = n; local.set(FAMILY, n); showFrom();
       count(`nativity/card/${kind}`);
       const K = DATA.cards[kind];
-      window.BPM_SHARE.preview((fmt) => drawCard(kind, n, fmt), { title: X("Your Christmas card", "Tu tarjeta de Navidad"), name: `daily-catholic-${kind}`, label: `${L(K.head)}${fromLine(n) ? `. ${fromLine(n)}` : ""}` });
+      const pv = window.BPM_SHARE.preview((fmt) => drawCard(kind, n, fmt), { title: X("Your Christmas card", "Tu tarjeta de Navidad"), name: `daily-catholic-${kind}`, label: `${L(K.head)}${fromLine(n) ? `. ${fromLine(n)}` : ""}` });
+      pv?.el?.querySelector(".shx-box")?.insertAdjacentHTML("beforeend", shareAppHtml());
     };
     box.querySelector("[data-natmake]").addEventListener("click", make);
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); make(); } });
   }
 
   document.addEventListener("click", (e) => {
-    const t = e.target.closest?.("[data-natopen], [data-natcard], .nscene .nel");
+    const t = e.target.closest?.("[data-natopen], [data-natcard], [data-natapp], .nscene .nel");
     if (!t) return;
+    if (t.matches("[data-natapp]")) return void shareApp(t);
     if (t.matches("[data-natcard]")) return void openCard();
     if (t.matches("[data-natopen]")) return void openDay(t.dataset.natopen);
     if (t.closest(".natsheet")) { if (t.dataset.dk) openDay(t.dataset.dk); return; }
