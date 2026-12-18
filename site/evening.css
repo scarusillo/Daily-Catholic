@@ -80,6 +80,6 @@ html.tonight[data-theme="dark"] body.on-today { --bg: #12110f; --surface: #1c1a1
 .intform input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .intform button { min-height: 44px; flex: none; }
 .intper { display: flex; gap: 8px; align-items: center; font-size: .95rem; cursor: pointer; }
-.intper input { width: 20px; height: 20px; accent-color: var(--lapis); flex: none; }
+.intper input { width: 24px; height: 24px; accent-color: var(--lapis); flex: none; }
 .intper:has(input:disabled) { color: var(--faint); cursor: default; }
 .rtbody .findform input { width: auto; }

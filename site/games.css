@@ -7,7 +7,7 @@
   --gk-no: color-mix(in srgb, var(--fg) 62%, var(--surface)); --gk-no-fg: var(--surface);
   --gk-key: color-mix(in srgb, var(--fg) 13%, var(--surface));
   --gc1: #f2d466; --gc2: #a6cc80; --gc3: #a9c5f1; --gc4: #c9a6e2; --gc-fg: #1d1a12;
-  --g-good: #2f7d4a; --g-mid: #b9770e; --g-low: #b3312f;
+  --g-good: #2f7d4a; --g-mid: #94600a; --g-low: #b3312f;
   --g-land: #f1e8d3; --g-land-line: #b9a77c; --g-sea: #cfdff0; --g-water: #9dbbe0; --g-off: color-mix(in srgb, var(--fg) 6%, var(--surface));
   --g-flame: #f5b93a;
   --g-tile: var(--surface);
@@ -15,14 +15,14 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --gk-near: #e6c065; --gk-no: color-mix(in srgb, var(--fg) 24%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--fg) 72%, var(--surface));
-  --gk-key: color-mix(in srgb, var(--fg) 46%, var(--surface));
+  --gk-key: color-mix(in srgb, var(--fg) 36%, var(--surface));
   --g-good: #5fbf7f; --g-mid: #e2a542; --g-low: #f0857f;
   --g-land: #3a3626; --g-land-line: #7d7150; --g-sea: #17233d; --g-water: #2c4a7c;
   --g-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 22px rgb(0 0 0 / .28);
 } }
 :root[data-theme="dark"] {
   --gk-near: #e6c065; --gk-no: color-mix(in srgb, var(--fg) 24%, var(--surface)); --gk-no-fg: color-mix(in srgb, var(--fg) 72%, var(--surface));
-  --gk-key: color-mix(in srgb, var(--fg) 46%, var(--surface));
+  --gk-key: color-mix(in srgb, var(--fg) 36%, var(--surface));
   --g-good: #5fbf7f; --g-mid: #e2a542; --g-low: #f0857f;
   --g-land: #3a3626; --g-land-line: #7d7150; --g-sea: #17233d; --g-water: #2c4a7c;
   --g-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 22px rgb(0 0 0 / .28);
@@ -310,7 +310,7 @@
 
 /* ---------- Pilgrimage ---------- */
 .game.pilgrim { max-width: 560px; }
-.game .pboard { display: grid; gap: 10px; justify-items: center; padding: 12px 14px 8px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--gk-near) 35%, var(--line)); background: linear-gradient(color-mix(in srgb, var(--gk-near) 10%, var(--surface)), var(--surface) 70%); box-shadow: var(--g-shadow), 0 0 0 6px var(--bg); }
+.game .pboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: center; padding: 12px 14px 8px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--gk-near) 35%, var(--line)); background: linear-gradient(color-mix(in srgb, var(--gk-near) 10%, var(--surface)), var(--surface) 70%); box-shadow: var(--g-shadow), 0 0 0 6px var(--bg); }
 /* on a tall phone the candles and the guess box stay in view while the stations scroll under them */
 @media (min-height: 800px) { .game .pboard { position: sticky; top: calc(var(--gtop, 0px) + 6px); z-index: 5; } }
 .candles { display: flex; align-items: flex-end; justify-content: center; gap: 9px; min-height: 44px; }
@@ -333,7 +333,7 @@
 .game .pname i.typed { border-color: var(--lapis); }
 .game .pname i.won { border-color: var(--gk-near); background: var(--gk-near); color: var(--gk-near-fg); animation: gpop .4s backwards; }
 .game .pname i.told { border-color: transparent; background: var(--gk-no); color: var(--gk-no-fg); }
-.game .pguess { display: grid; gap: 6px; width: 100%; }
+.game .pguess { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; }
 .game .pguess:empty { display: none; }
 .game .pgform { display: flex; gap: 8px; }
 .game .pgform input { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); font: 1.05rem var(--font-ui); }
@@ -348,6 +348,7 @@
 .game .station.open { border-color: var(--lapis); box-shadow: var(--g-shadow); padding: 14px; }
 .game .station { opacity: 1; }
 .game .station:not(.open):not(.done) { opacity: .62; }
+.game .station:not(.open):not(.done) .stnote { color: var(--fg); } /* still 4.5:1 through the fade */
 .game .station.open { box-shadow: var(--g-shadow); }
 .game .sthead { display: flex; align-items: center; gap: 10px; min-height: 30px; }
 .game .sthead b { font: 700 1.08rem var(--font-body); }
@@ -462,8 +463,8 @@
 /* ---------- Scripture Squares (the crossword) ----------
    Parchment squares on a soft tray; the black squares are deep ink, each marked with a faint gold cross. */
 :root { --xw-block: #2b2833; --xw-cross: rgb(224 174 54 / .42); --xw-hl: color-mix(in srgb, var(--lapis) 13%, var(--surface)); --xw-hl-line: color-mix(in srgb, var(--lapis) 50%, var(--line)); --xw-num: var(--lapis); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --xw-block: #08090c; --xw-cross: rgb(230 192 101 / .38); --xw-hl: color-mix(in srgb, var(--lapis) 30%, var(--surface)); } }
-:root[data-theme="dark"] { --xw-block: #08090c; --xw-cross: rgb(230 192 101 / .38); --xw-hl: color-mix(in srgb, var(--lapis) 30%, var(--surface)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --xw-block: #08090c; --xw-cross: rgb(230 192 101 / .38); --xw-hl: color-mix(in srgb, var(--lapis) 30%, var(--surface)); --xw-num: #b4c4f5; } }
+:root[data-theme="dark"] { --xw-block: #08090c; --xw-cross: rgb(230 192 101 / .38); --xw-hl: color-mix(in srgb, var(--lapis) 30%, var(--surface)); --xw-num: #b4c4f5; }
 .hub .gcard.g-crossword { --tint: #1f7a80; }
 .game.xw { gap: 8px; }
 .game .xwtools { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }

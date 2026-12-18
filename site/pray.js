@@ -57,6 +57,9 @@
     try { history.pushState({ dev: kind }, "", "#pray"); } catch { /* stay in place */ }
     renderGuided(root, kind);
     window.scrollTo(0, 0);
+    // a new page under the keyboard: start it at its title
+    const a = document.activeElement, h = root.querySelector(".ghead h1");
+    if (h && (!a || a === document.body || !a.isConnected)) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   function closeDevotion(root) {
     if (history.state?.dev) return history.back(); // popstate below redraws the list
@@ -283,7 +286,7 @@
     let pos = sameDay && saved.set === setId ? Math.max(0, Math.min(saved.pos || 0, steps.length)) : 0;
     const save = () => ctx.store.set(key, { day: new Date().toDateString(), set: setId, pos });
     const pick = (v) => (typeof v === "function" ? v(setId) : v);
-    function draw(focus) {
+    function draw(focus, from) {
       CUR_SET = String(setId || "").split(":")[0]; CUR_NAME = name;
       const done = pos >= steps.length, EV = window.BPM_EVENING, beadsDev = EV && (name === "rosary" || name === "decade"), quiet = beadsDev && EV.mode() === "quiet";
       const body = done
@@ -302,13 +305,20 @@
         <div class="stepwrap" tabindex="-1">${body}</div>
         ${!done ? `<div class="gbtns"><button class="ghost" id="bprev" ${pos === 0 ? "disabled" : ""}>${esc(T("prev"))}</button><button class="qnext" id="bnext">${esc(pos === steps.length - 1 ? X("Amen", "Amén") : T("next"))}</button></div><p class="gfoot">${esc(T("tapToContinue"))}</p>` : ""}
       </div>`;
-      $("#bnext", root)?.addEventListener("click", () => { pos++; save(); if (pos >= steps.length) recordPrayed(dev.kind); draw(true); });
-      $("#bprev", root)?.addEventListener("click", () => { pos = Math.max(0, pos - 1); save(); draw(true); });
-      $("#brestart", root)?.addEventListener("click", () => { pos = 0; save(); draw(true); });
-      root.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => { EV.setMode(b.dataset.rmode); draw(); }));
-      root.querySelectorAll(".levels [data-set]").forEach((b) => b.addEventListener("click", () => { setId = b.dataset.set; steps = dev.steps(setId); pos = 0; save(); draw(); }));
+      $("#bnext", root)?.addEventListener("click", () => { pos++; save(); if (pos >= steps.length) recordPrayed(dev.kind); draw(true, "#bnext"); });
+      $("#bprev", root)?.addEventListener("click", () => { pos = Math.max(0, pos - 1); save(); draw(true, "#bprev"); });
+      $("#brestart", root)?.addEventListener("click", () => { pos = 0; save(); draw(true, "#bnext"); });
+      root.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => { EV.setMode(b.dataset.rmode); draw(false, `[data-rmode="${b.dataset.rmode}"]`); }));
+      root.querySelectorAll(".levels [data-set]").forEach((b) => b.addEventListener("click", () => { setId = b.dataset.set; steps = dev.steps(setId); pos = 0; save(); draw(false, `.levels [data-set="${b.dataset.set}"]`); }));
       if (focus) { const w = $(".stepwrap", root); if (w && w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" }); }
       ctx.fillText?.($(".stepwrap", root)); // a step that quotes Scripture (Las Posadas: tonight's word)
+      // the page was redrawn under the keyboard: focus stays on the button that was pressed, and the new prayer is read out
+      if (from && document.activeElement === document.body) {
+        ($(`${from}:not([disabled])`, root) || $("#bnext", root) || $(".beadcard button", root) || $(".stepwrap", root))?.focus({ preventScroll: true });
+        let say = document.getElementById("praysay");
+        if (!say) { say = document.createElement("p"); say.id = "praysay"; say.className = "sr"; say.setAttribute("aria-live", "polite"); document.body.append(say); }
+        say.textContent = ""; setTimeout(() => { say.textContent = ($(".stepwrap", root)?.innerText || "").replace(/\s+/g, " ").trim(); }, 60);
+      }
     }
     draw();
     if (name === "angelus" && !CAL) loadSeason().then(() => { if (season() === "easter" && sub === "angelus" && pos === 0 && !(sameDay && saved.set) && $(".beads", root)) renderGuided(root, name); });
