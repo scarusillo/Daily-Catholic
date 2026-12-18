@@ -207,6 +207,7 @@
       <section class="tcard nycard" id="nyplans" hidden></section>
       <section class="tcard moretoday">
         <h2>${X("More today", "Más para hoy")}</h2>
+        ${window.BPM_WINTER?.todayRow(SI) || ""}
         <button class="rowlink" data-id="${potd.id}"><span class="ricon">${svg("person")}</span><span><b>${esc(potd.name)}</b><span class="s">${esc(T("personOfDay"))} · ${esc(potd.role)}</span></span><span class="chev" aria-hidden="true">›</span></button>
         ${bsaints.length ? `<div class="rowlink" role="group"><span class="ricon">${svg("star")}</span><span><b>${esc(T("biblicalSaints"))}</b><span class="chips" style="margin-top:6px">${bsaints.map((id) => ctx.chip(id)).join("")}</span></span><span></span></div>` : ""}
         ${window.BPM_JESSE?.todayRow(SI) || ""}
@@ -304,6 +305,7 @@
     return `<span class="eyebrow">${isAlso ? X("Also remembered today", "También recordamos hoy") : esc(saintLbl(id, s))}</span>
       <button class="saintline" data-saintsheet="${esc(id)}">${portrait(id, name, s)}
         <span><b>${esc(name)}</b><span class="one">${esc(firstSentence(L(s).bio))}</span><span class="more">${X("Read more", "Leer más")} ›</span></span></button>
+      ${isAlso ? "" : window.BPM_WINTER?.saintRow(id) || ""}
       ${O ? `<button class="rowlink oantrow" data-seasondev="oant"><span class="ricon">${svg("star")}</span><span><b>${esc(O.latinTitle)} · ${esc(L(O.name))}</b><span class="s">${X("Tonight's O Antiphon, at evening prayer", "La antífona «Oh» de esta tarde, en las vísperas")}</span></span><span class="chev" aria-hidden="true">›</span></button>` : ""}`;
   }
   function portrait(id, name, s) {

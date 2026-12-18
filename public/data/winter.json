@@ -1,0 +1,372 @@
+{
+ "_note": "January between Christmas and Lent (site/winter.js). The Week of Prayer for Christian Unity reflections and prayers and the saints' suggestions are original to this app, written in the light of the Second Vatican Council's decree on ecumenism (Unitatis Redintegratio). They are not the official annual materials of the Week, and they are awaiting review by a priest (review: pending). Scripture quotations in English: World English Bible, Catholic Edition (public domain).",
+ "review": "pending",
+ "unity": {
+  "title": {
+   "en": "Week of Prayer for Christian Unity",
+   "es": "Semana de Oración por la Unidad de los Cristianos"
+  },
+  "short": {
+   "en": "Prayer for Christian Unity",
+   "es": "Oración por la unidad"
+  },
+  "desc": {
+   "en": "Eight days with Jesus' prayer “that they may all be one.”",
+   "es": "Ocho días con la oración de Jesús: «que todos sean uno»."
+  },
+  "intro": {
+   "en": "Every year from January 18 to 25, Christians of many traditions pray for the unity Jesus asked of the Father: “that they may all be one… so that the world may believe” (John 17:21). The Catholic Church joins this week with all her heart, and it ends on the feast of the Conversion of Saint Paul. Each day: a word from Scripture, a short reflection and a prayer.",
+   "es": "Cada año, del 18 al 25 de enero, cristianos de muchas tradiciones rezan por la unidad que Jesús pidió al Padre: «que todos sean uno… para que el mundo crea» (Juan 17,21). La Iglesia católica se une de todo corazón a esta semana, que termina en la fiesta de la Conversión de san Pablo. Cada día: una palabra de la Escritura, una breve reflexión y una oración."
+  },
+  "source": {
+   "en": "Reflections and prayers written for this app; they are not the official materials for this year's Week.",
+   "es": "Reflexiones y oraciones escritas para esta aplicación; no son los materiales oficiales de la Semana de este año."
+  },
+  "days": [
+   {
+    "ref": "jhn 17:20-21",
+    "line": {
+     "en": "that they may all be one; even as you, Father, are in me, and I in you"
+    },
+    "title": {
+     "en": "That they may all be one",
+     "es": "Que todos sean uno"
+    },
+    "reflect": {
+     "en": "On the night before he died, Jesus prayed for us: for everyone who would come to believe through the apostles' word. He asked that his followers be one, as he and the Father are one, so that the world may believe. This week we join his prayer and ask that it be fulfilled in our time.",
+     "es": "La noche antes de morir, Jesús rezó por nosotros: por todos los que creerían por la palabra de los apóstoles. Pidió que sus discípulos fueran uno, como él y el Padre son uno, para que el mundo crea. Esta semana nos unimos a su oración y pedimos que se cumpla en nuestro tiempo."
+    },
+    "prayfor": {
+     "en": "Everyone who believes in Christ, in every Church and Christian community",
+     "es": "Todos los que creen en Cristo, en cada Iglesia y comunidad cristiana"
+    },
+    "prayer": {
+     "en": "Lord Jesus, on the night before you died you prayed that all your disciples might be one. Make your prayer ours. Heal what divides us, and gather all who bear your name into the unity you desire, so that the world may believe. Amen.",
+     "es": "Señor Jesús, la noche antes de morir pediste al Padre que todos tus discípulos fueran uno. Haz nuestra tu oración. Sana lo que nos divide y reúne a todos los que llevan tu nombre en la unidad que tú quieres, para que el mundo crea. Amén."
+    }
+   },
+   {
+    "ref": "eph 4:4-6",
+    "line": {
+     "en": "one Lord, one faith, one baptism, one God and Father of all"
+    },
+    "title": {
+     "en": "One Lord, one faith, one baptism",
+     "es": "Un solo Señor, una sola fe, un solo bautismo"
+    },
+    "reflect": {
+     "en": "Every Christian baptized in the name of the Father, and of the Son, and of the Holy Spirit belongs to Christ. The Church calls them our brothers and sisters in the Lord, even though full communion is not yet ours. Today, give thanks for the baptism we share, and for the Christians you know by name.",
+     "es": "Todo cristiano bautizado en el nombre del Padre, y del Hijo, y del Espíritu Santo pertenece a Cristo. La Iglesia los llama nuestros hermanos en el Señor, aunque todavía no vivimos la comunión plena. Hoy da gracias por el bautismo que compartimos y por los cristianos que conoces por su nombre."
+    },
+    "prayfor": {
+     "en": "The Christians you know: a neighbor, a coworker, someone in your family",
+     "es": "Los cristianos que conoces: un vecino, un compañero de trabajo, alguien de tu familia"
+    },
+    "prayer": {
+     "en": "Father, in baptism you made us your children and members of your Son. Thank you for every Christian who calls on the name of Jesus. Let the grace of our one baptism grow in all of us, until we are fully one in faith and in love. Amen.",
+     "es": "Padre, en el bautismo nos hiciste tus hijos y miembros de tu Hijo. Gracias por cada cristiano que invoca el nombre de Jesús. Que la gracia de nuestro único bautismo crezca en todos nosotros, hasta que seamos plenamente uno en la fe y en el amor. Amén."
+    }
+   },
+   {
+    "ref": "jhn 15:4-5",
+    "line": {
+     "en": "Remain in me, and I in you."
+    },
+    "title": {
+     "en": "Remain in me",
+     "es": "Permanezcan en mí"
+    },
+    "reflect": {
+     "en": "Unity is not something we can build by our own effort: it grows when each of us stays close to Christ, the vine. The Church teaches that there is no true ecumenism without a change of heart. The closer we come to Jesus, the closer we come to one another.",
+     "es": "La unidad no es algo que podamos construir con nuestras propias fuerzas: crece cuando cada uno permanece unido a Cristo, la vid. La Iglesia enseña que no hay verdadero ecumenismo sin conversión del corazón. Cuanto más nos acercamos a Jesús, más cerca estamos unos de otros."
+    },
+    "prayfor": {
+     "en": "Your own heart: a change of heart and a holy life",
+     "es": "Tu propio corazón: la conversión y una vida santa"
+    },
+    "prayer": {
+     "en": "Jesus, true vine, keep me close to you. Prune in me whatever is proud, impatient or closed, so that your life may flow through me to others. Make me a branch that bears the fruit of unity. Amen.",
+     "es": "Jesús, vid verdadera, mantenme unido a ti. Poda en mí todo lo que es orgulloso, impaciente o cerrado, para que tu vida pase por mí a los demás. Hazme una rama que dé fruto de unidad. Amén."
+    }
+   },
+   {
+    "ref": "col 3:12-14",
+    "line": {
+     "en": "bearing with one another, and forgiving each other"
+    },
+    "title": {
+     "en": "Bearing with one another",
+     "es": "Sopórtense unos a otros"
+    },
+    "reflect": {
+     "en": "Over the centuries Christians have hurt one another, and the wounds are still felt. The Second Vatican Council humbly asked pardon of God and of our separated brothers and sisters, just as we forgive those who have wronged us. Forgiveness begins small: with the person you find hardest to bear with today.",
+     "es": "A lo largo de los siglos los cristianos nos hemos herido unos a otros, y esas heridas todavía se sienten. El Concilio Vaticano II pidió humildemente perdón a Dios y a los hermanos separados, así como nosotros perdonamos a quienes nos ofenden. El perdón empieza en lo pequeño: con la persona que hoy más te cuesta soportar."
+    },
+    "prayfor": {
+     "en": "The healing of old wounds between Christians",
+     "es": "La sanación de las viejas heridas entre cristianos"
+    },
+    "prayer": {
+     "en": "Merciful Father, forgive the sins that have divided your children, our own and those of the generations before us. Give us humble hearts, quick to ask pardon and quick to grant it. Clothe us with compassion, kindness and patience, and bind us together in love. Amen.",
+     "es": "Padre misericordioso, perdona los pecados que han dividido a tus hijos, los nuestros y los de quienes nos precedieron. Danos un corazón humilde, pronto a pedir perdón y pronto a perdonar. Revístenos de compasión, bondad y paciencia, y únenos en el amor. Amén."
+    }
+   },
+   {
+    "ref": "luk 24:32",
+    "line": {
+     "en": "Weren’t our hearts burning within us while he spoke to us along the way, and while he opened the Scriptures to us?"
+    },
+    "title": {
+     "en": "The Word we share",
+     "es": "La Palabra que compartimos"
+    },
+    "reflect": {
+     "en": "On the road to Emmaus, the risen Jesus opened the Scriptures and the disciples' hearts burned within them. Many Christians who are not in full communion with us love the Bible deeply, and the Church honors that love. When we read God's Word, it draws us toward the one Lord it speaks of.",
+     "es": "En el camino de Emaús, Jesús resucitado explicó las Escrituras y el corazón de los discípulos ardía. Muchos cristianos que no están en plena comunión con nosotros aman profundamente la Biblia, y la Iglesia valora ese amor. Cuando leemos la Palabra de Dios, ella nos acerca al único Señor del que habla."
+    },
+    "prayfor": {
+     "en": "Everyone who opens the Bible today",
+     "es": "Todos los que hoy abren la Biblia"
+    },
+    "prayer": {
+     "en": "Lord Jesus, walk with us as you walked to Emmaus. Open the Scriptures to us and set our hearts on fire. May your Word, which so many Christians love, lead all of us closer to you, and so closer to one another. Amen.",
+     "es": "Señor Jesús, camina con nosotros como caminaste hacia Emaús. Explícanos las Escrituras y haz arder nuestro corazón. Que tu Palabra, que tantos cristianos aman, nos acerque a todos a ti, y así nos acerque unos a otros. Amén."
+    }
+   },
+   {
+    "ref": "jhn 13:34-35",
+    "line": {
+     "en": "By this everyone will know that you are my disciples, if you have love for one another."
+    },
+    "title": {
+     "en": "Love one another",
+     "es": "Ámense los unos a los otros"
+    },
+    "reflect": {
+     "en": "Jesus said the world would recognize his disciples by their love. Christians of different traditions already serve side by side in food pantries, hospitals and neighborhoods, and that shared charity is a true witness. Is there something good you could do today alongside another Christian?",
+     "es": "Jesús dijo que el mundo reconocería a sus discípulos por su amor. Cristianos de distintas tradiciones ya sirven codo a codo en bancos de alimentos, hospitales y barrios, y esa caridad compartida es un verdadero testimonio. ¿Hay algo bueno que puedas hacer hoy junto con otro cristiano?"
+    },
+    "prayfor": {
+     "en": "Christians who serve the poor together",
+     "es": "Los cristianos que sirven juntos a los pobres"
+    },
+    "prayer": {
+     "en": "Lord, you loved us to the end. Teach us to love as you love. Until the day we share one altar, let us serve the poor together, so that by our love the world may know that we are yours. Amen.",
+     "es": "Señor, tú nos amaste hasta el extremo. Enséñanos a amar como tú amas. Mientras llega el día de compartir un mismo altar, que sirvamos juntos a los pobres, para que por nuestro amor el mundo sepa que somos tuyos. Amén."
+    }
+   },
+   {
+    "ref": "1co 10:16-17",
+    "line": {
+     "en": "Because there is one loaf of bread, we, who are many, are one body"
+    },
+    "title": {
+     "en": "One bread, one body",
+     "es": "Un solo pan, un solo cuerpo"
+    },
+    "reflect": {
+     "en": "The Eucharist is the sacrament of unity: because there is one bread, we who are many are one body. That is why it hurts that not all Christians can yet share in it together. We bring that ache to God, and long for the day when all who believe in Christ will gather at the one table of the Lord.",
+     "es": "La Eucaristía es el sacramento de la unidad: porque hay un solo pan, nosotros, siendo muchos, formamos un solo cuerpo. Por eso duele que todavía no todos los cristianos puedan compartirla juntos. Llevamos ese dolor a Dios y anhelamos el día en que todos los que creen en Cristo se reúnan en la única mesa del Señor."
+    },
+    "prayfor": {
+     "en": "The day when all Christians share the one Eucharist",
+     "es": "El día en que todos los cristianos compartan la única Eucaristía"
+    },
+    "prayer": {
+     "en": "Lord Jesus, in the Eucharist you give yourself to us, one bread for the life of the world. Hasten the day when all your disciples will share it together. Until then, make us one in desire and in love, and make every Mass a prayer for unity. Amen.",
+     "es": "Señor Jesús, en la Eucaristía te das a nosotros, un solo pan para la vida del mundo. Apresura el día en que todos tus discípulos lo compartan juntos. Mientras tanto, únenos en el deseo y en el amor, y haz de cada Misa una oración por la unidad. Amén."
+    }
+   },
+   {
+    "ref": "act 9:3-6",
+    "line": {
+     "en": "“Who are you, Lord?” The Lord said, “I am Jesus, whom you are persecuting."
+    },
+    "title": {
+     "en": "The conversion of Saint Paul",
+     "es": "La conversión de san Pablo"
+    },
+    "reflect": {
+     "en": "Saul set out to arrest Christians and met Christ himself on the road. The man who scattered the Church became the apostle who gave his life to build it up. The week ends with his conversion because unity always begins the same way: Christ comes to meet us, and we let him change us.",
+     "es": "Saulo salió a apresar cristianos y se encontró con el mismo Cristo en el camino. El que dispersaba a la Iglesia se convirtió en el apóstol que dio la vida por edificarla. La semana termina con su conversión porque la unidad siempre empieza igual: Cristo nos sale al encuentro y nos dejamos transformar por él."
+    },
+    "prayfor": {
+     "en": "The Pope and all pastors, and every Christian, that we may keep turning to Christ",
+     "es": "El Papa y todos los pastores, y cada cristiano, para que sigamos volviéndonos a Cristo"
+    },
+    "prayer": {
+     "en": "Lord Jesus, you turned Saul the persecutor into Paul the apostle. Turn our hearts to you as well. Through the prayers of Saint Paul, make us builders of unity, and in your own time bring all who believe in you into one. Amen.",
+     "es": "Señor Jesús, tú convertiste a Saulo el perseguidor en Pablo el apóstol. Convierte también nuestro corazón a ti. Por la intercesión de san Pablo, haznos constructores de unidad y, a tu tiempo, reúne en uno a todos los que creen en ti. Amén."
+    }
+   }
+  ]
+ },
+ "saints": {
+  "anthony_of_egypt": {
+   "title": {
+    "en": "Bless your pets",
+    "es": "Bendice a tus mascotas"
+   },
+   "do": {
+    "en": "Saint Anthony of the desert is the patron of animals, and many parishes bless pets around his day. Gather the family around your pet (or a picture of one) and thank God for every creature he made.",
+    "es": "San Antonio Abad es el patrono de los animales, y en muchas parroquias se bendicen mascotas cerca de su fiesta. Reúne a la familia alrededor de tu mascota (o de la foto de una) y denle gracias juntos a Dios por todas sus criaturas."
+   }
+  },
+  "agnes": {
+   "title": {
+    "en": "Draw a lamb",
+    "es": "Dibuja un cordero"
+   },
+   "do": {
+    "en": "Agnes sounds like agnus, Latin for “lamb,” and on her feast the Pope blesses two lambs whose wool is woven into the pallium worn by archbishops. Draw a lamb with your kids and pray for young people who need courage to follow Jesus.",
+    "es": "El nombre de Inés recuerda a agnus, «cordero» en latín, y en su fiesta el Papa bendice dos corderos con cuya lana se tejen los palios de los arzobispos. Dibuja un cordero con tus hijos y recen por los jóvenes que necesitan valor para seguir a Jesús."
+   }
+  },
+  "francis_de_sales": {
+   "title": {
+    "en": "Write a kind note",
+    "es": "Escribe una nota amable"
+   },
+   "do": {
+    "en": "Francis de Sales, the patron of writers, won hearts with gentle letters and with pamphlets slipped under doors. Write a short, kind note to someone today: a thank-you, a word of encouragement, a “praying for you.”",
+    "es": "San Francisco de Sales, patrono de los escritores, ganó corazones con cartas amables y con hojas que deslizaba bajo las puertas. Escribe hoy una nota breve y cariñosa a alguien: un gracias, unas palabras de ánimo, un «estoy rezando por ti»."
+   }
+  },
+  "paul_conversion": {
+   "title": {
+    "en": "Close the week of prayer",
+    "es": "Cierra la semana de oración"
+   },
+   "do": {
+    "en": "Today ends the Week of Prayer for Christian Unity. Pray its last day, and ask God one honest question, as Paul did on the road: “What shall I do, Lord?”",
+    "es": "Hoy termina la Semana de Oración por la Unidad de los Cristianos. Reza su último día y hazle a Dios una pregunta sincera, como Pablo en el camino: «¿Qué debo hacer, Señor?»"
+   },
+   "link": "unity"
+  },
+  "timothy_titus": {
+   "title": {
+    "en": "Call a grandparent",
+    "es": "Llama a un abuelo"
+   },
+   "do": {
+    "en": "Paul reminded Timothy that his faith first lived in his grandmother Lois and his mother Eunice (2 Timothy 1:5). Call a grandparent, a godparent or whoever first taught you to pray, and thank them.",
+    "es": "Pablo le recordó a Timoteo que su fe vivió primero en su abuela Loida y en su madre Eunice (2 Timoteo 1,5). Llama a tu abuelo o abuela, a tu padrino o madrina, o a quien te enseñó a rezar, y dale las gracias."
+   }
+  },
+  "aquinas": {
+   "title": {
+    "en": "Pray before you study",
+    "es": "Reza antes de estudiar"
+   },
+   "do": {
+    "en": "Thomas Aquinas, the patron of students, prayed before he studied or wrote. Before homework or work today, stop for a moment: “Lord, give me a clear mind and a humble heart.” Then let the kids ask you one big “why” question about God.",
+    "es": "Santo Tomás de Aquino, patrono de los estudiantes, rezaba antes de estudiar o escribir. Antes de las tareas o del trabajo de hoy, detente un momento: «Señor, dame una mente clara y un corazón humilde». Y deja que los niños te hagan una gran pregunta sobre Dios que empiece con «¿por qué…?»."
+   }
+  },
+  "bosco": {
+   "title": {
+    "en": "Play together",
+    "es": "Jueguen juntos"
+   },
+   "do": {
+    "en": "John Bosco won over the street kids of Turin with games, juggling and magic tricks before he taught them the faith. Play a game together as a family tonight, and end with a short prayer.",
+    "es": "San Juan Bosco se ganó a los muchachos de la calle de Turín con juegos, malabares y trucos de magia antes de enseñarles la fe. Jueguen algo en familia esta noche y terminen con una breve oración."
+   }
+  },
+  "presentation_of_lord": {
+   "title": {
+    "en": "Candlemas: bless your candles",
+    "es": "La Candelaria: bendice tus velas"
+   },
+   "do": {
+    "en": "Simeon called the Child “a light for revelation to the nations,” and on this day many parishes bless candles at Mass. Bring the candles you use at home to be blessed, light one at dinner and pray Simeon's song together (Luke 2:29-32).",
+    "es": "Simeón llamó al Niño «luz para alumbrar a las naciones», y en este día muchas parroquias bendicen velas en la Misa. Lleva las velas que usas en casa para que las bendigan, enciende una en la cena y recen juntos el cántico de Simeón (Lucas 2,29-32)."
+   },
+   "more": {
+    "en": "In Mexico and many Latin American homes, the Christ Child from the Nativity scene is dressed and taken to church to be blessed today, and whoever found the little figure in the Rosca de Reyes brings the tamales. An old custom keeps the Nativity scene up until Candlemas: tonight it can be put away with a prayer of thanks.",
+    "es": "En México y en muchos hogares latinoamericanos, hoy se viste al Niño Dios del nacimiento y se lleva a la iglesia para que lo bendigan, y a quien le salió el muñequito en la Rosca de Reyes le tocan los tamales. Una antigua costumbre deja el nacimiento puesto hasta la Candelaria: esta noche pueden guardarlo con una oración de acción de gracias."
+   }
+  },
+  "blase": {
+   "title": {
+    "en": "The Blessing of Throats",
+    "es": "La bendición de las gargantas"
+   },
+   "do": {
+    "en": "On Saint Blaise's day many parishes offer the Blessing of Throats, with two candles blessed at Candlemas held crossed at the throat. Ask at your parish (it is often after Mass, today or on the nearest Sunday) and pray for anyone who is sick.",
+    "es": "En el día de san Blas, muchas parroquias ofrecen la bendición de las gargantas, con dos velas bendecidas en la Candelaria que se cruzan a la altura de la garganta. Pregunta en tu parroquia (suele ser después de la Misa, hoy o el domingo más cercano) y reza por quienes están enfermos."
+   },
+   "link": "mass"
+  },
+  "agatha": {
+   "title": {
+    "en": "Pray for someone who is ill",
+    "es": "Reza por alguien enfermo"
+   },
+   "do": {
+    "en": "Saint Agatha is invoked by people facing breast cancer and other illnesses. Pray today for someone fighting cancer, and send them a few words to say so.",
+    "es": "A santa Águeda la invocan quienes enfrentan el cáncer de mama y otras enfermedades. Reza hoy por alguien que lucha contra el cáncer y envíale unas palabras para decírselo."
+   }
+  },
+  "paul_miki": {
+   "title": {
+    "en": "Find Japan on a map",
+    "es": "Busca Japón en un mapa"
+   },
+   "do": {
+    "en": "Paul Miki and his companions were crucified at Nagasaki in 1597. For more than two hundred years afterward, Japan's “hidden Christians” kept the faith alive in secret, without priests. Find Japan on a map with your kids, tell their story, and pray for Christians persecuted today.",
+    "es": "Pablo Miki y sus compañeros fueron crucificados en Nagasaki en 1597. Durante más de doscientos años, los «cristianos ocultos» de Japón mantuvieron viva la fe en secreto, sin sacerdotes. Busca Japón en un mapa con tus hijos, cuéntales su historia y recen por los cristianos perseguidos hoy."
+   }
+  },
+  "scholastica": {
+   "title": {
+    "en": "Call your brother or sister",
+    "es": "Llama a tu hermano o hermana"
+   },
+   "do": {
+    "en": "Scholastica and her brother Saint Benedict met once a year to talk about God; on their last visit she prayed for a storm so he would stay longer, and it came. Call a brother, a sister or an old friend today, just to talk.",
+    "es": "Santa Escolástica y su hermano san Benito se veían una vez al año para hablar de Dios; en su última visita ella pidió una tormenta para que él se quedara más tiempo, y llegó. Llama hoy a un hermano, una hermana o un viejo amigo, solo para conversar."
+   }
+  },
+  "bvm_lourdes": {
+   "title": {
+    "en": "Remember the sick",
+    "es": "Acuérdate de los enfermos"
+   },
+   "do": {
+    "en": "Our Lady appeared to Bernadette at Lourdes in 1858, and today is the World Day of the Sick. Visit or call someone who is ill or homebound, and pray a Hail Mary together.",
+    "es": "La Virgen se apareció a Bernardita en Lourdes en 1858, y hoy es la Jornada Mundial del Enfermo. Visita o llama a alguien enfermo o que no puede salir de casa, y recen juntos un Avemaría."
+   }
+  },
+  "cyril_methodius": {
+   "title": {
+    "en": "Pray in another language",
+    "es": "Reza en otro idioma"
+   },
+   "do": {
+    "en": "Cyril and Methodius brought the Gospel to the Slavic peoples in their own language, and an alphabet was made for it. Learn the Our Father in another language today; in a bilingual home, pray it in both.",
+    "es": "Cirilo y Metodio llevaron el Evangelio a los pueblos eslavos en su propia lengua, y para eso se creó un alfabeto. Aprende hoy el Padrenuestro en otro idioma; si en tu casa se hablan dos, récenlo en los dos."
+   }
+  },
+  "chair_of_peter": {
+   "title": {
+    "en": "Pray for the Pope",
+    "es": "Reza por el Papa"
+   },
+   "do": {
+    "en": "Today's feast celebrates the mission Jesus gave Peter: to strengthen his brothers. Pray today for the Pope, by name, and for your bishop.",
+    "es": "La fiesta de hoy celebra la misión que Jesús le dio a Pedro: confirmar a sus hermanos. Reza hoy por el Papa, por su nombre, y por tu obispo."
+   }
+  },
+  "polycarp": {
+   "title": {
+    "en": "Ask an elder",
+    "es": "Pregúntale a un mayor"
+   },
+   "do": {
+    "en": "Told to deny Christ, the old bishop Polycarp answered, “Eighty-six years I have served him, and he has done me no wrong.” Ask an older person you love how they came to faith, and listen.",
+    "es": "Cuando le pidieron renegar de Cristo, el anciano obispo Policarpo respondió: «Ochenta y seis años lo he servido, y nunca me ha hecho ningún mal». Pregúntale a una persona mayor que quieras cómo llegó a la fe, y escúchala."
+   }
+  }
+ }
+}

@@ -22,7 +22,7 @@
   const get = (u) => (J[u] ??= fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); })
     .catch((e) => { delete J[u]; throw e; })).catch(() => null);
   function ready() {
-    return (readyP ??= Promise.all([get("data/calendar.json"), get("data/seasonal.json")]).then(([c, d]) => {
+    return (readyP ??= Promise.all([get("data/calendar.json"), get("data/seasonal.json"), window.BPM_WINTER?.ready()]).then(([c, d]) => { // winter.js: January
       CAL = c || {}; DATA = d || {};
       accent();
       return api;
@@ -134,11 +134,12 @@
     // from 4 p.m. on Christmas Eve the Advent wreath gives way to Christmas; the Jesse Tree keeps its last ornament, the Child
     if (i.advent) out.push(...(i.look === "christmas" ? ["jesse"] : ["wreath", "jesse"]));
     if (md >= "11-30" && md <= "12-24") out.push("andrew");
+    if (md >= "01-18" && md <= "01-25") out.push("unity"); // the Week of Prayer for Christian Unity (winter.js)
     if (md === "12-12") out.unshift(out.splice(out.indexOf("guadalupe"), 1)[0]);
     return out;
   }
   const KINDS = { oant: ["O Antiphon", "Antífona «Oh»"], andrew: ["St. Andrew novena", "Novena de San Andrés"], guadalupe: ["Guadalupe", "Guadalupe"],
-    posadas: ["Las Posadas", "Las Posadas"], wreath: ["Advent wreath", "Corona de Adviento"], creche: ["Christmas blessing", "Bendición de Navidad"], jesse: ["Jesse Tree", "Árbol de Jesé"] };
+    posadas: ["Las Posadas", "Las Posadas"], unity: ["Prayer for unity", "Oración por la unidad"], wreath: ["Advent wreath", "Corona de Adviento"], creche: ["Christmas blessing", "Bendición de Navidad"], jesse: ["Jesse Tree", "Árbol de Jesé"] };
   const has = (k) => Object.hasOwn(KINDS, k);
   const kindName = (k) => (has(k) ? X(...KINDS[k]) : "");
   const md2 = (i) => new Date(i.date + "T12:00").toLocaleDateString(window.I18N?.locale?.() || "en-US", { month: "long", day: "numeric" });
@@ -203,6 +204,7 @@
       } };
     }
     if (name === "jesse") return window.BPM_JESSE?.devotion(i, D, base) || null;
+    if (name === "unity") return window.BPM_WINTER?.devotion(i, base) || null;
     if (name === "wreath") {
       const wk = Math.min(4, Math.max(1, i.advent?.week || 1)), W = D.weeks[wk - 1];
       return { ...base, intro: `${L(D.explain)} ${L(D.family)}`, set: `w${wk}`, steps: () => [
@@ -342,6 +344,7 @@
     const AR = window.BPM_ART;
     const tile = (k) => {
       if (k === "jesse") return window.BPM_JESSE?.tile(i, DATA.jesse) || ""; // jesse.js: the tree is its picture
+      if (k === "unity") return window.BPM_WINTER?.tile(i, prayed.includes(k)) || ""; // winter.js
       const D = DATA[k] || {}, done = prayed.includes(k);
       let why = "", name = L(D.title), desc = L(D.desc), mins = 5;
       if (k === "oant") { const it = D.items[i.oAntiphon]; why = `${md2(i)} · ${it.latinTitle}`; desc = `${L(it.name)}. ${L(D.desc)}`; mins = 3; }
