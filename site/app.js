@@ -219,6 +219,8 @@
     if (h === "privacy" || h === "credits" || h === "backup") { anchor = h; }
     if (/^read\//.test(h)) { readPath = h.slice(5); h = "read"; }
     let view = VIEWS.includes(h) || GAME_VIEWS.includes(h) || PRAY_VIEWS.includes(h) || ["confess", "myparish"].includes(h) ? h : anchor === "backup" ? "me" : anchor ? "about" : null;
+    // the first visit draws Today at once; any other page (or a person's address) waits for the people file
+    if (!peopleOK && (view ? view !== "today" : !!h)) return waitPeople(view || "today");
     if (!view && P[h]) { openPerson(h, false); view = store.get("bpm.view", "today"); if (view === "read") readPath = store.get("bpm.readPath", null); }
     view ||= "today";
     const section = GAME_VIEWS.includes(view) ? "play" : PRAY_VIEWS.includes(view) ? "pray" : ["confess", "myparish"].includes(view) ? "mass" : view;
@@ -379,7 +381,7 @@
     const q = $("#q"), box = $("#qres");
     let idx = null, idxLang = null;
     q.addEventListener("input", () => {
-      if (idxLang !== window.I18N.lang) { idx = PEOPLE.map((p) => ({ p, s: [p.name, ...p.aliases].join(" ").toLowerCase() })); idxLang = window.I18N.lang; }
+      if (idxLang !== window.I18N.lang || idx.length !== PEOPLE.length) { idx = PEOPLE.map((p) => ({ p, s: [p.name, ...p.aliases].join(" ").toLowerCase() })); idxLang = window.I18N.lang; }
       const t = q.value.trim().toLowerCase();
       if (!t) { box.hidden = true; return; }
       const hits = idx.filter((x) => x.s.includes(t))
@@ -654,6 +656,7 @@
   let current = null;
   const T = (k) => window.I18N.T(k);
   async function openPerson(id, push = true) {
+    if (!peopleOK) await loadPeople().catch(() => {});
     const p = P[id];
     if (!p) return;
     if (!window.d3) await loadD3().catch(() => {}); // the book strip is drawn in the era colours
@@ -852,6 +855,7 @@
   const relType = (t, p) => { const s = QES() && RELS_ES?.[t]; if (!s) return t; const f = p?.gender === "f"; return s.replace(/\{o\}/g, f ? "a" : "o").replace(/\{a\}/g, f ? "a" : ""); };
   async function applyPeopleLang() {
     const es = window.I18N.lang === "es";
+    if (!PEOPLE.length) return; // the people file is still on its way: it applies the language itself when it lands
     if (es && !PEOPLE_ES) { try { [PEOPLE_ES, RELS_ES] = await Promise.all([getJSON("data/people_es.json"), getJSON("data/relations_es.json").catch(() => ({}))]); } catch { PEOPLE_ES = {}; } }
     for (const p of PEOPLE) {
       if (es) {
@@ -865,24 +869,41 @@
     }
   }
 
+  /* ---------- the people of the Bible (about 280 KB): Today is drawn without them, everything else waits ---------- */
+  let peopleP = null, peopleOK = false, waiting = null;
+  const setBooks = (b) => { BOOKS = b; BOOK = Object.fromEntries(BOOKS.map((x) => [x.id, x])); };
+  function loadPeople() {
+    if (window.I18N?.lang === "es") getJSON("data/people_es.json").catch(() => {});
+    return (peopleP ??= getJSON("data/people.json").then(async (d) => {
+      setBooks(d.books);
+      PEOPLE = d.people; P = Object.fromEntries(PEOPLE.map((p) => [p.id, p]));
+      await applyPeopleLang();
+      peopleOK = true;
+    }).catch((e) => { peopleP = null; throw e; }));
+  }
+  // a page other than Today opened before the people have arrived: a quiet placeholder, then the page
+  function waitPeople(view) {
+    const el = $(`#view-${GAME_VIEWS.includes(view) ? "play" : PRAY_VIEWS.includes(view) ? "pray" : ["confess", "myparish"].includes(view) ? "mass" : view}`) || $("#view-today");
+    for (const v of VIEWS) $(`#view-${v}`).hidden = $(`#view-${v}`) !== el;
+    if (!el.children.length) el.innerHTML = `<div class="skel bootwait" aria-busy="true"><i class="tall"></i><i></i><i></i></div>`;
+    waiting ??= loadPeople().then(() => { waiting = null; el.querySelector(":scope > .bootwait")?.remove(); route(); }, (e) => {
+      waiting = null;
+      el.innerHTML = `<p class="loading">${QES() ? "No se pudieron cargar los datos. Vuelve a cargar la página para intentarlo de nuevo." : "The data could not load. Reload the page to try again."} <small>(${esc(e.message)})</small></p>`;
+    });
+  }
+
   /* ---------- boot ---------- */
   async function boot() {
-    // Today's own files start now, alongside the people index, instead of after it
+    // Today's own files start at once; the people file follows once Today is drawn (or now, for any other page)
     const first = location.hash.slice(1);
-    if (!first || first === "today") for (const u of ["data/calendar.json", "data/saints.json", "data/readings.json"]) getJSON(u).catch(() => {});
-    if (window.I18N?.lang === "es") getJSON("data/people_es.json").catch(() => {});
-    try {
-      const d = await getJSON("data/people.json");
-      BOOKS = d.books; BOOK = Object.fromEntries(BOOKS.map((b) => [b.id, b]));
-      PEOPLE = d.people; P = Object.fromEntries(PEOPLE.map((p) => [p.id, p]));
-    } catch (e) {
-      $("main").innerHTML = `<p class="loading">The people data could not load (${esc(e.message)}). Reload the page to try again.</p>`;
-      return;
-    }
+    if (!first || first === "today") for (const u of ["data/calendar.json", "data/saints_titles.json", "data/readings.json"]) getJSON(u).catch(() => {});
+    else loadPeople().catch(() => {});
+    // the book names label Today's readings: a few KB, so Today waits for them (the people file brings them too)
+    const booksP = getJSON("data/books.json").then((b) => { if (!peopleOK) setBooks(b); }, () => {});
     window.BPM = {
       store, getJSON, loadD3, esc, chip, sheet, newDots, refLabel, bookLabel, eraName, inRef, parseRef, verses, loadBible, loadMentions,
       versesES, loadBibleES, textLang, hasText, loadText, textOf, passageHTML, fillText, textBlock, openPerson, explored, badges, db, user,
-      get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, bibleReady: () => !!BIBLE && !!MENTIONS, textReady: () => !!BIBLE,
+      get PEOPLE() { return PEOPLE; }, get P() { return P; }, get BOOKS() { return BOOKS; }, MENTIONS: () => MENTIONS, loadPeople, peopleReady: () => peopleOK, booksReady: () => booksP, bibleReady: () => !!BIBLE && !!MENTIONS, textReady: () => !!BIBLE,
     };
     if (window.BPM_CONFIG?.donateUrl) { const g = document.getElementById("givelink"); if (g) g.hidden = false; }
     setupSearch(); setupPanel();
@@ -899,7 +920,6 @@
       if (current) openPerson(current, false);
       route();
     });
-    await applyPeopleLang();
     route();
     // the Bible text (about 4.7 MB) is not fetched here: each view that shows Scripture loads it when opened, and the
     // service worker saves a copy in the background on the first visit, for offline use
