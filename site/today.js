@@ -66,11 +66,10 @@
 
   const H = () => window.BPM_HABIT;
   const SITE = () => window.BPM_CONFIG?.siteUrl || "https://thedailycatholicapp.com/";
-  // Scripture here is in English until a Spanish Catholic Bible can be used: in Spanish the official readings on the
-  // US bishops' site are the main thing to read, and the English text waits behind "Ver en inglés"
+  // In Spanish, Scripture is shown in Torres Amat's public-domain translation (the English behind "Ver en inglés");
+  // the Mass uses another translation, whose official text is on the US bishops' site
   const esES = () => window.I18N?.lang === "es";
-  const ES_NOTE = "El texto bíblico aquí está en inglés por ahora; lee las lecturas oficiales en español en el sitio de los obispos de EE. UU.";
-  const enOnly = (html) => (esES() ? `<details class="enpass"><summary>Ver en inglés</summary>${html}</details>` : html);
+  const ES_NOTE = "Texto bíblico: Torres Amat (1825). En Misa se usa otra traducción.";
   // the official text of a day's readings on the US bishops' site (the reading date as MMDDYY); the only outside link here
   const usccb = (dk) => `https://bible.usccb.org/${X("bible/readings", "es/bible/lecturas")}/${dk.slice(5, 7)}${dk.slice(8)}${dk.slice(2, 4)}.cfm`;
   const patronOf = (s) => window.I18N.L(s).patron || s.patron;
@@ -112,8 +111,7 @@
     } catch { CAL = CAL || {}; READ = READ || {}; SAINTS = SAINTS || {}; }
     // The Bible text is the largest download (about 4.7 MB): Today never waits for it, and only fetches it when a reading
     // is opened (or the Gospel step needs it). Who is named in the readings needs only the small index of names.
-    const ready = !!ctx.MENTIONS(), textReady = ctx.textReady();
-    const fillPassages = () => root.querySelectorAll(".passage p[data-ref]").forEach((el) => { const r = ctx.parseRef(el.dataset.ref); if (r) el.innerHTML = ctx.verses(r).map((v) => `<sup>${v.v}</sup>${ctx.esc(v.t)}`).join(" "); });
+    const ready = !!ctx.MENTIONS();
     if (!ready) ctx.loadMentions().then(() => { if (root.isConnected && !root.hidden && !root.querySelector("details[open]")) renderToday(root); }).catch(() => {});
     const now = new Date(), dk = dayKey(now), day = CAL[dk], SI = window.BPM_SEASON?.info(now) || null;
     const fi = feastIndex();
@@ -193,11 +191,11 @@
         <div class="rbody">
           <p class="qmeta">${esc(rd.title ? L(rd.title) : celTitle(rday[4][0], rday))}${rd.confidence && rd.confidence !== "high" ? ` · ${esc(T("unverified"))}` : ""}</p>
           ${rd.note ? `<p>${esc(L(rd.note))}</p>` : ""}
-          ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(rdate)}" target="_blank" rel="noopener">${rdate === dk ? "Lecturas de hoy en español" : "Lecturas del domingo en español"} ↗</a></div>` : ""}
+          ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(rdate)}" target="_blank" rel="noopener">${rdate === dk ? "Lecturas de la Misa de hoy" : "Lecturas de la Misa del domingo"} ↗</a></div>` : ""}
           <div class="readings">${readList.map(([lbl, ref]) => {
             const r = ctx.parseRef(ref), who = ready ? peopleInRange(r).slice(0, 10) : [];
             return `<details class="reading" data-book="${esc(r?.b || "")}"${lbl === "gospel" && rdate === dk ? " data-gospel" : ""}><summary><span class="eyebrow">${esc(typeof lbl === "string" ? T(lbl) : L(lbl))}</span> <b>${esc(ctx.refLabel(ref))}</b>${who.length ? `<span class="who">${who.slice(0, 4).map((id) => esc(P[id].name)).join(", ")}${who.length > 4 ? "…" : ""}</span>` : ""}</summary>
-              ${enOnly(`<div class="passage"><p data-ref="${esc(ref)}">${!textReady ? "…" : r ? ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : ""}</p><button class="ghost small" data-speak-ref="${esc(ref)}">${esc(T("listen"))}</button></div>`)}
+              ${ctx.textBlock(ref)}
               ${who.length ? `<div class="chips"><span class="qmeta">${esc(T("peopleInReading"))}</span>${who.map((id) => ctx.chip(id)).join("")}</div>` : ""}</details>`;
           }).join("")}</div>
           ${esES() ? "" : `<a class="ghost usccb" href="${usccb(rdate)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a>`}
@@ -227,11 +225,10 @@
     // a reading that is opened lights its book in Me; today's Gospel left open for ten seconds is a day with God
     root.querySelectorAll("details.reading").forEach((d) => d.addEventListener("toggle", () => {
       if (!d.open) return;
-      if (!ctx.textReady()) ctx.loadBible().then(() => { if (root.isConnected) fillPassages(); }).catch(() => {});
       H()?.collect("books", d.dataset.book);
       if ("gospel" in d.dataset) setTimeout(() => { if (d.open && d.isConnected && !root.hidden && dayKey(new Date()) === dk) H()?.mark("gospel", dk); }, 10000);
     }));
-    // in Spanish the official readings are the text to read: opening them counts as today's Gospel
+    // the official readings of the Mass, opened from here, count as today's Gospel too
     $("[data-esread]", root)?.addEventListener("click", () => { if (rdate === dk) H()?.mark("gospel", dk); });
     alsoReady.then(() => {
       const el = $("#tsaint", root);
@@ -381,8 +378,8 @@
     let gospel = null;
     if (r.gospel && r.gospelDay === r.dk) {
       let text = "";
-      // the Bible text is English only for now: in Spanish the reference is given, never a machine translation
-      if (window.I18N.lang !== "es") { try { await ctx.loadBible(); const p = ctx.parseRef(r.gospel); text = p ? window.BPM_SHARE.gospelLine(ctx.verses(p)) : ""; } catch { /* the reference alone */ } }
+      // a line of the Gospel in the app's language (in Spanish, Torres Amat's translation; never a machine translation)
+      try { const p = ctx.parseRef(r.gospel), tl = ctx.textLang(); if (p) { await ctx.loadText(tl, p.b); text = window.BPM_SHARE.gospelLine(ctx.textOf(p, tl)); } } catch { /* the reference alone */ }
       gospel = { ref: ctx.refLabel(r.gospel), text };
     }
     await Promise.race([r.also, new Promise((res) => setTimeout(res, 1500))]);
@@ -419,12 +416,11 @@
     ritualOpen = el;
     const save = () => h.setRitual({ pos, steps: st.steps, done: st.done, news: st.news }, r.dk);
     const NAME = { word: X("The Word", "La Palabra"), witness: X("A witness", "Un testigo"), play: X("Play", "Jugar"), amen: X("Amen", "Amén") };
-    const vhtml = (ref) => { const p = ctx.parseRef(ref); return p && ctx.textReady() ? ctx.verses(p).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ") : "…"; };
     const body = {
       word: () => `${window.BPM_SEASON?.ritualNote() || ""}<span class="eyebrow">${r.gospelDay === r.dk ? X("Today's Gospel", "Evangelio de hoy") : X("This Sunday's Gospel", "Evangelio de este domingo")}</span><h2>${esc(ctx.refLabel(r.gospel))}</h2>
-        ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="qnext usccb" data-esread href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">${r.gospelDay === r.dk ? "Leer el Evangelio de hoy en español" : "Leer el Evangelio del domingo en español"} ↗</a></div>` : ""}
-        ${enOnly(`<div class="passage"><p id="rverses">${vhtml(r.gospel)}</p></div>
-        <div class="gbtns"><button class="ghost" data-speak-ref="${esc(r.gospel)}">${esc(T("listen"))}</button>${esES() ? "" : `<a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a>`}</div>`)}`,
+        ${ctx.textBlock(r.gospel)}
+        ${esES() ? `<div class="esread"><p>${esc(ES_NOTE)}</p><a class="ghost usccb" data-esread href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">${r.gospelDay === r.dk ? "El Evangelio de la Misa de hoy" : "El Evangelio de la Misa del domingo"} ↗</a></div>`
+          : `<div class="gbtns"><a class="ghost" href="${usccb(r.gospelDay)}" target="_blank" rel="noopener">Official readings (USCCB) ↗</a></div>`}`,
       witness: () => (saint ? `<span class="eyebrow">${saint.also ? X("Also remembered today", "También recordamos hoy") : esc(saintLbl(saint.id, saint.s))}</span><h2>${esc(L(saint.s).title || saint.s.name)}</h2>
           ${saint.s.years ? `<p class="qmeta">${esc(saint.s.years)}</p>` : ""}<p>${esc(L(saint.s).bio)}</p>${L(saint.s).quote ? `<blockquote>${esc(L(saint.s).quote)}</blockquote>` : ""}${patronOf(saint.s) ? `<p class="qmeta">${esc(patronOf(saint.s))}</p>` : ""}`
         : `<span class="eyebrow">${esc(T("personOfDay"))}</span><h2>${esc(r.potd.name)}</h2><p class="qmeta">${esc(r.potd.role)} · ${esc(ctx.eraName(r.potd.era))}</p><p>${esc(r.potd.summary)}</p>`),
@@ -460,9 +456,8 @@
         got("book", ctx.parseRef(r.gospel)?.b);
         if (r.gospelDay === r.dk) timer = setTimeout(() => h.mark("gospel", r.dk), 10000);
         $("[data-esread]", el)?.addEventListener("click", () => { if (r.gospelDay === r.dk) h.mark("gospel", r.dk); });
-        // in Spanish the English text waits behind "Ver en inglés", and is only fetched if that is opened
-        const fill = () => { if (!ctx.textReady()) ctx.loadBible().then(() => { const p = $("#rverses", el); if (p) p.innerHTML = vhtml(r.gospel); }).catch(() => {}); };
-        if (esES()) $(".enpass", el)?.addEventListener("toggle", fill, { once: true }); else fill();
+        // the Gospel in the app's language now; in Spanish the English waits behind "Ver en inglés" until it is opened
+        ctx.fillText($(".rin", el));
       }
       if (id === "witness" && saint && collectable(saint.id, saint.s)) got("saint", saint.id);
       if (id === "witness" && saint) window.BPM_CARDS?.witness($(".rin", el), saint, r.dk); // holy cards (cards.js)
@@ -597,7 +592,6 @@
     const ctx = C();
     root.innerHTML = `<div class="skel" aria-busy="true"><i></i><i></i><i class="tall"></i></div>`;
     try { await loadJourneys(); } catch { root.innerHTML = `<h1>${X("Reading plans", "Planes de lectura")}</h1><p class="loading">…</p>`; return; }
-    await ctx.loadBible();
     const prog = ctx.store.get("bpm.journeys", {});
     openId ??= ctx.store.get("bpm.journeyOpen", null);
     const jl = JOURNEYS.map(jx);
@@ -618,19 +612,18 @@
     }
     ctx.store.set("bpm.journeyOpen", j.id);
     // a passage's text is set when its step is opened (a year-long plan would otherwise put whole Gospels on the page)
-    const text = (r) => ctx.verses(r).map((v) => `<sup>${v.v}</sup>${esc(v.t)}`).join(" ");
     const done = new Set(prog[j.id] || []);
     const next = j.steps.findIndex((_, i) => !done.has(i));
     // a new-year plan can be started with one tap (an empty list of steps done); then it says where you are, with no dates to keep
     const ny = isNY(j) ? (prog[j.id] ? `<p class="nyat">${next < 0 ? X("✓ Finished. Well done!", "✓ Terminado. ¡Bien hecho!") : `${X("Step", "Paso")} ${next + 1} ${X("of", "de")} ${j.steps.length} · ${next ? X("Missed a day? Just carry on from here.", "¿Te saltaste un día? Sigue desde aquí.") : X("No dates to keep: go at your own pace.", "No hay fechas que cumplir: ve a tu ritmo.")}`}</p>`
       : `<button class="qnext nygo" data-nygo>${X("Start this plan", "Empezar este plan")}</button>`) : "";
     root.innerHTML = `<div class="journey"><div class="ghead"><button class="back" data-journey="">‹ ${X("All reading plans", "Todos los planes")}</button><h1>${esc(j.title)}</h1></div>
-      <p class="lede">${esc(j.blurb)}</p>${esES() ? `<div class="esread"><p>${esc(window.I18N.T("scriptureEnglish"))} Lee cada pasaje en español en la Biblia de los obispos de EE. UU.; el texto en inglés está en «Ver en inglés».</p><a class="qnext usccb" href="https://bible.usccb.org/es/bible" target="_blank" rel="noopener">Biblia en español (USCCB) ↗</a></div>` : ""}<span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>${ny}
+      <p class="lede">${esc(j.blurb)}</p>${esES() ? `<p class="qmeta esbible">Texto bíblico: Torres Amat (1825), dominio público.</p>` : ""}<span class="pbar wide"><i style="width:${(done.size / j.steps.length) * 100}%"></i></span>${ny}
       <ol class="steps">${j.steps.map((s, i) => {
-        const r = ctx.parseRef(s.read), open = i === next;
+        const open = i === next;
         return `<li class="step${done.has(i) ? " done" : ""}"><details ${open ? "open" : ""}><summary><span class="sn">${i + 1}</span><b>${esc(s.title)}</b>${ctx.P[s.person] ? `<span class="qmeta">${esc(ctx.P[s.person].name)}</span>` : ""}</summary>
           <div class="stepbody">${ctx.chip(s.person)}
-            ${esES() ? `<h4 class="esref">${esc(ctx.refLabel(s.read))}</h4>` : ""}${enOnly(`<div class="passage">${esES() ? "" : `<h4>${esc(ctx.refLabel(s.read))}</h4>`}<p data-ref="${esc(s.read)}">${open && r ? text(r) : ""}</p><button class="ghost small" data-speak-ref="${esc(s.read)}">${window.I18N.T("listen")}</button></div>`)}
+            ${ctx.textBlock(s.read, { head: `<h4>${esc(ctx.refLabel(s.read))}</h4>` })}
             <p class="reflect"><span class="eyebrow">${X("Reflect", "Reflexiona")}</span>${esc(s.reflect)}</p>
             <button class="qnext" data-step="${i}">${done.has(i) ? X("Mark not done", "Marcar como pendiente") : X("Mark done", "Marcar como hecho")}</button></div></details></li>`;
       }).join("")}</ol></div>`;
@@ -641,10 +634,9 @@
       ctx.store.set("bpm.journeys", prog);
       renderJourneys(root, j.id);
     });
-    root.querySelectorAll(".step details").forEach((d) => d.addEventListener("toggle", () => {
-      const p = d.open && d.querySelector(".passage p[data-ref]"), r = p && !p.innerHTML && ctx.parseRef(p.dataset.ref);
-      if (r) p.innerHTML = text(r);
-    }));
+    // the step open now gets its text; others get theirs when opened (app.js fills a passage in anything that opens)
+    const openStep = root.querySelector(".step > details[open] .stepbody > .passage");
+    if (openStep) ctx.fillText(openStep);
     $("[data-nygo]", root)?.addEventListener("click", () => { startPlan(j.id); renderJourneys(root, j.id); });
     // in a long plan, the step to read next is brought into view
     const cur = next > 0 && root.querySelectorAll(".step")[next];

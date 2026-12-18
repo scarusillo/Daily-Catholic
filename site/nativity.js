@@ -311,7 +311,7 @@
       <span class="eyebrow">${esc(dayName(s, dk))} · ${esc(md(dk))}</span><h2>${esc(L(A.title))}</h2>
       ${feast ? `<p class="nfeast">${esc(feast)}</p>` : ""}
       <h3 class="nref">${esc(C.refLabel?.(A.ref) || A.ref)}</h3>
-      ${es ? "" : `<blockquote class="nverse" data-natref="${esc(A.ref)}">…</blockquote>`}
+      <blockquote class="nverse" data-natref="${esc(A.ref)}"${es ? ' lang="es"' : ""}>…</blockquote>
       <p class="ntext">${esc(L(A.text))}</p>
       <div class="nask"><span class="eyebrow">${esc(X("For the kids", "Para los niños"))}</span><p>${esc(L(A.ask))}</p></div>
       ${creche ? `<div class="gbtns"><button class="ghost" data-seasondev="creche">${esc(X("Bless your Nativity scene or tree", "Bendice tu nacimiento o tu árbol"))}</button></div>` : ""}
@@ -324,12 +324,11 @@
       local.set(SEEN, dk);
       document.querySelector("#nativity .nscene.isnew")?.classList.remove("isnew");
     }
-    if (!es && C.loadBible) {
-      C.loadBible().then(() => {
-        const q = document.querySelector(`.natsheet [data-natref="${A.ref}"]`), r = C.parseRef(A.ref);
-        if (q && r) q.textContent = C.verses(r).filter((v) => v.v).map((v) => v.t).join(" ");
-      }).catch(() => { document.querySelector(".natsheet [data-natref]")?.remove(); });
-    }
+    // the verse in the app's language (in Spanish, Torres Amat's translation)
+    verseText(A.ref).then((t) => {
+      const q = document.querySelector(`.natsheet [data-natref="${A.ref}"]`);
+      if (q) { if (t) q.textContent = t; else q.remove(); }
+    });
   }
 
   /* ---------- the Christmas card ---------- */
@@ -365,8 +364,8 @@
   }
   async function verseText(ref) {
     const C = window.BPM;
-    if (window.I18N?.lang === "es" || !C?.loadBible) return "";
-    try { await C.loadBible(); const r = C.parseRef(ref); return r ? C.verses(r).filter((v) => v.v).map((v) => v.t).join(" ").replace(/^‘|’$/g, "") : ""; } catch { return ""; }
+    if (!C?.loadText) return "";
+    try { const r = C.parseRef(ref), tl = C.textLang(); if (!r) return ""; await C.loadText(tl, r.b); return C.textOf(r, tl).filter((v) => v.v).map((v) => v.t).join(" ").replace(/^‘|’$/g, ""); } catch { return ""; }
   }
   async function drawCard(kind, name, fmt) {
     const SH = window.BPM_SHARE, K = DATA.cards[kind], es = window.I18N?.lang === "es";

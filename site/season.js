@@ -183,9 +183,9 @@
       const night = Math.min(9, Math.max(1, novenaDay(i, "12-16"))), NW = D.nights?.[night - 1];
       let no = 0;
       return { ...base, set: `n${night}`, notes: [L(D.versions)], steps: () => (no = 0, [
-        // tonight's word on the road to Bethlehem: the verse in English (the app has no Spanish Bible: in Spanish, the reference)
+        // tonight's word on the road to Bethlehem: the chosen line in English; in Spanish the passage in Torres Amat's translation
         ...(NW ? [{ eyebrow: { en: `Night ${night} of 9 · Tonight's word`, es: `Noche ${night} de 9 · La Palabra de esta noche` }, title: NW.title, ref: NW.ref,
-          html: `${window.I18N?.lang === "es" ? "" : `<p class="say">“${esc(NW.line.en)}”</p>`}<p class="medit">${esc(L(NW.reflect))}</p>`, bead: "large" }] : []),
+          html: `${window.I18N?.lang === "es" ? `<p class="say" data-ref="${esc(NW.ref)}" data-plain lang="es"></p>` : `<p class="say">“${esc(NW.line.en)}”</p>`}<p class="medit">${esc(L(NW.reflect))}</p>`, bead: "large" }] : []),
         { eyebrow: NW ? { en: "The Gospel story", es: "El relato del Evangelio" } : { en: `Night ${night} of 9`, es: `Noche ${night} de 9` }, title: { en: "No room at the inn", es: "No había lugar en la posada" }, ref: D.ref,
           body: { en: "Joseph went up from Nazareth to Bethlehem with Mary, who was expecting a child. While they were there she gave birth to her firstborn son and laid him in a manger, because there was no room for them in the inn.", es: "José subió de Nazaret a Belén con María, que estaba esperando un hijo. Mientras estaban allí, ella dio a luz a su hijo primogénito y lo acostó en un pesebre, porque no había lugar para ellos en la posada." }, bead: "large" },
         ...D.verses.map((v) => ({ eyebrow: { en: `${OUT[v.who][0]}${v.who === "out" ? ` · ${++no}` : ""}`, es: `${OUT[v.who][1]}${v.who === "out" ? ` · ${no}` : ""}` }, text: { en: v.es, es: v.es }, after: { en: v.en, es: "" }, bead: "small" })),
