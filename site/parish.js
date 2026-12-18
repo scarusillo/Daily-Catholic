@@ -229,6 +229,8 @@
   }
   // fallback when the prebuilt list can't load: ask a public Overpass server directly (same rules as the weekly build)
   async function queryChurches(lat, lon, radiusMi) {
+    // the phone app carries the whole list inside it, so it never sends a location anywhere
+    if (window.Capacitor?.isNativePlatform?.()) throw new Error("no church index in the app");
     const around = `(around:${Math.round(radiusMi * 1609.34)},${lat},${lon})`;
     const names = "^(the |church of |parish of |iglesia |parroquia |mission |basilica |shrine |cathedral )?(st|saint|sts|san |sant|our |nuestra|holy|sacred|immaculate|blessed|christ the king|corpus|most |assumption|resurrection|transfiguration|annunciation|visitation|nativity|presentation|epiphany|precious|divine|infant|queen of|mother of|mary |cathedral|basilica|shrine|national shrine|notre|sagrad|inmaculad|madre|cristo|guadalupe|good shepherd|little flower|mater |regina|stella|ave maria)|catholic|cat[oó]lic|r[.] ?c[.]|rc church";
     const q = `[out:json][timeout:40];(nwr["amenity"="place_of_worship"]["religion"="christian"]["denomination"~"^(${DENOMS})$",i]${around};nwr["amenity"="place_of_worship"]["religion"="christian"][!"denomination"]["name"~"${names}",i]${around};);out center tags;`;

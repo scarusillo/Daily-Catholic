@@ -192,7 +192,10 @@
 
   // the tools under the Rosary's first screen: people to pray for, and an evening reminder
   const toolsOpen = { int: false, rem: false };
-  const canRemind = () => !window.Capacitor?.Plugins?.LocalNotifications && !window.claude?.use && !!window.BPM_TODAY?.downloadIcs;
+  // on the web a repeating calendar event (.ics); in the phone app a local notification every evening (id 800)
+  const notifier = () => window.Capacitor?.Plugins?.LocalNotifications;
+  const ROSARY_ID = 800;
+  const canRemind = () => !!notifier() || (!window.claude?.use && !!window.BPM_TODAY?.downloadIcs);
   function intBody(name) {
     const { on, list } = intentions();
     return `<p class="qmeta">${esc(X("Names stay on this device only. Write them as you say them to God.", "Los nombres se quedan solo en este dispositivo. Escríbelos como se los dices a Dios."))}</p>
@@ -201,7 +204,10 @@
       <label class="intper"><input type="checkbox" id="intper"${on ? " checked" : ""}${list.length ? "" : " disabled"}> ${esc(name === "decade" ? X("Offer this decade for one of them, in turn", "Ofrecer este misterio por uno de ellos, por turno") : X("Offer one decade for each, in turn", "Ofrecer un misterio por cada uno, por turno"))}</label>`;
   }
   function remBody() {
-    const t = store.get("bpm.rosaryRemind", {})?.time || "20:00";
+    const st = store.get("bpm.rosaryRemind", {}) || {}, t = st.time || "20:00";
+    if (notifier()) return `<p class="qmeta">${esc(X("A notification each evening, to pray the Rosary. Your phone keeps it; nothing is sent to us.", "Una notificación cada noche, para rezar el Rosario. La guarda tu teléfono; a nosotros no nos llega nada."))}</p>
+      <div class="findform"><label for="rrtime">${esc(T("reminderTime"))}</label><input id="rrtime" type="time" value="${esc(t)}"><button class="ghost" id="rrset">${esc(st.on ? X("Change the time", "Cambiar la hora") : X("Remind me", "Recordármelo"))}</button>${st.on ? `<button class="ghost" id="rroff">${esc(X("Turn off", "Desactivar"))}</button>` : ""}</div>
+      <p class="qmeta" id="rrmsg" aria-live="polite">${st.on ? esc(X(`Set for ${t} each evening.`, `Programado cada noche a las ${t}.`)) : ""}</p>`;
     return `<p class="qmeta">${esc(X("A calendar event each evening, to pray the Rosary. Your calendar keeps it; nothing is sent to us.", "Un evento en tu calendario cada noche, para rezar el Rosario. Lo guarda tu calendario; a nosotros no nos llega nada."))}</p>
       <div class="findform"><label for="rrtime">${esc(T("reminderTime"))}</label><input id="rrtime" type="time" value="${esc(t)}"><button class="ghost" id="rrset">${esc(T("addToCalendar"))}</button></div>
       <p class="qmeta" id="rrmsg" aria-live="polite"></p>`;
@@ -241,6 +247,34 @@
       store.set("bpm.gratitude", {});
       const past = e.target.closest(".gratpast");
       if (past) past.outerHTML = `<p class="qmeta">${esc(X("Your earlier notes are gone from this device.", "Tus notas anteriores se borraron de este dispositivo."))}</p>`;
+      return;
+    }
+    if (e.target.closest("#rroff")) {
+      store.set("bpm.rosaryRemind", { ...store.get("bpm.rosaryRemind", {}), on: false });
+      notifier()?.cancel({ notifications: [{ id: ROSARY_ID }] }).catch(() => {});
+      const b = e.target.closest(".rtbody"); if (b) b.innerHTML = remBody();
+      const m = $("#rrmsg"); if (m) m.textContent = X("The evening reminder is off.", "El recordatorio de la noche está desactivado.");
+      return;
+    }
+    if (e.target.closest("#rrset") && notifier()) {
+      const time = $("#rrtime")?.value || "20:00", b = e.target.closest(".rtbody"), LN = notifier(), [h, mi] = time.split(":").map(Number);
+      (async () => {
+        let msg;
+        try {
+          const p = await LN.requestPermissions(); if (p?.display && p.display !== "granted") throw new Error("denied");
+          await LN.cancel({ notifications: [{ id: ROSARY_ID }] }).catch(() => {});
+          await LN.schedule({ notifications: [{ id: ROSARY_ID, title: X("Time for the Rosary", "Hora del Rosario"), body: X("Five decades, or just one. We'll count the beads with you.", "Cinco misterios, o solo uno. Contamos las cuentas contigo."),
+            schedule: { on: { hour: h || 0, minute: mi || 0 }, allowWhileIdle: true }, extra: { hash: "rosary" } }] });
+          store.set("bpm.rosaryRemind", { time, on: true });
+          count("rosary/reminder");
+          msg = X(`Set for ${time} each evening.`, `Programado cada noche a las ${time}.`);
+        } catch {
+          store.set("bpm.rosaryRemind", { time, on: false });
+          msg = X("Notifications are turned off for this app in your phone's settings.", "Las notificaciones están desactivadas para esta app en los ajustes de tu teléfono.");
+        }
+        if (b?.isConnected) b.innerHTML = remBody();
+        const m = $("#rrmsg"); if (m) m.textContent = msg;
+      })();
       return;
     }
     if (e.target.closest("#rrset")) {

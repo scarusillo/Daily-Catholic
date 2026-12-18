@@ -358,7 +358,7 @@
         const p = await LN.requestPermissions(); if (p?.display && p.display !== "granted") throw new Error("denied");
         await LN.cancel({ notifications: Array.from({ length: 12 }, (_, i) => ({ id: 900 + i })) }).catch(() => {});
         const now = new Date();
-        const list = days.map((d, i) => ({ id: 900 + i, title: d.title, body: d.body, schedule: { at: new Date(`${d.dk}T${z(h || 0)}:${z(mi || 0)}:00`), allowWhileIdle: true } })).filter((n) => n.schedule.at > now);
+        const list = days.map((d, i) => ({ id: 900 + i, title: d.title, body: d.body, schedule: { at: new Date(`${d.dk}T${z(h || 0)}:${z(mi || 0)}:00`), allowWhileIdle: true }, extra: { hash: "pray" } })).filter((n) => n.schedule.at > now);
         if (list.length) await LN.schedule({ notifications: list });
         return X(`Set: ${list.length} reminders at ${time}.`, `Listo: ${list.length} recordatorios a las ${time}.`);
       } catch { return X("Notifications are turned off for this app in your phone's settings.", "Las notificaciones están desactivadas para esta app en los ajustes de tu teléfono."); }
