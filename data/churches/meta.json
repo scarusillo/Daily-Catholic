@@ -3,231 +3,231 @@
   "AK": {
    "confirmed": 49,
    "count": 54,
-   "fetched": "2026-12-15T04:50:46Z",
-   "mirror": "overpass-api.de",
+   "fetched": "2026-12-21T18:19:25Z",
+   "mirror": "maps.mail.ru",
    "raw": 133
   },
   "AL": {
    "confirmed": 167,
    "count": 372,
-   "fetched": "2026-12-15T02:03:53Z",
-   "mirror": "overpass-api.de",
+   "fetched": "2026-12-21T15:53:24Z",
+   "mirror": "maps.mail.ru",
    "raw": 7458
   },
   "AR": {
    "confirmed": 131,
    "count": 254,
-   "fetched": "2026-12-15T02:10:31Z",
-   "mirror": "overpass-api.de",
-   "raw": 3581
+   "fetched": "2026-12-21T16:10:33Z",
+   "mirror": "maps.mail.ru",
+   "raw": 3583
   },
   "AS": {
    "confirmed": 1,
    "count": 1,
-   "fetched": "2026-12-15T04:40:36Z",
+   "fetched": "2026-12-21T18:00:09Z",
    "mirror": "overpass-api.de",
    "raw": 2
   },
   "AZ": {
    "confirmed": 191,
    "count": 220,
-   "fetched": "2026-12-15T02:06:39Z",
-   "mirror": "maps.mail.ru",
-   "raw": 937
+   "fetched": "2026-12-21T15:59:50Z",
+   "mirror": "overpass-api.de",
+   "raw": 936
   },
   "CA": {
    "confirmed": 1113,
    "count": 1323,
-   "fetched": "2026-12-15T04:48:58Z",
-   "mirror": "overpass-api.de",
-   "raw": 6443
+   "fetched": "2026-12-21T18:18:13Z",
+   "mirror": "maps.mail.ru",
+   "raw": 6442
   },
   "CO": {
    "confirmed": 285,
    "count": 305,
-   "fetched": "2026-12-15T02:16:34Z",
-   "mirror": "overpass-api.de",
-   "raw": 1078
+   "fetched": "2026-12-21T16:12:00Z",
+   "mirror": "maps.mail.ru",
+   "raw": 1079
   },
   "CT": {
    "confirmed": 257,
    "count": 383,
-   "fetched": "2026-12-15T02:18:10Z",
+   "fetched": "2026-12-21T16:18:14Z",
    "mirror": "overpass-api.de",
-   "raw": 830
+   "raw": 831
   },
   "DC": {
    "confirmed": 47,
    "count": 53,
-   "fetched": "2026-12-15T02:24:29Z",
-   "mirror": "overpass-api.de",
-   "raw": 205
+   "fetched": "2026-12-21T16:21:49Z",
+   "mirror": "maps.mail.ru",
+   "raw": 203
   },
   "DE": {
    "confirmed": 23,
    "count": 26,
-   "fetched": "2026-12-15T02:23:37Z",
-   "mirror": "overpass-api.de",
+   "fetched": "2026-12-21T16:19:21Z",
+   "mirror": "maps.mail.ru",
    "raw": 120
   },
   "FL": {
-   "confirmed": 432,
-   "count": 619,
-   "fetched": "2026-12-07T20:16:39Z",
+   "confirmed": 437,
+   "count": 621,
+   "fetched": "2026-12-21T15:42:54Z",
    "mirror": "maps.mail.ru",
-   "raw": 5396
+   "raw": 5353
   },
   "GA": {
    "confirmed": 165,
    "count": 366,
-   "fetched": "2026-12-15T02:39:28Z",
+   "fetched": "2026-12-21T16:23:31Z",
    "mirror": "overpass-api.de",
    "raw": 8842
   },
   "GU": {
    "confirmed": 12,
    "count": 18,
-   "fetched": "2026-12-15T04:37:39Z",
+   "fetched": "2026-12-21T17:57:06Z",
    "mirror": "overpass-api.de",
    "raw": 32
   },
   "HI": {
    "confirmed": 37,
    "count": 47,
-   "fetched": "2026-12-15T02:40:45Z",
-   "mirror": "overpass-api.de",
-   "raw": 169
+   "fetched": "2026-12-21T16:25:01Z",
+   "mirror": "maps.mail.ru",
+   "raw": 168
   },
   "IA": {
    "confirmed": 387,
    "count": 583,
-   "fetched": "2026-12-15T02:45:13Z",
+   "fetched": "2026-12-21T16:39:17Z",
    "mirror": "overpass-api.de",
    "raw": 2700
   },
   "ID": {
    "confirmed": 67,
    "count": 71,
-   "fetched": "2026-12-15T02:42:09Z",
+   "fetched": "2026-12-21T16:26:58Z",
    "mirror": "overpass-api.de",
    "raw": 390
   },
   "IL": {
    "confirmed": 873,
    "count": 1119,
-   "fetched": "2026-12-15T04:45:09Z",
+   "fetched": "2026-12-21T18:10:03Z",
    "mirror": "overpass-api.de",
-   "raw": 4960
+   "raw": 4961
   },
   "IN": {
    "confirmed": 252,
-   "count": 416,
-   "fetched": "2026-12-15T02:43:38Z",
+   "count": 417,
+   "fetched": "2026-12-21T16:37:41Z",
    "mirror": "overpass-api.de",
-   "raw": 3418
+   "raw": 3417
   },
   "KS": {
    "confirmed": 178,
-   "count": 244,
-   "fetched": "2026-12-15T04:46:46Z",
+   "count": 243,
+   "fetched": "2026-12-21T18:11:44Z",
    "mirror": "overpass-api.de",
-   "raw": 1354
+   "raw": 1356
   },
   "KY": {
    "confirmed": 309,
    "count": 353,
-   "fetched": "2026-12-15T02:46:49Z",
-   "mirror": "overpass-api.de",
+   "fetched": "2026-12-21T16:41:02Z",
+   "mirror": "maps.mail.ru",
    "raw": 4331
   },
   "LA": {
    "confirmed": 521,
    "count": 802,
-   "fetched": "2026-12-15T02:48:21Z",
+   "fetched": "2026-12-21T16:44:35Z",
    "mirror": "overpass-api.de",
-   "raw": 3360
+   "raw": 3361
   },
   "MA": {
-   "confirmed": 254,
+   "confirmed": 255,
    "count": 491,
-   "fetched": "2026-12-15T02:55:50Z",
+   "fetched": "2026-12-21T16:51:12Z",
    "mirror": "overpass-api.de",
-   "raw": 1495
+   "raw": 1494
   },
   "MD": {
    "confirmed": 279,
    "count": 441,
-   "fetched": "2026-12-15T02:52:47Z",
-   "mirror": "overpass-api.de",
+   "fetched": "2026-12-21T16:47:44Z",
+   "mirror": "maps.mail.ru",
    "raw": 2147
   },
   "ME": {
    "confirmed": 124,
    "count": 159,
-   "fetched": "2026-12-15T02:49:40Z",
+   "fetched": "2026-12-21T16:46:02Z",
    "mirror": "overpass-api.de",
    "raw": 652
   },
   "MI": {
    "confirmed": 478,
    "count": 739,
-   "fetched": "2026-12-15T02:57:06Z",
-   "mirror": "maps.mail.ru",
+   "fetched": "2026-12-21T16:52:46Z",
+   "mirror": "overpass-api.de",
    "raw": 3980
   },
   "MN": {
    "confirmed": 317,
    "count": 365,
-   "fetched": "2026-12-15T02:58:40Z",
-   "mirror": "overpass-api.de",
-   "raw": 1011
+   "fetched": "2026-12-21T16:56:14Z",
+   "mirror": "maps.mail.ru",
+   "raw": 1012
   },
   "MO": {
    "confirmed": 301,
    "count": 437,
-   "fetched": "2026-12-15T03:00:02Z",
+   "fetched": "2026-12-21T16:57:48Z",
    "mirror": "overpass-api.de",
-   "raw": 4270
+   "raw": 4271
   },
   "MP": {
    "confirmed": 3,
    "count": 3,
-   "fetched": "2026-12-15T04:41:54Z",
+   "fetched": "2026-12-21T18:02:58Z",
    "mirror": "maps.mail.ru",
    "raw": 5
   },
   "MS": {
    "confirmed": 140,
    "count": 408,
-   "fetched": "2026-12-15T04:52:35Z",
-   "mirror": "overpass-api.de",
-   "raw": 5727
+   "fetched": "2026-12-21T18:22:56Z",
+   "mirror": "maps.mail.ru",
+   "raw": 5730
   },
   "MT": {
    "confirmed": 187,
    "count": 221,
-   "fetched": "2026-12-15T03:01:47Z",
+   "fetched": "2026-12-21T16:59:23Z",
    "mirror": "overpass-api.de",
    "raw": 875
   },
   "NC": {
    "confirmed": 117,
-   "count": 476,
-   "fetched": "2026-12-15T03:13:58Z",
+   "count": 477,
+   "fetched": "2026-12-21T17:22:24Z",
    "mirror": "maps.mail.ru",
-   "raw": 8556
+   "raw": 8559
   },
   "ND": {
    "confirmed": 48,
    "count": 127,
-   "fetched": "2026-12-15T03:16:55Z",
-   "mirror": "maps.mail.ru",
+   "fetched": "2026-12-21T17:24:03Z",
+   "mirror": "overpass-api.de",
    "raw": 535
   },
   "NE": {
    "confirmed": 291,
    "count": 438,
-   "fetched": "2026-12-15T03:04:50Z",
+   "fetched": "2026-12-21T17:01:01Z",
    "mirror": "maps.mail.ru",
    "raw": 1488
   },
@@ -239,157 +239,157 @@
    "raw": 479
   },
   "NJ": {
-   "confirmed": 419,
-   "count": 699,
-   "fetched": "2026-12-15T03:09:55Z",
-   "mirror": "overpass.private.coffee",
-   "raw": 2112
+   "confirmed": 426,
+   "count": 704,
+   "fetched": "2026-12-21T17:14:06Z",
+   "mirror": "overpass-api.de",
+   "raw": 2117
   },
   "NM": {
-   "confirmed": 264,
-   "count": 392,
-   "fetched": "2026-12-15T03:11:09Z",
-   "mirror": "overpass.private.coffee",
-   "raw": 925
+   "confirmed": 280,
+   "count": 402,
+   "fetched": "2026-12-21T17:20:39Z",
+   "mirror": "overpass-api.de",
+   "raw": 930
   },
   "NV": {
    "confirmed": 52,
    "count": 53,
-   "fetched": "2026-12-15T02:02:18Z",
-   "mirror": "maps.mail.ru",
+   "fetched": "2026-12-21T15:49:44Z",
+   "mirror": "overpass-api.de",
    "raw": 301
   },
   "NY": {
-   "confirmed": 1257,
+   "confirmed": 1259,
    "count": 1680,
-   "fetched": "2026-12-15T04:43:31Z",
-   "mirror": "maps.mail.ru",
-   "raw": 4473
+   "fetched": "2026-12-21T18:06:22Z",
+   "mirror": "overpass-api.de",
+   "raw": 4475
   },
   "OH": {
    "confirmed": 745,
    "count": 948,
-   "fetched": "2026-12-15T03:18:15Z",
-   "mirror": "maps.mail.ru",
-   "raw": 5767
+   "fetched": "2026-12-21T17:25:41Z",
+   "mirror": "overpass-api.de",
+   "raw": 5764
   },
   "OK": {
    "confirmed": 134,
    "count": 170,
-   "fetched": "2026-12-15T03:19:55Z",
-   "mirror": "maps.mail.ru",
-   "raw": 2751
+   "fetched": "2026-12-21T17:28:54Z",
+   "mirror": "overpass-api.de",
+   "raw": 2753
   },
   "OR": {
    "confirmed": 204,
    "count": 214,
-   "fetched": "2026-12-15T03:21:40Z",
-   "mirror": "maps.mail.ru",
-   "raw": 1066
+   "fetched": "2026-12-21T17:30:32Z",
+   "mirror": "overpass-api.de",
+   "raw": 1065
   },
   "PA": {
    "confirmed": 848,
    "count": 1344,
-   "fetched": "2026-12-15T03:28:17Z",
+   "fetched": "2026-12-21T17:31:50Z",
    "mirror": "maps.mail.ru",
-   "raw": 5482
+   "raw": 5481
   },
   "PR": {
    "confirmed": 136,
    "count": 220,
-   "fetched": "2026-12-15T04:31:51Z",
+   "fetched": "2026-12-21T17:55:25Z",
    "mirror": "overpass-api.de",
    "raw": 492
   },
   "RI": {
    "confirmed": 116,
    "count": 156,
-   "fetched": "2026-12-07T21:50:03Z",
+   "fetched": "2026-12-21T15:44:34Z",
    "mirror": "overpass-api.de",
    "raw": 323
   },
   "SC": {
    "confirmed": 83,
    "count": 424,
-   "fetched": "2026-12-15T03:40:42Z",
-   "mirror": "maps.mail.ru",
-   "raw": 4579
+   "fetched": "2026-12-21T17:33:41Z",
+   "mirror": "overpass-api.de",
+   "raw": 4581
   },
   "SD": {
    "confirmed": 106,
    "count": 208,
-   "fetched": "2026-12-15T03:44:29Z",
-   "mirror": "maps.mail.ru",
+   "fetched": "2026-12-21T17:39:07Z",
+   "mirror": "overpass-api.de",
    "raw": 658
   },
   "TN": {
    "confirmed": 123,
    "count": 231,
-   "fetched": "2026-12-15T03:50:47Z",
+   "fetched": "2026-12-21T17:40:38Z",
    "mirror": "maps.mail.ru",
    "raw": 6615
   },
   "TX": {
-   "confirmed": 1080,
-   "count": 1367,
-   "fetched": "2026-12-15T03:56:13Z",
-   "mirror": "maps.mail.ru",
-   "raw": 8432
+   "confirmed": 1084,
+   "count": 1371,
+   "fetched": "2026-12-21T17:42:49Z",
+   "mirror": "overpass-api.de",
+   "raw": 8443
   },
   "UT": {
    "confirmed": 69,
    "count": 71,
-   "fetched": "2026-12-15T03:57:36Z",
+   "fetched": "2026-12-21T17:44:05Z",
    "mirror": "maps.mail.ru",
    "raw": 243
   },
   "VA": {
    "confirmed": 193,
    "count": 429,
-   "fetched": "2026-12-15T04:10:06Z",
-   "mirror": "maps.mail.ru",
-   "raw": 5819
+   "fetched": "2026-12-21T17:46:12Z",
+   "mirror": "overpass-api.de",
+   "raw": 5820
   },
   "VI": {
    "confirmed": 5,
    "count": 10,
-   "fetched": "2026-12-15T04:38:59Z",
+   "fetched": "2026-12-21T17:58:35Z",
    "mirror": "overpass-api.de",
    "raw": 26
   },
   "VT": {
-   "confirmed": 68,
-   "count": 97,
-   "fetched": "2026-12-07T22:05:34Z",
-   "mirror": "maps.mail.ru",
+   "confirmed": 69,
+   "count": 98,
+   "fetched": "2026-12-21T15:46:02Z",
+   "mirror": "overpass-api.de",
    "raw": 363
   },
   "WA": {
    "confirmed": 206,
    "count": 254,
-   "fetched": "2026-12-15T04:15:29Z",
+   "fetched": "2026-12-21T17:47:43Z",
    "mirror": "maps.mail.ru",
    "raw": 1896
   },
   "WI": {
    "confirmed": 549,
    "count": 579,
-   "fetched": "2026-12-15T04:28:31Z",
+   "fetched": "2026-12-21T17:50:45Z",
    "mirror": "overpass-api.de",
-   "raw": 1134
+   "raw": 1133
   },
   "WV": {
    "confirmed": 126,
    "count": 166,
-   "fetched": "2026-12-15T04:21:28Z",
+   "fetched": "2026-12-21T17:48:58Z",
    "mirror": "maps.mail.ru",
-   "raw": 3193
+   "raw": 3192
   },
   "WY": {
    "confirmed": 64,
    "count": 71,
-   "fetched": "2026-12-15T04:30:16Z",
-   "mirror": "overpass-api.de",
+   "fetched": "2026-12-21T17:52:06Z",
+   "mirror": "maps.mail.ru",
    "raw": 165
   }
  }

@@ -1,358 +1,348 @@
+FL:
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 5353 elements in 73s
+  FL: 621 churches (437 confirmed) from 5353 elements
+RI:
+    overpass-api.de: 323 elements in 80s
+  RI: 156 churches (116 confirmed) from 323 elements
+VT:
+    overpass-api.de: 363 elements in 68s
+  VT: 98 churches (69 confirmed) from 363 elements
 NV:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: 301 elements in 77s
+    maps.mail.ru: failed after 26s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 301 elements in 85s
   NV: 53 churches (52 confirmed) from 301 elements
 AL:
-    overpass-api.de: 7458 elements in 75s
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 43s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 7458 elements in 55s
   AL: 372 churches (167 confirmed) from 7458 elements
 AZ:
-    overpass-api.de: failed after 58s (HTTP Error 504: Gateway Timeout)
-    maps.mail.ru: 937 elements in 78s
-  AZ: 220 churches (191 confirmed) from 937 elements
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 43s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 936 elements in 80s
+  AZ: 220 churches (191 confirmed) from 936 elements
 AR:
     overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: failed after 45s (HTTP Error 504: Gateway Timeout)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
     overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 3581 elements in 76s
-  AR: 254 churches (131 confirmed) from 3581 elements
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 41s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 3583 elements in 56s
+  AR: 254 churches (131 confirmed) from 3583 elements
 CO:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: failed after 22s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    maps.mail.ru: 1079 elements in 55s
+  CO: 305 churches (285 confirmed) from 1079 elements
+CT:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
     maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
     overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 1078 elements in 77s
-  CO: 305 churches (285 confirmed) from 1078 elements
-CT:
-    overpass-api.de: 830 elements in 75s
-  CT: 383 churches (257 confirmed) from 830 elements
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 29s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 831 elements in 82s
+  CT: 383 churches (257 confirmed) from 831 elements
 DE:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 120 elements in 63s
+    maps.mail.ru: 120 elements in 36s
   DE: 26 churches (23 confirmed) from 120 elements
 DC:
-    overpass-api.de: 205 elements in 32s
-  DC: 53 churches (47 confirmed) from 205 elements
-FL:
-    overpass-api.de: failed after 700s (The read operation timed out)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: 2667 elements in 78s
-  FL: REJECTED, 293 churches vs at least 526 expected (previously 619); keeping the previous data
-GA:
-    overpass-api.de: 8842 elements in 79s
-  GA: 366 churches (165 confirmed) from 8842 elements
-HI:
-    overpass-api.de: 169 elements in 58s
-  HI: 47 churches (37 confirmed) from 169 elements
-ID:
-    overpass-api.de: 390 elements in 64s
-  ID: 71 churches (67 confirmed) from 390 elements
-IN:
-    overpass-api.de: 3418 elements in 69s
-  IN: 416 churches (252 confirmed) from 3418 elements
-IA:
-    overpass-api.de: 2700 elements in 75s
-  IA: 583 churches (387 confirmed) from 2700 elements
-KY:
-    overpass-api.de: 4331 elements in 76s
-  KY: 353 churches (309 confirmed) from 4331 elements
-LA:
-    overpass-api.de: 3360 elements in 72s
-  LA: 802 churches (521 confirmed) from 3360 elements
-ME:
-    overpass-api.de: 652 elements in 59s
-  ME: 159 churches (124 confirmed) from 652 elements
-MD:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
     maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
     overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 2147 elements in 74s
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 203 elements in 25s
+  DC: 53 churches (47 confirmed) from 203 elements
+GA:
+    overpass-api.de: 8842 elements in 83s
+  GA: 366 churches (165 confirmed) from 8842 elements
+HI:
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 168 elements in 59s
+  HI: 47 churches (37 confirmed) from 168 elements
+ID:
+    overpass-api.de: 390 elements in 97s
+  ID: 71 churches (67 confirmed) from 390 elements
+IN:
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 24s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 3417 elements in 84s
+  IN: 417 churches (252 confirmed) from 3417 elements
+IA:
+    overpass-api.de: 2700 elements in 76s
+  IA: 583 churches (387 confirmed) from 2700 elements
+KY:
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 4331 elements in 74s
+  KY: 353 churches (309 confirmed) from 4331 elements
+LA:
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 3361 elements in 101s
+  LA: 802 churches (521 confirmed) from 3361 elements
+ME:
+    overpass-api.de: 652 elements in 67s
+  ME: 159 churches (124 confirmed) from 652 elements
+MD:
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 2147 elements in 71s
   MD: 441 churches (279 confirmed) from 2147 elements
 MA:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
     maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
     overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 1495 elements in 71s
-  MA: 491 churches (254 confirmed) from 1495 elements
+    overpass-api.de: 1494 elements in 95s
+  MA: 491 churches (255 confirmed) from 1494 elements
 MI:
-    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: 3980 elements in 45s
+    overpass-api.de: 3980 elements in 74s
   MI: 739 churches (478 confirmed) from 3980 elements
 MN:
-    overpass-api.de: 1011 elements in 74s
-  MN: 365 churches (317 confirmed) from 1011 elements
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 1012 elements in 85s
+  MN: 365 churches (317 confirmed) from 1012 elements
 MO:
-    overpass-api.de: 4270 elements in 62s
-  MO: 437 churches (301 confirmed) from 4270 elements
+    overpass-api.de: 4271 elements in 74s
+  MO: 437 churches (301 confirmed) from 4271 elements
 MT:
-    overpass-api.de: 875 elements in 85s
+    overpass-api.de: 875 elements in 75s
   MT: 221 churches (187 confirmed) from 875 elements
 NE:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 2s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 1488 elements in 60s
+    maps.mail.ru: 1488 elements in 67s
   NE: 438 churches (291 confirmed) from 1488 elements
 NH:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 479 elements in 40s
-  NH: 126 churches (92 confirmed) from 479 elements
-NJ:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 39s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: 2112 elements in 63s
-  NJ: 699 churches (419 confirmed) from 2112 elements
-NM:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
     maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: 925 elements in 31s
-  NM: 392 churches (264 confirmed) from 925 elements
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 40s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+  NH: FAILED (all mirrors failed: Expecting value: line 1 column 1 (char 0)); keeping the previous data
+NJ:
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 2117 elements in 83s
+  NJ: 704 churches (426 confirmed) from 2117 elements
+NM:
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 39s (HTTP Error 504: Gateway Timeout)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 930 elements in 90s
+  NM: 402 churches (280 confirmed) from 930 elements
 NC:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 8556 elements in 47s
-  NC: 476 churches (117 confirmed) from 8556 elements
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 8559 elements in 74s
+  NC: 477 churches (117 confirmed) from 8559 elements
 ND:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 535 elements in 54s
+    overpass-api.de: 535 elements in 79s
   ND: 127 churches (48 confirmed) from 535 elements
 OH:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 5767 elements in 49s
-  OH: 948 churches (745 confirmed) from 5767 elements
+    overpass-api.de: 5764 elements in 78s
+  OH: 948 churches (745 confirmed) from 5764 elements
 OK:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 2751 elements in 70s
-  OK: 170 churches (134 confirmed) from 2751 elements
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 2753 elements in 81s
+  OK: 170 churches (134 confirmed) from 2753 elements
 OR:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 1066 elements in 74s
-  OR: 214 churches (204 confirmed) from 1066 elements
+    overpass-api.de: 1065 elements in 78s
+  OR: 214 churches (204 confirmed) from 1065 elements
 PA:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 44s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 38s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 5482 elements in 43s
-  PA: 1344 churches (848 confirmed) from 5482 elements
-RI:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 23s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 38s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 38s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-  RI: FAILED (all mirrors failed: Expecting value: line 1 column 1 (char 0)); keeping the previous data
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 5481 elements in 47s
+  PA: 1344 churches (848 confirmed) from 5481 elements
 SC:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 4579 elements in 70s
-  SC: 424 churches (83 confirmed) from 4579 elements
+    overpass-api.de: 4581 elements in 92s
+  SC: 424 churches (83 confirmed) from 4581 elements
 SD:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 38s (HTTP Error 504: Gateway Timeout)
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
     overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 658 elements in 68s
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 658 elements in 60s
   SD: 208 churches (106 confirmed) from 658 elements
 TN:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 39s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 6615 elements in 66s
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 6615 elements in 60s
   TN: 231 churches (123 confirmed) from 6615 elements
 TX:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 8432 elements in 52s
-  TX: 1367 churches (1080 confirmed) from 8432 elements
+    overpass-api.de: 8443 elements in 111s
+  TX: 1371 churches (1084 confirmed) from 8443 elements
 UT:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 243 elements in 52s
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 243 elements in 46s
   UT: 71 churches (69 confirmed) from 243 elements
-VT:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 43s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 43s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 29s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-  VT: FAILED (all mirrors failed: Expecting value: line 1 column 1 (char 0)); keeping the previous data
 VA:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 5819 elements in 60s
-  VA: 429 churches (193 confirmed) from 5819 elements
+    overpass-api.de: 5820 elements in 107s
+  VA: 429 churches (193 confirmed) from 5820 elements
 WA:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 1896 elements in 48s
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 1896 elements in 61s
   WA: 254 churches (206 confirmed) from 1896 elements
 WV:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 26s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: 3193 elements in 60s
-  WV: 166 churches (126 confirmed) from 3193 elements
+    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 3192 elements in 44s
+  WV: 166 churches (126 confirmed) from 3192 elements
 WI:
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 41s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 0s (<urlopen error [Errno 101] Network is unreachable>)
-    maps.mail.ru: failed after 39s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 1134 elements in 81s
-  WI: 579 churches (549 confirmed) from 1134 elements
+    overpass-api.de: 1133 elements in 88s
+  WI: 579 churches (549 confirmed) from 1133 elements
 WY:
-    overpass-api.de: 165 elements in 85s
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 165 elements in 50s
   WY: 71 churches (64 confirmed) from 165 elements
 PR:
-    overpass-api.de: 492 elements in 74s
-  PR: 220 churches (136 confirmed) from 492 elements
-GU:
-    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: failed after 25s (HTTP Error 504: Gateway Timeout)
-    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
     maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
     overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
-    overpass-api.de: 32 elements in 60s
+    overpass-api.de: 492 elements in 87s
+  PR: 220 churches (136 confirmed) from 492 elements
+GU:
+    overpass-api.de: 32 elements in 81s
   GU: 18 churches (12 confirmed) from 32 elements
 VI:
-    overpass-api.de: 26 elements in 60s
+    overpass-api.de: 26 elements in 69s
   VI: 10 churches (5 confirmed) from 26 elements
 AS:
-    overpass-api.de: 2 elements in 77s
+    overpass-api.de: 2 elements in 74s
   AS: 1 churches (1 confirmed) from 2 elements
 MP:
     overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: 5 elements in 47s
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 5 elements in 46s
   MP: 3 churches (3 confirmed) from 5 elements
 NY:
-    overpass-api.de: failed after 1s (HTTP Error 502: Bad Gateway)
-    maps.mail.ru: 4473 elements in 66s
-  NY: 1680 churches (1257 confirmed) from 4473 elements
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 4475 elements in 92s
+  NY: 1680 churches (1259 confirmed) from 4475 elements
 IL:
-    overpass-api.de: 4960 elements in 78s
-  IL: 1119 churches (873 confirmed) from 4960 elements
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 1s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 1s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: 4961 elements in 109s
+  IL: 1119 churches (873 confirmed) from 4961 elements
 KS:
-    overpass-api.de: 1354 elements in 78s
-  KS: 244 churches (178 confirmed) from 1354 elements
+    overpass-api.de: 1356 elements in 80s
+  KS: 243 churches (178 confirmed) from 1356 elements
 CA:
-    overpass-api.de: 6443 elements in 111s
-  CA: 1323 churches (1113 confirmed) from 6443 elements
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: failed after 2s (HTTP Error 504: Gateway Time-out)
+    overpass.private.coffee: failed after 0s (Expecting value: line 1 column 1 (char 0))
+    overpass-api.de: failed after 194s (HTTP Error 504: Gateway Timeout)
+    maps.mail.ru: 6442 elements in 72s
+  CA: 1323 churches (1113 confirmed) from 6442 elements
 AK:
-    overpass-api.de: 133 elements in 88s
+    overpass-api.de: failed after 0s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 133 elements in 42s
   AK: 54 churches (49 confirmed) from 133 elements
 MS:
-    overpass-api.de: 5727 elements in 89s
-  MS: 408 churches (140 confirmed) from 5727 elements
-refreshed 53: NV AL AZ AR CO CT DE DC GA HI ID IN IA KY LA ME MD MA MI MN MO MT NE NH NJ NM NC ND OH OK OR PA SC SD TN TX UT VA WA WV WI WY PR GU VI AS MP NY IL KS CA AK MS
-REJECTED / FAILED 3: FL RI VT
-wikidata: 256 linked items checked, 101 Catholic, 16 another church
-wikidata: 101 confirmed, 16 left out
-21827 churches (15076 confirmed) in 893 tiles
-NY    1680 total   1257 confirmed  2026-12-15T04:43:31Z  via maps.mail.ru
-TX    1367 total   1080 confirmed  2026-12-15T03:56:13Z  via maps.mail.ru
-PA    1344 total    848 confirmed  2026-12-15T03:28:17Z  via maps.mail.ru
-CA    1323 total   1113 confirmed  2026-12-15T04:48:58Z  via overpass-api.de
-IL    1119 total    873 confirmed  2026-12-15T04:45:09Z  via overpass-api.de
-OH     948 total    745 confirmed  2026-12-15T03:18:15Z  via maps.mail.ru
-LA     802 total    521 confirmed  2026-12-15T02:48:21Z  via overpass-api.de
-MI     739 total    478 confirmed  2026-12-15T02:57:06Z  via maps.mail.ru
-NJ     699 total    419 confirmed  2026-12-15T03:09:55Z  via overpass.private.coffee
-FL     619 total    432 confirmed  2026-12-07T20:16:39Z  via maps.mail.ru
-IA     583 total    387 confirmed  2026-12-15T02:45:13Z  via overpass-api.de
-WI     579 total    549 confirmed  2026-12-15T04:28:31Z  via overpass-api.de
-MA     491 total    254 confirmed  2026-12-15T02:55:50Z  via overpass-api.de
-NC     476 total    117 confirmed  2026-12-15T03:13:58Z  via maps.mail.ru
-MD     441 total    279 confirmed  2026-12-15T02:52:47Z  via overpass-api.de
-NE     438 total    291 confirmed  2026-12-15T03:04:50Z  via maps.mail.ru
-MO     437 total    301 confirmed  2026-12-15T03:00:02Z  via overpass-api.de
-VA     429 total    193 confirmed  2026-12-15T04:10:06Z  via maps.mail.ru
-SC     424 total     83 confirmed  2026-12-15T03:40:42Z  via maps.mail.ru
-IN     416 total    252 confirmed  2026-12-15T02:43:38Z  via overpass-api.de
-MS     408 total    140 confirmed  2026-12-15T04:52:35Z  via overpass-api.de
-NM     392 total    264 confirmed  2026-12-15T03:11:09Z  via overpass.private.coffee
-CT     383 total    257 confirmed  2026-12-15T02:18:10Z  via overpass-api.de
-AL     372 total    167 confirmed  2026-12-15T02:03:53Z  via overpass-api.de
-GA     366 total    165 confirmed  2026-12-15T02:39:28Z  via overpass-api.de
-MN     365 total    317 confirmed  2026-12-15T02:58:40Z  via overpass-api.de
-KY     353 total    309 confirmed  2026-12-15T02:46:49Z  via overpass-api.de
-CO     305 total    285 confirmed  2026-12-15T02:16:34Z  via overpass-api.de
-AR     254 total    131 confirmed  2026-12-15T02:10:31Z  via overpass-api.de
-WA     254 total    206 confirmed  2026-12-15T04:15:29Z  via maps.mail.ru
-KS     244 total    178 confirmed  2026-12-15T04:46:46Z  via overpass-api.de
-TN     231 total    123 confirmed  2026-12-15T03:50:47Z  via maps.mail.ru
-MT     221 total    187 confirmed  2026-12-15T03:01:47Z  via overpass-api.de
-AZ     220 total    191 confirmed  2026-12-15T02:06:39Z  via maps.mail.ru
-PR     220 total    136 confirmed  2026-12-15T04:31:51Z  via overpass-api.de
-OR     214 total    204 confirmed  2026-12-15T03:21:40Z  via maps.mail.ru
-SD     208 total    106 confirmed  2026-12-15T03:44:29Z  via maps.mail.ru
-OK     170 total    134 confirmed  2026-12-15T03:19:55Z  via maps.mail.ru
-WV     166 total    126 confirmed  2026-12-15T04:21:28Z  via maps.mail.ru
-ME     159 total    124 confirmed  2026-12-15T02:49:40Z  via overpass-api.de
-RI     156 total    116 confirmed  2026-12-07T21:50:03Z  via overpass-api.de
-ND     127 total     48 confirmed  2026-12-15T03:16:55Z  via maps.mail.ru
+    overpass-api.de: failed after 134s (HTTP Error 502: Bad Gateway)
+    maps.mail.ru: 5730 elements in 47s
+  MS: 408 churches (140 confirmed) from 5730 elements
+refreshed 55: FL RI VT NV AL AZ AR CO CT DE DC GA HI ID IN IA KY LA ME MD MA MI MN MO MT NE NJ NM NC ND OH OK OR PA SC SD TN TX UT VA WA WV WI WY PR GU VI AS MP NY IL KS CA AK MS
+REJECTED / FAILED 1: NH
+wikidata: 254 linked items checked, 101 Catholic, 15 another church
+wikidata: 101 confirmed, 15 left out
+21851 churches (15112 confirmed) in 893 tiles
+NY    1680 total   1259 confirmed  2026-12-21T18:06:22Z  via overpass-api.de
+TX    1371 total   1084 confirmed  2026-12-21T17:42:49Z  via overpass-api.de
+PA    1344 total    848 confirmed  2026-12-21T17:31:50Z  via maps.mail.ru
+CA    1323 total   1113 confirmed  2026-12-21T18:18:13Z  via maps.mail.ru
+IL    1119 total    873 confirmed  2026-12-21T18:10:03Z  via overpass-api.de
+OH     948 total    745 confirmed  2026-12-21T17:25:41Z  via overpass-api.de
+LA     802 total    521 confirmed  2026-12-21T16:44:35Z  via overpass-api.de
+MI     739 total    478 confirmed  2026-12-21T16:52:46Z  via overpass-api.de
+NJ     704 total    426 confirmed  2026-12-21T17:14:06Z  via overpass-api.de
+FL     621 total    437 confirmed  2026-12-21T15:42:54Z  via maps.mail.ru
+IA     583 total    387 confirmed  2026-12-21T16:39:17Z  via overpass-api.de
+WI     579 total    549 confirmed  2026-12-21T17:50:45Z  via overpass-api.de
+MA     491 total    255 confirmed  2026-12-21T16:51:12Z  via overpass-api.de
+NC     477 total    117 confirmed  2026-12-21T17:22:24Z  via maps.mail.ru
+MD     441 total    279 confirmed  2026-12-21T16:47:44Z  via maps.mail.ru
+NE     438 total    291 confirmed  2026-12-21T17:01:01Z  via maps.mail.ru
+MO     437 total    301 confirmed  2026-12-21T16:57:48Z  via overpass-api.de
+VA     429 total    193 confirmed  2026-12-21T17:46:12Z  via overpass-api.de
+SC     424 total     83 confirmed  2026-12-21T17:33:41Z  via overpass-api.de
+IN     417 total    252 confirmed  2026-12-21T16:37:41Z  via overpass-api.de
+MS     408 total    140 confirmed  2026-12-21T18:22:56Z  via maps.mail.ru
+NM     402 total    280 confirmed  2026-12-21T17:20:39Z  via overpass-api.de
+CT     383 total    257 confirmed  2026-12-21T16:18:14Z  via overpass-api.de
+AL     372 total    167 confirmed  2026-12-21T15:53:24Z  via maps.mail.ru
+GA     366 total    165 confirmed  2026-12-21T16:23:31Z  via overpass-api.de
+MN     365 total    317 confirmed  2026-12-21T16:56:14Z  via maps.mail.ru
+KY     353 total    309 confirmed  2026-12-21T16:41:02Z  via maps.mail.ru
+CO     305 total    285 confirmed  2026-12-21T16:12:00Z  via maps.mail.ru
+AR     254 total    131 confirmed  2026-12-21T16:10:33Z  via maps.mail.ru
+WA     254 total    206 confirmed  2026-12-21T17:47:43Z  via maps.mail.ru
+KS     243 total    178 confirmed  2026-12-21T18:11:44Z  via overpass-api.de
+TN     231 total    123 confirmed  2026-12-21T17:40:38Z  via maps.mail.ru
+MT     221 total    187 confirmed  2026-12-21T16:59:23Z  via overpass-api.de
+AZ     220 total    191 confirmed  2026-12-21T15:59:50Z  via overpass-api.de
+PR     220 total    136 confirmed  2026-12-21T17:55:25Z  via overpass-api.de
+OR     214 total    204 confirmed  2026-12-21T17:30:32Z  via overpass-api.de
+SD     208 total    106 confirmed  2026-12-21T17:39:07Z  via overpass-api.de
+OK     170 total    134 confirmed  2026-12-21T17:28:54Z  via overpass-api.de
+WV     166 total    126 confirmed  2026-12-21T17:48:58Z  via maps.mail.ru
+ME     159 total    124 confirmed  2026-12-21T16:46:02Z  via overpass-api.de
+RI     156 total    116 confirmed  2026-12-21T15:44:34Z  via overpass-api.de
+ND     127 total     48 confirmed  2026-12-21T17:24:03Z  via overpass-api.de
 NH     126 total     92 confirmed  2026-12-15T03:06:01Z  via maps.mail.ru
-VT      97 total     68 confirmed  2026-12-07T22:05:34Z  via maps.mail.ru
-ID      71 total     67 confirmed  2026-12-15T02:42:09Z  via overpass-api.de
-UT      71 total     69 confirmed  2026-12-15T03:57:36Z  via maps.mail.ru
-WY      71 total     64 confirmed  2026-12-15T04:30:16Z  via overpass-api.de
-AK      54 total     49 confirmed  2026-12-15T04:50:46Z  via overpass-api.de
-DC      53 total     47 confirmed  2026-12-15T02:24:29Z  via overpass-api.de
-NV      53 total     52 confirmed  2026-12-15T02:02:18Z  via maps.mail.ru
-HI      47 total     37 confirmed  2026-12-15T02:40:45Z  via overpass-api.de
-DE      26 total     23 confirmed  2026-12-15T02:23:37Z  via overpass-api.de
-GU      18 total     12 confirmed  2026-12-15T04:37:39Z  via overpass-api.de
-VI      10 total      5 confirmed  2026-12-15T04:38:59Z  via overpass-api.de
-MP       3 total      3 confirmed  2026-12-15T04:41:54Z  via maps.mail.ru
-AS       1 total      1 confirmed  2026-12-15T04:40:36Z  via overpass-api.de
+VT      98 total     69 confirmed  2026-12-21T15:46:02Z  via overpass-api.de
+ID      71 total     67 confirmed  2026-12-21T16:26:58Z  via overpass-api.de
+UT      71 total     69 confirmed  2026-12-21T17:44:05Z  via maps.mail.ru
+WY      71 total     64 confirmed  2026-12-21T17:52:06Z  via maps.mail.ru
+AK      54 total     49 confirmed  2026-12-21T18:19:25Z  via maps.mail.ru
+DC      53 total     47 confirmed  2026-12-21T16:21:49Z  via maps.mail.ru
+NV      53 total     52 confirmed  2026-12-21T15:49:44Z  via overpass-api.de
+HI      47 total     37 confirmed  2026-12-21T16:25:01Z  via maps.mail.ru
+DE      26 total     23 confirmed  2026-12-21T16:19:21Z  via maps.mail.ru
+GU      18 total     12 confirmed  2026-12-21T17:57:06Z  via overpass-api.de
+VI      10 total      5 confirmed  2026-12-21T17:58:35Z  via overpass-api.de
+MP       3 total      3 confirmed  2026-12-21T18:02:58Z  via maps.mail.ru
+AS       1 total      1 confirmed  2026-12-21T18:00:09Z  via overpass-api.de
 missing: none
-tiles: 893, churches 21827 (15076 confirmed, 6751 unconfirmed), 2.45 MB total, largest tile 40_-74.json 68 KB
+tiles: 893, churches 21851 (15112 confirmed, 6739 unconfirmed), 2.46 MB total, largest tile 40_-74.json 68 KB
